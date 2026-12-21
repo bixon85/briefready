@@ -1,0 +1,40 @@
+# Promptfoo evaluation for BriefReady extraction prompts.
+# Run from repository root: npx promptfoo eval -c backend/evaluations/promptfoo/promptfooconfig.yaml --output backend/evaluations/results/promptfoo.json
+# Requires the local Ollama server at http://127.0.0.1:11434 with qwen3.5:4b.
+# This is an evaluation tool only — it is never imported by the application.
+description: BriefReady extraction prompt/model comparison
+
+prompts:
+  - file://prompts/extract_v1.txt
+  - file://prompts/extract_v2.txt
+
+providers:
+  - id: ollama:completion:qwen3.5:4b
+    label: qwen3.5-4b-local
+    config:
+      baseUrl: http://127.0.0.1:11434
+      temperature: 0
+      format: json
+      think: false
+
+tests: file://tests-smoke.jsonl
+
+defaultTest:
+  assert:
+    - type: is-json
+    - type: javascript
+      value: |
+        const parsed = typeof output === 'string' ? JSON.parse(output) : output;
+        const reqs = parsed.requirements || [];
+        if (!Array.isArray(reqs)) return false;
+        const source = context.vars.text || '';
+        const allowEmpty = String(context.vars.allow_empty || "false") === "true";
+        return (allowEmpty || reqs.length > 0) && reqs.every(r =>
+          typeof r.quote === 'string' && r.quote.length > 0 && source.includes(r.quote)
+        );
+    - type: javascript
+      value: |
+        const parsed = typeof output === 'string' ? JSON.parse(output) : output;
+        const reqs = parsed.requirements || [];
+        const allowed = new Set(['project_type','feature','deliverable','constraint','date','responsibility','acceptance_criterion','decision']);
+        return reqs.every(r => allowed.has(r.type));

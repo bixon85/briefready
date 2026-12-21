@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.db
+.env
+.env.*
+.pytest_cache/
+alembic_tmp.db
+.pgdata_verify/
+tests/
+evaluations/results/*.log

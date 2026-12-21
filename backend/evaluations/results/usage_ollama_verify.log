@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-21T05:07:24.329323+00:00",
+  "config": {
+    "llm_provider": "ollama",
+    "llm_model": "qwen3.5:4b",
+    "max_input_chars": 8000,
+    "prompt_version": "v2",
+    "model_version": "1.0.0",
+    "database": "sqlite"
+  },
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "requirements": 12,
+  "usage": {
+    "calls": 1,
+    "analyses": 1,
+    "input_tokens": 512,
+    "output_tokens": 88,
+    "total_tokens": 600,
+    "average_latency_ms": 7886.49,
+    "failed_calls": 0,
+    "retry_count": 0,
+    "average_estimated_cost": null,
+    "currency": "",
+    "by_provider_model": [
+      {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "calls": 1,
+        "total_tokens": 600,
+        "failed_calls": 0,
+        "retry_count": 0
+      }
+    ],
+    "cost_note": "Cost is null when no pricing record exists. Local Ollama is reported as local compute, not an API charge."
+  },
+  "summary": {
+    "calls": 1,
+    "analyses": 1,
+    "input_tokens": 512,
+    "output_tokens": 88,
+    "total_tokens": 600,
+    "average_latency_ms": 7886.49,
+    "failed_calls": 0,
+    "retry_count": 0,
+    "average_estimated_cost": null,
+    "currency": "",
+    "by_provider_model": [
+      {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "calls": 1,
+        "total_tokens": 600,
+        "failed_calls": 0,
+        "retry_count": 0
+      }
+    ],
+    "cost_note": "Cost is null when no pricing record exists. Local Ollama is reported as local compute, not an API charge."
+  }
+}

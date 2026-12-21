@@ -1,0 +1,5 @@
+{
+  "currency": "USD",
+  "note": "No hosted provider pricing records are configured. Local Ollama calls report token counts but no API charge. Add a record only from the provider's published pricing page with an effective date.",
+  "records": []
+}

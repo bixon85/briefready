@@ -1,0 +1,1050 @@
+{
+  "id": "b3ca73c289d0438db8b207efab99c8ad",
+  "request_id": "9c544418ff974abab214c6a8679daa73",
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "status": "complete",
+  "created_at": "2026-12-21T14:27:27.634877+00:00",
+  "model_name": "deterministic-v1",
+  "model_version": "1.0.0",
+  "prompt_version": "v2",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "Create a website with login and product listings.",
+      "start": 0,
+      "end": 49
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_fe4a5edd_001",
+      "statement": "Website",
+      "text": "Website",
+      "type": "project_type",
+      "category": "platform",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "website",
+      "start_char": 9,
+      "end_char": 16,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.3649,
+          "entailment": 0.1637,
+          "neutral": 0.4713
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "website",
+          "start": 9,
+          "end": 16,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_80012e80_002",
+      "statement": "User authentication (login)",
+      "text": "User authentication (login)",
+      "type": "feature",
+      "category": "user_auth",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "login",
+      "start_char": 22,
+      "end_char": 27,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "entailment",
+        "scores": {
+          "contradiction": 0.016,
+          "entailment": 0.8566,
+          "neutral": 0.1274
+        },
+        "note": "NLI entailment score exceeded the calibrated threshold.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "login",
+          "start": 22,
+          "end": 27,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_2ece9cf7_003",
+      "statement": "Product catalogue (product listings)",
+      "text": "Product catalogue (product listings)",
+      "type": "deliverable",
+      "category": "catalog",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "product listings",
+      "start_char": 32,
+      "end_char": 48,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.3086,
+          "entailment": 0.1372,
+          "neutral": 0.5542
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "product listings",
+          "start": 32,
+          "end": 48,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "missing_1786e061_which_pages_must_e",
+      "statement": "Which pages must exist at launch",
+      "text": "Which pages must exist at launch",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_4533a61e_which_devices_and",
+      "statement": "Which devices and browsers must be supported",
+      "text": "Which devices and browsers must be supported",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_123d6a1e_who_can_add_edit_a",
+      "statement": "Who can add, edit and delete products",
+      "text": "Who can add, edit and delete products",
+      "type": "decision",
+      "category": "catalog",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_d5d1e4cf_can_products_have",
+      "statement": "Can products have variants, images and stock counts",
+      "text": "Can products have variants, images and stock counts",
+      "type": "decision",
+      "category": "catalog",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_b2e428db_what_happens_when",
+      "statement": "What happens when a product is out of stock",
+      "text": "What happens when a product is out of stock",
+      "type": "decision",
+      "category": "catalog",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_51fba08a_is_this_a_responsi",
+      "statement": "Is this a responsive website, a native app, or both",
+      "text": "Is this a responsive website, a native app, or both",
+      "type": "decision",
+      "category": "platform",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_b23523f3_will_sign_up_use_e",
+      "statement": "Will sign-up use email, phone number, or both",
+      "text": "Will sign-up use email, phone number, or both",
+      "type": "decision",
+      "category": "user_auth",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_f9d450ba_how_should_passwor",
+      "statement": "How should password reset and account verification work",
+      "text": "How should password reset and account verification work",
+      "type": "decision",
+      "category": "user_auth",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_92cfcbc6_which_roles_exist",
+      "statement": "Which roles exist (for example customer vs admin)",
+      "text": "Which roles exist (for example customer vs admin)",
+      "type": "decision",
+      "category": "user_auth",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing_309392a7_001",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Who can add, edit and delete products",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Who can add, edit and delete products?",
+      "title": "Who can add, edit and delete products",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_408dd599_002",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Can products have variants, images and stock counts",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Can products have variants, images and stock counts?",
+      "title": "Can products have variants, images and stock counts",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_5a35757e_003",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "What happens when a product is out of stock",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "What happens when a product is out of stock?",
+      "title": "What happens when a product is out of stock",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_65a34721_004",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Is this a responsive website, a native app, or both",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Is this a responsive website, a native app, or both?",
+      "title": "Is this a responsive website, a native app, or both",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_369f5e0d_005",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Which browsers and OS versions must be supported",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Which browsers and OS versions must be supported?",
+      "title": "Which browsers and OS versions must be supported",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_795c179f_006",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Will sign-up use email, phone number, or both",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Will sign-up use email, phone number, or both?",
+      "title": "Will sign-up use email, phone number, or both",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_0881c0cb_007",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "How should password reset and account verification work",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "How should password reset and account verification work?",
+      "title": "How should password reset and account verification work",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_cc0630ee_008",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Which roles exist (for example customer vs admin)",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Which roles exist (for example customer vs admin)?",
+      "title": "Which roles exist (for example customer vs admin)",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_7b19e3fb_user_auth",
+      "requirement": "user_auth",
+      "depends_on": "Authentication method",
+      "from_requirement": "user_auth",
+      "to_decision": "Authentication method",
+      "explanation": "Login flow cannot be built before the method is chosen.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_e1e3f434_catalog",
+      "requirement": "catalog",
+      "depends_on": "Product data owner and content source",
+      "from_requirement": "catalog",
+      "to_decision": "Product data owner and content source",
+      "explanation": "Catalogue cannot be populated without named content ownership.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_357761c3_platform",
+      "requirement": "platform",
+      "depends_on": "Target browsers and OS versions",
+      "from_requirement": "platform",
+      "to_decision": "Target browsers and OS versions",
+      "explanation": "Responsive behaviour must be tested against agreed targets.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_dom_8986972e",
+      "requirement": "Web application",
+      "depends_on": "Page list and navigation map",
+      "from_requirement": "Web application",
+      "to_decision": "Page list and navigation map",
+      "explanation": "Design and build cannot be sized without a page list.",
+      "kind": "inferred"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_dep_357761c3_platform",
+      "text": "Please confirm: Target browsers and OS versions",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_7b19e3fb_user_auth",
+      "text": "Please confirm: Authentication method",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_dom_8986972e",
+      "text": "Please confirm: Page list and navigation map",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_e1e3f434_catalog",
+      "text": "Please confirm: Product data owner and content source",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_0881c0cb_007",
+      "text": "How should password reset and account verification work?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_0881c0cb_007",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_309392a7_001",
+      "text": "Who can add, edit and delete products?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_309392a7_001",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_369f5e0d_005",
+      "text": "Which browsers and OS versions must be supported?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_369f5e0d_005",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_408dd599_002",
+      "text": "Can products have variants, images and stock counts?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_408dd599_002",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_5a35757e_003",
+      "text": "What happens when a product is out of stock?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_5a35757e_003",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_65a34721_004",
+      "text": "Is this a responsive website, a native app, or both?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_65a34721_004",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_795c179f_006",
+      "text": "Will sign-up use email, phone number, or both?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_795c179f_006",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_cc0630ee_008",
+      "text": "Which roles exist (for example customer vs admin)?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_cc0630ee_008",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Create a website with login and product listings.",
+          "start": 0,
+          "end": 49,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    }
+  ],
+  "summary": {
+    "segment_count": 1,
+    "requirement_count": 12,
+    "confirmed_count": 3,
+    "unclear_count": 0,
+    "missing_count": 9,
+    "finding_count": 8,
+    "question_count": 12,
+    "categories": [
+      "catalog",
+      "platform",
+      "user_auth",
+      "web_application"
+    ],
+    "segmenter": "spacy:en_core_web_sm",
+    "headline": "12 requirements extracted from 1 source segments. 3 evidence-confirmed, 8 findings raised."
+  },
+  "radar": {
+    "scope_confidence": 100,
+    "evidence_coverage": 25,
+    "decision_readiness": 52,
+    "requirement_stability": 100
+  },
+  "brief": {
+    "title": "T1 clear — Scope Brief",
+    "project_summary": "Confirmed scope in the brief: Website; User authentication (login); Product catalogue (product listings).",
+    "confirmed_scope": "- Website “website”\n- User authentication (login) “login”\n- Product catalogue (product listings) “product listings”",
+    "open_decisions": "- Which pages must exist at launch — To be confirmed\n- Which devices and browsers must be supported — To be confirmed\n- Who can add, edit and delete products — To be confirmed\n- Can products have variants, images and stock counts — To be confirmed\n- What happens when a product is out of stock — To be confirmed\n- Is this a responsive website, a native app, or both — To be confirmed\n- Will sign-up use email, phone number, or both — To be confirmed\n- How should password reset and account verification work — To be confirmed\n- Which roles exist (for example customer vs admin) — To be confirmed",
+    "deliverables_checklist": "- [ ] Website\n- [ ] User authentication (login)\n- [ ] Product catalogue (product listings)",
+    "responsibilities": "- User authentication (login)\n- Will sign-up use email, phone number, or both\n- How should password reset and account verification work\n- Which roles exist (for example customer vs admin)",
+    "clarification_questions": "- [blocking] Please confirm: Target browsers and OS versions\n- [blocking] Please confirm: Authentication method\n- [blocking] Please confirm: Page list and navigation map\n- [blocking] Please confirm: Product data owner and content source\n- [planning] How should password reset and account verification work?\n- [planning] Who can add, edit and delete products?\n- [planning] Which browsers and OS versions must be supported?\n- [planning] Can products have variants, images and stock counts?\n- [planning] What happens when a product is out of stock?\n- [planning] Is this a responsive website, a native app, or both?\n- [planning] Will sign-up use email, phone number, or both?\n- [planning] Which roles exist (for example customer vs admin)?",
+    "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "overview": "Confirmed scope in the brief: Website; User authentication (login); Product catalogue (product listings).",
+    "goals": "- Website “website”\n- User authentication (login) “login”\n- Product catalogue (product listings) “product listings”",
+    "scope": "- Website “website”\n- User authentication (login) “login”\n- Product catalogue (product listings) “product listings”",
+    "out_of_scope": "- Not stated in the client brief.",
+    "acceptance": "- Please confirm: Target browsers and OS versions\n- Please confirm: Authentication method\n- Please confirm: Page list and navigation map\n- Please confirm: Product data owner and content source\n- How should password reset and account verification work?\n- Who can add, edit and delete products?\n- Which browsers and OS versions must be supported?\n- Can products have variants, images and stock counts?\n- What happens when a product is out of stock?\n- Is this a responsive website, a native app, or both?\n- Will sign-up use email, phone number, or both?\n- Which roles exist (for example customer vs admin)?",
+    "open_questions": "- [ ] Please confirm: Target browsers and OS versions\n- [ ] Please confirm: Authentication method\n- [ ] Please confirm: Page list and navigation map\n- [ ] Please confirm: Product data owner and content source\n- [ ] How should password reset and account verification work?\n- [ ] Who can add, edit and delete products?\n- [ ] Which browsers and OS versions must be supported?\n- [ ] Can products have variants, images and stock counts?\n- [ ] What happens when a product is out of stock?\n- [ ] Is this a responsive website, a native app, or both?\n- [ ] Will sign-up use email, phone number, or both?\n- [ ] Which roles exist (for example customer vs admin)?",
+    "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "risk_summary": "Scope confidence 100/100 · Evidence coverage 25/100 · Decision readiness 52/100"
+  },
+  "intent": {
+    "intent": "new_request",
+    "confidence": 0.75,
+    "signals": [
+      "project-like statement"
+    ],
+    "normalized_text": "Create a website with login and product listings.",
+    "note": ""
+  },
+  "language": {
+    "code": "latin",
+    "scripts": [
+      "Latin script"
+    ],
+    "mixed_language": false,
+    "deterministic_rules_supported": true,
+    "rules_supported_for": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "note": ""
+  },
+  "project_profile": {
+    "domains": [
+      {
+        "key": "web_application",
+        "label": "Web application",
+        "signals": [
+          "website"
+        ]
+      }
+    ],
+    "primary_domain": "Web application",
+    "generic_fallback": false
+  },
+  "stage_report": [
+    {
+      "name": "00_input_guard",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "0 untrusted instruction span(s) masked"
+    },
+    {
+      "name": "01_request_understanding",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "intent + normalization"
+    },
+    {
+      "name": "01b_language_detection",
+      "status": "ok",
+      "ms": 0.4,
+      "detail": "script + rule support"
+    },
+    {
+      "name": "02_project_classification",
+      "status": "ok",
+      "ms": 0.26,
+      "detail": "domain profiles"
+    },
+    {
+      "name": "03_segmentation",
+      "status": "ok",
+      "ms": 6.38,
+      "detail": "spacy:en_core_web_sm"
+    },
+    {
+      "name": "03_requirement_extraction",
+      "status": "ok",
+      "ms": 0.89,
+      "detail": "rule engine"
+    },
+    {
+      "name": "03b_llm_proposals",
+      "status": "ok",
+      "ms": 6926.76,
+      "detail": "optional gateway"
+    },
+    {
+      "name": "03c_domain_extraction",
+      "status": "ok",
+      "ms": 0.16,
+      "detail": "configurable profiles"
+    },
+    {
+      "name": "04_atomic_normalization",
+      "status": "ok",
+      "ms": 0.19,
+      "detail": "quote-key dedup"
+    },
+    {
+      "name": "05_evidence_mapping",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "offsets already mapped"
+    },
+    {
+      "name": "06_exact_quote_validation",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "assumption firewall"
+    },
+    {
+      "name": "07_semantic_support",
+      "status": "ok",
+      "ms": 235.35,
+      "detail": "NLI cross-encoder/nli-deberta-v3-xsmall (benchmarked_holdout_12_authored)"
+    },
+    {
+      "name": "08_ambiguity_analysis",
+      "status": "ok",
+      "ms": 0.56,
+      "detail": "8-class cue taxonomy"
+    },
+    {
+      "name": "09_rules_findings",
+      "status": "ok",
+      "ms": 0.93,
+      "detail": "rules modules"
+    },
+    {
+      "name": "09b_domain_decisions",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "relevance-filtered"
+    },
+    {
+      "name": "09c_rule_decisions",
+      "status": "ok",
+      "ms": 0.13,
+      "detail": "feature-triggered"
+    },
+    {
+      "name": "11_dependency_analysis",
+      "status": "ok",
+      "ms": 0.04,
+      "detail": "directed graph"
+    },
+    {
+      "name": "14_status_classification",
+      "status": "ok",
+      "ms": 1.63,
+      "detail": "confirmed/unclear/missing"
+    },
+    {
+      "name": "14b_assumption_firewall",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "evidence tags"
+    },
+    {
+      "name": "15_question_generation",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "prioritised"
+    },
+    {
+      "name": "13_risk_radar",
+      "status": "ok",
+      "ms": 0.02,
+      "detail": "four dimensions"
+    },
+    {
+      "name": "16_brief_composition",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "confirmed-only scope"
+    },
+    {
+      "name": "17_quality_gate",
+      "status": "ok",
+      "ms": 0.28,
+      "detail": "13 deterministic dimensions"
+    },
+    {
+      "name": "17b_targeted_repair",
+      "status": "skipped",
+      "ms": 0.0,
+      "detail": "quality gate passed"
+    },
+    {
+      "name": "18_human_review_ready",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "clear"
+    }
+  ],
+  "input_guard": {
+    "original_text_preserved": true,
+    "masked_spans": [],
+    "analysis_text": "Create a website with login and product listings."
+  },
+  "quality_report": {
+    "passed": true,
+    "needs_human_review": false,
+    "checks_total": 130,
+    "checks_passed": 130,
+    "check_ratio": 1.0,
+    "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+    "failures": [],
+    "failure_counts": {
+      "A_completeness": 0,
+      "B_atomicity": 0,
+      "C_evidence_accuracy": 0,
+      "D_semantic_support": 0,
+      "E_classification": 0,
+      "F_decision_relevance": 0,
+      "G_conflict_accuracy": 0,
+      "H_dependency_correctness": 0,
+      "I_risk_relevance": 0,
+      "J_question_quality": 0,
+      "K_brief_quality": 0,
+      "L_assumption_safety": 0,
+      "M_readability": 0
+    },
+    "evaluator": "deterministic-v1"
+  },
+  "repair_report": null,
+  "total_ms": 7175.47
+}

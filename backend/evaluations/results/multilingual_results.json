@@ -1,0 +1,245 @@
+{
+  "rows": [
+    {
+      "id": "ml-en-01",
+      "language": "en",
+      "detected_code": "latin",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "fast"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": ""
+    },
+    {
+      "id": "ml-en-02",
+      "language": "en",
+      "detected_code": "latin",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "secure"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": ""
+    },
+    {
+      "id": "ml-hi-01",
+      "language": "hi",
+      "detected_code": "hi",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "तेज़"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-hi-02",
+      "language": "hi",
+      "detected_code": "devanagari",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "सुरक्षित",
+        "जल्दी"
+      ],
+      "detected_cues": [
+        true,
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-mr-01",
+      "language": "mr",
+      "detected_code": "devanagari",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "सोपे"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-mr-02",
+      "language": "mr",
+      "detected_code": "devanagari",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "विश्वासार्ह"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-mix-01",
+      "language": "mixed_hi_en",
+      "detected_code": "devanagari",
+      "detected_scripts": [
+        "Hindi/Devanagari",
+        "Latin script"
+      ],
+      "mixed_language": true,
+      "expected_cues": [
+        "तेज़"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-mix-02",
+      "language": "mixed_mr_en",
+      "detected_code": "devanagari",
+      "detected_scripts": [
+        "Hindi/Devanagari",
+        "Latin script"
+      ],
+      "mixed_language": true,
+      "expected_cues": [
+        "सुरक्षित"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+    },
+    {
+      "id": "ml-unknown-01",
+      "language": "ja",
+      "detected_code": "han",
+      "detected_scripts": [
+        "Chinese (Han)",
+        "Japanese"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended."
+    },
+    {
+      "id": "ml-unknown-02",
+      "language": "ar",
+      "detected_code": "arabic",
+      "detected_scripts": [
+        "Arabic"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "ambiguity_presence_ok": true,
+      "disclosure_note": "Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended."
+    }
+  ],
+  "by_language": {
+    "ar": {
+      "cases": 1,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "en": {
+      "cases": 2,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "hi": {
+      "cases": 2,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "ja": {
+      "cases": 1,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "mixed_hi_en": {
+      "cases": 1,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "mixed_mr_en": {
+      "cases": 1,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    },
+    "mr": {
+      "cases": 2,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "offset_accuracy": 1.0
+    }
+  }
+}

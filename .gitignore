@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+*.db
+
+# Node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+
+# WorkBuddy session data (not application source)
+.workbuddy-ai/
+
+# Third-party repositories inspected for research only.
+# Attribution and integration decisions are kept in references/THIRD_PARTY_COMPONENTS.md.
+references/Ambiguity-Compiler/
+references/deepeval/
+references/promptfoo/
+references/req-check/
+
+# Temporary PDF visual-check renders
+artifacts/pdf_recheck_*/
+
+# Local PostgreSQL verification cluster (runtime data)
+backend/.pgdata_verify/

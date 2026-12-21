@@ -1,0 +1,5 @@
+{
+  "sent": "Line one  \n\nsecond line with 😀 and \"quotes\" and \t tab.\nFinal.",
+  "received": "Line one  \n\nsecond line with 😀 and \"quotes\" and \t tab.\nFinal.",
+  "byte_identical": true
+}

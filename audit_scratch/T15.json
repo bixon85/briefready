@@ -1,0 +1,32 @@
+{
+  "tables": [
+    "analyses",
+    "audits",
+    "briefs",
+    "comments",
+    "dependencies",
+    "feedback",
+    "findings",
+    "proposed_changes",
+    "questions",
+    "requests",
+    "requirements",
+    "segments",
+    "usage_records"
+  ],
+  "row_counts": {
+    "analyses": 25,
+    "audits": 62,
+    "briefs": 25,
+    "comments": 0,
+    "dependencies": 76,
+    "feedback": 0,
+    "findings": 161,
+    "proposed_changes": 4,
+    "questions": 237,
+    "requests": 29,
+    "requirements": 262,
+    "segments": 52,
+    "usage_records": 29
+  }
+}

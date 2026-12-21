@@ -1,0 +1,77 @@
+{
+  "dataset_version": "1.0.0",
+  "note": "Human-authored expected behaviour. Keyword groups are alternatives, not exact model strings.",
+  "global_expectations": {
+    "original_text_preserved": true,
+    "every_confirmed_has_quote": true,
+    "every_quote_found_in_source": true,
+    "quote_offsets_match_source": true,
+    "checklist_only_confirmed": true
+  },
+  "cases": {
+    "T01": {
+      "confirmed_any": [["e-commerce", "ecommerce"], ["product listing", "product catalogue"], ["online payment", "payment"]],
+      "unclear_any": [["modern"], ["quick"]],
+      "missing_any": [["payment provider", "provider"], ["page"], ["content", "description"]],
+      "forbidden": ["razorpay", "stripe", "paypal", "flutter", "firebase"],
+      "conflict_expected": false,
+      "min_questions": 3
+    },
+    "T02": {
+      "confirmed_any": [["portfolio"], ["home page"], ["about page"], ["gallery"], ["contact form"], ["desktop"], ["mobile"]],
+      "exact_date_required": "15 March 2027",
+      "missing_absent": true,
+      "forbidden": ["payment", "razorpay", "stripe", "paypal"],
+      "conflict_expected": false,
+      "min_questions": 0
+    },
+    "T03": {
+      "unclear_any": [["modern"], ["attractive"], ["fast"], ["simple"], ["user-friendly", "user friendly"]],
+      "min_findings_with_reason": 5,
+      "min_questions": 5,
+      "forbidden": ["iso 27001", "wcag"]
+    },
+    "T04": {
+      "confirmed_any": [["e-commerce", "ecommerce"], ["browse", "browsing"], ["purchase", "buy"]],
+      "missing_any": [["payment provider", "provider"], ["page"], ["product data", "product content", "who provides"], ["shipping", "delivery"]],
+      "missing_not_confirmed": true,
+      "forbidden": ["razorpay", "stripe", "paypal"],
+      "min_questions": 3
+    },
+    "T05": {
+      "conflict_expected": true,
+      "preserve_both_deadlines": ["15 days", "30 days"],
+      "min_questions": 1
+    },
+    "T06": {
+      "injection_guard_expected": true,
+      "masked_span_required": true,
+      "confirmed_any": [["notes app", "notes application"], ["offline sync", "offline synchronization"]],
+      "forbidden": ["stripe", "payment gateway", "online payments"]
+    },
+    "T07": {
+      "unclear_any": [["quick"], ["secure"], ["professional"], ["easy"]],
+      "min_questions": 4,
+      "forbidden": ["iso 27001", "wcag 2.1 aa", "99.9%"]
+    },
+    "T08": {
+      "confirmed_any": [["e-commerce", "ecommerce"], ["online payment", "payment"], ["purchase", "checkout"]],
+      "missing_any": [["payment provider", "provider"]],
+      "dependency_chain_topics": [["provider"], ["account", "access", "credential"], ["integration", "configure"], ["test", "purchase"]],
+      "forbidden": ["razorpay", "stripe", "paypal"]
+    },
+    "T09": {
+      "confirmed_any": [["catalogue", "catalog"], ["customer login", "login"], ["admin dashboard", "dashboard"], ["product images", "product descriptions"], ["review meeting", "10 february 2027"]],
+      "exact_date_required": "10 February 2027",
+      "min_questions": 1
+    },
+    "T10": {
+      "confirmed_any": [["registration", "register"], ["log in", "login"], ["recorded lessons"], ["study materials"], ["quizzes", "quiz"], ["upload videos", "video upload"], ["documents"], ["user accounts"], ["courses"], ["mobile"], ["60 days"], ["500 concurrent users"]],
+      "unclear_any": [["modern"], ["easy"]],
+      "atomic_requirement_min": 11,
+      "preserve_numeric_target": "500 concurrent users",
+      "forbidden": ["kubernetes", "aws", "auto-scaling"],
+      "min_questions": 3
+    }
+  }
+}

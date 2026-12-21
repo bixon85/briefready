@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-21T05:07:13.182622+00:00",
+  "llm_provider": "none",
+  "cases_total": 100,
+  "nli_disabled": {
+    "count": 100,
+    "mean_ms": 50.65,
+    "median_ms": 47.89,
+    "p95_ms": 64.95,
+    "max_ms": 78.38,
+    "total_ms": 5065.21,
+    "mean_stage_ms": {
+      "01_request_understanding": 0.013,
+      "01b_language_detection": 0.163,
+      "02_project_classification": 0.103,
+      "03_requirement_extraction": 0.212,
+      "03_segmentation": 3.45,
+      "03b_llm_proposals": 45.446,
+      "03c_domain_extraction": 0.071,
+      "04_atomic_normalization": 0.002,
+      "05_evidence_mapping": 0.0,
+      "06_exact_quote_validation": 0.0,
+      "07_semantic_support": 0.012,
+      "08_ambiguity_analysis": 0.227,
+      "09_rules_findings": 0.225,
+      "09b_domain_decisions": 0.019,
+      "09c_rule_decisions": 0.007,
+      "11_dependency_analysis": 0.011,
+      "13_risk_radar": 0.01,
+      "14_status_classification": 0.295,
+      "14b_assumption_firewall": 0.001,
+      "15_question_generation": 0.005,
+      "16_brief_composition": 0.02,
+      "17_quality_gate": 0.063,
+      "17b_targeted_repair": 0.0,
+      "18_human_review_ready": 0.0
+    },
+    "peak_rss_mb": 918.3
+  },
+  "nli_enabled": {
+    "count": 20,
+    "mean_ms": 115.58,
+    "median_ms": 109.12,
+    "p95_ms": 161.17,
+    "max_ms": 163.11,
+    "cases": 20,
+    "model_load_ms": 1979.17,
+    "model_error": "",
+    "exact_nli_assessments": 15,
+    "peak_rss_mb": 1301.3
+  },
+  "safe_improvement_notes": [
+    "No speculative caching or algorithm changes were applied without benchmark evidence.",
+    "NLI is lazy-loaded once per process and cached across requests.",
+    "The deterministic path keeps sub-second latency; NLI adds per-requirement inference cost."
+  ]
+}

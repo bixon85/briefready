@@ -1,0 +1,20 @@
+Cache is disabled.
+Starting evaluation eval-mXO-2026-12-20T17:56:47
+Running 98 test cases (up to 4 at a time)...
+✓ Eval complete (ID: eval-mXO-2026-12-20T17:56:47)
+
+» View results: promptfoo view
+» Share with your team: https://promptfoo.app
+» Feedback: https://promptfoo.dev/feedback
+
+Total Tokens: 36,479
+  Provider: 36,479 (29,394 prompt, 7,085 completion)
+
+Results:
+  ✓ 86 passed (87.76%)
+  ✗ 12 failed (12.24%)
+  0 errors (0%)
+Duration: 14m 40s (concurrency: 4)
+
+Writing output to ../results/promptfoo-full-baseline.json
+telemetry.shutdown() timed out during shutdown

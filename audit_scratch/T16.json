@@ -1,0 +1,5 @@
+{
+  "checklist": "- [ ] Website\n- [ ] User authentication (login)\n- [ ] Product catalogue (product listings)",
+  "open_decisions": "- Which pages must exist at launch — To be confirmed\n- Which devices and browsers must be supported — To be confirmed\n- Who can add, edit and delete products — To be confirmed\n- Can products have variants, images and stock counts — To be confirmed\n- What happens when a product is out of stock — To be confirmed\n- Is this a responsive website, a native app, or both — To be confirmed\n- Will sign-up use email, phone number, or both — To be confirmed\n- How should password reset and account verification work — To be confirmed\n- Which roles exist (for example customer vs admin) — To be confirmed",
+  "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final."
+}

@@ -1,0 +1,220 @@
+{
+  "generated_at": "2026-12-21T14:47:03.263Z",
+  "total": 42,
+  "passed": 42,
+  "failed": 0,
+  "results": [
+    {
+      "name": "S1 home dashboard loads",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S2 dashboard total matches DB",
+      "status": "PASS",
+      "detail": "total=32"
+    },
+    {
+      "name": "S3 dashboard approved matches DB",
+      "status": "PASS",
+      "detail": "approved=3"
+    },
+    {
+      "name": "S4 no fake collaborators/pipeline",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S5 no fake notification badge",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S6 Needs Review filters real rows",
+      "status": "PASS",
+      "detail": "rows=25 expected=25"
+    },
+    {
+      "name": "S7 Needs Review view heading",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S8 Approved filters real rows",
+      "status": "PASS",
+      "detail": "rows=3 expected=3"
+    },
+    {
+      "name": "S9 All Requests shows every record",
+      "status": "PASS",
+      "detail": "rows=32 expected=32"
+    },
+    {
+      "name": "S10 request history opens correct record",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S11 real engine shown",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S12 Help dialog has required content",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S13 Escape closes dialog",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S14 Settings shows real runtime config",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "S15 Close button closes dialog",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W1 source tab highlights evidence",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W2 requirements tab shows cards",
+      "status": "PASS",
+      "detail": "cards=15"
+    },
+    {
+      "name": "W3 selecting requirement opens source highlight",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W4 Risk Radar renders",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W5 Conflicts show both quotes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W6 Dependencies tab renders",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W7 Questions tab has priority groups",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W8 Copy all questions copies text",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W9 Comments persist and use real timestamps",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "W10 brief edit persists after reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T1 search dropdown shows backend result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T2 Enter opens selected search result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T3 search no-results state",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T4 clear search works",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T5 three-dot menu has real actions",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T6 export questions downloads file",
+      "status": "PASS",
+      "detail": "audit-alpha-questions.md"
+    },
+    {
+      "name": "T7 findings panel closes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T8 close findings button works",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T9 rename persists through backend",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T10 New opens blank form",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T11 delete removes only selected request",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "T12 all visible buttons have accessible names",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "M1 mobile nav visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "M2 no horizontal overflow on mobile",
+      "status": "PASS",
+      "detail": "overflow=0"
+    },
+    {
+      "name": "M3 mobile Requests navigation works",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "I1 no console errors",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "I2 no failed API requests",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "failedRequests": []
+}

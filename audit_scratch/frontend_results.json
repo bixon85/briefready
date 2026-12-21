@@ -1,0 +1,104 @@
+{
+  "checks": [
+    {
+      "name": "F1 input screen",
+      "status": "PASS"
+    },
+    {
+      "name": "F2 char counter",
+      "status": "PASS"
+    },
+    {
+      "name": "F3 analysis reached UI",
+      "status": "PASS"
+    },
+    {
+      "name": "F4 original text unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "F5 requirement cards",
+      "status": "PASS"
+    },
+    {
+      "name": "F6 status badges",
+      "status": "PASS"
+    },
+    {
+      "name": "F7 source highlights",
+      "status": "PASS"
+    },
+    {
+      "name": "F8 click requirement -> source",
+      "status": "PASS"
+    },
+    {
+      "name": "F9 four-part finding",
+      "status": "PASS"
+    },
+    {
+      "name": "F10 conflicts tab",
+      "status": "PASS"
+    },
+    {
+      "name": "F11 dependencies tab",
+      "status": "PASS"
+    },
+    {
+      "name": "F12 priority groups",
+      "status": "PASS"
+    },
+    {
+      "name": "F13 copy all button",
+      "status": "PASS"
+    },
+    {
+      "name": "F14 Tiptap editor",
+      "status": "PASS"
+    },
+    {
+      "name": "F15 checklist confirmed-only",
+      "status": "PASS"
+    },
+    {
+      "name": "F16 edit saved",
+      "status": "PASS"
+    },
+    {
+      "name": "F17 reload persists",
+      "status": "PASS"
+    },
+    {
+      "name": "F18 no external network",
+      "status": "PASS"
+    },
+    {
+      "name": "F19 no console errors",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": [],
+  "networkUrls": [
+    "http://127.0.0.1:3000/",
+    "http://127.0.0.1:3000/_next/static/css/4414530576ec192b.css",
+    "http://127.0.0.1:3000/_next/static/chunks/webpack-2bc309fe597aff29.js",
+    "http://127.0.0.1:3000/_next/static/chunks/4bd1b696-c023c6e3521b1417.js",
+    "http://127.0.0.1:3000/_next/static/chunks/255-7494a9ede854e6b1.js",
+    "http://127.0.0.1:3000/_next/static/chunks/main-app-ad1f7691771bd355.js",
+    "http://127.0.0.1:3000/_next/static/chunks/70e0d97a-30988c73cde1f437.js",
+    "http://127.0.0.1:3000/_next/static/chunks/54a60aa6-cfb043ddadcb0b78.js",
+    "http://127.0.0.1:3000/_next/static/chunks/832-b83b3224b42bdf43.js",
+    "http://127.0.0.1:3000/_next/static/chunks/app/page-a4f0056d110d42b0.js",
+    "http://127.0.0.1:3000/icon.svg?58169dabc439d578",
+    "http://localhost:8000/api/requests",
+    "http://localhost:8000/api/dashboard/summary",
+    "http://localhost:8000/api/config",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402/comments",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402/analyze",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402/brief",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402/analysis",
+    "http://localhost:8000/api/requests/37c7e8387af640369028e01ade012402/dependencies"
+  ],
+  "nonBackend": []
+}

@@ -1,0 +1,724 @@
+{
+  "results": [
+    {
+      "model": "cross-encoder/nli-deberta-v3-xsmall",
+      "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+      "parameters": "70.8M",
+      "load_ms": 5841.23,
+      "dev_batch_ms": 573.78,
+      "holdout_batch_ms": 274.94,
+      "mean_pair_ms": 22.91,
+      "peak_rss_mb": 844.4,
+      "labels": [
+        "contradiction",
+        "entailment",
+        "neutral"
+      ],
+      "dev_thresholds": {
+        "entailment": 0.35,
+        "contradiction": 0.8
+      },
+      "dev_metrics": {
+        "support": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "tp": 7,
+          "fp": 1,
+          "fn": 1
+        },
+        "contradiction": {
+          "precision": 0.875,
+          "recall": 0.875,
+          "f1": 0.875,
+          "tp": 7,
+          "fp": 1,
+          "fn": 1
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 7,
+            "neutral": 1,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 7,
+            "contradiction": 1
+          },
+          "contradiction": {
+            "entailment": 1,
+            "neutral": 0,
+            "contradiction": 7
+          }
+        },
+        "conservative_constraint_met": true
+      },
+      "holdout_metrics": {
+        "accuracy": 0.5833,
+        "support": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2
+        },
+        "contradiction": {
+          "precision": 0.5714,
+          "recall": 1.0,
+          "f1": 0.7273,
+          "tp": 4,
+          "fp": 3,
+          "fn": 0
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 2,
+            "neutral": 2,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 1,
+            "contradiction": 3
+          },
+          "contradiction": {
+            "entailment": 0,
+            "neutral": 0,
+            "contradiction": 4
+          }
+        },
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.5
+      },
+      "holdout_predictions": [
+        {
+          "id": "nli-h01",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 0.0003095399006269872,
+            "entailment": 0.9940779209136963,
+            "neutral": 0.005612569861114025
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h02",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.00017206706979777664,
+            "entailment": 0.04138020798563957,
+            "neutral": 0.9584477543830872
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h03",
+          "category": "unsupported_expansion",
+          "gold": "neutral",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.003388167591765523,
+            "entailment": 0.0015015550889074802,
+            "neutral": 0.9951102137565613
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h04",
+          "category": "technology_addition",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9955331087112427,
+            "entailment": 0.00037182189407758415,
+            "neutral": 0.004095103591680527
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h05",
+          "category": "contradiction",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9933726787567139,
+            "entailment": 0.0008891546749509871,
+            "neutral": 0.0057380772195756435
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h06",
+          "category": "negation",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9940540194511414,
+            "entailment": 0.001296989736147225,
+            "neutral": 0.004649010486900806
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h07",
+          "category": "neutral",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9829238057136536,
+            "entailment": 0.0016152202151715755,
+            "neutral": 0.015460907481610775
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h08",
+          "category": "related_unsupported",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9059821963310242,
+            "entailment": 0.0020060555543750525,
+            "neutral": 0.09201176464557648
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h09",
+          "category": "responsibility_change",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9882447719573975,
+            "entailment": 0.007222619839012623,
+            "neutral": 0.004532710649073124
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h10",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.008133716881275177,
+            "entailment": 0.10692627727985382,
+            "neutral": 0.884939968585968
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h11",
+          "category": "numerical_change",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9980407357215881,
+            "entailment": 0.00037219314253889024,
+            "neutral": 0.001587087637744844
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h12",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 0.0077111865393817425,
+            "entailment": 0.6885485649108887,
+            "neutral": 0.3037402331829071
+          },
+          "correct": true
+        }
+      ]
+    },
+    {
+      "model": "cross-encoder/nli-MiniLM2-L6-H768",
+      "revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+      "parameters": "82.1M",
+      "load_ms": 2979.8,
+      "dev_batch_ms": 539.14,
+      "holdout_batch_ms": 229.56,
+      "mean_pair_ms": 19.13,
+      "peak_rss_mb": 1187.1,
+      "labels": [
+        "contradiction",
+        "entailment",
+        "neutral"
+      ],
+      "dev_thresholds": {
+        "entailment": 0.6,
+        "contradiction": 0.85
+      },
+      "dev_metrics": {
+        "support": {
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6667,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4
+        },
+        "contradiction": {
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "tp": 5,
+          "fp": 0,
+          "fn": 3
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 4,
+            "neutral": 4,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 8,
+            "contradiction": 0
+          },
+          "contradiction": {
+            "entailment": 0,
+            "neutral": 3,
+            "contradiction": 5
+          }
+        },
+        "conservative_constraint_met": true
+      },
+      "holdout_metrics": {
+        "accuracy": 0.4167,
+        "support": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 3
+        },
+        "contradiction": {
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
+          "tp": 2,
+          "fp": 2,
+          "fn": 2
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 1,
+            "neutral": 3,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 2,
+            "contradiction": 2
+          },
+          "contradiction": {
+            "entailment": 0,
+            "neutral": 2,
+            "contradiction": 2
+          }
+        },
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.75
+      },
+      "holdout_predictions": [
+        {
+          "id": "nli-h01",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 0.0004469453124329448,
+            "entailment": 0.9654549360275269,
+            "neutral": 0.03409812971949577
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h02",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.0018734995974227786,
+            "entailment": 0.012738466262817383,
+            "neutral": 0.9853879809379578
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h03",
+          "category": "unsupported_expansion",
+          "gold": "neutral",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.3991111218929291,
+            "entailment": 0.0031137047335505486,
+            "neutral": 0.5977751612663269
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h04",
+          "category": "technology_addition",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.8867999911308289,
+            "entailment": 0.028095128014683723,
+            "neutral": 0.08510494977235794
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h05",
+          "category": "contradiction",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9171565175056458,
+            "entailment": 0.003976854961365461,
+            "neutral": 0.07886652648448944
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h06",
+          "category": "negation",
+          "gold": "contradiction",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.6905391216278076,
+            "entailment": 0.10199323296546936,
+            "neutral": 0.20746760070323944
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h07",
+          "category": "neutral",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9814153909683228,
+            "entailment": 0.007769966963678598,
+            "neutral": 0.010814725421369076
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h08",
+          "category": "related_unsupported",
+          "gold": "neutral",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.06562722474336624,
+            "entailment": 0.03151727095246315,
+            "neutral": 0.9028555750846863
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h09",
+          "category": "responsibility_change",
+          "gold": "contradiction",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.8175508975982666,
+            "entailment": 0.1366221010684967,
+            "neutral": 0.045827023684978485
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h10",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.004867020063102245,
+            "entailment": 0.11051634699106216,
+            "neutral": 0.8846166133880615
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h11",
+          "category": "numerical_change",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9507230520248413,
+            "entailment": 0.006263460498303175,
+            "neutral": 0.043013446033000946
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h12",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.03187596797943115,
+            "entailment": 0.26570144295692444,
+            "neutral": 0.702422559261322
+          },
+          "correct": false
+        }
+      ]
+    },
+    {
+      "model": "cross-encoder/nli-deberta-v3-base",
+      "revision": "6c749ce3425cd33b46d187e45b92bbf96ee12ec7",
+      "parameters": "0.2B",
+      "load_ms": 5460.42,
+      "dev_batch_ms": 1727.58,
+      "holdout_batch_ms": 892.96,
+      "mean_pair_ms": 74.41,
+      "peak_rss_mb": 2054.8,
+      "labels": [
+        "contradiction",
+        "entailment",
+        "neutral"
+      ],
+      "dev_thresholds": {
+        "entailment": 0.35,
+        "contradiction": 0.35
+      },
+      "dev_metrics": {
+        "support": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "tp": 7,
+          "fp": 0,
+          "fn": 1
+        },
+        "contradiction": {
+          "precision": 0.8889,
+          "recall": 1.0,
+          "f1": 0.9412,
+          "tp": 8,
+          "fp": 1,
+          "fn": 0
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 7,
+            "neutral": 1,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 7,
+            "contradiction": 1
+          },
+          "contradiction": {
+            "entailment": 0,
+            "neutral": 0,
+            "contradiction": 8
+          }
+        },
+        "conservative_constraint_met": true
+      },
+      "holdout_metrics": {
+        "accuracy": 0.5,
+        "support": {
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1
+        },
+        "contradiction": {
+          "precision": 0.4286,
+          "recall": 0.75,
+          "f1": 0.5455,
+          "tp": 3,
+          "fp": 4,
+          "fn": 1
+        },
+        "confusion": {
+          "entailment": {
+            "entailment": 3,
+            "neutral": 1,
+            "contradiction": 0
+          },
+          "neutral": {
+            "entailment": 0,
+            "neutral": 0,
+            "contradiction": 4
+          },
+          "contradiction": {
+            "entailment": 0,
+            "neutral": 1,
+            "contradiction": 3
+          }
+        },
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.25
+      },
+      "holdout_predictions": [
+        {
+          "id": "nli-h01",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 4.241880742483772e-05,
+            "entailment": 0.9980621933937073,
+            "neutral": 0.001895272871479392
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h02",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 6.312795903795632e-06,
+            "entailment": 0.7626783847808838,
+            "neutral": 0.2373153418302536
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h03",
+          "category": "unsupported_expansion",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9941569566726685,
+            "entailment": 0.00010632759949658066,
+            "neutral": 0.0057367426343262196
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h04",
+          "category": "technology_addition",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9996355772018433,
+            "entailment": 3.684937837533653e-05,
+            "neutral": 0.0003275612834841013
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h05",
+          "category": "contradiction",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9998458623886108,
+            "entailment": 1.4545664271281566e-05,
+            "neutral": 0.00013956827751826495
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h06",
+          "category": "negation",
+          "gold": "contradiction",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.0033587950747460127,
+            "entailment": 0.013734662905335426,
+            "neutral": 0.9829065203666687
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h07",
+          "category": "neutral",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.46209126710891724,
+            "entailment": 0.005998596083372831,
+            "neutral": 0.5319101214408875
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h08",
+          "category": "related_unsupported",
+          "gold": "neutral",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9979314804077148,
+            "entailment": 4.139078737352975e-05,
+            "neutral": 0.002027132548391819
+          },
+          "correct": false
+        },
+        {
+          "id": "nli-h09",
+          "category": "responsibility_change",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9998258948326111,
+            "entailment": 7.31062755221501e-05,
+            "neutral": 0.00010103984823217615
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h10",
+          "category": "valid_paraphrase",
+          "gold": "entailment",
+          "predicted": "entailment",
+          "scores": {
+            "contradiction": 3.267554711783305e-05,
+            "entailment": 0.7847889065742493,
+            "neutral": 0.21517843008041382
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h11",
+          "category": "numerical_change",
+          "gold": "contradiction",
+          "predicted": "contradiction",
+          "scores": {
+            "contradiction": 0.9997361302375793,
+            "entailment": 0.00011485205322969705,
+            "neutral": 0.0001489571004640311
+          },
+          "correct": true
+        },
+        {
+          "id": "nli-h12",
+          "category": "direct_entailment",
+          "gold": "entailment",
+          "predicted": "neutral",
+          "scores": {
+            "contradiction": 0.00018838462710846215,
+            "entailment": 0.09771127998828888,
+            "neutral": 0.9021002650260925
+          },
+          "correct": false
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "dev_cases": 24,
+  "holdout_cases": 12
+}

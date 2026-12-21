@@ -1,0 +1,4 @@
+# Optional NLI runtime dependencies. Without these, BriefReady still runs and
+# reports a labelled deterministic-overlap fallback instead of NLI support.
+sentence-transformers>=5.0.0
+torch>=2.2.0

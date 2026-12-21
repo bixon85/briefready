@@ -1,0 +1,17 @@
+PASS P01 Intake: original request visible verbatim in the UI
+PASS P02 Requirements: Confirmed / Unclear / Missing labels rendered
+PASS P03 Evidence: exact quote and verification label shown — cards=17
+PASS P04 Ambiguity: vague term findings explain why they matter — modern/quickly with explanations
+PASS P05 Risk Radar: four scored dimensions displayed
+PASS P06 Brief: open decisions marked To be confirmed — open decisions + approval note
+PASS P07 Checklist: contains only confirmed requirements — confirmed=3/3 leaked=0
+PASS P08 Copy output: brief copied to the clipboard — chars=2923
+PASS P09 Ask BriefReady: answer grounded in this project — no invented provider
+PASS P10 QA: transparent quality checks + feedback saved — feedback=1
+PASS P11 Changes: proposed follow-up saved without overwriting brief — changes=1, brief unchanged
+PASS P15 Scope ledger: timeline visible in the Changes tab — entries=3
+PASS P12 Findings tabs: all labels fit inside the panel — tabs=8
+PASS P13 Persistence: reload keeps analysis and findings — requirements=17
+PASS P14 Hygiene: no console errors or failed API calls — clean
+
+SUMMARY 15/15

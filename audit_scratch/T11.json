@@ -1,0 +1,22 @@
+{
+  "dependencies": [
+    {
+      "id": "dep_f7b67af9_payments",
+      "requirement": "payments",
+      "depends_on": "Payment provider and API credentials",
+      "from_requirement": "payments",
+      "to_decision": "Payment provider and API credentials",
+      "explanation": "Integration cannot start until a provider is chosen.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_dom_68a432c1",
+      "requirement": "Requested system",
+      "depends_on": "Core users and platform",
+      "from_requirement": "Requested system",
+      "to_decision": "Core users and platform",
+      "explanation": "Design constraints depend on who uses the system and where.",
+      "kind": "inferred"
+    }
+  ]
+}

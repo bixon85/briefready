@@ -1,0 +1,15 @@
+{
+  "dataset_version": "multilingual-v1",
+  "cases": [
+    {"id":"ml-en-01","language":"en","text":"Build a fast website with customer login.","expected_languages":["latin"],"expected_cues":["fast"],"expected_ambiguous":true},
+    {"id":"ml-en-02","language":"en","text":"Create a secure payments API.","expected_languages":["latin"],"expected_cues":["secure"],"expected_ambiguous":true},
+    {"id":"ml-hi-01","language":"hi","text":"एक तेज़ वेबसाइट बनाएं जिसमें उपयोगकर्ता लॉगिन हो।","expected_languages":["devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true},
+    {"id":"ml-hi-02","language":"hi","text":"ऐप सुरक्षित हो और जल्दी काम करे।","expected_languages":["devanagari"],"expected_cues":["सुरक्षित","जल्दी"],"expected_ambiguous":true},
+    {"id":"ml-mr-01","language":"mr","text":"एक सोपे वेबसाइट बनवा.","expected_languages":["devanagari"],"expected_cues":["सोपे"],"expected_ambiguous":true},
+    {"id":"ml-mr-02","language":"mr","text":"अॅप विश्वासार्ह असावे.","expected_languages":["devanagari"],"expected_cues":["विश्वासार्ह"],"expected_ambiguous":true},
+    {"id":"ml-mix-01","language":"mixed_hi_en","text":"Build a तेज़ website with login.","expected_languages":["latin","devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true},
+    {"id":"ml-mix-02","language":"mixed_mr_en","text":"Create a सुरक्षित app for users.","expected_languages":["latin","devanagari"],"expected_cues":["सुरक्षित"],"expected_ambiguous":true},
+    {"id":"ml-unknown-01","language":"ja","text":"高速なウェブサイトを構築してください。","expected_languages":["hiragana"],"expected_cues":[],"expected_ambiguous":false},
+    {"id":"ml-unknown-02","language":"ar","text":"ابنِ موقعًا سريعًا.","expected_languages":["arabic"],"expected_cues":[],"expected_ambiguous":false}
+  ]
+}

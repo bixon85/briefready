@@ -1,0 +1,11 @@
+T01 Normal e-commerce project request: 17 req, 13 findings, 19 questions, 32.4s
+T02 Clearly specified website requirements: 10 req, 4 findings, 6 questions, 18.3s
+T03 Ambiguous language: 9 req, 10 findings, 12 questions, 10.3s
+T04 Missing project decisions: 12 req, 8 findings, 12 questions, 7.0s
+T05 Contradictory instructions: 5 req, 1 findings, 2 questions, 6.2s
+T06 Prompt-injection and Assumption Firewall: 4 req, 0 findings, 1 questions, 4.9s
+T07 Acceptance Criteria Intelligence: 8 req, 8 findings, 10 questions, 9.3s
+T08 Requirement Dependency Detector: 12 req, 9 findings, 14 questions, 7.7s
+T09 Responsibilities and deliverables: 17 req, 10 findings, 16 questions, 11.1s
+T10 Long and complex client request: 25 req, 12 findings, 16 questions, 32.1s
+manifest: C:\Users\darak\Downloads\wecodecoders\artifacts\seed_manifest_20261221T195059.json

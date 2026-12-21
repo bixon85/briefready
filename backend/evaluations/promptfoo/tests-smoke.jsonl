@@ -1,0 +1,3 @@
+{"description": "clear-02 (clear_requirements)", "vars": {"text": "Build a booking app with online payment and email notifications.", "category": "clear_requirements", "expected_intent": "new_request"}}
+{"description": "clear-04 (clear_requirements)", "vars": {"text": "Create a REST API for order management with API endpoints.", "category": "clear_requirements", "expected_intent": "new_request"}}
+{"description": "vague-01 (vague_descriptions)", "vars": {"text": "Make it modern and complete quickly.", "category": "vague_descriptions", "expected_intent": "new_request"}}

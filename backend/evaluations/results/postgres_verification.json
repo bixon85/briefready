@@ -1,0 +1,33 @@
+{
+  "dialect": "postgresql",
+  "server": [],
+  "health": 200,
+  "requirements": 17,
+  "findings": 13,
+  "engine": "deterministic",
+  "prompt_version": "v2",
+  "findings_endpoint": 200,
+  "brief_endpoint": 200,
+  "export_md": 200,
+  "approved": true,
+  "usage_endpoint": 200,
+  "usage_summary_endpoint": 200,
+  "usage_summary": {
+    "calls": 0,
+    "analyses": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "average_latency_ms": 0.0,
+    "failed_calls": 0,
+    "retry_count": 0,
+    "average_estimated_cost": null,
+    "currency": "",
+    "by_provider_model": [],
+    "cost_note": "No usage records yet."
+  },
+  "db_requests": 1,
+  "db_requirements": 17,
+  "db_findings": 13,
+  "db_briefs": 1
+}

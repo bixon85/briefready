@@ -1,0 +1,636 @@
+{
+  "id": "7704c547192d4be2ad2d32f0efdafa6b",
+  "request_id": "9087ef3106e1402db14bdf4bb847ef53",
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "status": "complete",
+  "created_at": "2026-12-21T14:27:32.594302+00:00",
+  "model_name": "deterministic-v1",
+  "model_version": "1.0.0",
+  "prompt_version": "v2",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "Make it modern and complete quickly.",
+      "start": 0,
+      "end": 36
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_7ea20592_001",
+      "statement": "modern is subjective",
+      "text": "modern is subjective",
+      "type": "acceptance_criterion",
+      "category": "design_quality",
+      "status": "unclear",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": "modern",
+      "start_char": 8,
+      "end_char": 14,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0918,
+          "entailment": 0.0246,
+          "neutral": 0.8836
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Subjective or unmeasurable wording — clarification required.",
+      "why_it_matters": "",
+      "confidence": 0.9,
+      "finding_ids": [
+        "amb_fbf32cf4",
+        "vague_303542ae_001",
+        "vague_aa739059_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "modern",
+          "start": 8,
+          "end": 14,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_6fc42a88_002",
+      "statement": "quickly is subjective",
+      "text": "quickly is subjective",
+      "type": "acceptance_criterion",
+      "category": "design_quality",
+      "status": "unclear",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": "quickly",
+      "start_char": 28,
+      "end_char": 35,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0655,
+          "entailment": 0.0242,
+          "neutral": 0.9103
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Subjective or unmeasurable wording — clarification required.",
+      "why_it_matters": "",
+      "confidence": 0.9,
+      "finding_ids": [
+        "amb_fbf32cf4",
+        "vague_303542ae_001",
+        "vague_aa739059_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "quickly",
+          "start": 28,
+          "end": 35,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_8b44b32c_004",
+      "statement": "Complete functionality",
+      "text": "Complete functionality",
+      "type": "deliverable",
+      "category": "deliverable",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "complete",
+      "start_char": 19,
+      "end_char": 27,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.1319,
+          "entailment": 0.2046,
+          "neutral": 0.6635
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.8,
+      "finding_ids": [
+        "amb_fbf32cf4",
+        "vague_303542ae_001",
+        "vague_aa739059_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "complete",
+          "start": 19,
+          "end": 27,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "missing_68b0c323_who_will_use_the_s",
+      "statement": "Who will use the system, and what is their main task",
+      "text": "Who will use the system, and what is their main task",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_47d97f5c_on_which_platform",
+      "statement": "On which platform should it run",
+      "text": "On which platform should it run",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_5cde4eb5_what_data_does_it",
+      "statement": "What data does it need to read or write",
+      "text": "What data does it need to read or write",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "amb_fbf32cf4",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Unclear referential wording: “it”",
+      "why_it_matters": "The referential meaning is not fixed by the client's words.",
+      "what_could_go_wrong": "Replace the pronoun with the named actor or artefact.",
+      "clarification_question": "What specific meaning should “it” have?",
+      "title": "Unclear referential wording: “it”",
+      "detail": "Replace the pronoun with the named actor or artefact.",
+      "trigger_text": "it",
+      "severity": "medium",
+      "module": "ambiguity_taxonomy",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "it",
+          "start": 5,
+          "end": 7,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "vague_303542ae_001",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Vague term: “quickly”",
+      "why_it_matters": "Define a measurable target and deadline.",
+      "what_could_go_wrong": "The agreed launch date is missed.",
+      "clarification_question": "What is the target launch date?",
+      "title": "Vague term: “quickly”",
+      "detail": "A vague deadline causes scheduling disputes.",
+      "trigger_text": "quickly",
+      "severity": "medium",
+      "module": "vague_terms",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "quickly",
+          "start": 28,
+          "end": 35,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "vague_aa739059_002",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Vague term: “modern”",
+      "why_it_matters": "List the visual style or references.",
+      "what_could_go_wrong": "A design is built and rejected, causing rework.",
+      "clarification_question": "What does modern mean? Any reference sites or brand guidelines?",
+      "title": "Vague term: “modern”",
+      "detail": "Different people picture different designs.",
+      "trigger_text": "modern",
+      "severity": "medium",
+      "module": "vague_terms",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "modern",
+          "start": 8,
+          "end": 14,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.95
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_dom_047160df",
+      "requirement": "Requested system",
+      "depends_on": "Core users and platform",
+      "from_requirement": "Requested system",
+      "to_decision": "Core users and platform",
+      "explanation": "Design constraints depend on who uses the system and where.",
+      "kind": "inferred"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_dep_dom_047160df",
+      "text": "Please confirm: Core users and platform",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_amb_fbf32cf4",
+      "text": "What specific meaning should “it” have?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "amb_fbf32cf4",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "it",
+          "start": 5,
+          "end": 7,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_vague_303542ae_001",
+      "text": "What is the target launch date?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "vague_303542ae_001",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "quickly",
+          "start": 28,
+          "end": 35,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_vague_aa739059_002",
+      "text": "What does modern mean? Any reference sites or brand guidelines?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "vague_aa739059_002",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "modern",
+          "start": 8,
+          "end": 14,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    }
+  ],
+  "summary": {
+    "segment_count": 1,
+    "requirement_count": 6,
+    "confirmed_count": 1,
+    "unclear_count": 2,
+    "missing_count": 3,
+    "finding_count": 3,
+    "question_count": 4,
+    "categories": [
+      "other_mixed"
+    ],
+    "segmenter": "spacy:en_core_web_sm",
+    "headline": "6 requirements extracted from 1 source segments. 1 evidence-confirmed, 3 findings raised."
+  },
+  "radar": {
+    "scope_confidence": 76,
+    "evidence_coverage": 50,
+    "decision_readiness": 100,
+    "requirement_stability": 100
+  },
+  "brief": {
+    "title": "T2 vague — Scope Brief",
+    "project_summary": "Confirmed scope in the brief: Complete functionality.",
+    "confirmed_scope": "- Complete functionality “complete”",
+    "open_decisions": "- modern is subjective — To be confirmed\n- quickly is subjective — To be confirmed\n- Who will use the system, and what is their main task — To be confirmed\n- On which platform should it run — To be confirmed\n- What data does it need to read or write — To be confirmed",
+    "deliverables_checklist": "- [ ] Complete functionality",
+    "responsibilities": "- No responsibilities stated by the client.",
+    "clarification_questions": "- [blocking] Please confirm: Core users and platform\n- [refinement] What specific meaning should “it” have?\n- [refinement] What is the target launch date?\n- [refinement] What does modern mean? Any reference sites or brand guidelines?",
+    "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "overview": "Confirmed scope in the brief: Complete functionality.",
+    "goals": "- Complete functionality “complete”",
+    "scope": "- Complete functionality “complete”",
+    "out_of_scope": "- Not stated in the client brief.",
+    "acceptance": "- Please confirm: Core users and platform",
+    "open_questions": "- [ ] Please confirm: Core users and platform\n- [ ] What specific meaning should “it” have?\n- [ ] What is the target launch date?\n- [ ] What does modern mean? Any reference sites or brand guidelines?",
+    "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "risk_summary": "Scope confidence 76/100 · Evidence coverage 50/100 · Decision readiness 100/100"
+  },
+  "intent": {
+    "intent": "new_request",
+    "confidence": 0.75,
+    "signals": [
+      "project-like statement"
+    ],
+    "normalized_text": "Make it modern and complete quickly.",
+    "note": ""
+  },
+  "language": {
+    "code": "latin",
+    "scripts": [
+      "Latin script"
+    ],
+    "mixed_language": false,
+    "deterministic_rules_supported": true,
+    "rules_supported_for": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "note": ""
+  },
+  "project_profile": {
+    "domains": [],
+    "primary_domain": "Other / mixed domain",
+    "generic_fallback": true
+  },
+  "stage_report": [
+    {
+      "name": "00_input_guard",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "0 untrusted instruction span(s) masked"
+    },
+    {
+      "name": "01_request_understanding",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "intent + normalization"
+    },
+    {
+      "name": "01b_language_detection",
+      "status": "ok",
+      "ms": 0.32,
+      "detail": "script + rule support"
+    },
+    {
+      "name": "02_project_classification",
+      "status": "ok",
+      "ms": 0.19,
+      "detail": "domain profiles"
+    },
+    {
+      "name": "03_segmentation",
+      "status": "ok",
+      "ms": 5.57,
+      "detail": "spacy:en_core_web_sm"
+    },
+    {
+      "name": "03_requirement_extraction",
+      "status": "ok",
+      "ms": 0.44,
+      "detail": "rule engine"
+    },
+    {
+      "name": "03b_llm_proposals",
+      "status": "ok",
+      "ms": 4436.44,
+      "detail": "optional gateway"
+    },
+    {
+      "name": "03c_domain_extraction",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "configurable profiles"
+    },
+    {
+      "name": "04_atomic_normalization",
+      "status": "ok",
+      "ms": 0.07,
+      "detail": "quote-key dedup"
+    },
+    {
+      "name": "05_evidence_mapping",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "offsets already mapped"
+    },
+    {
+      "name": "06_exact_quote_validation",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "assumption firewall"
+    },
+    {
+      "name": "07_semantic_support",
+      "status": "ok",
+      "ms": 231.87,
+      "detail": "NLI cross-encoder/nli-deberta-v3-xsmall (benchmarked_holdout_12_authored)"
+    },
+    {
+      "name": "08_ambiguity_analysis",
+      "status": "ok",
+      "ms": 0.78,
+      "detail": "8-class cue taxonomy"
+    },
+    {
+      "name": "09_rules_findings",
+      "status": "ok",
+      "ms": 0.81,
+      "detail": "rules modules"
+    },
+    {
+      "name": "09b_domain_decisions",
+      "status": "ok",
+      "ms": 0.07,
+      "detail": "relevance-filtered"
+    },
+    {
+      "name": "09c_rule_decisions",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "feature-triggered"
+    },
+    {
+      "name": "11_dependency_analysis",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "directed graph"
+    },
+    {
+      "name": "14_status_classification",
+      "status": "ok",
+      "ms": 0.61,
+      "detail": "confirmed/unclear/missing"
+    },
+    {
+      "name": "14b_assumption_firewall",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "evidence tags"
+    },
+    {
+      "name": "15_question_generation",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "prioritised"
+    },
+    {
+      "name": "13_risk_radar",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "four dimensions"
+    },
+    {
+      "name": "16_brief_composition",
+      "status": "ok",
+      "ms": 0.04,
+      "detail": "confirmed-only scope"
+    },
+    {
+      "name": "17_quality_gate",
+      "status": "ok",
+      "ms": 0.21,
+      "detail": "13 deterministic dimensions"
+    },
+    {
+      "name": "17b_targeted_repair",
+      "status": "skipped",
+      "ms": 0.0,
+      "detail": "quality gate passed"
+    },
+    {
+      "name": "18_human_review_ready",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "clear"
+    }
+  ],
+  "input_guard": {
+    "original_text_preserved": true,
+    "masked_spans": [],
+    "analysis_text": "Make it modern and complete quickly."
+  },
+  "quality_report": {
+    "passed": true,
+    "needs_human_review": false,
+    "checks_total": 52,
+    "checks_passed": 52,
+    "check_ratio": 1.0,
+    "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+    "failures": [],
+    "failure_counts": {
+      "A_completeness": 0,
+      "B_atomicity": 0,
+      "C_evidence_accuracy": 0,
+      "D_semantic_support": 0,
+      "E_classification": 0,
+      "F_decision_relevance": 0,
+      "G_conflict_accuracy": 0,
+      "H_dependency_correctness": 0,
+      "I_risk_relevance": 0,
+      "J_question_quality": 0,
+      "K_brief_quality": 0,
+      "L_assumption_safety": 0,
+      "M_readability": 0
+    },
+    "evaluator": "deterministic-v1"
+  },
+  "repair_report": null,
+  "total_ms": 4678.41
+}

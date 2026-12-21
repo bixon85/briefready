@@ -1,0 +1,897 @@
+{
+  "id": "dd6ecea2532f4f8f9dc045a62a56f967",
+  "request_id": "bfc1e522d95e4b4d867159b7a7a91be8",
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "status": "complete",
+  "created_at": "2026-12-21T14:27:53.760193+00:00",
+  "model_name": "deterministic-v1",
+  "model_version": "1.0.0",
+  "prompt_version": "v2",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "The website should be fast, secure and user-friendly.",
+      "start": 0,
+      "end": 53
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_3b2ca3a8_001",
+      "statement": "Website",
+      "text": "Website",
+      "type": "project_type",
+      "category": "platform",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "website",
+      "start_char": 4,
+      "end_char": 11,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0211,
+          "entailment": 0.0627,
+          "neutral": 0.9163
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [
+        "acceptance_f2b63d71_006",
+        "amb_b1fe1209",
+        "vague_10a01039_003",
+        "vague_72401756_001",
+        "vague_cd4957e2_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "website",
+          "start": 4,
+          "end": 11,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_6a8e9b6b_002",
+      "statement": "fast is subjective",
+      "text": "fast is subjective",
+      "type": "acceptance_criterion",
+      "category": "design_quality",
+      "status": "unclear",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": "fast",
+      "start_char": 22,
+      "end_char": 26,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0313,
+          "entailment": 0.0088,
+          "neutral": 0.96
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Subjective or unmeasurable wording — clarification required.",
+      "why_it_matters": "",
+      "confidence": 0.9,
+      "finding_ids": [
+        "acceptance_f2b63d71_006",
+        "amb_b1fe1209",
+        "vague_10a01039_003",
+        "vague_72401756_001",
+        "vague_cd4957e2_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "fast",
+          "start": 22,
+          "end": 26,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_3510fc57_003",
+      "statement": "secure is subjective",
+      "text": "secure is subjective",
+      "type": "acceptance_criterion",
+      "category": "design_quality",
+      "status": "unclear",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": "secure",
+      "start_char": 28,
+      "end_char": 34,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0317,
+          "entailment": 0.0063,
+          "neutral": 0.962
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Subjective or unmeasurable wording — clarification required.",
+      "why_it_matters": "",
+      "confidence": 0.9,
+      "finding_ids": [
+        "acceptance_f2b63d71_006",
+        "amb_b1fe1209",
+        "vague_10a01039_003",
+        "vague_72401756_001",
+        "vague_cd4957e2_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "secure",
+          "start": 28,
+          "end": 34,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_7dfcf857_004",
+      "statement": "user-friendly is subjective",
+      "text": "user-friendly is subjective",
+      "type": "acceptance_criterion",
+      "category": "design_quality",
+      "status": "unclear",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": "user-friendly",
+      "start_char": 39,
+      "end_char": 52,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli_neutral_overlap_fallback",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "neutral",
+        "scores": {
+          "contradiction": 0.0168,
+          "entailment": 0.0095,
+          "neutral": 0.9737
+        },
+        "note": "NLI was neutral/uncertain; exact-quote deterministic overlap used as a labelled fallback.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Subjective or unmeasurable wording — clarification required.",
+      "why_it_matters": "",
+      "confidence": 0.9,
+      "finding_ids": [
+        "acceptance_f2b63d71_006",
+        "amb_b1fe1209",
+        "vague_10a01039_003",
+        "vague_72401756_001",
+        "vague_cd4957e2_002"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "user-friendly",
+          "start": 39,
+          "end": 52,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "missing_190b18fa_which_pages_must_e",
+      "statement": "Which pages must exist at launch",
+      "text": "Which pages must exist at launch",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_b926a834_which_devices_and",
+      "statement": "Which devices and browsers must be supported",
+      "text": "Which devices and browsers must be supported",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_dab195b2_is_this_a_responsi",
+      "statement": "Is this a responsive website, a native app, or both",
+      "text": "Is this a responsive website, a native app, or both",
+      "type": "decision",
+      "category": "platform",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "amb_b1fe1209",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Unclear lexical wording: “secure”",
+      "why_it_matters": "The lexical meaning is not fixed by the client's words.",
+      "what_could_go_wrong": "Define the term with an explicit standard, protocol or behaviour.",
+      "clarification_question": "What specific meaning should “secure” have?",
+      "title": "Unclear lexical wording: “secure”",
+      "detail": "Define the term with an explicit standard, protocol or behaviour.",
+      "trigger_text": "secure",
+      "severity": "medium",
+      "module": "ambiguity_taxonomy",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "secure",
+          "start": 28,
+          "end": 34,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.85
+    },
+    {
+      "id": "vague_72401756_001",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Vague term: “fast”",
+      "why_it_matters": "Define a measurable target.",
+      "what_could_go_wrong": "A performance target may be assumed without agreement.",
+      "clarification_question": "What load time is acceptable?",
+      "title": "Vague term: “fast”",
+      "detail": "Different owners may interpret speed differently.",
+      "trigger_text": "fast",
+      "severity": "medium",
+      "module": "vague_terms",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "fast",
+          "start": 22,
+          "end": 26,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "vague_cd4957e2_002",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Vague term: “user-friendly”",
+      "why_it_matters": "Specify users and usability criteria.",
+      "what_could_go_wrong": "Design sign-off is delayed.",
+      "clarification_question": "What usability criteria should be met?",
+      "title": "Vague term: “user-friendly”",
+      "detail": "No measurable usability target.",
+      "trigger_text": "user-friendly",
+      "severity": "medium",
+      "module": "vague_terms",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "user-friendly",
+          "start": 39,
+          "end": 52,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "vague_10a01039_003",
+      "type": "vague_term",
+      "dimension": "ambiguity",
+      "issue": "Vague term: “secure”",
+      "why_it_matters": "State the security standard, threats and controls required.",
+      "what_could_go_wrong": "A compliance or security review fails.",
+      "clarification_question": "Which security standards and threats must be addressed?",
+      "title": "Vague term: “secure”",
+      "detail": "Security is not measurable as written.",
+      "trigger_text": "secure",
+      "severity": "medium",
+      "module": "vague_terms",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "secure",
+          "start": 28,
+          "end": 34,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.95
+    },
+    {
+      "id": "missing_666e3548_004",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Is this a responsive website, a native app, or both",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Is this a responsive website, a native app, or both?",
+      "title": "Is this a responsive website, a native app, or both",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_daa03492_005",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Which browsers and OS versions must be supported",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Which browsers and OS versions must be supported?",
+      "title": "Which browsers and OS versions must be supported",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "acceptance_f2b63d71_006",
+      "type": "acceptance_gap",
+      "dimension": "weak_acceptance",
+      "issue": "Acceptance criteria are subjective",
+      "why_it_matters": "The statement cannot be tested as written.",
+      "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+      "clarification_question": "What measurable acceptance criterion should replace this statement?",
+      "title": "Acceptance criteria are subjective",
+      "detail": "A measurable target is required.",
+      "trigger_text": "The website should be fast, secure and user-friendly.",
+      "severity": "medium",
+      "module": "acceptance",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.75
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_e98f93e1_platform",
+      "requirement": "platform",
+      "depends_on": "Target browsers and OS versions",
+      "from_requirement": "platform",
+      "to_decision": "Target browsers and OS versions",
+      "explanation": "Responsive behaviour must be tested against agreed targets.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_dom_d3116793",
+      "requirement": "Web application",
+      "depends_on": "Page list and navigation map",
+      "from_requirement": "Web application",
+      "to_decision": "Page list and navigation map",
+      "explanation": "Design and build cannot be sized without a page list.",
+      "kind": "inferred"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_dep_dom_d3116793",
+      "text": "Please confirm: Page list and navigation map",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_e98f93e1_platform",
+      "text": "Please confirm: Target browsers and OS versions",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_666e3548_004",
+      "text": "Is this a responsive website, a native app, or both?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_666e3548_004",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_daa03492_005",
+      "text": "Which browsers and OS versions must be supported?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_daa03492_005",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_acceptance_f2b63d71_006",
+      "text": "What measurable acceptance criterion should replace this statement?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "weak_acceptance",
+      "finding_id": "acceptance_f2b63d71_006",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "The website should be fast, secure and user-friendly.",
+          "start": 0,
+          "end": 53,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_amb_b1fe1209",
+      "text": "What specific meaning should “secure” have?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "amb_b1fe1209",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "secure",
+          "start": 28,
+          "end": 34,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_vague_10a01039_003",
+      "text": "Which security standards and threats must be addressed?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "vague_10a01039_003",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "secure",
+          "start": 28,
+          "end": 34,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_vague_72401756_001",
+      "text": "What load time is acceptable?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "vague_72401756_001",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "fast",
+          "start": 22,
+          "end": 26,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_vague_cd4957e2_002",
+      "text": "What usability criteria should be met?",
+      "priority": "refinement",
+      "priority_num": 3,
+      "category": "ambiguity",
+      "finding_id": "vague_cd4957e2_002",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "user-friendly",
+          "start": 39,
+          "end": 52,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    }
+  ],
+  "summary": {
+    "segment_count": 1,
+    "requirement_count": 7,
+    "confirmed_count": 1,
+    "unclear_count": 3,
+    "missing_count": 3,
+    "finding_count": 7,
+    "question_count": 9,
+    "categories": [
+      "platform",
+      "web_application"
+    ],
+    "segmenter": "spacy:en_core_web_sm",
+    "headline": "7 requirements extracted from 1 source segments. 1 evidence-confirmed, 7 findings raised."
+  },
+  "radar": {
+    "scope_confidence": 68,
+    "evidence_coverage": 57,
+    "decision_readiness": 88,
+    "requirement_stability": 95
+  },
+  "brief": {
+    "title": "T10 subjective — Scope Brief",
+    "project_summary": "Confirmed scope in the brief: Website.",
+    "confirmed_scope": "- Website “website”",
+    "open_decisions": "- fast is subjective — To be confirmed\n- secure is subjective — To be confirmed\n- user-friendly is subjective — To be confirmed\n- Which pages must exist at launch — To be confirmed\n- Which devices and browsers must be supported — To be confirmed\n- Is this a responsive website, a native app, or both — To be confirmed",
+    "deliverables_checklist": "- [ ] Website",
+    "responsibilities": "- No responsibilities stated by the client.",
+    "clarification_questions": "- [blocking] Please confirm: Page list and navigation map\n- [blocking] Please confirm: Target browsers and OS versions\n- [planning] Is this a responsive website, a native app, or both?\n- [planning] Which browsers and OS versions must be supported?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] What specific meaning should “secure” have?\n- [refinement] Which security standards and threats must be addressed?\n- [refinement] What load time is acceptable?\n- [refinement] What usability criteria should be met?",
+    "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "overview": "Confirmed scope in the brief: Website.",
+    "goals": "- Website “website”",
+    "scope": "- Website “website”",
+    "out_of_scope": "- Not stated in the client brief.",
+    "acceptance": "- Please confirm: Page list and navigation map\n- Please confirm: Target browsers and OS versions\n- Is this a responsive website, a native app, or both?\n- Which browsers and OS versions must be supported?",
+    "open_questions": "- [ ] Please confirm: Page list and navigation map\n- [ ] Please confirm: Target browsers and OS versions\n- [ ] Is this a responsive website, a native app, or both?\n- [ ] Which browsers and OS versions must be supported?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] What specific meaning should “secure” have?\n- [ ] Which security standards and threats must be addressed?\n- [ ] What load time is acceptable?\n- [ ] What usability criteria should be met?",
+    "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "risk_summary": "Scope confidence 68/100 · Evidence coverage 57/100 · Decision readiness 88/100"
+  },
+  "intent": {
+    "intent": "new_request",
+    "confidence": 0.75,
+    "signals": [
+      "project-like statement"
+    ],
+    "normalized_text": "The website should be fast, secure and user-friendly.",
+    "note": ""
+  },
+  "language": {
+    "code": "latin",
+    "scripts": [
+      "Latin script"
+    ],
+    "mixed_language": false,
+    "deterministic_rules_supported": true,
+    "rules_supported_for": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "note": ""
+  },
+  "project_profile": {
+    "domains": [
+      {
+        "key": "web_application",
+        "label": "Web application",
+        "signals": [
+          "website"
+        ]
+      }
+    ],
+    "primary_domain": "Web application",
+    "generic_fallback": false
+  },
+  "stage_report": [
+    {
+      "name": "00_input_guard",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "0 untrusted instruction span(s) masked"
+    },
+    {
+      "name": "01_request_understanding",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "intent + normalization"
+    },
+    {
+      "name": "01b_language_detection",
+      "status": "ok",
+      "ms": 0.33,
+      "detail": "script + rule support"
+    },
+    {
+      "name": "02_project_classification",
+      "status": "ok",
+      "ms": 0.19,
+      "detail": "domain profiles"
+    },
+    {
+      "name": "03_segmentation",
+      "status": "ok",
+      "ms": 6.1,
+      "detail": "spacy:en_core_web_sm"
+    },
+    {
+      "name": "03_requirement_extraction",
+      "status": "ok",
+      "ms": 0.74,
+      "detail": "rule engine"
+    },
+    {
+      "name": "03b_llm_proposals",
+      "status": "ok",
+      "ms": 6042.09,
+      "detail": "optional gateway"
+    },
+    {
+      "name": "03c_domain_extraction",
+      "status": "ok",
+      "ms": 0.07,
+      "detail": "configurable profiles"
+    },
+    {
+      "name": "04_atomic_normalization",
+      "status": "ok",
+      "ms": 0.1,
+      "detail": "quote-key dedup"
+    },
+    {
+      "name": "05_evidence_mapping",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "offsets already mapped"
+    },
+    {
+      "name": "06_exact_quote_validation",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "assumption firewall"
+    },
+    {
+      "name": "07_semantic_support",
+      "status": "ok",
+      "ms": 298.6,
+      "detail": "NLI cross-encoder/nli-deberta-v3-xsmall (benchmarked_holdout_12_authored)"
+    },
+    {
+      "name": "08_ambiguity_analysis",
+      "status": "ok",
+      "ms": 0.86,
+      "detail": "8-class cue taxonomy"
+    },
+    {
+      "name": "09_rules_findings",
+      "status": "ok",
+      "ms": 1.11,
+      "detail": "rules modules"
+    },
+    {
+      "name": "09b_domain_decisions",
+      "status": "ok",
+      "ms": 0.04,
+      "detail": "relevance-filtered"
+    },
+    {
+      "name": "09c_rule_decisions",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "feature-triggered"
+    },
+    {
+      "name": "11_dependency_analysis",
+      "status": "ok",
+      "ms": 0.04,
+      "detail": "directed graph"
+    },
+    {
+      "name": "14_status_classification",
+      "status": "ok",
+      "ms": 1.09,
+      "detail": "confirmed/unclear/missing"
+    },
+    {
+      "name": "14b_assumption_firewall",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "evidence tags"
+    },
+    {
+      "name": "15_question_generation",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "prioritised"
+    },
+    {
+      "name": "13_risk_radar",
+      "status": "ok",
+      "ms": 0.02,
+      "detail": "four dimensions"
+    },
+    {
+      "name": "16_brief_composition",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "confirmed-only scope"
+    },
+    {
+      "name": "17_quality_gate",
+      "status": "ok",
+      "ms": 0.24,
+      "detail": "13 deterministic dimensions"
+    },
+    {
+      "name": "17b_targeted_repair",
+      "status": "skipped",
+      "ms": 0.0,
+      "detail": "quality gate passed"
+    },
+    {
+      "name": "18_human_review_ready",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "clear"
+    }
+  ],
+  "input_guard": {
+    "original_text_preserved": true,
+    "masked_spans": [],
+    "analysis_text": "The website should be fast, secure and user-friendly."
+  },
+  "quality_report": {
+    "passed": true,
+    "needs_human_review": false,
+    "checks_total": 80,
+    "checks_passed": 80,
+    "check_ratio": 1.0,
+    "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+    "failures": [],
+    "failure_counts": {
+      "A_completeness": 0,
+      "B_atomicity": 0,
+      "C_evidence_accuracy": 0,
+      "D_semantic_support": 0,
+      "E_classification": 0,
+      "F_decision_relevance": 0,
+      "G_conflict_accuracy": 0,
+      "H_dependency_correctness": 0,
+      "I_risk_relevance": 0,
+      "J_question_quality": 0,
+      "K_brief_quality": 0,
+      "L_assumption_safety": 0,
+      "M_readability": 0
+    },
+    "evaluator": "deterministic-v1"
+  },
+  "repair_report": null,
+  "total_ms": 6352.57
+}

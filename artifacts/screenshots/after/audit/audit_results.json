@@ -1,0 +1,360 @@
+{
+  "run_at": "2026-12-21T14:45:56.570Z",
+  "total": 50,
+  "passed": 50,
+  "failed": 0,
+  "consoleErrors": [],
+  "failedRequests": [],
+  "results": [
+    {
+      "id": "A1",
+      "area": "Home",
+      "action": "Dashboard renders workspace overview",
+      "status": "PASS",
+      "detail": "stat cards: 12"
+    },
+    {
+      "id": "A2",
+      "area": "Home",
+      "action": "Stat counts match /api/dashboard/summary",
+      "status": "PASS",
+      "detail": "total=29, needs_review=23, approved=2"
+    },
+    {
+      "id": "A3",
+      "area": "Home",
+      "action": "Sidebar folder counts match backend",
+      "status": "PASS",
+      "detail": "all=29 review=23 approved=2"
+    },
+    {
+      "id": "A4",
+      "area": "Home",
+      "action": "No findings panel on Home and no toggle button",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A5",
+      "area": "Home",
+      "action": "Breadcrumb is complete (not truncated)",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "A6",
+      "area": "Home",
+      "action": "No horizontal overflow",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B1",
+      "area": "New request",
+      "action": "Toolbar New opens the request form",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B2",
+      "area": "New request",
+      "action": "Analyze button is disabled while the form is empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B3",
+      "area": "New request",
+      "action": "Filling the form enables Analyze",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B4",
+      "area": "New request",
+      "action": "Submit opens the workspace immediately and runs analysis",
+      "status": "PASS",
+      "detail": "immediate=true engine=ollama/qwen3.5:4b+deterministic requirements=14 findings=7"
+    },
+    {
+      "id": "B5",
+      "area": "New request",
+      "action": "Workspace shows the analysed request and tabs",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B6",
+      "area": "Workspace",
+      "action": "Findings panel visible with all 5 tabs fully inside panel",
+      "status": "PASS",
+      "detail": "panel 320px wide"
+    },
+    {
+      "id": "B7",
+      "area": "Findings",
+      "action": "Each findings tab switches its content",
+      "status": "PASS",
+      "detail": "5 tabs verified"
+    },
+    {
+      "id": "B8",
+      "area": "Requirements",
+      "action": "Requirements tab lists cards without missing-decision chips on confirmed items",
+      "status": "PASS",
+      "detail": "cards=14 chipsInConfirmed=0"
+    },
+    {
+      "id": "B9",
+      "area": "Requirements",
+      "action": "Requirement card and source highlight cross-link",
+      "status": "PASS",
+      "detail": "card=\"Confirmed\" linked both ways"
+    },
+    {
+      "id": "B10",
+      "area": "Scope Brief",
+      "action": "Scope Brief shows generated brief content in the editor",
+      "status": "PASS",
+      "detail": "editor chars=174"
+    },
+    {
+      "id": "B11",
+      "area": "Scope Brief",
+      "action": "Editing and saving persists to the database",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B12",
+      "area": "Scope Brief",
+      "action": "Saved edit survives reload",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B13",
+      "area": "Scope Brief",
+      "action": "Approve marks the request approved in UI and DB",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B14",
+      "area": "Questions",
+      "action": "Answering a question persists",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B15",
+      "area": "Comments",
+      "action": "Adding a comment persists and shows a real timestamp",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C1",
+      "area": "Search",
+      "action": "Search dropdown shows matching request and is fully visible",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C2",
+      "area": "Search",
+      "action": "Enter opens the highlighted search result",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C3",
+      "area": "Search",
+      "action": "No-results state is shown and dropdown stays inside viewport",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C4",
+      "area": "Search",
+      "action": "Clear search empties the field",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C5",
+      "area": "Toolbar",
+      "action": "Three-dot menu opens with export and delete items",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C6",
+      "area": "Toolbar",
+      "action": "Export brief downloads a .md file",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C7",
+      "area": "Toolbar",
+      "action": "Export questions downloads a .md file",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "C8",
+      "area": "Toolbar",
+      "action": "Download icon button triggers a brief download",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "D1",
+      "area": "Sidebar",
+      "action": "Approved folder filters the list",
+      "status": "PASS",
+      "detail": "rows=3"
+    },
+    {
+      "id": "D2",
+      "area": "Sidebar",
+      "action": "Rename updates title in UI and database",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "D3",
+      "area": "Sidebar",
+      "action": "Row menu Open loads the request",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E1",
+      "area": "Dialogs",
+      "action": "Help dialog opens and Escape closes it",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "E2",
+      "area": "Dialogs",
+      "action": "Settings dialog shows runtime config from /api/config",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F1",
+      "area": "Delete",
+      "action": "Delete dialog cancel keeps the request",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F2",
+      "area": "Delete",
+      "action": "Confirming delete removes the request from UI and DB",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "F3",
+      "area": "Delete",
+      "action": "Dashboard returns to real (non-zero) counts after cleanup",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-1920x1080",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 1920x1080",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-1440x900",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 1440x900",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-1366x768",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 1366x768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-1024x768",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 1024x768",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-768x1024",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 768x1024",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-430x932",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 430x932",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-390x844",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 390x844",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-375x812",
+      "area": "Responsive",
+      "action": "Home + workspace layout holds at 375x812",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-mobile-nav",
+      "area": "Responsive",
+      "action": "Mobile nav bar navigates Home / Requests / New",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "G-search-mobile",
+      "area": "Responsive",
+      "action": "Search dropdown fits at 375px",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "H1",
+      "area": "Hygiene",
+      "action": "No console errors during the whole audit",
+      "status": "PASS",
+      "detail": "0 errors"
+    },
+    {
+      "id": "H2",
+      "area": "Hygiene",
+      "action": "No failed API responses during the whole audit",
+      "status": "PASS",
+      "detail": "0 failed"
+    },
+    {
+      "id": "H3",
+      "area": "Hygiene",
+      "action": "No fake relative timestamps (e.g. '2h ago') in workspace",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

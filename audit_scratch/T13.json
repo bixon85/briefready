@@ -1,0 +1,5 @@
+{
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "requirements": 7,
+  "status": "complete"
+}

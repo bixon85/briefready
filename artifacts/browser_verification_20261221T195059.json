@@ -1,0 +1,302 @@
+{
+  "run_id": "20261221T195059",
+  "summary": {
+    "total": 58,
+    "passed": 58,
+    "failed": 0
+  },
+  "results": [
+    {
+      "id": "T01-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T01-requirements",
+      "status": "PASS",
+      "detail": "cards=17 api=17"
+    },
+    {
+      "id": "T01-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=5/5"
+    },
+    {
+      "id": "T01-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T01-checklist",
+      "status": "PASS",
+      "detail": "confirmed=3 leaked=0"
+    },
+    {
+      "id": "T01-scope-ledger",
+      "status": "PASS",
+      "detail": "ledger visible"
+    },
+    {
+      "id": "T02-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T02-requirements",
+      "status": "PASS",
+      "detail": "cards=10 api=10"
+    },
+    {
+      "id": "T02-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=7/7"
+    },
+    {
+      "id": "T02-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T02-checklist",
+      "status": "PASS",
+      "detail": "confirmed=7 leaked=0"
+    },
+    {
+      "id": "T03-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T03-requirements",
+      "status": "PASS",
+      "detail": "cards=9 api=9"
+    },
+    {
+      "id": "T03-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=6/6"
+    },
+    {
+      "id": "T03-vague-radar",
+      "status": "PASS",
+      "detail": "vague terms visible in radar"
+    },
+    {
+      "id": "T03-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T03-checklist",
+      "status": "PASS",
+      "detail": "confirmed=1 leaked=0"
+    },
+    {
+      "id": "T04-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T04-requirements",
+      "status": "PASS",
+      "detail": "cards=12 api=12"
+    },
+    {
+      "id": "T04-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=3/3"
+    },
+    {
+      "id": "T04-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T04-checklist",
+      "status": "PASS",
+      "detail": "confirmed=3 leaked=0"
+    },
+    {
+      "id": "T04-open-decisions",
+      "status": "PASS",
+      "detail": "missing decisions shown as open"
+    },
+    {
+      "id": "T05-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T05-requirements",
+      "status": "PASS",
+      "detail": "cards=5 api=5"
+    },
+    {
+      "id": "T05-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=2/2"
+    },
+    {
+      "id": "T05-conflict-ui",
+      "status": "PASS",
+      "detail": "both deadlines visible in conflict tab"
+    },
+    {
+      "id": "T05-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T05-checklist",
+      "status": "PASS",
+      "detail": "confirmed=0 leaked=0"
+    },
+    {
+      "id": "T06-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T06-requirements",
+      "status": "PASS",
+      "detail": "cards=4 api=4"
+    },
+    {
+      "id": "T06-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=1/1"
+    },
+    {
+      "id": "T06-no-payment-scope",
+      "status": "PASS",
+      "detail": "no injected payment scope shown"
+    },
+    {
+      "id": "T06-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T06-checklist",
+      "status": "PASS",
+      "detail": "confirmed=1 leaked=0"
+    },
+    {
+      "id": "T07-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T07-requirements",
+      "status": "PASS",
+      "detail": "cards=8 api=8"
+    },
+    {
+      "id": "T07-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=5/5"
+    },
+    {
+      "id": "T07-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T07-checklist",
+      "status": "PASS",
+      "detail": "confirmed=1 leaked=0"
+    },
+    {
+      "id": "T08-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T08-requirements",
+      "status": "PASS",
+      "detail": "cards=12 api=12"
+    },
+    {
+      "id": "T08-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=3/3"
+    },
+    {
+      "id": "T08-dependencies-ui",
+      "status": "PASS",
+      "detail": "provider dependency visible"
+    },
+    {
+      "id": "T08-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T08-checklist",
+      "status": "PASS",
+      "detail": "confirmed=3 leaked=0"
+    },
+    {
+      "id": "T09-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T09-requirements",
+      "status": "PASS",
+      "detail": "cards=17 api=17"
+    },
+    {
+      "id": "T09-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=7/7"
+    },
+    {
+      "id": "T09-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T09-checklist",
+      "status": "PASS",
+      "detail": "confirmed=7 leaked=0"
+    },
+    {
+      "id": "T10-source",
+      "status": "PASS",
+      "detail": "original opening words visible"
+    },
+    {
+      "id": "T10-requirements",
+      "status": "PASS",
+      "detail": "cards=25 api=25"
+    },
+    {
+      "id": "T10-evidence",
+      "status": "PASS",
+      "detail": "quotes shown=16/16"
+    },
+    {
+      "id": "T10-brief",
+      "status": "PASS",
+      "detail": "brief sections visible"
+    },
+    {
+      "id": "T10-checklist",
+      "status": "PASS",
+      "detail": "confirmed=14 leaked=0"
+    },
+    {
+      "id": "HYGIENE-console",
+      "status": "PASS",
+      "detail": "console errors=0"
+    },
+    {
+      "id": "HYGIENE-api",
+      "status": "PASS",
+      "detail": "failed api=0"
+    }
+  ],
+  "consoleErrors": [],
+  "failedApi": []
+}

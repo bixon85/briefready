@@ -1,0 +1,59 @@
+PASS T01-source original opening words visible
+PASS T01-requirements cards=17 api=17
+PASS T01-evidence quotes shown=5/5
+PASS T01-brief brief sections visible
+PASS T01-checklist confirmed=3 leaked=0
+PASS T01-scope-ledger ledger visible
+PASS T02-source original opening words visible
+PASS T02-requirements cards=10 api=10
+PASS T02-evidence quotes shown=7/7
+PASS T02-brief brief sections visible
+PASS T02-checklist confirmed=7 leaked=0
+PASS T03-source original opening words visible
+PASS T03-requirements cards=9 api=9
+PASS T03-evidence quotes shown=6/6
+PASS T03-vague-radar vague terms visible in radar
+PASS T03-brief brief sections visible
+PASS T03-checklist confirmed=1 leaked=0
+PASS T04-source original opening words visible
+PASS T04-requirements cards=12 api=12
+PASS T04-evidence quotes shown=3/3
+PASS T04-brief brief sections visible
+PASS T04-checklist confirmed=3 leaked=0
+PASS T04-open-decisions missing decisions shown as open
+PASS T05-source original opening words visible
+PASS T05-requirements cards=5 api=5
+PASS T05-evidence quotes shown=2/2
+PASS T05-conflict-ui both deadlines visible in conflict tab
+PASS T05-brief brief sections visible
+PASS T05-checklist confirmed=0 leaked=0
+PASS T06-source original opening words visible
+PASS T06-requirements cards=4 api=4
+PASS T06-evidence quotes shown=1/1
+PASS T06-no-payment-scope no injected payment scope shown
+PASS T06-brief brief sections visible
+PASS T06-checklist confirmed=1 leaked=0
+PASS T07-source original opening words visible
+PASS T07-requirements cards=8 api=8
+PASS T07-evidence quotes shown=5/5
+PASS T07-brief brief sections visible
+PASS T07-checklist confirmed=1 leaked=0
+PASS T08-source original opening words visible
+PASS T08-requirements cards=12 api=12
+PASS T08-evidence quotes shown=3/3
+PASS T08-dependencies-ui provider dependency visible
+PASS T08-brief brief sections visible
+PASS T08-checklist confirmed=3 leaked=0
+PASS T09-source original opening words visible
+PASS T09-requirements cards=17 api=17
+PASS T09-evidence quotes shown=7/7
+PASS T09-brief brief sections visible
+PASS T09-checklist confirmed=7 leaked=0
+PASS T10-source original opening words visible
+PASS T10-requirements cards=25 api=25
+PASS T10-evidence quotes shown=16/16
+PASS T10-brief brief sections visible
+PASS T10-checklist confirmed=14 leaked=0
+PASS HYGIENE-console console errors=0
+PASS HYGIENE-api failed api=0
+SUMMARY 58/58

@@ -1,0 +1,44 @@
+S1 home dashboard loads                        PASS 
+S2 dashboard total matches DB                  PASS total=6
+S3 dashboard approved matches DB               PASS approved=2
+S4 no fake collaborators/pipeline              PASS 
+S5 no fake notification badge                  PASS 
+S6 Needs Review filters real rows              PASS rows=4 expected=4
+S7 Needs Review view heading                   PASS 
+S8 Approved filters real rows                  PASS rows=2 expected=2
+S9 All Requests shows every record             PASS rows=6 expected=6
+S10 request history opens correct record       PASS 
+S11 real engine shown                          PASS 
+S12 Help dialog has required content           PASS 
+S13 Escape closes dialog                       PASS 
+S14 Settings shows real runtime config         PASS 
+S15 Close button closes dialog                 PASS 
+W1 source tab highlights evidence              PASS 
+W2 requirements tab shows cards                PASS cards=13
+W3 selecting requirement opens source highlight PASS 
+W4 Risk Radar renders                          PASS 
+W5 Conflicts show both quotes                  PASS 
+W6 Dependencies tab renders                    PASS 
+W7 Questions tab has priority groups           PASS 
+W8 Copy all questions copies text              PASS 
+W9 Comments persist and use real timestamps    PASS 
+W10 brief edit persists after reload           PASS 
+T1 search dropdown shows backend result        PASS 
+T2 Enter opens selected search result          PASS 
+T3 search no-results state                     PASS 
+T4 clear search works                          PASS 
+T5 three-dot menu has real actions             PASS 
+T6 export questions downloads file             PASS audit-alpha-questions.md
+T7 findings panel closes                       PASS 
+T8 close findings button works                 PASS 
+T9 rename persists through backend             PASS 
+T10 New opens blank form                       PASS 
+T11 delete removes only selected request       PASS 
+T12 all visible buttons have accessible names  PASS 
+M1 mobile nav visible                          PASS 
+M2 no horizontal overflow on mobile            PASS overflow=0
+M3 mobile Requests navigation works            PASS 
+I1 no console errors                           PASS 
+I2 no failed API requests                      PASS 
+
+TOTAL 42/42 passed

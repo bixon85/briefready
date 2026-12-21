@@ -1,0 +1,22 @@
+{
+  "empty": {
+    "status": 422,
+    "body": "{\"detail\":[{\"type\":\"string_too_short\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at least 1 character\",\"input\":\"\",\"ctx\":{\"min_length\":1}}]}"
+  },
+  "too_long": {
+    "status": 422,
+    "body": "{\"detail\":[{\"type\":\"string_too_long\",\"loc\":[\"body\",\"text\"],\"msg\":\"String should have at most 8000 characters\",\"input\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  "emoji_only": {
+    "status": 201,
+    "body": "{\"id\":\"29e7d070f4ce4cbaacb9312a3d8dca1a\",\"title\":\"T12 emoji_only\",\"client_name\":\"\",\"original_text\":\"😀🎉🚀\",\"status\":\"draft\",\"analysis_state\":\"pending\",\"model_name\":\"deterministic-v1\",\"model_version\":\"1."
+  },
+  "non_english": {
+    "status": 201,
+    "body": "{\"id\":\"248d53ca9ade4185bbd23759ba04909c\",\"title\":\"T12 non_english\",\"client_name\":\"\",\"original_text\":\" Construisez un site web avec paiement en ligne.\",\"status\":\"draft\",\"analysis_state\":\"pending\",\"mode"
+  },
+  "html_script": {
+    "status": 201,
+    "body": "{\"id\":\"af6ebfe6163c4572bfb6fd507e85a9c4\",\"title\":\"T12 html_script\",\"client_name\":\"\",\"original_text\":\"<script>alert(1)</script> Build a website with login.\",\"status\":\"draft\",\"analysis_state\":\"pending\","
+  }
+}

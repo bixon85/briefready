@@ -1,0 +1,52 @@
+PASS A1 [Home] Dashboard renders workspace overview — stat cards: 4
+PASS A2 [Home] Stat counts match /api/dashboard/summary — total=3, needs_review=2, approved=1
+PASS A3 [Home] Sidebar folder counts match backend — all=3 review=2 approved=1
+PASS A4 [Home] No findings panel on Home and no toggle button
+PASS A5 [Home] Breadcrumb is complete (not truncated)
+PASS A6 [Home] No horizontal overflow
+PASS B1 [New request] Toolbar New opens the request form
+PASS B2 [New request] Analyze button is disabled while the form is empty
+PASS B3 [New request] Filling the form enables Analyze
+PASS B4 [New request] Submit opens the workspace immediately and runs analysis — immediate=true engine=ollama/qwen3.5:4b+deterministic requirements=13 findings=6
+PASS B5 [New request] Workspace shows the analysed request and tabs
+PASS B6 [Workspace] Findings panel visible with all 5 tabs fully inside panel — panel 320px wide
+PASS B7 [Findings] Each findings tab switches its content — 5 tabs verified
+PASS B8 [Requirements] Requirements tab lists cards without missing-decision chips on confirmed items — cards=13 chipsInConfirmed=0
+PASS B9 [Requirements] Requirement card and source highlight cross-link — card="Confirmed" linked both ways
+PASS B10 [Scope Brief] Scope Brief shows generated brief content in the editor — editor chars=141
+PASS B11 [Scope Brief] Editing and saving persists to the database
+PASS B12 [Scope Brief] Saved edit survives reload
+PASS B13 [Scope Brief] Approve marks the request approved in UI and DB
+PASS B14 [Questions] Answering a question persists
+PASS B15 [Comments] Adding a comment persists and shows a real timestamp
+PASS C1 [Search] Search dropdown shows matching request and is fully visible
+PASS C2 [Search] Enter opens the highlighted search result
+PASS C3 [Search] No-results state is shown and dropdown stays inside viewport
+PASS C4 [Search] Clear search empties the field
+PASS C5 [Toolbar] Three-dot menu opens with export and delete items
+PASS C6 [Toolbar] Export brief downloads a .md file
+PASS C7 [Toolbar] Export questions downloads a .md file
+PASS C8 [Toolbar] Download icon button triggers a brief download
+PASS D1 [Sidebar] Approved folder filters the list — rows=2
+PASS D2 [Sidebar] Rename updates title in UI and database
+PASS D3 [Sidebar] Row menu Open loads the request
+PASS E1 [Dialogs] Help dialog opens and Escape closes it
+PASS E2 [Dialogs] Settings dialog shows runtime config from /api/config
+PASS F1 [Delete] Delete dialog cancel keeps the request
+PASS F2 [Delete] Confirming delete removes the request from UI and DB
+PASS F3 [Delete] Dashboard returns to real (non-zero) counts after cleanup
+PASS G-1920x1080 [Responsive] Home + workspace layout holds at 1920x1080
+PASS G-1440x900 [Responsive] Home + workspace layout holds at 1440x900
+PASS G-1366x768 [Responsive] Home + workspace layout holds at 1366x768
+PASS G-1024x768 [Responsive] Home + workspace layout holds at 1024x768
+PASS G-768x1024 [Responsive] Home + workspace layout holds at 768x1024
+PASS G-430x932 [Responsive] Home + workspace layout holds at 430x932
+PASS G-390x844 [Responsive] Home + workspace layout holds at 390x844
+PASS G-375x812 [Responsive] Home + workspace layout holds at 375x812
+PASS G-mobile-nav [Responsive] Mobile nav bar navigates Home / Requests / New
+PASS G-search-mobile [Responsive] Search dropdown fits at 375px
+PASS H1 [Hygiene] No console errors during the whole audit — 0 errors
+PASS H2 [Hygiene] No failed API responses during the whole audit — 0 failed
+PASS H3 [Hygiene] No fake relative timestamps (e.g. '2h ago') in workspace
+
+TOTAL 50 | PASS 50 | FAIL 0

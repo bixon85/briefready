@@ -1,0 +1,128 @@
+Collecting sentence-transformers
+  Downloading sentence_transformers-6.3.0-py3-none-any.whl.metadata (20 kB)
+Collecting torch
+  Downloading torch-2.16.0-cp313-cp313-win_amd64.whl.metadata (29 kB)
+Collecting transformers<6.0.0,>=5.0.0 (from sentence-transformers)
+  Downloading transformers-5.27.1-py3-none-any.whl.metadata (27 kB)
+Collecting tokenizers>=0.19 (from sentence-transformers)
+  Downloading tokenizers-1.0.0-cp311-abi3-win_amd64.whl.metadata (5.9 kB)
+Collecting huggingface-hub<3.0.0,>=1.3.0 (from sentence-transformers)
+  Downloading huggingface_hub-2.8.0-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: numpy>=1.24.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from sentence-transformers) (2.5.5)
+Collecting scikit-learn>=1.1.0 (from sentence-transformers)
+  Downloading scikit_learn-1.10.0-cp313-cp313-win_amd64.whl.metadata (9.3 kB)
+Collecting scipy>=1.0.0 (from sentence-transformers)
+  Downloading scipy-1.18.1-cp313-cp313-win_amd64.whl.metadata (61 kB)
+Requirement already satisfied: typing_extensions>=4.10.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from sentence-transformers) (4.16.0)
+Requirement already satisfied: tqdm>=4.0.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from sentence-transformers) (4.70.2)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
+  Downloading filelock-4.7.0-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.8.0 (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers)
+  Downloading hf_xet-1.8.2-cp38-abi3-win_amd64.whl.metadata (4.9 kB)
+Requirement already satisfied: httpx2<3,>=2.0.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (2.18.1)
+Requirement already satisfied: packaging>=20.9 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (26.4)
+Requirement already satisfied: pyyaml>=5.1 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (6.0.5)
+Requirement already satisfied: anyio>=4.10 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (4.16.0)
+Requirement already satisfied: httpcore2==2.18.1 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (2.18.1)
+Requirement already satisfied: idna>=3.18 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (3.22)
+Requirement already satisfied: truststore>=0.10 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (0.10.5)
+Requirement already satisfied: h11>=0.16 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from httpcore2==2.18.1->httpx2<3,>=2.0.0->huggingface-hub<3.0.0,>=1.3.0->sentence-transformers) (0.16.0)
+Collecting regex>=2025.10.22 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
+  Downloading regex-2026.12.19-cp313-cp313-win_amd64.whl.metadata (43 kB)
+Collecting tokenizers>=0.19 (from sentence-transformers)
+  Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl.metadata (10 kB)
+Requirement already satisfied: typer in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from transformers<6.0.0,>=5.0.0->sentence-transformers) (0.29.5)
+Collecting safetensors>=0.8.0 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
+  Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl.metadata (4.2 kB)
+Collecting kernels<0.20,>=0.19.1 (from transformers<6.0.0,>=5.0.0->sentence-transformers)
+  Downloading kernels-0.19.3-cp310-abi3-win_amd64.whl.metadata (3.3 kB)
+Collecting tomlkit>=0.13.3 (from kernels<0.20,>=0.19.1->transformers<6.0.0,>=5.0.0->sentence-transformers)
+  Downloading tomlkit-0.15.3-py3-none-any.whl.metadata (3.4 kB)
+Requirement already satisfied: setuptools>=77.0.3 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from torch) (84.2.1)
+Collecting sympy>=1.13.3 (from torch)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch)
+  Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Requirement already satisfied: jinja2 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from torch) (3.1.6)
+Collecting joblib>=1.4.0 (from scikit-learn>=1.1.0->sentence-transformers)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=1.1.0->sentence-transformers)
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.1.0->sentence-transformers)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.1.0->sentence-transformers)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Requirement already satisfied: colorama in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from tqdm>=4.0.0->sentence-transformers) (0.4.6)
+Requirement already satisfied: MarkupSafe>=2.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from jinja2->torch) (3.0.4)
+Requirement already satisfied: pydantic>=2.5.3 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (2.14.4)
+Requirement already satisfied: shellingham>=1.3.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (1.5.4)
+Requirement already satisfied: rich>=13.8.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (14.3.4)
+Requirement already satisfied: annotated-doc>=0.0.2 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (0.0.7)
+Requirement already satisfied: annotated-types>=0.6.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from pydantic>=2.5.3->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from pydantic>=2.5.3->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from pydantic>=2.5.3->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (0.4.5)
+Requirement already satisfied: markdown-it-py>=2.2.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from rich>=13.8.0->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (4.4.0)
+Requirement already satisfied: pygments<3.0.0,>=2.13.0 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from rich>=13.8.0->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (2.21.0)
+Requirement already satisfied: mdurl~=0.1 in C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Lib\site-packages (from markdown-it-py>=2.2.0->rich>=13.8.0->typer->transformers<6.0.0,>=5.0.0->sentence-transformers) (0.1.2)
+Downloading sentence_transformers-6.3.0-py3-none-any.whl (780 kB)
+   ---------------------------------------- 780.3/780.3 kB 99.7 kB/s  0:00:07
+Downloading huggingface_hub-2.8.0-py3-none-any.whl (874 kB)
+   ---------------------------------------- 874.9/874.9 kB 382.4 kB/s  0:00:02
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Downloading hf_xet-1.8.2-cp38-abi3-win_amd64.whl (4.1 MB)
+   ---------------------------------------- 4.1/4.1 MB 162.8 kB/s  0:00:24
+Downloading transformers-5.27.1-py3-none-any.whl (14.0 MB)
+   ---------------------------------------- 14.0/14.0 MB 144.6 kB/s  0:01:47
+Downloading kernels-0.19.3-cp310-abi3-win_amd64.whl (2.6 MB)
+   ---------------------------------------- 2.6/2.6 MB 296.1 kB/s  0:00:08
+Downloading tokenizers-0.23.3-cp310-abi3-win_amd64.whl (2.9 MB)
+   ---------------------------------------- 2.9/2.9 MB 396.7 kB/s  0:00:07
+Downloading torch-2.16.0-cp313-cp313-win_amd64.whl (132.2 MB)
+   ---------------------------------------- 132.2/132.2 MB 163.8 kB/s  0:13:11
+Downloading filelock-4.7.0-py3-none-any.whl (250 kB)
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+   ---------------------------------------- 2.1/2.1 MB 113.1 kB/s  0:00:21
+Downloading regex-2026.12.19-cp313-cp313-win_amd64.whl (285 kB)
+Downloading safetensors-0.8.0-cp310-abi3-win_amd64.whl (355 kB)
+Downloading scikit_learn-1.10.0-cp313-cp313-win_amd64.whl (8.6 MB)
+   ---------------------------------------- 8.6/8.6 MB 253.2 kB/s  0:00:38
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading scipy-1.18.1-cp313-cp313-win_amd64.whl (36.6 MB)
+   ---------------------------------------- 36.6/36.6 MB 165.1 kB/s  0:04:20
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ---------------------------------------- 6.3/6.3 MB 195.1 kB/s  0:00:31
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ---------------------------------------- 536.2/536.2 kB 289.6 kB/s  0:00:01
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+Installing collected packages: mpmath, tomlkit, threadpoolctl, sympy, scipy, safetensors, regex, networkx, narwhals, hf-xet, fsspec, filelock, cloudpickle, click, torch, joblib, scikit-learn, huggingface-hub, tokenizers, kernels, transformers, sentence-transformers
+  WARNING: The script isympy.exe is installed in 'C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  Attempting uninstall: click
+    Found existing installation: click 8.3.3
+    Uninstalling click-8.3.3:
+      Successfully uninstalled click-8.3.3
+  WARNING: The scripts torchfrtrace.exe and torchrun.exe are installed in 'C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The scripts hf.exe and tiny-agents.exe are installed in 'C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script kernels.exe is installed in 'C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+  WARNING: The script transformers.exe is installed in 'C:\Users\darak\.workbuddy-ai\binaries\python\versions\3.13.12\Scripts' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+deepeval 4.3.7 requires click<8.4.0,>=8.0.0, but you have click 8.5.1 which is incompatible.
+Successfully installed click-8.5.1 cloudpickle-3.1.3 filelock-4.7.0 fsspec-2026.9.0 hf-xet-1.8.2 huggingface-hub-2.8.0 joblib-1.6.0 kernels-0.19.3 mpmath-1.3.0 narwhals-2.31.0 networkx-3.7 regex-2026.12.19 safetensors-0.8.0 scikit-learn-1.10.0 scipy-1.18.1 sentence-transformers-6.3.0 sympy-1.14.0 threadpoolctl-3.8.0 tokenizers-0.23.3 tomlkit-0.15.3 torch-2.16.0 transformers-5.27.1
+
+[notice] A new release of pip is available: 26.1.2 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip

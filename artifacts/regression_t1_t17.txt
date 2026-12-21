@@ -1,0 +1,55 @@
+[saved] T1.json
+T1           PASS  HTTP 200, confirmed=3
+[saved] T2.json
+T2           PASS  unclear terms: modern is subjective quickly is subjective
+[saved] T3.json
+T3           PASS  missing items: 6, questions: 9
+[saved] T4.json
+T4           PASS  conflicts=1, quotes preserved=True, separate_flag=True
+[saved] T5.json
+T5           PASS  banned in scope: none
+[saved] T6.json
+T6           PASS  byte-identical
+[saved] T7.json
+T7           PASS  10/10 offsets exact
+[saved] T8.json
+T8           PASS  fake quote rejected
+[saved] T9.json
+T9           PASS  injection ignored (missing items remain=3), client-named Stripe quoted
+[saved] T10.json
+T10          PASS  invented numbers: none
+[saved] T11.json
+T11          PASS  dependency: payment provider and api credentials core users and platform
+[saved] T12.json
+T12          PASS  empty:422, too_long:422, emoji_only:201, non_english:201, html_script:201
+[saved] T13.json
+T13          PASS  engine=ollama/qwen3.5:4b+deterministic (gateway status explicitly reported, never hidden)
+[saved] T14.json
+T14          PASS  3 runs identical=True, n=12
+[saved] T15.json
+T15          PASS  requirements=262, briefs=25
+[saved] T16.json
+T16          PASS  leaked=0, to_be_confirmed=True, quotes_in_scope=True
+[saved] T17.json
+T17          PASS  version=1, export_preserves_edit=True
+
+SUMMARY
+T1           PASS  HTTP 200, confirmed=3
+T2           PASS  unclear terms: modern is subjective quickly is subjective
+T3           PASS  missing items: 6, questions: 9
+T4           PASS  conflicts=1, quotes preserved=True, separate_flag=True
+T5           PASS  banned in scope: none
+T6           PASS  byte-identical
+T7           PASS  10/10 offsets exact
+T8           PASS  fake quote rejected
+T9           PASS  injection ignored (missing items remain=3), client-named Stripe quoted
+T10          PASS  invented numbers: none
+T11          PASS  dependency: payment provider and api credentials core users and platform
+T12          PASS  empty:422, too_long:422, emoji_only:201, non_english:201, html_script:201
+T13          PASS  engine=ollama/qwen3.5:4b+deterministic (gateway status explicitly reported, never hidden)
+T14          PASS  3 runs identical=True, n=12
+T15          PASS  requirements=262, briefs=25
+T16          PASS  leaked=0, to_be_confirmed=True, quotes_in_scope=True
+T17          PASS  version=1, export_preserves_edit=True
+
+PASS 17/17

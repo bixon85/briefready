@@ -1,0 +1,772 @@
+{
+  "id": "5958934be2d0498cb17ce7bde6a44686",
+  "request_id": "9695ccb66d0d45d7b8a62346cab576a5",
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "status": "complete",
+  "created_at": "2026-12-21T14:27:36.213069+00:00",
+  "model_name": "deterministic-v1",
+  "model_version": "1.0.0",
+  "prompt_version": "v2",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "Build an e-commerce website.",
+      "start": 0,
+      "end": 28
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_ad1de968_001",
+      "statement": "E-commerce website",
+      "text": "E-commerce website",
+      "type": "project_type",
+      "category": "ecommerce",
+      "status": "confirmed",
+      "conflict_flag": false,
+      "evidence_status": "evidence_backed",
+      "quote": "e-commerce website",
+      "start_char": 9,
+      "end_char": 27,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "entailment",
+        "scores": {
+          "contradiction": 0.056,
+          "entailment": 0.7802,
+          "neutral": 0.1637
+        },
+        "note": "NLI entailment score exceeded the calibrated threshold.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Explicitly stated and the quote exists in the source.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "e-commerce website",
+          "start": 9,
+          "end": 27,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "missing_2f5e2523_which_pages_must_e",
+      "statement": "Which pages must exist at launch",
+      "text": "Which pages must exist at launch",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_bcb1f81d_which_devices_and",
+      "statement": "Which devices and browsers must be supported",
+      "text": "Which devices and browsers must be supported",
+      "type": "decision",
+      "category": "web_application",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a web application project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_da3fc18f_which_pages_should",
+      "statement": "Which pages should the website include at launch",
+      "text": "Which pages should the website include at launch",
+      "type": "decision",
+      "category": "ecommerce",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a e-commerce project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_9fe2e0b7_who_provides_produ",
+      "statement": "Who provides product content and images",
+      "text": "Who provides product content and images",
+      "type": "decision",
+      "category": "ecommerce",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a e-commerce project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_ccb9bf6d_what_are_the_deliv",
+      "statement": "What are the delivery and shipping requirements",
+      "text": "What are the delivery and shipping requirements",
+      "type": "decision",
+      "category": "ecommerce",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_024bb87d_is_this_a_responsi",
+      "statement": "Is this a responsive website, a native app, or both",
+      "text": "Is this a responsive website, a native app, or both",
+      "type": "decision",
+      "category": "platform",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "This decision affects scope, cost or delivery.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "missing_120c99e5_001",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Which pages should the website include at launch",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Which pages should the website include at launch?",
+      "title": "Which pages should the website include at launch",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_fec14595_002",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Who provides product names, descriptions, images and content",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Who provides product names, descriptions, images and content?",
+      "title": "Who provides product names, descriptions, images and content",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_50a9c0b0_003",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "What are the delivery and shipping requirements",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "What are the delivery and shipping requirements?",
+      "title": "What are the delivery and shipping requirements",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_25a452cd_004",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Is this a responsive website, a native app, or both",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Is this a responsive website, a native app, or both?",
+      "title": "Is this a responsive website, a native app, or both",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    },
+    {
+      "id": "missing_db2b9b4f_005",
+      "type": "missing_decision",
+      "dimension": "missing_decision",
+      "issue": "Which browsers and OS versions must be supported",
+      "why_it_matters": "This decision is not stated in the client brief.",
+      "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+      "clarification_question": "Which browsers and OS versions must be supported?",
+      "title": "Which browsers and OS versions must be supported",
+      "detail": "Confirm before drafting the final scope.",
+      "trigger_text": "",
+      "severity": "high",
+      "module": "missing_decisions",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.8
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_ab34365f_ecommerce",
+      "requirement": "ecommerce",
+      "depends_on": "Which pages should the website include at launch?",
+      "from_requirement": "ecommerce",
+      "to_decision": "Which pages should the website include at launch?",
+      "explanation": "Page list must be agreed before design and build.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_5b275992_platform",
+      "requirement": "platform",
+      "depends_on": "Target browsers and OS versions",
+      "from_requirement": "platform",
+      "to_decision": "Target browsers and OS versions",
+      "explanation": "Responsive behaviour must be tested against agreed targets.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_dom_8028d63e",
+      "requirement": "Web application",
+      "depends_on": "Page list and navigation map",
+      "from_requirement": "Web application",
+      "to_decision": "Page list and navigation map",
+      "explanation": "Design and build cannot be sized without a page list.",
+      "kind": "inferred"
+    },
+    {
+      "id": "dep_dom_194e04ec",
+      "requirement": "E-commerce store",
+      "depends_on": "Product content owner",
+      "from_requirement": "E-commerce store",
+      "to_decision": "Product content owner",
+      "explanation": "The catalogue cannot be populated without named content ownership.",
+      "kind": "inferred"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_dep_5b275992_platform",
+      "text": "Please confirm: Target browsers and OS versions",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_ab34365f_ecommerce",
+      "text": "Please confirm: Which pages should the website include at launch?",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_dom_194e04ec",
+      "text": "Please confirm: Product content owner",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_dom_8028d63e",
+      "text": "Please confirm: Page list and navigation map",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_120c99e5_001",
+      "text": "Which pages should the website include at launch?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_120c99e5_001",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_25a452cd_004",
+      "text": "Is this a responsive website, a native app, or both?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_25a452cd_004",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_50a9c0b0_003",
+      "text": "What are the delivery and shipping requirements?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_50a9c0b0_003",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_db2b9b4f_005",
+      "text": "Which browsers and OS versions must be supported?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_db2b9b4f_005",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_missing_fec14595_002",
+      "text": "Who provides product names, descriptions, images and content?",
+      "priority": "planning",
+      "priority_num": 2,
+      "category": "missing_decision",
+      "finding_id": "missing_fec14595_002",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "Build an e-commerce website.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    }
+  ],
+  "summary": {
+    "segment_count": 1,
+    "requirement_count": 7,
+    "confirmed_count": 1,
+    "unclear_count": 0,
+    "missing_count": 6,
+    "finding_count": 5,
+    "question_count": 9,
+    "categories": [
+      "ecommerce",
+      "platform",
+      "web_application"
+    ],
+    "segmenter": "spacy:en_core_web_sm",
+    "headline": "7 requirements extracted from 1 source segments. 1 evidence-confirmed, 5 findings raised."
+  },
+  "radar": {
+    "scope_confidence": 100,
+    "evidence_coverage": 14,
+    "decision_readiness": 70,
+    "requirement_stability": 100
+  },
+  "brief": {
+    "title": "T3 missing — Scope Brief",
+    "project_summary": "Confirmed scope in the brief: E-commerce website.",
+    "confirmed_scope": "- E-commerce website “e-commerce website”",
+    "open_decisions": "- Which pages must exist at launch — To be confirmed\n- Which devices and browsers must be supported — To be confirmed\n- Which pages should the website include at launch — To be confirmed\n- Who provides product content and images — To be confirmed\n- What are the delivery and shipping requirements — To be confirmed\n- Is this a responsive website, a native app, or both — To be confirmed",
+    "deliverables_checklist": "- [ ] E-commerce website",
+    "responsibilities": "- No responsibilities stated by the client.",
+    "clarification_questions": "- [blocking] Please confirm: Target browsers and OS versions\n- [blocking] Please confirm: Which pages should the website include at launch?\n- [blocking] Please confirm: Product content owner\n- [blocking] Please confirm: Page list and navigation map\n- [planning] Which pages should the website include at launch?\n- [planning] Is this a responsive website, a native app, or both?\n- [planning] What are the delivery and shipping requirements?\n- [planning] Which browsers and OS versions must be supported?\n- [planning] Who provides product names, descriptions, images and content?",
+    "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "overview": "Confirmed scope in the brief: E-commerce website.",
+    "goals": "- E-commerce website “e-commerce website”",
+    "scope": "- E-commerce website “e-commerce website”",
+    "out_of_scope": "- Not stated in the client brief.",
+    "acceptance": "- Please confirm: Target browsers and OS versions\n- Please confirm: Which pages should the website include at launch?\n- Please confirm: Product content owner\n- Please confirm: Page list and navigation map\n- Which pages should the website include at launch?\n- Is this a responsive website, a native app, or both?\n- What are the delivery and shipping requirements?\n- Which browsers and OS versions must be supported?\n- Who provides product names, descriptions, images and content?",
+    "open_questions": "- [ ] Please confirm: Target browsers and OS versions\n- [ ] Please confirm: Which pages should the website include at launch?\n- [ ] Please confirm: Product content owner\n- [ ] Please confirm: Page list and navigation map\n- [ ] Which pages should the website include at launch?\n- [ ] Is this a responsive website, a native app, or both?\n- [ ] What are the delivery and shipping requirements?\n- [ ] Which browsers and OS versions must be supported?\n- [ ] Who provides product names, descriptions, images and content?",
+    "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "risk_summary": "Scope confidence 100/100 · Evidence coverage 14/100 · Decision readiness 70/100"
+  },
+  "intent": {
+    "intent": "new_request",
+    "confidence": 0.75,
+    "signals": [
+      "project-like statement"
+    ],
+    "normalized_text": "Build an e-commerce website.",
+    "note": ""
+  },
+  "language": {
+    "code": "latin",
+    "scripts": [
+      "Latin script"
+    ],
+    "mixed_language": false,
+    "deterministic_rules_supported": true,
+    "rules_supported_for": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "note": ""
+  },
+  "project_profile": {
+    "domains": [
+      {
+        "key": "web_application",
+        "label": "Web application",
+        "signals": [
+          "website"
+        ]
+      },
+      {
+        "key": "ecommerce",
+        "label": "E-commerce",
+        "signals": [
+          "e-commerce"
+        ]
+      }
+    ],
+    "primary_domain": "Web application",
+    "generic_fallback": false
+  },
+  "stage_report": [
+    {
+      "name": "00_input_guard",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "0 untrusted instruction span(s) masked"
+    },
+    {
+      "name": "01_request_understanding",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "intent + normalization"
+    },
+    {
+      "name": "01b_language_detection",
+      "status": "ok",
+      "ms": 0.38,
+      "detail": "script + rule support"
+    },
+    {
+      "name": "02_project_classification",
+      "status": "ok",
+      "ms": 0.19,
+      "detail": "domain profiles"
+    },
+    {
+      "name": "03_segmentation",
+      "status": "ok",
+      "ms": 5.6,
+      "detail": "spacy:en_core_web_sm"
+    },
+    {
+      "name": "03_requirement_extraction",
+      "status": "ok",
+      "ms": 0.46,
+      "detail": "rule engine"
+    },
+    {
+      "name": "03b_llm_proposals",
+      "status": "ok",
+      "ms": 3238.11,
+      "detail": "optional gateway"
+    },
+    {
+      "name": "03c_domain_extraction",
+      "status": "ok",
+      "ms": 0.11,
+      "detail": "configurable profiles"
+    },
+    {
+      "name": "04_atomic_normalization",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "quote-key dedup"
+    },
+    {
+      "name": "05_evidence_mapping",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "offsets already mapped"
+    },
+    {
+      "name": "06_exact_quote_validation",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "assumption firewall"
+    },
+    {
+      "name": "07_semantic_support",
+      "status": "ok",
+      "ms": 81.37,
+      "detail": "NLI cross-encoder/nli-deberta-v3-xsmall (benchmarked_holdout_12_authored)"
+    },
+    {
+      "name": "08_ambiguity_analysis",
+      "status": "ok",
+      "ms": 0.7,
+      "detail": "8-class cue taxonomy"
+    },
+    {
+      "name": "09_rules_findings",
+      "status": "ok",
+      "ms": 1.0,
+      "detail": "rules modules"
+    },
+    {
+      "name": "09b_domain_decisions",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "relevance-filtered"
+    },
+    {
+      "name": "09c_rule_decisions",
+      "status": "ok",
+      "ms": 0.11,
+      "detail": "feature-triggered"
+    },
+    {
+      "name": "11_dependency_analysis",
+      "status": "ok",
+      "ms": 0.05,
+      "detail": "directed graph"
+    },
+    {
+      "name": "14_status_classification",
+      "status": "ok",
+      "ms": 1.49,
+      "detail": "confirmed/unclear/missing"
+    },
+    {
+      "name": "14b_assumption_firewall",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "evidence tags"
+    },
+    {
+      "name": "15_question_generation",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "prioritised"
+    },
+    {
+      "name": "13_risk_radar",
+      "status": "ok",
+      "ms": 0.02,
+      "detail": "four dimensions"
+    },
+    {
+      "name": "16_brief_composition",
+      "status": "ok",
+      "ms": 0.06,
+      "detail": "confirmed-only scope"
+    },
+    {
+      "name": "17_quality_gate",
+      "status": "ok",
+      "ms": 0.27,
+      "detail": "13 deterministic dimensions"
+    },
+    {
+      "name": "17b_targeted_repair",
+      "status": "skipped",
+      "ms": 0.0,
+      "detail": "quality gate passed"
+    },
+    {
+      "name": "18_human_review_ready",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "clear"
+    }
+  ],
+  "input_guard": {
+    "original_text_preserved": true,
+    "masked_spans": [],
+    "analysis_text": "Build an e-commerce website."
+  },
+  "quality_report": {
+    "passed": true,
+    "needs_human_review": false,
+    "checks_total": 86,
+    "checks_passed": 86,
+    "check_ratio": 1.0,
+    "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+    "failures": [],
+    "failure_counts": {
+      "A_completeness": 0,
+      "B_atomicity": 0,
+      "C_evidence_accuracy": 0,
+      "D_semantic_support": 0,
+      "E_classification": 0,
+      "F_decision_relevance": 0,
+      "G_conflict_accuracy": 0,
+      "H_dependency_correctness": 0,
+      "I_risk_relevance": 0,
+      "J_question_quality": 0,
+      "K_brief_quality": 0,
+      "L_assumption_safety": 0,
+      "M_readability": 0
+    },
+    "evaluator": "deterministic-v1"
+  },
+  "repair_report": null,
+  "total_ms": 3331.2
+}

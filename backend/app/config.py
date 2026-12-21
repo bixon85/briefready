@@ -1,0 +1,38 @@
+from functools import lru_cache
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    database_url: str = "sqlite:///./briefready.db"
+    llm_provider: str = "openai"
+    llm_api_key: str = ""
+    llm_base_url: str = ""
+    llm_model: str = "gpt-4o-mini"
+    model_name: str = "deterministic-v1"
+    model_version: str = "1.0.0"
+    prompt_version: str = "v2"
+    max_input_chars: int = 8000
+    cors_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    nli_enabled: bool = True
+    nli_model: str = "cross-encoder/nli-deberta-v3-xsmall"
+    nli_revision: str = "a150876415327c80daeff35ca6f68f5ed8cf5c24"
+    nli_validation_state: str = "benchmarked_holdout_12_authored"
+    nli_entailment_threshold: float = 0.35
+    nli_contradiction_threshold: float = 0.8
+    pricing_file: str = "evaluations/datasets/model_pricing.json"
+
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    @property
+    def origins(self) -> list[str]:
+        return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,6803 @@
+{
+  "dataset_version": "gold-v1",
+  "sha256": "fb7efbcf50429b8e2bef04212619ad56f7292352770dc7fb46831f4d8dd396ec",
+  "case_count": 100,
+  "domain_count": 20,
+  "overall": {
+    "cases": 100,
+    "requirement_precision": 0.7633,
+    "requirement_recall": 0.805,
+    "requirement_f1": 0.7713,
+    "quote_match_accuracy": 1.0,
+    "offset_accuracy": 1.0,
+    "ambiguity_precision": 0.1133,
+    "ambiguity_recall": 0.12,
+    "conflict_precision": 0.04,
+    "conflict_recall": 0.04,
+    "missing_retrieved": 0,
+    "missing_matched_fuzzy": 1,
+    "missing_precision": 0.0025,
+    "missing_recall": 0.01,
+    "missing_f1": 0.004,
+    "missing_gold_total": 100,
+    "missing_additional_not_annotated": 349,
+    "question_relevance": 0.1042,
+    "brief_coverage": 0.62,
+    "status_confusion": {
+      "confirmed": {
+        "confirmed": 71,
+        "unclear": 15
+      }
+    }
+  },
+  "by_domain": {
+    "web_application": {
+      "cases": 5,
+      "requirement_precision": 0.3,
+      "requirement_recall": 0.3,
+      "requirement_f1": 0.3,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.4,
+      "ambiguity_recall": 0.3,
+      "conflict_precision": 0.2,
+      "conflict_recall": 0.2,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 18,
+      "question_relevance": 0.04,
+      "brief_coverage": 0.4,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 2
+        }
+      }
+    },
+    "mobile_application": {
+      "cases": 5,
+      "requirement_precision": 0.6333,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.6333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0667,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.2,
+      "conflict_recall": 0.2,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 24,
+      "question_relevance": 0.1714,
+      "brief_coverage": 0.3,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 5,
+          "unclear": 1
+        }
+      }
+    },
+    "saas_platform": {
+      "cases": 5,
+      "requirement_precision": 0.7,
+      "requirement_recall": 0.7,
+      "requirement_f1": 0.6667,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 20,
+      "question_relevance": 0.2941,
+      "brief_coverage": 0.4,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 1
+        }
+      }
+    },
+    "ai_ml": {
+      "cases": 5,
+      "requirement_precision": 0.8,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.8,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 21,
+      "question_relevance": 0.2,
+      "brief_coverage": 0.4,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 1
+        }
+      }
+    },
+    "data_engineering": {
+      "cases": 5,
+      "requirement_precision": 1.0,
+      "requirement_recall": 1.0,
+      "requirement_f1": 1.0,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 2
+        }
+      }
+    },
+    "api_backend": {
+      "cases": 5,
+      "requirement_precision": 1.0,
+      "requirement_recall": 1.0,
+      "requirement_f1": 1.0,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 1,
+      "missing_precision": 0.05,
+      "missing_recall": 0.2,
+      "missing_f1": 0.08,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.1818,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 4,
+          "unclear": 1
+        }
+      }
+    },
+    "iot_embedded": {
+      "cases": 5,
+      "requirement_precision": 0.6333,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.6933,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 24,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.4,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 4,
+          "unclear": 1
+        }
+      }
+    },
+    "robotics_automation": {
+      "cases": 5,
+      "requirement_precision": 0.6,
+      "requirement_recall": 0.6,
+      "requirement_f1": 0.6,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.4,
+      "brief_coverage": 0.6,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3
+        }
+      }
+    },
+    "hardware_software": {
+      "cases": 5,
+      "requirement_precision": 0.5,
+      "requirement_recall": 0.6,
+      "requirement_f1": 0.5333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 17,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.2,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 2,
+          "unclear": 1
+        }
+      }
+    },
+    "ecommerce": {
+      "cases": 5,
+      "requirement_precision": 0.9,
+      "requirement_recall": 1.0,
+      "requirement_f1": 0.9333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.1,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 22,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.9,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 5,
+          "unclear": 1
+        }
+      }
+    },
+    "healthcare": {
+      "cases": 5,
+      "requirement_precision": 0.7,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.7333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.1,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.1111,
+      "brief_coverage": 0.6,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 1
+        }
+      }
+    },
+    "fintech": {
+      "cases": 5,
+      "requirement_precision": 0.9,
+      "requirement_recall": 1.0,
+      "requirement_f1": 0.9333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.2,
+      "conflict_recall": 0.2,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 17,
+      "question_relevance": 0.2353,
+      "brief_coverage": 0.6,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 2
+        }
+      }
+    },
+    "edtech": {
+      "cases": 5,
+      "requirement_precision": 1.0,
+      "requirement_recall": 1.0,
+      "requirement_f1": 1.0,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 5
+        }
+      }
+    },
+    "enterprise_erp": {
+      "cases": 5,
+      "requirement_precision": 0.9,
+      "requirement_recall": 1.0,
+      "requirement_f1": 0.9333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.2,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 4,
+          "unclear": 1
+        }
+      }
+    },
+    "cloud_devops": {
+      "cases": 5,
+      "requirement_precision": 0.8,
+      "requirement_recall": 0.7,
+      "requirement_f1": 0.7333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.2,
+      "conflict_recall": 0.2,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 1
+        }
+      }
+    },
+    "cybersecurity": {
+      "cases": 5,
+      "requirement_precision": 0.8,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.8,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 19,
+      "question_relevance": 0.1818,
+      "brief_coverage": 0.6,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 4
+        }
+      }
+    },
+    "blockchain": {
+      "cases": 5,
+      "requirement_precision": 0.6,
+      "requirement_recall": 0.6,
+      "requirement_f1": 0.6,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0909,
+      "brief_coverage": 0.6,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3
+        }
+      }
+    },
+    "desktop_application": {
+      "cases": 5,
+      "requirement_precision": 0.9,
+      "requirement_recall": 1.0,
+      "requirement_f1": 0.9333,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 16,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 5
+        }
+      }
+    },
+    "research_data_science": {
+      "cases": 5,
+      "requirement_precision": 0.8,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.8,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.0,
+      "ambiguity_recall": 0.0,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 15,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 4
+        }
+      }
+    },
+    "logistics": {
+      "cases": 5,
+      "requirement_precision": 0.8,
+      "requirement_recall": 0.8,
+      "requirement_f1": 0.8,
+      "quote_match_accuracy": 1.0,
+      "offset_accuracy": 1.0,
+      "ambiguity_precision": 0.2,
+      "ambiguity_recall": 0.1,
+      "conflict_precision": 0.0,
+      "conflict_recall": 0.0,
+      "missing_retrieved": 0,
+      "missing_matched_fuzzy": 0,
+      "missing_precision": 0.0,
+      "missing_recall": 0.0,
+      "missing_f1": 0.0,
+      "missing_gold_total": 5,
+      "missing_additional_not_annotated": 16,
+      "question_relevance": 0.0,
+      "brief_coverage": 0.8,
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 3,
+          "unclear": 1
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "gold-001",
+      "domain": "web_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 6,
+        "additional_not_annotated": 6,
+        "missed": 1,
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 0,
+        "linked": 8,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-002",
+      "domain": "web_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 1,
+        "linked": 7,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-003",
+      "domain": "web_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-004",
+      "domain": "web_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-005",
+      "domain": "web_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-006",
+      "domain": "mobile_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-007",
+      "domain": "mobile_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 2
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 3,
+        "linked": 7,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-008",
+      "domain": "mobile_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 3
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "questions": {
+        "total": 11,
+        "relevant": 3,
+        "linked": 11,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-009",
+      "domain": "mobile_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 9,
+        "additional_not_annotated": 9,
+        "missed": 1,
+        "tp": 0,
+        "fp": 9,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 7,
+        "relevant": 0,
+        "linked": 7,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.5,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-010",
+      "domain": "mobile_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 3
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-011",
+      "domain": "saas_platform",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 2,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 3,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-012",
+      "domain": "saas_platform",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 1,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-013",
+      "domain": "saas_platform",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-014",
+      "domain": "saas_platform",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 6,
+        "additional_not_annotated": 6,
+        "missed": 1,
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 1,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-015",
+      "domain": "saas_platform",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-016",
+      "domain": "ai_ml",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 5,
+        "additional_not_annotated": 5,
+        "missed": 1,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 6,
+        "relevant": 2,
+        "linked": 6,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-017",
+      "domain": "ai_ml",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-018",
+      "domain": "ai_ml",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 1,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-019",
+      "domain": "ai_ml",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-020",
+      "domain": "ai_ml",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 7,
+        "additional_not_annotated": 7,
+        "missed": 1,
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-021",
+      "domain": "data_engineering",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-022",
+      "domain": "data_engineering",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-023",
+      "domain": "data_engineering",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-024",
+      "domain": "data_engineering",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-025",
+      "domain": "data_engineering",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-026",
+      "domain": "api_backend",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 1,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 3,
+        "missed": 0,
+        "tp": 1,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 2,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-027",
+      "domain": "api_backend",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-028",
+      "domain": "api_backend",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-029",
+      "domain": "api_backend",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-030",
+      "domain": "api_backend",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-031",
+      "domain": "iot_embedded",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 7,
+        "additional_not_annotated": 7,
+        "missed": 1,
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-032",
+      "domain": "iot_embedded",
+      "split": "eval",
+      "requirements": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 3
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1,
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-033",
+      "domain": "iot_embedded",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 7,
+        "additional_not_annotated": 7,
+        "missed": 1,
+        "tp": 0,
+        "fp": 7,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-034",
+      "domain": "iot_embedded",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-035",
+      "domain": "iot_embedded",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-036",
+      "domain": "robotics_automation",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 1,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-037",
+      "domain": "robotics_automation",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-038",
+      "domain": "robotics_automation",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 1,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-039",
+      "domain": "robotics_automation",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-040",
+      "domain": "robotics_automation",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-041",
+      "domain": "hardware_software",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-042",
+      "domain": "hardware_software",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 1,
+        "additional_not_annotated": 1,
+        "missed": 1,
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-043",
+      "domain": "hardware_software",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-044",
+      "domain": "hardware_software",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 6,
+        "additional_not_annotated": 6,
+        "missed": 1,
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-045",
+      "domain": "hardware_software",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-046",
+      "domain": "ecommerce",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 8,
+        "additional_not_annotated": 8,
+        "missed": 1,
+        "tp": 0,
+        "fp": 8,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 12,
+        "relevant": 0,
+        "linked": 12,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-047",
+      "domain": "ecommerce",
+      "split": "dev",
+      "requirements": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 2
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 5,
+        "additional_not_annotated": 5,
+        "missed": 1,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.5,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-048",
+      "domain": "ecommerce",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-049",
+      "domain": "ecommerce",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-050",
+      "domain": "ecommerce",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-051",
+      "domain": "healthcare",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-052",
+      "domain": "healthcare",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-053",
+      "domain": "healthcare",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 1,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-054",
+      "domain": "healthcare",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-055",
+      "domain": "healthcare",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-056",
+      "domain": "fintech",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 5,
+        "additional_not_annotated": 5,
+        "missed": 1,
+        "tp": 0,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 8,
+        "relevant": 2,
+        "linked": 8,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-057",
+      "domain": "fintech",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-058",
+      "domain": "fintech",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 1,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-059",
+      "domain": "fintech",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-060",
+      "domain": "fintech",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 1,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-061",
+      "domain": "edtech",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-062",
+      "domain": "edtech",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-063",
+      "domain": "edtech",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-064",
+      "domain": "edtech",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-065",
+      "domain": "edtech",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-066",
+      "domain": "enterprise_erp",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-067",
+      "domain": "enterprise_erp",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-068",
+      "domain": "enterprise_erp",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-069",
+      "domain": "enterprise_erp",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-070",
+      "domain": "enterprise_erp",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-071",
+      "domain": "cloud_devops",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-072",
+      "domain": "cloud_devops",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-073",
+      "domain": "cloud_devops",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-074",
+      "domain": "cloud_devops",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-075",
+      "domain": "cloud_devops",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-076",
+      "domain": "cybersecurity",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-077",
+      "domain": "cybersecurity",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 6,
+        "additional_not_annotated": 6,
+        "missed": 1,
+        "tp": 0,
+        "fp": 6,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 1,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-078",
+      "domain": "cybersecurity",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-079",
+      "domain": "cybersecurity",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-080",
+      "domain": "cybersecurity",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 1,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-081",
+      "domain": "blockchain",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 1,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-082",
+      "domain": "blockchain",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-083",
+      "domain": "blockchain",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 4,
+        "relevant": 0,
+        "linked": 4,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-084",
+      "domain": "blockchain",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-085",
+      "domain": "blockchain",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-086",
+      "domain": "desktop_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 2
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 5,
+        "relevant": 0,
+        "linked": 5,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-087",
+      "domain": "desktop_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-088",
+      "domain": "desktop_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-089",
+      "domain": "desktop_application",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-090",
+      "domain": "desktop_application",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-091",
+      "domain": "research_data_science",
+      "split": "dev",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-092",
+      "domain": "research_data_science",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-093",
+      "domain": "research_data_science",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-094",
+      "domain": "research_data_science",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-095",
+      "domain": "research_data_science",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-096",
+      "domain": "logistics",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-097",
+      "domain": "logistics",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-098",
+      "domain": "logistics",
+      "split": "eval",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "unclear": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6667
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 2,
+        "relevant": 0,
+        "linked": 2,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-099",
+      "domain": "logistics",
+      "split": "dev",
+      "requirements": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {
+        "confirmed": {
+          "confirmed": 1
+        }
+      },
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 3,
+        "additional_not_annotated": 3,
+        "missed": 1,
+        "tp": 0,
+        "fp": 3,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 1,
+        "relevant": 0,
+        "linked": 1,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 1.0,
+        "unsupported_claims": []
+      }
+    },
+    {
+      "id": "gold-100",
+      "domain": "logistics",
+      "split": "eval",
+      "requirements": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "evidence": {
+        "quote_match_accuracy": 1.0,
+        "offset_accuracy": 1.0,
+        "quote_total": 1
+      },
+      "status_confusion": {},
+      "ambiguity": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "missing": {
+        "retrieved": 0,
+        "matched": 0,
+        "gold_total": 1,
+        "predicted_total": 4,
+        "additional_not_annotated": 4,
+        "missed": 1,
+        "tp": 0,
+        "fp": 4,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "conflicts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "questions": {
+        "total": 3,
+        "relevant": 0,
+        "linked": 3,
+        "unsupported_assumptions": 0
+      },
+      "brief": {
+        "confirmed_coverage": 0.0,
+        "unsupported_claims": []
+      }
+    }
+  ]
+}

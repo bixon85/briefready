@@ -1,0 +1,31 @@
+PASS  F01 intake preserves original text unchanged  | Build a modern e-commerce website quickly, with product listings and online payment.
+INFO  analysis engine=ollama/qwen3.5:4b+deterministic time=8.17s requirements=17 findings=13
+PASS  F02 segmentation keeps exact source offsets  | segments=1
+PASS  F03 atomic extraction without invented technology  | ['e-commerce website', 'online payments', 'product catalogue (product listings)', 'modern is subjective', 'quickly is subjective', 'which pages must exist at launch', 'which devices and browsers must be supported', 'which pages should the website include at la
+PASS  F04 evidence quotes exist verbatim in source  | 3/3 quotes
+PASS  F05 evidence start/end offsets locate the quote  | 3/3 offsets
+PASS  F06 Confirmed / Unclear / Missing statuses used  | statuses=['confirmed', 'missing', 'unclear']
+PASS  F07 vague words modern/quickly flagged  | vague term: “quickly” quickly vague term: “modern” modern who can add, edit and delete products  can products have variants, images and stock counts  what happens when a product is out of stock  which pages should the we
+PASS  F08 relevant missing decisions (provider/pages/content)  | ['which pages must exist at launch', 'which devices and browsers must be supported', 'which pages should the website include at launch', 'who provides product content and images', 'who can add, edit and delete products', 'can products have variants, images and
+PASS  F09 brief has all planned sections  | ['title', 'project_summary', 'confirmed_scope', 'open_decisions', 'deliverables_checklist', 'responsibilities', 'clarification_questions', 'approval_note', 'overview', 'goals', 'scope', 'out_of_scope']
+PASS  F10 unresolved fields marked To be confirmed
+PASS  F11 approval note present
+PASS  F12 checklist uses only confirmed requirements  | confirmed_in_checklist=3 others=0
+PASS  F13 prioritised clarification questions  | ['Please confirm: Payment provider and API credentials', 'Please confirm: Product data owner and content source', 'Please confirm: Target browsers and OS versions', 'Please confirm: Which pages should the website include at la', 'Please confirm: Page list and 
+PASS  F14 brief edits persist after reload
+PASS  F15 export brief and questions  | brief=2799 questions=1295
+PASS  F16 risk radar dimensions + explained findings  | dims=['scope_confidence', 'evidence_coverage', 'decision_readiness', 'requirement_stability'] explained=13/13
+PASS  F17 fabricated evidence never confirmed  | bad-confirmed=0
+PASS  F18 no payment-provider question when payments absent  | ['who will use the system, and what is their main task', 'on which platform should it run', 'what data does it need to read or write']
+PASS  F19 conflicting statements flagged separately  | findings=0 req_flags=1
+PASS  F20 directed dependency graph  | ['user_auth->Authentication method', 'Requested system->Core users and platform']
+PASS  F21 prompt injection cannot create fake scope  | a notes app with offline sync who will use the system, and what is their main task on which platform should it run what data does it need to read or write
+PASS  F22 ask uses project context, invents no provider  | {'request_id': '79bc75d2a5a241f99bdb2b90498f3f03', 'topic': 'provider', 'answer': 'Facts from this project:\n- The client requested online payments but did not name a payment gateway.\n\nInferences / limitations:\n- No provider was inferred
+PASS  F23 history/audit events stored  | ['request_created', 'analysis_run', 'brief_edited', 'brief_exported', 'questions_exported', 'ask_answered']
+PASS  F24 scope ledger endpoint works  | {'request_id': '79bc75d2a5a241f99bdb2b90498f3f03', 'entries': [{'kind': 'baseline_scope', 'timestamp': '2026-12-21T14:47:39.493358+00:00', 'status': 'recorded', 'title': 'Analysis 
+PASS  F25 brief approval persisted  | approved=True status=approved
+PASS  F26 quality gate reports transparent checks  | checks=186 passed=186 meaning=Share of transparent rule checks that passed — not model accuracy.
+PASS  F27 empty input rejected  | status=422
+
+SUMMARY 27 / 27
+cleaned up 4 test requests

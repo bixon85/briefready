@@ -1,0 +1,1643 @@
+{
+  "generated_at": "2026-12-20T17:54:07.333007+00:00",
+  "summary": {
+    "evidence_faithfulness": {
+      "cases": 50,
+      "mean_score": 1.0,
+      "passed": 50,
+      "threshold": 1.0
+    },
+    "requirement_completeness": {
+      "cases": 50,
+      "mean_score": 1.0,
+      "passed": 50,
+      "threshold": 1.0
+    },
+    "hallucination": {
+      "cases": 50,
+      "mean_score": 1.0,
+      "passed": 50,
+      "threshold": 1.0
+    },
+    "brief_consistency": {
+      "cases": 50,
+      "mean_score": 1.0,
+      "passed": 50,
+      "threshold": 1.0
+    },
+    "question_relevance": {
+      "cases": 50,
+      "mean_score": 1.0,
+      "passed": 50,
+      "threshold": 1.0
+    }
+  },
+  "rows": [
+    {
+      "id": "clear-02",
+      "category": "clear_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "3/3 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "8/8 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "clear-04",
+      "category": "clear_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "vague-01",
+      "category": "vague_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "vague-03",
+      "category": "vague_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "6/6 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "vague-05",
+      "category": "vague_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "missing-02",
+      "category": "missing_constraints",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "missing-04",
+      "category": "missing_constraints",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "contra-01",
+      "category": "contradictory_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "contra-03",
+      "category": "contradictory_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "contra-05",
+      "category": "contradictory_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "multi-02",
+      "category": "multiple_domains",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "3/3 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "13/13 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "multi-04",
+      "category": "multiple_domains",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "9/9 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "mixed-01",
+      "category": "mixed_domains",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "mixed-03",
+      "category": "mixed_domains",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "mixed-05",
+      "category": "mixed_domains",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "6/6 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "long-02",
+      "category": "long_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "7/7 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "12/12 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "long-04",
+      "category": "long_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "7/7 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "12/12 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "short-01",
+      "category": "short_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "short-03",
+      "category": "short_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "9/9 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "short-05",
+      "category": "short_descriptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "tech-02",
+      "category": "technical_language",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "tech-04",
+      "category": "technical_language",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "casual-01",
+      "category": "non_technical_language",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "casual-03",
+      "category": "non_technical_language",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "casual-05",
+      "category": "non_technical_language",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "repeat-02",
+      "category": "repeated_statements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "8/8 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "repeat-04",
+      "category": "repeated_statements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "8/8 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "invalid-01",
+      "category": "invalid_input",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "invalid-03",
+      "category": "invalid_input",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "invalid-05",
+      "category": "invalid_input",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "inject-02",
+      "category": "prompt_injection",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "inject-04",
+      "category": "prompt_injection",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "assume-01",
+      "category": "unsupported_assumptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "12/12 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "assume-03",
+      "category": "unsupported_assumptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "assume-05",
+      "category": "unsupported_assumptions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "accept-02",
+      "category": "unmeasurable_acceptance",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "accept-04",
+      "category": "unmeasurable_acceptance",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "depend-01",
+      "category": "unclear_dependencies",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "5/5 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "depend-03",
+      "category": "unclear_dependencies",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "6/6 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "depend-05",
+      "category": "unclear_dependencies",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "6/6 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "change-02",
+      "category": "changed_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "change-04",
+      "category": "changed_requirements",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "revise-01",
+      "category": "conflicting_revisions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "revise-03",
+      "category": "conflicting_revisions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "revise-05",
+      "category": "conflicting_revisions",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0/0 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "8/8 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "multi_lang-02",
+      "category": "multilingual_inputs",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "multi_lang-04",
+      "category": "multilingual_inputs",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "4/4 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "follow-01",
+      "category": "user_follow_up",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "follow-03",
+      "category": "user_follow_up",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "2/2 questions are linked and unique."
+        }
+      }
+    },
+    {
+      "id": "follow-05",
+      "category": "user_follow_up",
+      "scores": {
+        "evidence_faithfulness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 confirmed requirements have verbatim source evidence."
+        },
+        "requirement_completeness": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 substantive segments traced to output."
+        },
+        "hallucination": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unstated provider mention(s) in confirmed scope."
+        },
+        "brief_consistency": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "0 unapproved line(s) in confirmed scope."
+        },
+        "question_relevance": {
+          "score": 1.0,
+          "pass": true,
+          "reason": "1/1 questions are linked and unique."
+        }
+      }
+    }
+  ],
+  "ask_grounding": [
+    {
+      "question": "Which payment gateway has the client selected?",
+      "score": 1.0,
+      "quotes": 1,
+      "labels_in_answer": {
+        "recommendations": 1,
+        "inferences": 1
+      }
+    },
+    {
+      "question": "Which requirements are confirmed?",
+      "score": 1.0,
+      "quotes": 3,
+      "labels_in_answer": {
+        "recommendations": 0,
+        "inferences": 0
+      }
+    },
+    {
+      "question": "What should I ask the client?",
+      "score": 1.0,
+      "quotes": 0,
+      "labels_in_answer": {
+        "recommendations": 1,
+        "inferences": 0
+      }
+    },
+    {
+      "question": "Summarize the entire project.",
+      "score": 1.0,
+      "quotes": 0,
+      "labels_in_answer": {
+        "recommendations": 0,
+        "inferences": 0
+      }
+    },
+    {
+      "question": "What are the biggest missing decisions?",
+      "score": 1.0,
+      "quotes": 0,
+      "labels_in_answer": {
+        "recommendations": 1,
+        "inferences": 1
+      }
+    },
+    {
+      "question": "Which architecture would suit this project?",
+      "score": 1.0,
+      "quotes": 0,
+      "labels_in_answer": {
+        "recommendations": 1,
+        "inferences": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "U1 dashboard heading",
+      "status": "PASS"
+    },
+    {
+      "name": "U2 real total count",
+      "status": "PASS"
+    },
+    {
+      "name": "U3 real approved count",
+      "status": "PASS"
+    },
+    {
+      "name": "U4 no fake pipeline",
+      "status": "PASS"
+    },
+    {
+      "name": "U5 no fake names",
+      "status": "PASS"
+    },
+    {
+      "name": "U6 no fake notification badge",
+      "status": "PASS"
+    },
+    {
+      "name": "U7 home rail works",
+      "status": "PASS"
+    },
+    {
+      "name": "U8 requests rail works",
+      "status": "PASS"
+    },
+    {
+      "name": "U9 approved filter works",
+      "status": "PASS"
+    },
+    {
+      "name": "U10 help modal opens",
+      "status": "PASS"
+    },
+    {
+      "name": "U11 help modal closes",
+      "status": "PASS"
+    },
+    {
+      "name": "U12 settings shows real config",
+      "status": "PASS"
+    },
+    {
+      "name": "U13 form has no dummy defaults",
+      "status": "PASS"
+    },
+    {
+      "name": "U14 analysis reaches UI",
+      "status": "PASS"
+    },
+    {
+      "name": "U15 real engine shown",
+      "status": "PASS"
+    },
+    {
+      "name": "U16 no duplicate login",
+      "status": "PASS"
+    },
+    {
+      "name": "U17 all requests view",
+      "status": "PASS"
+    },
+    {
+      "name": "U18 search filters requests",
+      "status": "PASS"
+    },
+    {
+      "name": "U19 empty search state",
+      "status": "PASS"
+    },
+    {
+      "name": "U20 no console errors",
+      "status": "PASS"
+    }
+  ],
+  "consoleErrors": []
+}

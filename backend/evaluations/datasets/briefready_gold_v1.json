@@ -1,0 +1,4235 @@
+{
+  "dataset_version": "gold-v1",
+  "created_by": "implementer-authored deterministic generator",
+  "annotation_model": "single_annotator_not_independent_human",
+  "case_count": 100,
+  "domain_count": 20,
+  "cases": [
+    {
+      "id": "gold-001",
+      "domain": "web_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a website with customer login and a contact form.",
+      "intent": "new_request",
+      "project_classification": [
+        "web_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-001-r1",
+          "statement": "customer login",
+          "quote": "customer login",
+          "start": 21,
+          "end": 35,
+          "status": "confirmed",
+          "category": "web_application"
+        },
+        {
+          "id": "gold-001-r2",
+          "statement": "contact form",
+          "quote": "contact form",
+          "start": 42,
+          "end": 54,
+          "status": "confirmed",
+          "category": "web_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "hosting provider",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "contact form",
+          "to": "hosting provider",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for hosting provider?"
+      ]
+    },
+    {
+      "id": "gold-002",
+      "domain": "web_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a fast company website with an about page. Later the client asked to remove the about page.",
+      "intent": "new_request",
+      "project_classification": [
+        "web_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-002-r1",
+          "statement": "about page",
+          "quote": "about page",
+          "start": 38,
+          "end": 48,
+          "status": "confirmed",
+          "category": "web_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "performance target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [
+        {
+          "statements": [
+            "about page",
+            "remove the about page"
+          ],
+          "evidence": [
+            {
+              "quote": "about page",
+              "start": 38,
+              "end": 48
+            },
+            {
+              "quote": "remove the about page",
+              "start": 76,
+              "end": 97
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for performance target?"
+      ]
+    },
+    {
+      "id": "gold-003",
+      "domain": "web_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The website should load quickly and support 1000 users.",
+      "intent": "new_request",
+      "project_classification": [
+        "web_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-003-r1",
+          "statement": "support 1000 users",
+          "quote": "support 1000 users",
+          "start": 36,
+          "end": 54,
+          "status": "confirmed",
+          "category": "web_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "hosting capacity",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative",
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for hosting capacity?"
+      ]
+    },
+    {
+      "id": "gold-004",
+      "domain": "web_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a site with a searchable knowledge base.",
+      "intent": "new_request",
+      "project_classification": [
+        "web_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-004-r1",
+          "statement": "searchable knowledge base",
+          "quote": "searchable knowledge base",
+          "start": 20,
+          "end": 45,
+          "status": "confirmed",
+          "category": "web_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "content owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "searchable knowledge base",
+          "to": "content owner",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for content owner?"
+      ]
+    },
+    {
+      "id": "gold-005",
+      "domain": "web_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Launch the website by 15 March 2026 with a blog.",
+      "intent": "new_request",
+      "project_classification": [
+        "web_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-005-r1",
+          "statement": "blog",
+          "quote": "blog",
+          "start": 43,
+          "end": 47,
+          "status": "confirmed",
+          "category": "web_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "CMS choice",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for CMS choice?"
+      ]
+    },
+    {
+      "id": "gold-006",
+      "domain": "mobile_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create an Android app with offline access.",
+      "intent": "new_request",
+      "project_classification": [
+        "mobile_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-006-r1",
+          "statement": "Android app",
+          "quote": "Android app",
+          "start": 10,
+          "end": 21,
+          "status": "confirmed",
+          "category": "mobile_application"
+        },
+        {
+          "id": "gold-006-r2",
+          "statement": "offline access",
+          "quote": "offline access",
+          "start": 27,
+          "end": 41,
+          "status": "confirmed",
+          "category": "mobile_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "sync conflict policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "offline access",
+          "to": "sync conflict policy",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for sync conflict policy?"
+      ]
+    },
+    {
+      "id": "gold-007",
+      "domain": "mobile_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build an iOS application with push notifications.",
+      "intent": "new_request",
+      "project_classification": [
+        "mobile_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-007-r1",
+          "statement": "iOS application",
+          "quote": "iOS application",
+          "start": 9,
+          "end": 24,
+          "status": "confirmed",
+          "category": "mobile_application"
+        },
+        {
+          "id": "gold-007-r2",
+          "statement": "push notifications",
+          "quote": "push notifications",
+          "start": 30,
+          "end": 48,
+          "status": "confirmed",
+          "category": "mobile_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "notification provider",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for notification provider?"
+      ]
+    },
+    {
+      "id": "gold-008",
+      "domain": "mobile_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The mobile app must be intuitive and secure. Later the client said it does not need to be secure.",
+      "intent": "new_request",
+      "project_classification": [
+        "mobile_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-008-r1",
+          "statement": "intuitive and secure",
+          "quote": "intuitive and secure",
+          "start": 23,
+          "end": 43,
+          "status": "confirmed",
+          "category": "mobile_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "security standard",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [
+        {
+          "statements": [
+            "intuitive and secure",
+            "does not need to be secure"
+          ],
+          "evidence": [
+            {
+              "quote": "intuitive and secure",
+              "start": 23,
+              "end": 43
+            },
+            {
+              "quote": "does not need to be secure",
+              "start": 70,
+              "end": 96
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for security standard?"
+      ]
+    },
+    {
+      "id": "gold-009",
+      "domain": "mobile_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a food delivery app with order tracking and driver chat.",
+      "intent": "new_request",
+      "project_classification": [
+        "mobile_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-009-r1",
+          "statement": "order tracking",
+          "quote": "order tracking",
+          "start": 31,
+          "end": 45,
+          "status": "confirmed",
+          "category": "mobile_application"
+        },
+        {
+          "id": "gold-009-r2",
+          "statement": "driver chat",
+          "quote": "driver chat",
+          "start": 50,
+          "end": 61,
+          "status": "confirmed",
+          "category": "mobile_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "chat retention policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "driver chat",
+          "to": "chat retention policy",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for chat retention policy?"
+      ]
+    },
+    {
+      "id": "gold-010",
+      "domain": "mobile_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a cross-platform app for Android and iOS in 30 days.",
+      "intent": "new_request",
+      "project_classification": [
+        "mobile_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-010-r1",
+          "statement": "Android and iOS",
+          "quote": "Android and iOS",
+          "start": 32,
+          "end": 47,
+          "status": "confirmed",
+          "category": "mobile_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "release checklist",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for release checklist?"
+      ]
+    },
+    {
+      "id": "gold-011",
+      "domain": "saas_platform",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a SaaS dashboard with team invitations.",
+      "intent": "new_request",
+      "project_classification": [
+        "saas_platform"
+      ],
+      "requirements": [
+        {
+          "id": "gold-011-r1",
+          "statement": "team invitations",
+          "quote": "team invitations",
+          "start": 28,
+          "end": 44,
+          "status": "confirmed",
+          "category": "saas_platform"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "billing model",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "team invitations",
+          "to": "billing model",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for billing model?"
+      ]
+    },
+    {
+      "id": "gold-012",
+      "domain": "saas_platform",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a multi-tenant platform with role-based access.",
+      "intent": "new_request",
+      "project_classification": [
+        "saas_platform"
+      ],
+      "requirements": [
+        {
+          "id": "gold-012-r1",
+          "statement": "multi-tenant platform",
+          "quote": "multi-tenant platform",
+          "start": 9,
+          "end": 30,
+          "status": "confirmed",
+          "category": "saas_platform"
+        },
+        {
+          "id": "gold-012-r2",
+          "statement": "role-based access",
+          "quote": "role-based access",
+          "start": 36,
+          "end": 53,
+          "status": "confirmed",
+          "category": "saas_platform"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "tenant isolation SLA",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for tenant isolation SLA?"
+      ]
+    },
+    {
+      "id": "gold-013",
+      "domain": "saas_platform",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The dashboard should be highly scalable.",
+      "intent": "new_request",
+      "project_classification": [
+        "saas_platform"
+      ],
+      "requirements": [
+        {
+          "id": "gold-013-r1",
+          "statement": "highly scalable",
+          "quote": "highly scalable",
+          "start": 24,
+          "end": 39,
+          "status": "confirmed",
+          "category": "saas_platform"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "scale target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for scale target?"
+      ]
+    },
+    {
+      "id": "gold-014",
+      "domain": "saas_platform",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add subscription billing with monthly plans.",
+      "intent": "new_request",
+      "project_classification": [
+        "saas_platform"
+      ],
+      "requirements": [
+        {
+          "id": "gold-014-r1",
+          "statement": "subscription billing",
+          "quote": "subscription billing",
+          "start": 4,
+          "end": 24,
+          "status": "confirmed",
+          "category": "saas_platform"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "payment gateway",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "subscription billing",
+          "to": "payment gateway",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for payment gateway?"
+      ]
+    },
+    {
+      "id": "gold-015",
+      "domain": "saas_platform",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Provide a free trial for 14 days.",
+      "intent": "new_request",
+      "project_classification": [
+        "saas_platform"
+      ],
+      "requirements": [
+        {
+          "id": "gold-015-r1",
+          "statement": "free trial for 14 days",
+          "quote": "free trial for 14 days",
+          "start": 10,
+          "end": 32,
+          "status": "confirmed",
+          "category": "saas_platform"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "trial conversion rule",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for trial conversion rule?"
+      ]
+    },
+    {
+      "id": "gold-016",
+      "domain": "ai_ml",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a machine-learning model to detect fraud.",
+      "intent": "new_request",
+      "project_classification": [
+        "ai_ml"
+      ],
+      "requirements": [
+        {
+          "id": "gold-016-r1",
+          "statement": "detect fraud",
+          "quote": "detect fraud",
+          "start": 34,
+          "end": 46,
+          "status": "confirmed",
+          "category": "ai_ml"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "labelled training data",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "detect fraud",
+          "to": "labelled training data",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for labelled training data?"
+      ]
+    },
+    {
+      "id": "gold-017",
+      "domain": "ai_ml",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a recommendation engine for products.",
+      "intent": "new_request",
+      "project_classification": [
+        "ai_ml"
+      ],
+      "requirements": [
+        {
+          "id": "gold-017-r1",
+          "statement": "recommendation engine",
+          "quote": "recommendation engine",
+          "start": 9,
+          "end": 30,
+          "status": "confirmed",
+          "category": "ai_ml"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "evaluation metric",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for evaluation metric?"
+      ]
+    },
+    {
+      "id": "gold-018",
+      "domain": "ai_ml",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The model must be accurate and explainable.",
+      "intent": "new_request",
+      "project_classification": [
+        "ai_ml"
+      ],
+      "requirements": [
+        {
+          "id": "gold-018-r1",
+          "statement": "accurate and explainable",
+          "quote": "accurate and explainable",
+          "start": 18,
+          "end": 42,
+          "status": "confirmed",
+          "category": "ai_ml"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "accuracy threshold",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for accuracy threshold?"
+      ]
+    },
+    {
+      "id": "gold-019",
+      "domain": "ai_ml",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Train on 50000 historical transactions.",
+      "intent": "new_request",
+      "project_classification": [
+        "ai_ml"
+      ],
+      "requirements": [
+        {
+          "id": "gold-019-r1",
+          "statement": "50000 historical transactions",
+          "quote": "50000 historical transactions",
+          "start": 9,
+          "end": 38,
+          "status": "confirmed",
+          "category": "ai_ml"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "data retention policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for data retention policy?"
+      ]
+    },
+    {
+      "id": "gold-020",
+      "domain": "ai_ml",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Deploy the model as an API by June 2026.",
+      "intent": "new_request",
+      "project_classification": [
+        "ai_ml"
+      ],
+      "requirements": [
+        {
+          "id": "gold-020-r1",
+          "statement": "Deploy the model as an API",
+          "quote": "Deploy the model as an API",
+          "start": 0,
+          "end": 26,
+          "status": "confirmed",
+          "category": "ai_ml"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "monitoring owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for monitoring owner?"
+      ]
+    },
+    {
+      "id": "gold-021",
+      "domain": "data_engineering",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a daily ETL pipeline for customer orders.",
+      "intent": "new_request",
+      "project_classification": [
+        "data_engineering"
+      ],
+      "requirements": [
+        {
+          "id": "gold-021-r1",
+          "statement": "daily ETL pipeline",
+          "quote": "daily ETL pipeline",
+          "start": 8,
+          "end": 26,
+          "status": "confirmed",
+          "category": "data_engineering"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "failure alerting",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "daily ETL pipeline",
+          "to": "failure alerting",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for failure alerting?"
+      ]
+    },
+    {
+      "id": "gold-022",
+      "domain": "data_engineering",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a warehouse schema for sales data.",
+      "intent": "new_request",
+      "project_classification": [
+        "data_engineering"
+      ],
+      "requirements": [
+        {
+          "id": "gold-022-r1",
+          "statement": "warehouse schema",
+          "quote": "warehouse schema",
+          "start": 9,
+          "end": 25,
+          "status": "confirmed",
+          "category": "data_engineering"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "data retention",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for data retention?"
+      ]
+    },
+    {
+      "id": "gold-023",
+      "domain": "data_engineering",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The pipeline must be reliable.",
+      "intent": "new_request",
+      "project_classification": [
+        "data_engineering"
+      ],
+      "requirements": [
+        {
+          "id": "gold-023-r1",
+          "statement": "reliable",
+          "quote": "reliable",
+          "start": 21,
+          "end": 29,
+          "status": "confirmed",
+          "category": "data_engineering"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "reliability SLA",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for reliability SLA?"
+      ]
+    },
+    {
+      "id": "gold-024",
+      "domain": "data_engineering",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Process 2 million events per day.",
+      "intent": "new_request",
+      "project_classification": [
+        "data_engineering"
+      ],
+      "requirements": [
+        {
+          "id": "gold-024-r1",
+          "statement": "2 million events per day",
+          "quote": "2 million events per day",
+          "start": 8,
+          "end": 32,
+          "status": "confirmed",
+          "category": "data_engineering"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "peak capacity",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for peak capacity?"
+      ]
+    },
+    {
+      "id": "gold-025",
+      "domain": "data_engineering",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Sync data from the legacy CRM.",
+      "intent": "new_request",
+      "project_classification": [
+        "data_engineering"
+      ],
+      "requirements": [
+        {
+          "id": "gold-025-r1",
+          "statement": "legacy CRM",
+          "quote": "legacy CRM",
+          "start": 19,
+          "end": 29,
+          "status": "confirmed",
+          "category": "data_engineering"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "credential owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "referential"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for credential owner?"
+      ]
+    },
+    {
+      "id": "gold-026",
+      "domain": "api_backend",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a REST API for orders.",
+      "intent": "new_request",
+      "project_classification": [
+        "api_backend"
+      ],
+      "requirements": [
+        {
+          "id": "gold-026-r1",
+          "statement": "REST API for orders",
+          "quote": "REST API for orders",
+          "start": 9,
+          "end": 28,
+          "status": "confirmed",
+          "category": "api_backend"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "authentication method",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "REST API for orders",
+          "to": "authentication method",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for authentication method?"
+      ]
+    },
+    {
+      "id": "gold-027",
+      "domain": "api_backend",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Expose endpoints for customer lookup.",
+      "intent": "new_request",
+      "project_classification": [
+        "api_backend"
+      ],
+      "requirements": [
+        {
+          "id": "gold-027-r1",
+          "statement": "customer lookup",
+          "quote": "customer lookup",
+          "start": 21,
+          "end": 36,
+          "status": "confirmed",
+          "category": "api_backend"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "rate limit",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for rate limit?"
+      ]
+    },
+    {
+      "id": "gold-028",
+      "domain": "api_backend",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The API must be fast.",
+      "intent": "new_request",
+      "project_classification": [
+        "api_backend"
+      ],
+      "requirements": [
+        {
+          "id": "gold-028-r1",
+          "statement": "fast",
+          "quote": "fast",
+          "start": 16,
+          "end": 20,
+          "status": "confirmed",
+          "category": "api_backend"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "latency target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for latency target?"
+      ]
+    },
+    {
+      "id": "gold-029",
+      "domain": "api_backend",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Support 500 requests per second.",
+      "intent": "new_request",
+      "project_classification": [
+        "api_backend"
+      ],
+      "requirements": [
+        {
+          "id": "gold-029-r1",
+          "statement": "500 requests per second",
+          "quote": "500 requests per second",
+          "start": 8,
+          "end": 31,
+          "status": "confirmed",
+          "category": "api_backend"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "burst policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for burst policy?"
+      ]
+    },
+    {
+      "id": "gold-030",
+      "domain": "api_backend",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add API documentation by next Friday.",
+      "intent": "new_request",
+      "project_classification": [
+        "api_backend"
+      ],
+      "requirements": [
+        {
+          "id": "gold-030-r1",
+          "statement": "API documentation",
+          "quote": "API documentation",
+          "start": 4,
+          "end": 21,
+          "status": "confirmed",
+          "category": "api_backend"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "documentation owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for documentation owner?"
+      ]
+    },
+    {
+      "id": "gold-031",
+      "domain": "iot_embedded",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a smart irrigation system with soil sensors.",
+      "intent": "new_request",
+      "project_classification": [
+        "iot_embedded"
+      ],
+      "requirements": [
+        {
+          "id": "gold-031-r1",
+          "statement": "soil sensors",
+          "quote": "soil sensors",
+          "start": 37,
+          "end": 49,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "watering threshold",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "soil sensors",
+          "to": "watering threshold",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for watering threshold?"
+      ]
+    },
+    {
+      "id": "gold-032",
+      "domain": "iot_embedded",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Use ESP32 nodes for a LoRa mesh network.",
+      "intent": "new_request",
+      "project_classification": [
+        "iot_embedded"
+      ],
+      "requirements": [
+        {
+          "id": "gold-032-r1",
+          "statement": "ESP32 nodes",
+          "quote": "ESP32 nodes",
+          "start": 4,
+          "end": 15,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        },
+        {
+          "id": "gold-032-r2",
+          "statement": "LoRa mesh network",
+          "quote": "LoRa mesh network",
+          "start": 22,
+          "end": 39,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "gateway owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for gateway owner?"
+      ]
+    },
+    {
+      "id": "gold-033",
+      "domain": "iot_embedded",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The sensors should be low cost.",
+      "intent": "new_request",
+      "project_classification": [
+        "iot_embedded"
+      ],
+      "requirements": [
+        {
+          "id": "gold-033-r1",
+          "statement": "low cost",
+          "quote": "low cost",
+          "start": 22,
+          "end": 30,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "budget",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "comparative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for budget?"
+      ]
+    },
+    {
+      "id": "gold-034",
+      "domain": "iot_embedded",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Send telemetry every 5 minutes.",
+      "intent": "new_request",
+      "project_classification": [
+        "iot_embedded"
+      ],
+      "requirements": [
+        {
+          "id": "gold-034-r1",
+          "statement": "every 5 minutes",
+          "quote": "every 5 minutes",
+          "start": 15,
+          "end": 30,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "offline buffer",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for offline buffer?"
+      ]
+    },
+    {
+      "id": "gold-035",
+      "domain": "iot_embedded",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Farmers need a mobile dashboard.",
+      "intent": "new_request",
+      "project_classification": [
+        "iot_embedded"
+      ],
+      "requirements": [
+        {
+          "id": "gold-035-r1",
+          "statement": "mobile dashboard",
+          "quote": "mobile dashboard",
+          "start": 15,
+          "end": 31,
+          "status": "confirmed",
+          "category": "iot_embedded"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "data retention",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "mobile dashboard",
+          "to": "data retention",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for data retention?"
+      ]
+    },
+    {
+      "id": "gold-036",
+      "domain": "robotics_automation",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Develop an autonomous warehouse robot.",
+      "intent": "new_request",
+      "project_classification": [
+        "robotics_automation"
+      ],
+      "requirements": [
+        {
+          "id": "gold-036-r1",
+          "statement": "autonomous warehouse robot",
+          "quote": "autonomous warehouse robot",
+          "start": 11,
+          "end": 37,
+          "status": "confirmed",
+          "category": "robotics_automation"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "safety certification",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "autonomous warehouse robot",
+          "to": "safety certification",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for safety certification?"
+      ]
+    },
+    {
+      "id": "gold-037",
+      "domain": "robotics_automation",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add obstacle detection using lidar.",
+      "intent": "new_request",
+      "project_classification": [
+        "robotics_automation"
+      ],
+      "requirements": [
+        {
+          "id": "gold-037-r1",
+          "statement": "obstacle detection",
+          "quote": "obstacle detection",
+          "start": 4,
+          "end": 22,
+          "status": "confirmed",
+          "category": "robotics_automation"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "sensor vendor",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for sensor vendor?"
+      ]
+    },
+    {
+      "id": "gold-038",
+      "domain": "robotics_automation",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The robot must move safely.",
+      "intent": "new_request",
+      "project_classification": [
+        "robotics_automation"
+      ],
+      "requirements": [
+        {
+          "id": "gold-038-r1",
+          "statement": "safely",
+          "quote": "safely",
+          "start": 20,
+          "end": 26,
+          "status": "confirmed",
+          "category": "robotics_automation"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "safety standard",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for safety standard?"
+      ]
+    },
+    {
+      "id": "gold-039",
+      "domain": "robotics_automation",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Complete 20 deliveries per hour.",
+      "intent": "new_request",
+      "project_classification": [
+        "robotics_automation"
+      ],
+      "requirements": [
+        {
+          "id": "gold-039-r1",
+          "statement": "20 deliveries per hour",
+          "quote": "20 deliveries per hour",
+          "start": 9,
+          "end": 31,
+          "status": "confirmed",
+          "category": "robotics_automation"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "battery policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for battery policy?"
+      ]
+    },
+    {
+      "id": "gold-040",
+      "domain": "robotics_automation",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The robot should stop when a person enters its zone.",
+      "intent": "new_request",
+      "project_classification": [
+        "robotics_automation"
+      ],
+      "requirements": [
+        {
+          "id": "gold-040-r1",
+          "statement": "stop when a person enters its zone",
+          "quote": "stop when a person enters its zone",
+          "start": 17,
+          "end": 51,
+          "status": "confirmed",
+          "category": "robotics_automation"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "zone boundary",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for zone boundary?"
+      ]
+    },
+    {
+      "id": "gold-041",
+      "domain": "hardware_software",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a companion app for a smart thermostat.",
+      "intent": "new_request",
+      "project_classification": [
+        "hardware_software"
+      ],
+      "requirements": [
+        {
+          "id": "gold-041-r1",
+          "statement": "smart thermostat",
+          "quote": "smart thermostat",
+          "start": 28,
+          "end": 44,
+          "status": "confirmed",
+          "category": "hardware_software"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "pairing protocol",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "smart thermostat",
+          "to": "pairing protocol",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for pairing protocol?"
+      ]
+    },
+    {
+      "id": "gold-042",
+      "domain": "hardware_software",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Support firmware updates over the air.",
+      "intent": "new_request",
+      "project_classification": [
+        "hardware_software"
+      ],
+      "requirements": [
+        {
+          "id": "gold-042-r1",
+          "statement": "firmware updates over the air",
+          "quote": "firmware updates over the air",
+          "start": 8,
+          "end": 37,
+          "status": "confirmed",
+          "category": "hardware_software"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "rollback policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for rollback policy?"
+      ]
+    },
+    {
+      "id": "gold-043",
+      "domain": "hardware_software",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The device should be easy to install.",
+      "intent": "new_request",
+      "project_classification": [
+        "hardware_software"
+      ],
+      "requirements": [
+        {
+          "id": "gold-043-r1",
+          "statement": "easy to install",
+          "quote": "easy to install",
+          "start": 21,
+          "end": 36,
+          "status": "confirmed",
+          "category": "hardware_software"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "installation guide owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for installation guide owner?"
+      ]
+    },
+    {
+      "id": "gold-044",
+      "domain": "hardware_software",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Poll sensor data every 10 seconds.",
+      "intent": "new_request",
+      "project_classification": [
+        "hardware_software"
+      ],
+      "requirements": [
+        {
+          "id": "gold-044-r1",
+          "statement": "every 10 seconds",
+          "quote": "every 10 seconds",
+          "start": 17,
+          "end": 33,
+          "status": "confirmed",
+          "category": "hardware_software"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "data storage",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for data storage?"
+      ]
+    },
+    {
+      "id": "gold-045",
+      "domain": "hardware_software",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Show battery status on the mobile app.",
+      "intent": "new_request",
+      "project_classification": [
+        "hardware_software"
+      ],
+      "requirements": [
+        {
+          "id": "gold-045-r1",
+          "statement": "battery status",
+          "quote": "battery status",
+          "start": 5,
+          "end": 19,
+          "status": "confirmed",
+          "category": "hardware_software"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "alert threshold",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for alert threshold?"
+      ]
+    },
+    {
+      "id": "gold-046",
+      "domain": "ecommerce",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build an e-commerce website with product listings.",
+      "intent": "new_request",
+      "project_classification": [
+        "ecommerce"
+      ],
+      "requirements": [
+        {
+          "id": "gold-046-r1",
+          "statement": "product listings",
+          "quote": "product listings",
+          "start": 33,
+          "end": 49,
+          "status": "confirmed",
+          "category": "ecommerce"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "payment gateway",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "product listings",
+          "to": "payment gateway",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for payment gateway?"
+      ]
+    },
+    {
+      "id": "gold-047",
+      "domain": "ecommerce",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add a shopping cart and checkout flow.",
+      "intent": "new_request",
+      "project_classification": [
+        "ecommerce"
+      ],
+      "requirements": [
+        {
+          "id": "gold-047-r1",
+          "statement": "shopping cart",
+          "quote": "shopping cart",
+          "start": 6,
+          "end": 19,
+          "status": "confirmed",
+          "category": "ecommerce"
+        },
+        {
+          "id": "gold-047-r2",
+          "statement": "checkout flow",
+          "quote": "checkout flow",
+          "start": 24,
+          "end": 37,
+          "status": "confirmed",
+          "category": "ecommerce"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "tax rules",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for tax rules?"
+      ]
+    },
+    {
+      "id": "gold-048",
+      "domain": "ecommerce",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The site should feel modern. Later the client said it should feel traditional.",
+      "intent": "new_request",
+      "project_classification": [
+        "ecommerce"
+      ],
+      "requirements": [
+        {
+          "id": "gold-048-r1",
+          "statement": "modern",
+          "quote": "modern",
+          "start": 21,
+          "end": 27,
+          "status": "confirmed",
+          "category": "ecommerce"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "design system",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [
+        {
+          "statements": [
+            "modern",
+            "traditional"
+          ],
+          "evidence": [
+            {
+              "quote": "modern",
+              "start": 21,
+              "end": 27
+            },
+            {
+              "quote": "traditional",
+              "start": 66,
+              "end": 77
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for design system?"
+      ]
+    },
+    {
+      "id": "gold-049",
+      "domain": "ecommerce",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Show 24 products per page.",
+      "intent": "new_request",
+      "project_classification": [
+        "ecommerce"
+      ],
+      "requirements": [
+        {
+          "id": "gold-049-r1",
+          "statement": "24 products per page",
+          "quote": "24 products per page",
+          "start": 5,
+          "end": 25,
+          "status": "confirmed",
+          "category": "ecommerce"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "sorting rules",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for sorting rules?"
+      ]
+    },
+    {
+      "id": "gold-050",
+      "domain": "ecommerce",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Offer free shipping this month.",
+      "intent": "new_request",
+      "project_classification": [
+        "ecommerce"
+      ],
+      "requirements": [
+        {
+          "id": "gold-050-r1",
+          "statement": "free shipping this month",
+          "quote": "free shipping this month",
+          "start": 6,
+          "end": 30,
+          "status": "confirmed",
+          "category": "ecommerce"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "shipping region",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for shipping region?"
+      ]
+    },
+    {
+      "id": "gold-051",
+      "domain": "healthcare",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a patient appointment system.",
+      "intent": "new_request",
+      "project_classification": [
+        "healthcare"
+      ],
+      "requirements": [
+        {
+          "id": "gold-051-r1",
+          "statement": "patient appointment",
+          "quote": "patient appointment",
+          "start": 8,
+          "end": 27,
+          "status": "confirmed",
+          "category": "healthcare"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "privacy approval",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "patient appointment",
+          "to": "privacy approval",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for privacy approval?"
+      ]
+    },
+    {
+      "id": "gold-052",
+      "domain": "healthcare",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Doctors need access to medical history.",
+      "intent": "new_request",
+      "project_classification": [
+        "healthcare"
+      ],
+      "requirements": [
+        {
+          "id": "gold-052-r1",
+          "statement": "medical history",
+          "quote": "medical history",
+          "start": 23,
+          "end": 38,
+          "status": "confirmed",
+          "category": "healthcare"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "consent workflow",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for consent workflow?"
+      ]
+    },
+    {
+      "id": "gold-053",
+      "domain": "healthcare",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The system must be secure.",
+      "intent": "new_request",
+      "project_classification": [
+        "healthcare"
+      ],
+      "requirements": [
+        {
+          "id": "gold-053-r1",
+          "statement": "secure",
+          "quote": "secure",
+          "start": 19,
+          "end": 25,
+          "status": "confirmed",
+          "category": "healthcare"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "security standard",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for security standard?"
+      ]
+    },
+    {
+      "id": "gold-054",
+      "domain": "healthcare",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Store records for 7 years.",
+      "intent": "new_request",
+      "project_classification": [
+        "healthcare"
+      ],
+      "requirements": [
+        {
+          "id": "gold-054-r1",
+          "statement": "7 years",
+          "quote": "7 years",
+          "start": 18,
+          "end": 25,
+          "status": "confirmed",
+          "category": "healthcare"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "retention owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for retention owner?"
+      ]
+    },
+    {
+      "id": "gold-055",
+      "domain": "healthcare",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Send reminders one day before the appointment.",
+      "intent": "new_request",
+      "project_classification": [
+        "healthcare"
+      ],
+      "requirements": [
+        {
+          "id": "gold-055-r1",
+          "statement": "one day before",
+          "quote": "one day before",
+          "start": 15,
+          "end": 29,
+          "status": "confirmed",
+          "category": "healthcare"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "reminder channel",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for reminder channel?"
+      ]
+    },
+    {
+      "id": "gold-056",
+      "domain": "fintech",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a payment reconciliation tool.",
+      "intent": "new_request",
+      "project_classification": [
+        "fintech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-056-r1",
+          "statement": "payment reconciliation",
+          "quote": "payment reconciliation",
+          "start": 8,
+          "end": 30,
+          "status": "confirmed",
+          "category": "fintech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "banking APIs",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "payment reconciliation",
+          "to": "banking APIs",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for banking APIs?"
+      ]
+    },
+    {
+      "id": "gold-057",
+      "domain": "fintech",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Show transaction history to users.",
+      "intent": "new_request",
+      "project_classification": [
+        "fintech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-057-r1",
+          "statement": "transaction history",
+          "quote": "transaction history",
+          "start": 5,
+          "end": 24,
+          "status": "confirmed",
+          "category": "fintech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "data retention",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for data retention?"
+      ]
+    },
+    {
+      "id": "gold-058",
+      "domain": "fintech",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The dashboard should be reliable. Later the client said reliability is not important.",
+      "intent": "new_request",
+      "project_classification": [
+        "fintech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-058-r1",
+          "statement": "reliable",
+          "quote": "reliable",
+          "start": 24,
+          "end": 32,
+          "status": "confirmed",
+          "category": "fintech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "uptime target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [
+        {
+          "statements": [
+            "reliable",
+            "reliability is not important"
+          ],
+          "evidence": [
+            {
+              "quote": "reliable",
+              "start": 24,
+              "end": 32
+            },
+            {
+              "quote": "reliability is not important",
+              "start": 56,
+              "end": 84
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for uptime target?"
+      ]
+    },
+    {
+      "id": "gold-059",
+      "domain": "fintech",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Process up to 1000 transactions daily.",
+      "intent": "new_request",
+      "project_classification": [
+        "fintech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-059-r1",
+          "statement": "1000 transactions daily",
+          "quote": "1000 transactions daily",
+          "start": 14,
+          "end": 37,
+          "status": "confirmed",
+          "category": "fintech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "peak limit",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for peak limit?"
+      ]
+    },
+    {
+      "id": "gold-060",
+      "domain": "fintech",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Use banking APIs for account verification.",
+      "intent": "new_request",
+      "project_classification": [
+        "fintech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-060-r1",
+          "statement": "banking APIs",
+          "quote": "banking APIs",
+          "start": 4,
+          "end": 16,
+          "status": "confirmed",
+          "category": "fintech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "API provider",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for API provider?"
+      ]
+    },
+    {
+      "id": "gold-061",
+      "domain": "edtech",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build an online course platform with quizzes.",
+      "intent": "new_request",
+      "project_classification": [
+        "edtech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-061-r1",
+          "statement": "quizzes",
+          "quote": "quizzes",
+          "start": 37,
+          "end": 44,
+          "status": "confirmed",
+          "category": "edtech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "grading policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "quizzes",
+          "to": "grading policy",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for grading policy?"
+      ]
+    },
+    {
+      "id": "gold-062",
+      "domain": "edtech",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Students can track course progress.",
+      "intent": "new_request",
+      "project_classification": [
+        "edtech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-062-r1",
+          "statement": "course progress",
+          "quote": "course progress",
+          "start": 19,
+          "end": 34,
+          "status": "confirmed",
+          "category": "edtech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "completion rule",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for completion rule?"
+      ]
+    },
+    {
+      "id": "gold-063",
+      "domain": "edtech",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The platform should be engaging.",
+      "intent": "new_request",
+      "project_classification": [
+        "edtech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-063-r1",
+          "statement": "engaging",
+          "quote": "engaging",
+          "start": 23,
+          "end": 31,
+          "status": "confirmed",
+          "category": "edtech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "engagement metric",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for engagement metric?"
+      ]
+    },
+    {
+      "id": "gold-064",
+      "domain": "edtech",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Each lesson is 10 minutes long.",
+      "intent": "new_request",
+      "project_classification": [
+        "edtech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-064-r1",
+          "statement": "10 minutes long",
+          "quote": "10 minutes long",
+          "start": 15,
+          "end": 30,
+          "status": "confirmed",
+          "category": "edtech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "lesson count",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for lesson count?"
+      ]
+    },
+    {
+      "id": "gold-065",
+      "domain": "edtech",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Issue certificates after passing the final exam.",
+      "intent": "new_request",
+      "project_classification": [
+        "edtech"
+      ],
+      "requirements": [
+        {
+          "id": "gold-065-r1",
+          "statement": "certificates",
+          "quote": "certificates",
+          "start": 6,
+          "end": 18,
+          "status": "confirmed",
+          "category": "edtech"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "passing score",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for passing score?"
+      ]
+    },
+    {
+      "id": "gold-066",
+      "domain": "enterprise_erp",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build an ERP module for inventory.",
+      "intent": "new_request",
+      "project_classification": [
+        "enterprise_erp"
+      ],
+      "requirements": [
+        {
+          "id": "gold-066-r1",
+          "statement": "inventory",
+          "quote": "inventory",
+          "start": 24,
+          "end": 33,
+          "status": "confirmed",
+          "category": "enterprise_erp"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "warehouse locations",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "inventory",
+          "to": "warehouse locations",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for warehouse locations?"
+      ]
+    },
+    {
+      "id": "gold-067",
+      "domain": "enterprise_erp",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add purchase order approvals.",
+      "intent": "new_request",
+      "project_classification": [
+        "enterprise_erp"
+      ],
+      "requirements": [
+        {
+          "id": "gold-067-r1",
+          "statement": "purchase order approvals",
+          "quote": "purchase order approvals",
+          "start": 4,
+          "end": 28,
+          "status": "confirmed",
+          "category": "enterprise_erp"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "approval chain",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for approval chain?"
+      ]
+    },
+    {
+      "id": "gold-068",
+      "domain": "enterprise_erp",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The workflow should be efficient.",
+      "intent": "new_request",
+      "project_classification": [
+        "enterprise_erp"
+      ],
+      "requirements": [
+        {
+          "id": "gold-068-r1",
+          "statement": "efficient",
+          "quote": "efficient",
+          "start": 23,
+          "end": 32,
+          "status": "confirmed",
+          "category": "enterprise_erp"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "efficiency target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for efficiency target?"
+      ]
+    },
+    {
+      "id": "gold-069",
+      "domain": "enterprise_erp",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Support 50 concurrent users.",
+      "intent": "new_request",
+      "project_classification": [
+        "enterprise_erp"
+      ],
+      "requirements": [
+        {
+          "id": "gold-069-r1",
+          "statement": "50 concurrent users",
+          "quote": "50 concurrent users",
+          "start": 8,
+          "end": 27,
+          "status": "confirmed",
+          "category": "enterprise_erp"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "license model",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for license model?"
+      ]
+    },
+    {
+      "id": "gold-070",
+      "domain": "enterprise_erp",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Generate monthly finance reports.",
+      "intent": "new_request",
+      "project_classification": [
+        "enterprise_erp"
+      ],
+      "requirements": [
+        {
+          "id": "gold-070-r1",
+          "statement": "monthly finance reports",
+          "quote": "monthly finance reports",
+          "start": 9,
+          "end": 32,
+          "status": "confirmed",
+          "category": "enterprise_erp"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "report recipient",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for report recipient?"
+      ]
+    },
+    {
+      "id": "gold-071",
+      "domain": "cloud_devops",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Create a CI pipeline for the web app.",
+      "intent": "new_request",
+      "project_classification": [
+        "cloud_devops"
+      ],
+      "requirements": [
+        {
+          "id": "gold-071-r1",
+          "statement": "CI pipeline",
+          "quote": "CI pipeline",
+          "start": 9,
+          "end": 20,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "deployment environment",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "CI pipeline",
+          "to": "deployment environment",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for deployment environment?"
+      ]
+    },
+    {
+      "id": "gold-072",
+      "domain": "cloud_devops",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add monitoring and alerting.",
+      "intent": "new_request",
+      "project_classification": [
+        "cloud_devops"
+      ],
+      "requirements": [
+        {
+          "id": "gold-072-r1",
+          "statement": "monitoring",
+          "quote": "monitoring",
+          "start": 4,
+          "end": 14,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        },
+        {
+          "id": "gold-072-r2",
+          "statement": "alerting",
+          "quote": "alerting",
+          "start": 19,
+          "end": 27,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "on-call owner",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for on-call owner?"
+      ]
+    },
+    {
+      "id": "gold-073",
+      "domain": "cloud_devops",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Deployments should be safe. Later the client asked to skip safety checks.",
+      "intent": "new_request",
+      "project_classification": [
+        "cloud_devops"
+      ],
+      "requirements": [
+        {
+          "id": "gold-073-r1",
+          "statement": "safe",
+          "quote": "safe",
+          "start": 22,
+          "end": 26,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "rollback policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [
+        {
+          "statements": [
+            "safe",
+            "skip safety checks"
+          ],
+          "evidence": [
+            {
+              "quote": "safe",
+              "start": 22,
+              "end": 26
+            },
+            {
+              "quote": "skip safety checks",
+              "start": 54,
+              "end": 72
+            }
+          ]
+        }
+      ],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for rollback policy?"
+      ]
+    },
+    {
+      "id": "gold-074",
+      "domain": "cloud_devops",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Keep logs for 30 days.",
+      "intent": "new_request",
+      "project_classification": [
+        "cloud_devops"
+      ],
+      "requirements": [
+        {
+          "id": "gold-074-r1",
+          "statement": "30 days",
+          "quote": "30 days",
+          "start": 14,
+          "end": 21,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "log storage budget",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for log storage budget?"
+      ]
+    },
+    {
+      "id": "gold-075",
+      "domain": "cloud_devops",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Scale workers when CPU exceeds 70 percent.",
+      "intent": "new_request",
+      "project_classification": [
+        "cloud_devops"
+      ],
+      "requirements": [
+        {
+          "id": "gold-075-r1",
+          "statement": "CPU exceeds 70 percent",
+          "quote": "CPU exceeds 70 percent",
+          "start": 19,
+          "end": 41,
+          "status": "confirmed",
+          "category": "cloud_devops"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "cooldown period",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional",
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for cooldown period?"
+      ]
+    },
+    {
+      "id": "gold-076",
+      "domain": "cybersecurity",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a security awareness training tool.",
+      "intent": "new_request",
+      "project_classification": [
+        "cybersecurity"
+      ],
+      "requirements": [
+        {
+          "id": "gold-076-r1",
+          "statement": "security awareness training",
+          "quote": "security awareness training",
+          "start": 8,
+          "end": 35,
+          "status": "confirmed",
+          "category": "cybersecurity"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "training audience",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "security awareness training",
+          "to": "training audience",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for training audience?"
+      ]
+    },
+    {
+      "id": "gold-077",
+      "domain": "cybersecurity",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Add multi-factor authentication.",
+      "intent": "new_request",
+      "project_classification": [
+        "cybersecurity"
+      ],
+      "requirements": [
+        {
+          "id": "gold-077-r1",
+          "statement": "multi-factor authentication",
+          "quote": "multi-factor authentication",
+          "start": 4,
+          "end": 31,
+          "status": "confirmed",
+          "category": "cybersecurity"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "recovery method",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for recovery method?"
+      ]
+    },
+    {
+      "id": "gold-078",
+      "domain": "cybersecurity",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The system must be hardened.",
+      "intent": "new_request",
+      "project_classification": [
+        "cybersecurity"
+      ],
+      "requirements": [
+        {
+          "id": "gold-078-r1",
+          "statement": "hardened",
+          "quote": "hardened",
+          "start": 19,
+          "end": 27,
+          "status": "confirmed",
+          "category": "cybersecurity"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "baseline standard",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for baseline standard?"
+      ]
+    },
+    {
+      "id": "gold-079",
+      "domain": "cybersecurity",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Lock accounts after 5 failed attempts.",
+      "intent": "new_request",
+      "project_classification": [
+        "cybersecurity"
+      ],
+      "requirements": [
+        {
+          "id": "gold-079-r1",
+          "statement": "5 failed attempts",
+          "quote": "5 failed attempts",
+          "start": 20,
+          "end": 37,
+          "status": "confirmed",
+          "category": "cybersecurity"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "unlock process",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for unlock process?"
+      ]
+    },
+    {
+      "id": "gold-080",
+      "domain": "cybersecurity",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Alert the admin when a critical vulnerability is found.",
+      "intent": "new_request",
+      "project_classification": [
+        "cybersecurity"
+      ],
+      "requirements": [
+        {
+          "id": "gold-080-r1",
+          "statement": "critical vulnerability",
+          "quote": "critical vulnerability",
+          "start": 23,
+          "end": 45,
+          "status": "confirmed",
+          "category": "cybersecurity"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "admin channel",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for admin channel?"
+      ]
+    },
+    {
+      "id": "gold-081",
+      "domain": "blockchain",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a traceability platform using blockchain.",
+      "intent": "new_request",
+      "project_classification": [
+        "blockchain"
+      ],
+      "requirements": [
+        {
+          "id": "gold-081-r1",
+          "statement": "traceability platform",
+          "quote": "traceability platform",
+          "start": 8,
+          "end": 29,
+          "status": "confirmed",
+          "category": "blockchain"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "chain choice",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "traceability platform",
+          "to": "chain choice",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for chain choice?"
+      ]
+    },
+    {
+      "id": "gold-082",
+      "domain": "blockchain",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Record product origin on the ledger.",
+      "intent": "new_request",
+      "project_classification": [
+        "blockchain"
+      ],
+      "requirements": [
+        {
+          "id": "gold-082-r1",
+          "statement": "product origin",
+          "quote": "product origin",
+          "start": 7,
+          "end": 21,
+          "status": "confirmed",
+          "category": "blockchain"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "ledger permissions",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for ledger permissions?"
+      ]
+    },
+    {
+      "id": "gold-083",
+      "domain": "blockchain",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The ledger should be transparent.",
+      "intent": "new_request",
+      "project_classification": [
+        "blockchain"
+      ],
+      "requirements": [
+        {
+          "id": "gold-083-r1",
+          "statement": "transparent",
+          "quote": "transparent",
+          "start": 21,
+          "end": 32,
+          "status": "confirmed",
+          "category": "blockchain"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "visibility scope",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for visibility scope?"
+      ]
+    },
+    {
+      "id": "gold-084",
+      "domain": "blockchain",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Confirm transactions within 10 seconds.",
+      "intent": "new_request",
+      "project_classification": [
+        "blockchain"
+      ],
+      "requirements": [
+        {
+          "id": "gold-084-r1",
+          "statement": "10 seconds",
+          "quote": "10 seconds",
+          "start": 28,
+          "end": 38,
+          "status": "confirmed",
+          "category": "blockchain"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "consensus mechanism",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for consensus mechanism?"
+      ]
+    },
+    {
+      "id": "gold-085",
+      "domain": "blockchain",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Issue tokens to verified suppliers.",
+      "intent": "new_request",
+      "project_classification": [
+        "blockchain"
+      ],
+      "requirements": [
+        {
+          "id": "gold-085-r1",
+          "statement": "verified suppliers",
+          "quote": "verified suppliers",
+          "start": 16,
+          "end": 34,
+          "status": "confirmed",
+          "category": "blockchain"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "verification authority",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for verification authority?"
+      ]
+    },
+    {
+      "id": "gold-086",
+      "domain": "desktop_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a desktop app for invoice management.",
+      "intent": "new_request",
+      "project_classification": [
+        "desktop_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-086-r1",
+          "statement": "invoice management",
+          "quote": "invoice management",
+          "start": 24,
+          "end": 42,
+          "status": "confirmed",
+          "category": "desktop_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "local database",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "invoice management",
+          "to": "local database",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for local database?"
+      ]
+    },
+    {
+      "id": "gold-087",
+      "domain": "desktop_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Support Windows and macOS.",
+      "intent": "new_request",
+      "project_classification": [
+        "desktop_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-087-r1",
+          "statement": "Windows and macOS",
+          "quote": "Windows and macOS",
+          "start": 8,
+          "end": 25,
+          "status": "confirmed",
+          "category": "desktop_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "update mechanism",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for update mechanism?"
+      ]
+    },
+    {
+      "id": "gold-088",
+      "domain": "desktop_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The interface should feel polished.",
+      "intent": "new_request",
+      "project_classification": [
+        "desktop_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-088-r1",
+          "statement": "polished",
+          "quote": "polished",
+          "start": 26,
+          "end": 34,
+          "status": "confirmed",
+          "category": "desktop_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "UI kit",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for UI kit?"
+      ]
+    },
+    {
+      "id": "gold-089",
+      "domain": "desktop_application",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Export 100 invoices at once.",
+      "intent": "new_request",
+      "project_classification": [
+        "desktop_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-089-r1",
+          "statement": "100 invoices at once",
+          "quote": "100 invoices at once",
+          "start": 7,
+          "end": 27,
+          "status": "confirmed",
+          "category": "desktop_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "export format",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for export format?"
+      ]
+    },
+    {
+      "id": "gold-090",
+      "domain": "desktop_application",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Save drafts automatically every minute.",
+      "intent": "new_request",
+      "project_classification": [
+        "desktop_application"
+      ],
+      "requirements": [
+        {
+          "id": "gold-090-r1",
+          "statement": "every minute",
+          "quote": "every minute",
+          "start": 26,
+          "end": 38,
+          "status": "confirmed",
+          "category": "desktop_application"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "draft storage",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for draft storage?"
+      ]
+    },
+    {
+      "id": "gold-091",
+      "domain": "research_data_science",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a research dashboard for survey data.",
+      "intent": "new_request",
+      "project_classification": [
+        "research_data_science"
+      ],
+      "requirements": [
+        {
+          "id": "gold-091-r1",
+          "statement": "survey data",
+          "quote": "survey data",
+          "start": 31,
+          "end": 42,
+          "status": "confirmed",
+          "category": "research_data_science"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "consent handling",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "survey data",
+          "to": "consent handling",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for consent handling?"
+      ]
+    },
+    {
+      "id": "gold-092",
+      "domain": "research_data_science",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Generate charts for publication.",
+      "intent": "new_request",
+      "project_classification": [
+        "research_data_science"
+      ],
+      "requirements": [
+        {
+          "id": "gold-092-r1",
+          "statement": "charts for publication",
+          "quote": "charts for publication",
+          "start": 9,
+          "end": 31,
+          "status": "confirmed",
+          "category": "research_data_science"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "citation format",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for citation format?"
+      ]
+    },
+    {
+      "id": "gold-093",
+      "domain": "research_data_science",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The analysis should be reproducible.",
+      "intent": "new_request",
+      "project_classification": [
+        "research_data_science"
+      ],
+      "requirements": [
+        {
+          "id": "gold-093-r1",
+          "statement": "reproducible",
+          "quote": "reproducible",
+          "start": 23,
+          "end": 35,
+          "status": "confirmed",
+          "category": "research_data_science"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "environment lockfile",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for environment lockfile?"
+      ]
+    },
+    {
+      "id": "gold-094",
+      "domain": "research_data_science",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Process 2000 survey responses.",
+      "intent": "new_request",
+      "project_classification": [
+        "research_data_science"
+      ],
+      "requirements": [
+        {
+          "id": "gold-094-r1",
+          "statement": "2000 survey responses",
+          "quote": "2000 survey responses",
+          "start": 8,
+          "end": 29,
+          "status": "confirmed",
+          "category": "research_data_science"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "sampling method",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "quantitative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for sampling method?"
+      ]
+    },
+    {
+      "id": "gold-095",
+      "domain": "research_data_science",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Compare results before and after 2025.",
+      "intent": "new_request",
+      "project_classification": [
+        "research_data_science"
+      ],
+      "requirements": [
+        {
+          "id": "gold-095-r1",
+          "statement": "before and after 2025",
+          "quote": "before and after 2025",
+          "start": 16,
+          "end": 37,
+          "status": "confirmed",
+          "category": "research_data_science"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "baseline dataset",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "comparative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for baseline dataset?"
+      ]
+    },
+    {
+      "id": "gold-096",
+      "domain": "logistics",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Build a shipment tracking portal.",
+      "intent": "new_request",
+      "project_classification": [
+        "logistics"
+      ],
+      "requirements": [
+        {
+          "id": "gold-096-r1",
+          "statement": "shipment tracking",
+          "quote": "shipment tracking",
+          "start": 8,
+          "end": 25,
+          "status": "confirmed",
+          "category": "logistics"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "carrier APIs",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [
+        {
+          "from": "shipment tracking",
+          "to": "carrier APIs",
+          "kind": "inferred"
+        }
+      ],
+      "clarification_questions": [
+        "What is the expected decision for carrier APIs?"
+      ]
+    },
+    {
+      "id": "gold-097",
+      "domain": "logistics",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Show delivery status to customers.",
+      "intent": "new_request",
+      "project_classification": [
+        "logistics"
+      ],
+      "requirements": [
+        {
+          "id": "gold-097-r1",
+          "statement": "delivery status",
+          "quote": "delivery status",
+          "start": 5,
+          "end": 20,
+          "status": "confirmed",
+          "category": "logistics"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "status vocabulary",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for status vocabulary?"
+      ]
+    },
+    {
+      "id": "gold-098",
+      "domain": "logistics",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "The routing should be efficient.",
+      "intent": "new_request",
+      "project_classification": [
+        "logistics"
+      ],
+      "requirements": [
+        {
+          "id": "gold-098-r1",
+          "statement": "efficient",
+          "quote": "efficient",
+          "start": 22,
+          "end": 31,
+          "status": "confirmed",
+          "category": "logistics"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "cost target",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "vague",
+        "comparative"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for cost target?"
+      ]
+    },
+    {
+      "id": "gold-099",
+      "domain": "logistics",
+      "category": "mixed_gold",
+      "split": "dev",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Update tracking every 15 minutes.",
+      "intent": "new_request",
+      "project_classification": [
+        "logistics"
+      ],
+      "requirements": [
+        {
+          "id": "gold-099-r1",
+          "statement": "every 15 minutes",
+          "quote": "every 15 minutes",
+          "start": 16,
+          "end": 32,
+          "status": "confirmed",
+          "category": "logistics"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "stale-data policy",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "temporal"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for stale-data policy?"
+      ]
+    },
+    {
+      "id": "gold-100",
+      "domain": "logistics",
+      "category": "mixed_gold",
+      "split": "eval",
+      "source": "implementer_authored_single_annotator",
+      "source_type": "synthetic_scenario",
+      "human_review_status": "not_independently_human_reviewed",
+      "annotation_guidelines": "docs/GOLD_ANNOTATION_GUIDELINES.md",
+      "text": "Alert dispatchers when a shipment is delayed.",
+      "intent": "new_request",
+      "project_classification": [
+        "logistics"
+      ],
+      "requirements": [
+        {
+          "id": "gold-100-r1",
+          "statement": "shipment is delayed",
+          "quote": "shipment is delayed",
+          "start": 25,
+          "end": 44,
+          "status": "confirmed",
+          "category": "logistics"
+        }
+      ],
+      "missing_decisions": [
+        {
+          "statement": "delay threshold",
+          "status": "missing"
+        }
+      ],
+      "ambiguity_categories": [
+        "conditional"
+      ],
+      "conflicts": [],
+      "dependencies": [],
+      "clarification_questions": [
+        "What is the expected decision for delay threshold?"
+      ]
+    }
+  ]
+}

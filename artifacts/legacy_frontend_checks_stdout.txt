@@ -1,0 +1,20 @@
+F1 input screen               PASS
+F2 char counter               PASS
+F3 analysis reached UI        PASS
+F4 original text unchanged    PASS
+F5 requirement cards          PASS
+F6 status badges              PASS
+F7 source highlights          PASS
+F8 click requirement -> sourcePASS
+F9 four-part finding          PASS
+F10 conflicts tab             PASS
+F11 dependencies tab          PASS
+F12 priority groups           PASS
+F13 copy all button           PASS
+F14 Tiptap editor             PASS
+F15 checklist confirmed-only  PASS
+F16 edit saved                PASS
+F17 reload persists           PASS
+F18 no external network       PASS
+F19 no console errors         PASS
+console errors: 0 non-backend URLs: 0

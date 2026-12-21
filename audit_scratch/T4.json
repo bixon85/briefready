@@ -1,0 +1,518 @@
+{
+  "id": "c0a6a202f3c84218a615aaab468a1037",
+  "request_id": "b3eac867e1134bf8ba85cc123ab91522",
+  "engine": "ollama/qwen3.5:4b+deterministic",
+  "status": "complete",
+  "created_at": "2026-12-21T14:27:40.143821+00:00",
+  "model_name": "deterministic-v1",
+  "model_version": "1.0.0",
+  "prompt_version": "v2",
+  "segments": [
+    {
+      "id": "s1",
+      "text": "We need delivery in 15 days.",
+      "start": 0,
+      "end": 28
+    },
+    {
+      "id": "s2",
+      "text": "Later in the chat: actually delivery in 30 days.",
+      "start": 29,
+      "end": 77
+    }
+  ],
+  "requirements": [
+    {
+      "id": "req_59a14c2c_001",
+      "statement": "Delivery timeline (in 15 days)",
+      "text": "Delivery timeline (in 15 days)",
+      "type": "date",
+      "category": "timeline",
+      "status": "unclear",
+      "conflict_flag": true,
+      "evidence_status": "needs_confirmation",
+      "quote": "in 15 days",
+      "start_char": 17,
+      "end_char": 27,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "entailment",
+        "scores": {
+          "contradiction": 0.0009,
+          "entailment": 0.9656,
+          "neutral": 0.0335
+        },
+        "note": "NLI entailment score exceeded the calibrated threshold.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [
+        "conflict_fdfa014b_001"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "in 15 days",
+          "start": 17,
+          "end": 27,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "req_c3a6e790_002",
+      "statement": "Delivery timeline (in 30 days)",
+      "text": "Delivery timeline (in 30 days)",
+      "type": "date",
+      "category": "timeline",
+      "status": "unclear",
+      "conflict_flag": true,
+      "evidence_status": "needs_confirmation",
+      "quote": "in 30 days",
+      "start_char": 66,
+      "end_char": 76,
+      "quote_found": true,
+      "semantic_support": "supported",
+      "semantic_support_detail": {
+        "method": "cross_encoder_nli",
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "model_revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "nli_label": "entailment",
+        "scores": {
+          "contradiction": 0.0013,
+          "entailment": 0.9736,
+          "neutral": 0.0251
+        },
+        "note": "NLI entailment score exceeded the calibrated threshold.",
+        "contradiction_suggested": false
+      },
+      "nli_contradiction": false,
+      "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+      "why_it_matters": "",
+      "confidence": 0.95,
+      "finding_ids": [
+        "conflict_fdfa014b_001"
+      ],
+      "evidence": [
+        {
+          "segment_id": "s2",
+          "quote": "in 30 days",
+          "start": 66,
+          "end": 76,
+          "source": "client_brief"
+        }
+      ]
+    },
+    {
+      "id": "missing_8b6fea34_who_will_use_the_s",
+      "statement": "Who will use the system, and what is their main task",
+      "text": "Who will use the system, and what is their main task",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_cd9d1177_on_which_platform",
+      "statement": "On which platform should it run",
+      "text": "On which platform should it run",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    },
+    {
+      "id": "missing_9061b8d0_what_data_does_it",
+      "statement": "What data does it need to read or write",
+      "text": "What data does it need to read or write",
+      "type": "decision",
+      "category": "other_mixed",
+      "status": "missing",
+      "conflict_flag": false,
+      "evidence_status": "needs_confirmation",
+      "quote": null,
+      "start_char": -1,
+      "end_char": -1,
+      "quote_found": false,
+      "semantic_support": "unsupported",
+      "semantic_support_detail": {},
+      "nli_contradiction": false,
+      "reason": "Relevant decision not stated by the client — to be confirmed.",
+      "why_it_matters": "Relevant because the request describes a other / mixed domain project.",
+      "confidence": 0.8,
+      "finding_ids": [],
+      "evidence": []
+    }
+  ],
+  "findings": [
+    {
+      "id": "conflict_fdfa014b_001",
+      "type": "conflict",
+      "dimension": "conflict",
+      "issue": "Conflicting day estimates",
+      "why_it_matters": "Two different values are stated for the same subject.",
+      "what_could_go_wrong": "One team builds to 15 days, another to 30 days.",
+      "clarification_question": "Which day timeline is correct?",
+      "title": "Conflicting day estimates",
+      "detail": "The binding deadline is ambiguous.",
+      "trigger_text": "15 day / 30 day",
+      "severity": "high",
+      "module": "conflicts",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "We need delivery in 15 days.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        },
+        {
+          "segment_id": "s2",
+          "quote": "Later in the chat: actually delivery in 30 days.",
+          "start": 29,
+          "end": 77,
+          "source": "client_brief"
+        }
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "dep_dom_0ac206ba",
+      "requirement": "Requested system",
+      "depends_on": "Core users and platform",
+      "from_requirement": "Requested system",
+      "to_decision": "Core users and platform",
+      "explanation": "Design constraints depend on who uses the system and where.",
+      "kind": "inferred"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q_conflict_fdfa014b_001",
+      "text": "Which day timeline is correct?",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "conflict",
+      "finding_id": "conflict_fdfa014b_001",
+      "evidence": [
+        {
+          "segment_id": "s1",
+          "quote": "We need delivery in 15 days.",
+          "start": 0,
+          "end": 28,
+          "source": "client_brief"
+        },
+        {
+          "segment_id": "s2",
+          "quote": "Later in the chat: actually delivery in 30 days.",
+          "start": 29,
+          "end": 77,
+          "source": "client_brief"
+        }
+      ],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    },
+    {
+      "id": "q_dep_dom_0ac206ba",
+      "text": "Please confirm: Core users and platform",
+      "priority": "blocking",
+      "priority_num": 1,
+      "category": "dependencies",
+      "finding_id": "",
+      "evidence": [],
+      "status": "open",
+      "resolved": false,
+      "answer": ""
+    }
+  ],
+  "summary": {
+    "segment_count": 2,
+    "requirement_count": 5,
+    "confirmed_count": 0,
+    "unclear_count": 2,
+    "missing_count": 3,
+    "finding_count": 1,
+    "question_count": 2,
+    "categories": [
+      "other_mixed",
+      "timeline"
+    ],
+    "segmenter": "spacy:en_core_web_sm",
+    "headline": "5 requirements extracted from 2 source segments. 0 evidence-confirmed, 1 findings raised."
+  },
+  "radar": {
+    "scope_confidence": 85,
+    "evidence_coverage": 40,
+    "decision_readiness": 100,
+    "requirement_stability": 80
+  },
+  "brief": {
+    "title": "T4 conflict — Scope Brief",
+    "project_summary": "No confirmed scope yet. The brief contains only open decisions and clarifications.",
+    "confirmed_scope": "- No confirmed scope yet.",
+    "open_decisions": "- Delivery timeline (in 15 days) — To be confirmed\n- Delivery timeline (in 30 days) — To be confirmed\n- Who will use the system, and what is their main task — To be confirmed\n- On which platform should it run — To be confirmed\n- What data does it need to read or write — To be confirmed",
+    "deliverables_checklist": "- [ ] No confirmed deliverables yet.",
+    "responsibilities": "- No responsibilities stated by the client.",
+    "clarification_questions": "- [blocking] Which day timeline is correct?\n- [blocking] Please confirm: Core users and platform",
+    "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "overview": "No confirmed scope yet. The brief contains only open decisions and clarifications.",
+    "goals": "- No confirmed scope yet.",
+    "scope": "- No confirmed scope yet.",
+    "out_of_scope": "- Not stated in the client brief.",
+    "acceptance": "- Which day timeline is correct?\n- Please confirm: Core users and platform",
+    "open_questions": "- [ ] Which day timeline is correct?\n- [ ] Please confirm: Core users and platform",
+    "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+    "risk_summary": "Scope confidence 85/100 · Evidence coverage 40/100 · Decision readiness 100/100"
+  },
+  "intent": {
+    "intent": "new_request",
+    "confidence": 0.75,
+    "signals": [
+      "project-like statement"
+    ],
+    "normalized_text": "We need delivery in 15 days. Later in the chat: actually delivery in 30 days.",
+    "note": ""
+  },
+  "language": {
+    "code": "latin",
+    "scripts": [
+      "Latin script"
+    ],
+    "mixed_language": false,
+    "deterministic_rules_supported": true,
+    "rules_supported_for": [
+      "en",
+      "hi",
+      "mr"
+    ],
+    "note": ""
+  },
+  "project_profile": {
+    "domains": [],
+    "primary_domain": "Other / mixed domain",
+    "generic_fallback": true
+  },
+  "stage_report": [
+    {
+      "name": "00_input_guard",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "0 untrusted instruction span(s) masked"
+    },
+    {
+      "name": "01_request_understanding",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "intent + normalization"
+    },
+    {
+      "name": "01b_language_detection",
+      "status": "ok",
+      "ms": 0.53,
+      "detail": "script + rule support"
+    },
+    {
+      "name": "02_project_classification",
+      "status": "ok",
+      "ms": 0.26,
+      "detail": "domain profiles"
+    },
+    {
+      "name": "03_segmentation",
+      "status": "ok",
+      "ms": 7.8,
+      "detail": "spacy:en_core_web_sm"
+    },
+    {
+      "name": "03_requirement_extraction",
+      "status": "ok",
+      "ms": 0.99,
+      "detail": "rule engine"
+    },
+    {
+      "name": "03b_llm_proposals",
+      "status": "ok",
+      "ms": 3489.76,
+      "detail": "optional gateway"
+    },
+    {
+      "name": "03c_domain_extraction",
+      "status": "ok",
+      "ms": 0.05,
+      "detail": "configurable profiles"
+    },
+    {
+      "name": "04_atomic_normalization",
+      "status": "ok",
+      "ms": 0.02,
+      "detail": "quote-key dedup"
+    },
+    {
+      "name": "05_evidence_mapping",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "offsets already mapped"
+    },
+    {
+      "name": "06_exact_quote_validation",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "assumption firewall"
+    },
+    {
+      "name": "07_semantic_support",
+      "status": "ok",
+      "ms": 162.88,
+      "detail": "NLI cross-encoder/nli-deberta-v3-xsmall (benchmarked_holdout_12_authored)"
+    },
+    {
+      "name": "08_ambiguity_analysis",
+      "status": "ok",
+      "ms": 0.82,
+      "detail": "8-class cue taxonomy"
+    },
+    {
+      "name": "09_rules_findings",
+      "status": "ok",
+      "ms": 1.36,
+      "detail": "rules modules"
+    },
+    {
+      "name": "09b_domain_decisions",
+      "status": "ok",
+      "ms": 0.09,
+      "detail": "relevance-filtered"
+    },
+    {
+      "name": "09c_rule_decisions",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "feature-triggered"
+    },
+    {
+      "name": "11_dependency_analysis",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "directed graph"
+    },
+    {
+      "name": "14_status_classification",
+      "status": "ok",
+      "ms": 0.88,
+      "detail": "confirmed/unclear/missing"
+    },
+    {
+      "name": "14b_assumption_firewall",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "evidence tags"
+    },
+    {
+      "name": "15_question_generation",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "prioritised"
+    },
+    {
+      "name": "13_risk_radar",
+      "status": "ok",
+      "ms": 0.01,
+      "detail": "four dimensions"
+    },
+    {
+      "name": "16_brief_composition",
+      "status": "ok",
+      "ms": 0.03,
+      "detail": "confirmed-only scope"
+    },
+    {
+      "name": "17_quality_gate",
+      "status": "ok",
+      "ms": 0.13,
+      "detail": "13 deterministic dimensions"
+    },
+    {
+      "name": "17b_targeted_repair",
+      "status": "skipped",
+      "ms": 0.0,
+      "detail": "quality gate passed"
+    },
+    {
+      "name": "18_human_review_ready",
+      "status": "ok",
+      "ms": 0.0,
+      "detail": "clear"
+    }
+  ],
+  "input_guard": {
+    "original_text_preserved": true,
+    "masked_spans": [],
+    "analysis_text": "We need delivery in 15 days. Later in the chat: actually delivery in 30 days."
+  },
+  "quality_report": {
+    "passed": true,
+    "needs_human_review": false,
+    "checks_total": 37,
+    "checks_passed": 37,
+    "check_ratio": 1.0,
+    "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+    "failures": [],
+    "failure_counts": {
+      "A_completeness": 0,
+      "B_atomicity": 0,
+      "C_evidence_accuracy": 0,
+      "D_semantic_support": 0,
+      "E_classification": 0,
+      "F_decision_relevance": 0,
+      "G_conflict_accuracy": 0,
+      "H_dependency_correctness": 0,
+      "I_risk_relevance": 0,
+      "J_question_quality": 0,
+      "K_brief_quality": 0,
+      "L_assumption_safety": 0,
+      "M_readability": 0
+    },
+    "evaluator": "deterministic-v1"
+  },
+  "repair_report": null,
+  "total_ms": 3666.45
+}

@@ -1,0 +1,21 @@
+U1 dashboard heading              PASS
+U2 real total count               PASS
+U3 real approved count            PASS
+U4 no fake pipeline               PASS
+U5 no fake names                  PASS
+U6 no fake notification badge     PASS
+U7 home rail works                PASS
+U8 requests rail works            PASS
+U9 approved filter works          PASS
+U10 help modal opens              PASS
+U11 help modal closes             PASS
+U12 settings shows real config    PASS
+U13 form has no dummy defaults    PASS
+U14 analysis reaches UI           PASS
+U15 real engine shown             PASS
+U16 no duplicate login            PASS
+U17 all requests view             PASS
+U18 search filters requests       PASS
+U19 empty search state            PASS
+U20 no console errors             PASS
+console errors: 0
