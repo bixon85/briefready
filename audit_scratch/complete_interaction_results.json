@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T14:47:03.263Z",
+  "generated_at": "2026-12-22T05:00:47.948Z",
   "total": 42,
   "passed": 42,
   "failed": 0,
@@ -12,12 +12,12 @@
     {
       "name": "S2 dashboard total matches DB",
       "status": "PASS",
-      "detail": "total=32"
+      "detail": "total=60"
     },
     {
       "name": "S3 dashboard approved matches DB",
       "status": "PASS",
-      "detail": "approved=3"
+      "detail": "approved=4"
     },
     {
       "name": "S4 no fake collaborators/pipeline",
@@ -32,7 +32,7 @@
     {
       "name": "S6 Needs Review filters real rows",
       "status": "PASS",
-      "detail": "rows=25 expected=25"
+      "detail": "rows=56 expected=56"
     },
     {
       "name": "S7 Needs Review view heading",
@@ -42,12 +42,12 @@
     {
       "name": "S8 Approved filters real rows",
       "status": "PASS",
-      "detail": "rows=3 expected=3"
+      "detail": "rows=4 expected=4"
     },
     {
       "name": "S9 All Requests shows every record",
       "status": "PASS",
-      "detail": "rows=32 expected=32"
+      "detail": "rows=60 expected=60"
     },
     {
       "name": "S10 request history opens correct record",

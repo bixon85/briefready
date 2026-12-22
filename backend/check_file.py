@@ -1,0 +1,8 @@
+f = open('c:/Users/darak/Downloads/wecodecoders/backend/test_scenarios.py', 'r')
+content = f.read()
+f.close()
+print('run_scenario defined:', 'def run_scenario' in content)
+print('main defined:', 'def main' in content)
+print('Total chars:', len(content))
+print('--- First 500 chars ---')
+print(content[:500])

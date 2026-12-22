@@ -1,0 +1,77 @@
+{
+  "timestamp": "2026-12-22T05:17:58.960Z",
+  "app": "http://127.0.0.1:3000",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "created_and_cleaned_request_ids": [
+    "254cf86f4fd84b44a388b15bc3d5b0e3",
+    "e0270aac5d3e48f4b51f39ebf2bb4fde",
+    "209c35446a2549b5af5f286f095e515a",
+    "c4e0c2fb28794beb9d63612936b250e2",
+    "7ed92a11fcbf4521ae607a8c3f9b8b2e",
+    "6415402293d344b9863b8f8348bceedb",
+    "a369a4ee95954f99a0d451641853862b",
+    "67b8d2e651ed4913821d765bc461282a",
+    "e8f82efc77c3437496b92ecd524735cd",
+    "247d822d1f364a44a0aa6d6e5583bed1"
+  ],
+  "results": [
+    {
+      "id": "T01",
+      "status": "PASS",
+      "detail": "request=254cf86f4fd84b44a388b15bc3d5b0e3 req=17 confirmed=3 findings=13 questions=19 quality=186/186 tabBadge=\"Requirements17\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T02",
+      "status": "PASS",
+      "detail": "request=e0270aac5d3e48f4b51f39ebf2bb4fde req=10 confirmed=7 findings=2 questions=4 quality=90/90 tabBadge=\"Requirements10\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T03",
+      "status": "PASS",
+      "detail": "request=209c35446a2549b5af5f286f095e515a req=9 confirmed=1 findings=8 questions=10 quality=91/91 tabBadge=\"Requirements9\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T04",
+      "status": "PASS",
+      "detail": "request=c4e0c2fb28794beb9d63612936b250e2 req=11 confirmed=2 findings=8 questions=13 quality=128/128 tabBadge=\"Requirements11\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T05",
+      "status": "PASS",
+      "detail": "request=7ed92a11fcbf4521ae607a8c3f9b8b2e req=5 confirmed=0 findings=1 questions=2 quality=37/37 tabBadge=\"Requirements5\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T06",
+      "status": "PASS",
+      "detail": "request=6415402293d344b9863b8f8348bceedb req=4 confirmed=1 findings=0 questions=1 quality=31/31 tabBadge=\"Requirements4\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T07",
+      "status": "PASS",
+      "detail": "request=a369a4ee95954f99a0d451641853862b req=7 confirmed=1 findings=6 questions=8 quality=75/75 tabBadge=\"Requirements7\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T08",
+      "status": "PASS",
+      "detail": "request=67b8d2e651ed4913821d765bc461282a req=9 confirmed=3 findings=7 questions=10 quality=107/107 tabBadge=\"Requirements9\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T09",
+      "status": "PASS",
+      "detail": "request=e8f82efc77c3437496b92ecd524735cd req=17 confirmed=7 findings=9 questions=15 quality=181/181 tabBadge=\"Requirements17\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "T10",
+      "status": "PASS",
+      "detail": "request=247d822d1f364a44a0aa6d6e5583bed1 req=17 confirmed=12 findings=7 questions=9 quality=160/160 tabBadge=\"Requirements17\" requirementVisible=true aside=true engineShown=true originalPreserved=true"
+    },
+    {
+      "id": "UI-CONSOLE",
+      "status": "PASS",
+      "detail": "consoleErrors=0"
+    }
+  ],
+  "console_errors": []
+}

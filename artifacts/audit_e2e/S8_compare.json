@@ -1,0 +1,359 @@
+{
+  "S8A_S8B": {
+    "method": "canonical_concept_alignment_v1",
+    "equivalent": true,
+    "score": 1,
+    "precision": 1,
+    "recall": 1,
+    "threshold": 0.9,
+    "matched": [
+      {
+        "concept": "checkout_purchase",
+        "left_statement": "Checkout and purchases",
+        "right_statement": "Checkout and purchases (buy things)",
+        "left_quote": "checkout",
+        "right_quote": "buy things",
+        "same_quote": false
+      },
+      {
+        "concept": "customer_accounts",
+        "left_statement": "Customer accounts",
+        "right_statement": "Customer accounts (people can make accounts)",
+        "left_quote": "customer accounts",
+        "right_quote": "people can make accounts",
+        "same_quote": false
+      },
+      {
+        "concept": "ecommerce_website",
+        "left_statement": "E-commerce website (online store)",
+        "right_statement": "E-commerce website (shopping website)",
+        "left_quote": "online store",
+        "right_quote": "shopping website",
+        "same_quote": false
+      },
+      {
+        "concept": "product_search",
+        "left_statement": "Product search",
+        "right_statement": "Product search (find products)",
+        "left_quote": "product search",
+        "right_quote": "find products",
+        "same_quote": false
+      }
+    ],
+    "left_only": [],
+    "right_only": [],
+    "missing_decisions": {
+      "matched": [
+        "be currencies methods payment supported",
+        "be methods or payment provider supported",
+        "content descriptions images names product provides",
+        "delivery requirements shipping",
+        "failed handling is payment policy refund"
+      ],
+      "left_only": [],
+      "right_only": []
+    },
+    "left_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (online store)",
+        "quote": "online store",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts",
+        "quote": "customer accounts",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search",
+        "quote": "product search",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases",
+        "quote": "checkout",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "right_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (shopping website)",
+        "quote": "shopping website",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts (people can make accounts)",
+        "quote": "people can make accounts",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search (find products)",
+        "quote": "find products",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases (buy things)",
+        "quote": "buy things",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "note": "Confirmed requirements are compared by canonical concept, not exact wording. Quotes remain the client's original words and are not forced to match.",
+    "unanswered": [],
+    "followups": [],
+    "mode": "context_grounded"
+  },
+  "S8A_S8C": {
+    "method": "canonical_concept_alignment_v1",
+    "equivalent": true,
+    "score": 1,
+    "precision": 1,
+    "recall": 1,
+    "threshold": 0.9,
+    "matched": [
+      {
+        "concept": "checkout_purchase",
+        "left_statement": "Checkout and purchases",
+        "right_statement": "Checkout and purchases (complete purchases)",
+        "left_quote": "checkout",
+        "right_quote": "complete purchases",
+        "same_quote": false
+      },
+      {
+        "concept": "customer_accounts",
+        "left_statement": "Customer accounts",
+        "right_statement": "Customer accounts (Customers must be able to register)",
+        "left_quote": "customer accounts",
+        "right_quote": "Customers must be able to register",
+        "same_quote": false
+      },
+      {
+        "concept": "ecommerce_website",
+        "left_statement": "E-commerce website (online store)",
+        "right_statement": "E-commerce website (e-commerce platform)",
+        "left_quote": "online store",
+        "right_quote": "e-commerce platform",
+        "same_quote": false
+      },
+      {
+        "concept": "product_search",
+        "left_statement": "Product search",
+        "right_statement": "Product search (search for items)",
+        "left_quote": "product search",
+        "right_quote": "search for items",
+        "same_quote": false
+      }
+    ],
+    "left_only": [],
+    "right_only": [],
+    "missing_decisions": {
+      "matched": [
+        "be currencies methods payment supported",
+        "be methods or payment provider supported",
+        "content descriptions images names product provides",
+        "delivery requirements shipping",
+        "failed handling is payment policy refund"
+      ],
+      "left_only": [],
+      "right_only": []
+    },
+    "left_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (online store)",
+        "quote": "online store",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts",
+        "quote": "customer accounts",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search",
+        "quote": "product search",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases",
+        "quote": "checkout",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "right_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (e-commerce platform)",
+        "quote": "e-commerce platform",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts (Customers must be able to register)",
+        "quote": "Customers must be able to register",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search (search for items)",
+        "quote": "search for items",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases (complete purchases)",
+        "quote": "complete purchases",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "note": "Confirmed requirements are compared by canonical concept, not exact wording. Quotes remain the client's original words and are not forced to match.",
+    "unanswered": [],
+    "followups": [],
+    "mode": "context_grounded"
+  },
+  "S8B_S8C": {
+    "method": "canonical_concept_alignment_v1",
+    "equivalent": true,
+    "score": 1,
+    "precision": 1,
+    "recall": 1,
+    "threshold": 0.9,
+    "matched": [
+      {
+        "concept": "checkout_purchase",
+        "left_statement": "Checkout and purchases (buy things)",
+        "right_statement": "Checkout and purchases (complete purchases)",
+        "left_quote": "buy things",
+        "right_quote": "complete purchases",
+        "same_quote": false
+      },
+      {
+        "concept": "customer_accounts",
+        "left_statement": "Customer accounts (people can make accounts)",
+        "right_statement": "Customer accounts (Customers must be able to register)",
+        "left_quote": "people can make accounts",
+        "right_quote": "Customers must be able to register",
+        "same_quote": false
+      },
+      {
+        "concept": "ecommerce_website",
+        "left_statement": "E-commerce website (shopping website)",
+        "right_statement": "E-commerce website (e-commerce platform)",
+        "left_quote": "shopping website",
+        "right_quote": "e-commerce platform",
+        "same_quote": false
+      },
+      {
+        "concept": "product_search",
+        "left_statement": "Product search (find products)",
+        "right_statement": "Product search (search for items)",
+        "left_quote": "find products",
+        "right_quote": "search for items",
+        "same_quote": false
+      }
+    ],
+    "left_only": [],
+    "right_only": [],
+    "missing_decisions": {
+      "matched": [
+        "be currencies methods payment supported",
+        "be methods or payment provider supported",
+        "content descriptions images names product provides",
+        "delivery requirements shipping",
+        "failed handling is payment policy refund"
+      ],
+      "left_only": [],
+      "right_only": []
+    },
+    "left_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (shopping website)",
+        "quote": "shopping website",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts (people can make accounts)",
+        "quote": "people can make accounts",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search (find products)",
+        "quote": "find products",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases (buy things)",
+        "quote": "buy things",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "right_confirmed": [
+      {
+        "concept": "ecommerce_website",
+        "statement": "E-commerce website (e-commerce platform)",
+        "quote": "e-commerce platform",
+        "category": "ecommerce",
+        "type": "project_type"
+      },
+      {
+        "concept": "customer_accounts",
+        "statement": "Customer accounts (Customers must be able to register)",
+        "quote": "Customers must be able to register",
+        "category": "user_auth",
+        "type": "feature"
+      },
+      {
+        "concept": "product_search",
+        "statement": "Product search (search for items)",
+        "quote": "search for items",
+        "category": "search",
+        "type": "feature"
+      },
+      {
+        "concept": "checkout_purchase",
+        "statement": "Checkout and purchases (complete purchases)",
+        "quote": "complete purchases",
+        "category": "orders",
+        "type": "feature"
+      }
+    ],
+    "note": "Confirmed requirements are compared by canonical concept, not exact wording. Quotes remain the client's original words and are not forced to match.",
+    "unanswered": [],
+    "followups": [],
+    "mode": "context_grounded"
+  }
+}

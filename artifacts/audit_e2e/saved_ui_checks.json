@@ -1,0 +1,580 @@
+{
+  "S1": {
+    "request_id": "837a3b6a230b41b4a453a8a482738aef",
+    "analysis_id": "729d3f50c1f94ab4a33a9eba6adc9e91",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 12,
+    "confirmed": 9,
+    "findings": 3,
+    "questions": 3,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 7,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 528,
+      "output_tokens": 167
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [
+      "Customer",
+      "Administrator"
+    ],
+    "missing": [
+      "Who provides product names, descriptions, images and content",
+      "What are the delivery and shipping requirements",
+      "Which payment provider or methods should be supported"
+    ],
+    "confirmed_statements": [
+      "Delivery within 2 months (ready in 2 months)",
+      "E-commerce website (online shopping website)",
+      "Customer login",
+      "Product browsing (see products)",
+      "Add to cart (add products in cart)",
+      "Online payments (pay online)",
+      "Admin product management (admin should manage products)",
+      "Customer role",
+      "Administrator role"
+    ],
+    "unclear_statements": [],
+    "dependencies": [
+      "payments -> Payment provider and API credentials [inferred]",
+      "catalog -> Product data owner and content source [inferred]"
+    ],
+    "question_texts": [
+      "Which payment provider or methods should be supported?",
+      "What are the delivery and shipping requirements?",
+      "Who provides product names, descriptions, images and content?"
+    ]
+  },
+  "S2": {
+    "request_id": "ab66aa32d9724cee9581acad2f6b4559",
+    "analysis_id": "fccf095d64d347f7b40a6488c0d4517f",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 21,
+    "confirmed": 16,
+    "findings": 6,
+    "questions": 6,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 14,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 598,
+      "output_tokens": 294
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [
+      "Student",
+      "Teacher",
+      "Administrator",
+      "Parent"
+    ],
+    "missing": [
+      "Which notification channel(s) should be used (in-app, email, SMS, push)",
+      "How will parents be linked to their children's accounts",
+      "What test environment and load profile will validate the concurrency target"
+    ],
+    "confirmed_statements": [
+      "First release within 45 days",
+      "College management application",
+      "User registration (Students should be able to register)",
+      "Student can view attendance",
+      "Student can view exam results",
+      "Student can view timetable",
+      "Teacher login (Teachers should log in)",
+      "Uploads attendance for each class",
+      "Admin manages students and teachers",
+      "Parents view only their children's attendance and results",
+      "Notifications when attendance is below 75 percent",
+      "Handle 1000 active students at the same time",
+      "Student role",
+      "Teacher role",
+      "Administrator role",
+      "Parent role"
+    ],
+    "unclear_statements": [
+      "simple is subjective",
+      "professional is subjective"
+    ],
+    "dependencies": [
+      "Attendance recording -> Attendance calculation and reports [inferred]",
+      "Attendance threshold rule -> Notification trigger [inferred]",
+      "Role-based access -> Authentication and role assignment [inferred]",
+      "Parent visibility -> Verified parent-child account linking [inferred]"
+    ],
+    "question_texts": [
+      "What test environment and load profile will validate the concurrency target?",
+      "Which notification channel(s) should be used (in-app, email, SMS, push)?",
+      "How will parents be linked to their children's accounts?",
+      "What measurable acceptance criterion should replace this statement?",
+      "Which screens and steps should the flow include?",
+      "What brand or design references define professional?"
+    ]
+  },
+  "S3": {
+    "request_id": "53c3dfb670694dd6b86a39647d1848cc",
+    "analysis_id": "d37e436f9d0140e7aecab7ff0344d42e",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 11,
+    "confirmed": 6,
+    "findings": 5,
+    "questions": 5,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 10,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 569,
+      "output_tokens": 269
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "Which payment networks must be supported"
+    ],
+    "confirmed_statements": [
+      "Mobile banking application",
+      "Customer can check account balances (check balances)",
+      "Customer can view transaction history",
+      "Customer can transfer money",
+      "Fingerprint login",
+      "Supported payment networks are not finalized (We have not finalized the supported payment networks.)"
+    ],
+    "unclear_statements": [
+      "MVP within 30 days",
+      "Delivery deadline changed to 60 days",
+      "instant is subjective",
+      "completely secure is subjective"
+    ],
+    "dependencies": [
+      "Instant transfers -> Supported payment networks and transfer limits [inferred]"
+    ],
+    "question_texts": [
+      "Which day timeline is correct?",
+      "Which payment networks must be supported?",
+      "What measurable acceptance criterion should replace this statement?",
+      "Which security standards and threats must be addressed?",
+      "What maximum response or transfer time defines instant, under what load?"
+    ]
+  },
+  "S4": {
+    "request_id": "337aab724dfe42dca4cc48f9f530716b",
+    "analysis_id": "d71c6d622aa644fb9c8d437d5288f43d",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 4,
+    "confirmed": 4,
+    "findings": 0,
+    "questions": 0,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 4,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 517,
+      "output_tokens": 65
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": false,
+    "security_detected": true,
+    "roles": [],
+    "missing": [],
+    "confirmed_statements": [
+      "Notes application",
+      "Search and filters",
+      "Automatic saving",
+      "Offline mode"
+    ],
+    "unclear_statements": [],
+    "dependencies": [],
+    "question_texts": []
+  },
+  "S5": {
+    "request_id": "c22fffa46d504cdd92569e42cf1c9ec8",
+    "analysis_id": "2b9d1776b68d430b9fd57cda23724a44",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 10,
+    "confirmed": 3,
+    "findings": 8,
+    "questions": 7,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 7,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 533,
+      "output_tokens": 127
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "Which devices and browsers must be supported"
+    ],
+    "confirmed_statements": [
+      "Food delivery website",
+      "Restaurant browsing (browse restaurants)",
+      "Order placement (place orders)"
+    ],
+    "unclear_statements": [
+      "professional is subjective",
+      "premium is subjective",
+      "load instantly is subjective",
+      "extremely easy is subjective",
+      "work perfectly is subjective",
+      "every device is subjective"
+    ],
+    "dependencies": [
+      "platform -> Target browsers and OS versions [inferred]",
+      "Restaurant browsing and ordering -> Restaurant and menu data source [inferred]"
+    ],
+    "question_texts": [
+      "What measurable acceptance criterion should replace this statement?",
+      "What visual, brand or content standards define premium?",
+      "What brand or design references define professional?",
+      "Which user task must be easy, and for whom?",
+      "What maximum load or response time defines instantly, under what load?",
+      "What measurable behaviour and test conditions define working perfectly?",
+      "Which devices, browsers and versions must be supported?"
+    ]
+  },
+  "S6": {
+    "request_id": "7f755fbeab074aae892cee424911191c",
+    "analysis_id": "451ff553bf71407d9ad3fbda324de411",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 9,
+    "confirmed": 9,
+    "findings": 0,
+    "questions": 0,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 5,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 555,
+      "output_tokens": 155
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [],
+    "confirmed_statements": [
+      "Client provides property images",
+      "Client provides videos",
+      "Client provides descriptions",
+      "Our team builds property listing pages",
+      "Our team builds property search",
+      "Our team builds enquiry forms",
+      "Client's marketing team reviews all descriptions before publication",
+      "First demo within 20 days",
+      "Real estate website"
+    ],
+    "unclear_statements": [],
+    "dependencies": [
+      "Property listing pages -> Client-provided property images, videos and descriptions [explicit]",
+      "Publication of property descriptions -> Client marketing team review [explicit]"
+    ],
+    "question_texts": []
+  },
+  "S7": {
+    "request_id": "1663caf963424103bf8781cce06625cf",
+    "analysis_id": "39f856b9a0be44dc9e3228d14b3f68f4",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "needs_more_information",
+    "requirements": 5,
+    "confirmed": 1,
+    "findings": 4,
+    "questions": 4,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 1,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 507,
+      "output_tokens": 28
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "What does the business do",
+      "Who will use the app",
+      "What should users be able to do",
+      "Which platform should the app target"
+    ],
+    "confirmed_statements": [
+      "Business application (app for my business)"
+    ],
+    "unclear_statements": [],
+    "dependencies": [],
+    "question_texts": [
+      "Should the app be mobile, web, or both?",
+      "What should users be able to do in the app?",
+      "What does your business do, and what services or products does it offer?",
+      "Who will use the app (customers, staff, managers)?"
+    ]
+  },
+  "S8A": {
+    "request_id": "b808488182034a1a8aa10b1f43caa6d8",
+    "analysis_id": "fec17d57ef124de2bcb81e14ce869bca",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 9,
+    "confirmed": 4,
+    "findings": 5,
+    "questions": 5,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 4,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 510,
+      "output_tokens": 84
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "Who provides product names, descriptions, images and content",
+      "What are the delivery and shipping requirements",
+      "Which payment provider or methods should be supported",
+      "Which currencies and payment methods must be supported",
+      "What is the refund and failed-payment handling policy"
+    ],
+    "confirmed_statements": [
+      "E-commerce website (online store)",
+      "Customer accounts",
+      "Product search",
+      "Checkout and purchases"
+    ],
+    "unclear_statements": [],
+    "dependencies": [
+      "payments -> Payment provider and API credentials [inferred]"
+    ],
+    "question_texts": [
+      "What are the delivery and shipping requirements?",
+      "What is the refund and failed-payment handling policy?",
+      "Which currencies and payment methods must be supported?",
+      "Who provides product names, descriptions, images and content?",
+      "Which payment provider or methods should be supported?"
+    ]
+  },
+  "S8B": {
+    "request_id": "a4e4bcab85684d98a02472d79cd31e64",
+    "analysis_id": "b7ce7ece4cf042b2b5afd3c18d0f5da6",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 9,
+    "confirmed": 4,
+    "findings": 5,
+    "questions": 5,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 4,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 514,
+      "output_tokens": 86
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "Who provides product names, descriptions, images and content",
+      "What are the delivery and shipping requirements",
+      "Which payment provider or methods should be supported",
+      "Which currencies and payment methods must be supported",
+      "What is the refund and failed-payment handling policy"
+    ],
+    "confirmed_statements": [
+      "E-commerce website (shopping website)",
+      "Customer accounts (people can make accounts)",
+      "Product search (find products)",
+      "Checkout and purchases (buy things)"
+    ],
+    "unclear_statements": [],
+    "dependencies": [
+      "payments -> Payment provider and API credentials [inferred]"
+    ],
+    "question_texts": [
+      "Which payment provider or methods should be supported?",
+      "What are the delivery and shipping requirements?",
+      "What is the refund and failed-payment handling policy?",
+      "Who provides product names, descriptions, images and content?",
+      "Which currencies and payment methods must be supported?"
+    ]
+  },
+  "S8C": {
+    "request_id": "dbc0c0c9bd9045699f929678619b3556",
+    "analysis_id": "7f0659d517d14d9bbf66e6ca48bfafd2",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "requirements": 9,
+    "confirmed": 4,
+    "findings": 5,
+    "questions": 5,
+    "validation_mode": "deterministic_overlap",
+    "llm_meta": {
+      "provider": "ollama",
+      "model": "qwen3.5:4b",
+      "prompt_version": "v2",
+      "structured_output": "json_schema",
+      "attempts": 1,
+      "accepted": 4,
+      "rejected": 0,
+      "duplicates": 0,
+      "input_tokens": 517,
+      "output_tokens": 66
+    },
+    "original_preserved": true,
+    "same_analysis_id": true,
+    "overview_ok": true,
+    "statements_visible": true,
+    "quotes_visible": true,
+    "engine_shown": true,
+    "firewall_ok": false,
+    "brief_ok": true,
+    "security_detected": false,
+    "roles": [],
+    "missing": [
+      "Who provides product names, descriptions, images and content",
+      "What are the delivery and shipping requirements",
+      "Which payment provider or methods should be supported",
+      "Which currencies and payment methods must be supported",
+      "What is the refund and failed-payment handling policy"
+    ],
+    "confirmed_statements": [
+      "E-commerce website (e-commerce platform)",
+      "Customer accounts (Customers must be able to register)",
+      "Product search (search for items)",
+      "Checkout and purchases (complete purchases)"
+    ],
+    "unclear_statements": [],
+    "dependencies": [
+      "payments -> Payment provider and API credentials [inferred]"
+    ],
+    "question_texts": [
+      "What is the refund and failed-payment handling policy?",
+      "Which payment provider or methods should be supported?",
+      "Which currencies and payment methods must be supported?",
+      "Who provides product names, descriptions, images and content?",
+      "What are the delivery and shipping requirements?"
+    ]
+  }
+}

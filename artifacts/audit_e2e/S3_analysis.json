@@ -1,0 +1,2375 @@
+{
+  "analyze_response": {
+    "id": "d37e436f9d0140e7aecab7ff0344d42e",
+    "request_id": "53c3dfb670694dd6b86a39647d1848cc",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:16:33.823012+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 10,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 569,
+        "output_tokens": 269
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S3",
+      "client_name": "",
+      "project_type": "Mobile banking application",
+      "primary_domain": "Fintech",
+      "description": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "purpose": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 379,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Create a mobile banking application.",
+        "start": 0,
+        "end": 36
+      },
+      {
+        "id": "s2",
+        "text": "Customers should check balances, view transaction history and transfer money.",
+        "start": 37,
+        "end": 114
+      },
+      {
+        "id": "s3",
+        "text": "The app should use fingerprint login.",
+        "start": 115,
+        "end": 152
+      },
+      {
+        "id": "s4",
+        "text": "We need the MVP in 30 days.",
+        "start": 153,
+        "end": 180
+      },
+      {
+        "id": "s5",
+        "text": "Later in this request the delivery deadline is changed to 60 days.",
+        "start": 181,
+        "end": 247
+      },
+      {
+        "id": "s6",
+        "text": "All transfers should be instant.",
+        "start": 248,
+        "end": 280
+      },
+      {
+        "id": "s7",
+        "text": "The application should be completely secure.",
+        "start": 281,
+        "end": 325
+      },
+      {
+        "id": "s8",
+        "text": "We have not finalized the supported payment networks.",
+        "start": 326,
+        "end": 379
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_1201a09a_001",
+        "statement": "MVP within 30 days",
+        "text": "MVP within 30 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "unclear",
+        "conflict_flag": true,
+        "evidence_status": "needs_confirmation",
+        "quote": "MVP in 30 days",
+        "start_char": 165,
+        "end_char": 179,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "conflict_65c739b6_004"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "MVP in 30 days",
+            "start": 165,
+            "end": 179,
+            "source": "client_brief"
+          }
+        ],
+        "label": "MVP within 30 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_d59c112a_002",
+        "statement": "Delivery deadline changed to 60 days",
+        "text": "Delivery deadline changed to 60 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "unclear",
+        "conflict_flag": true,
+        "evidence_status": "needs_confirmation",
+        "quote": "the delivery deadline is changed to 60 days",
+        "start_char": 203,
+        "end_char": 246,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "conflict_65c739b6_004"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "the delivery deadline is changed to 60 days",
+            "start": 203,
+            "end": 246,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Delivery deadline changed to 60 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_ab3beb63_003",
+        "statement": "Mobile banking application",
+        "text": "Mobile banking application",
+        "type": "project_type",
+        "category": "fintech",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "mobile banking application",
+        "start_char": 9,
+        "end_char": 35,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "mobile banking application",
+            "start": 9,
+            "end": 35,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Mobile banking application",
+        "priority": "should"
+      },
+      {
+        "id": "req_0a058b10_004",
+        "statement": "Customer can check account balances (check balances)",
+        "text": "Customer can check account balances (check balances)",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "check balances",
+        "start_char": 54,
+        "end_char": 68,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "check balances",
+            "start": 54,
+            "end": 68,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can check account balances",
+        "priority": "should"
+      },
+      {
+        "id": "req_a42e3aaf_005",
+        "statement": "Customer can view transaction history",
+        "text": "Customer can view transaction history",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "view transaction history",
+        "start_char": 70,
+        "end_char": 94,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "view transaction history",
+            "start": 70,
+            "end": 94,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can view transaction history",
+        "priority": "should"
+      },
+      {
+        "id": "req_fe1bbc98_006",
+        "statement": "Customer can transfer money",
+        "text": "Customer can transfer money",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "transfer money",
+        "start_char": 99,
+        "end_char": 113,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "transfer money",
+            "start": 99,
+            "end": 113,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can transfer money",
+        "priority": "should"
+      },
+      {
+        "id": "req_2d5f869d_007",
+        "statement": "Fingerprint login",
+        "text": "Fingerprint login",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "fingerprint login",
+        "start_char": 134,
+        "end_char": 151,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "fingerprint login",
+            "start": 134,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Fingerprint login",
+        "priority": "should"
+      },
+      {
+        "id": "req_dcb95120_010",
+        "statement": "instant is subjective",
+        "text": "instant is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "instant",
+        "start_char": 272,
+        "end_char": 279,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_40932f10_005",
+          "vague_56d54238_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "label": "instant is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_ca206c1b_011",
+        "statement": "completely secure is subjective",
+        "text": "completely secure is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "completely secure",
+        "start_char": 307,
+        "end_char": 324,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "vague_41c6ba57_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "completely secure",
+            "start": 307,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "label": "completely secure is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_f42120c3_021",
+        "statement": "Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+        "text": "Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+        "type": "constraint",
+        "category": "constraint",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "We have not finalized the supported payment networks.",
+        "start_char": 326,
+        "end_char": 379,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s8",
+            "quote": "We have not finalized the supported payment networks.",
+            "start": 326,
+            "end": 379,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Supported payment networks are not finalized",
+        "priority": "should"
+      },
+      {
+        "id": "missing_8d755089_which_payment_netw",
+        "statement": "Which payment networks must be supported",
+        "text": "Which payment networks must be supported",
+        "type": "decision",
+        "category": "fintech",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_56d54238_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “instant”",
+        "why_it_matters": "State the maximum latency and test conditions.",
+        "what_could_go_wrong": "Performance is judged subjectively or fails in real conditions.",
+        "clarification_question": "What maximum response or transfer time defines instant, under what load?",
+        "title": "Vague term: “instant”",
+        "detail": "Instant is not a measurable performance target.",
+        "trigger_text": "instant",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_41c6ba57_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “secure”",
+        "why_it_matters": "State the security standard, threats and controls required.",
+        "what_could_go_wrong": "A compliance or security review fails.",
+        "clarification_question": "Which security standards and threats must be addressed?",
+        "title": "Vague term: “secure”",
+        "detail": "Security is not measurable as written.",
+        "trigger_text": "secure",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "secure",
+            "start": 318,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_8398dd4c_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which payment networks must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which payment networks must be supported?",
+        "title": "Which payment networks must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a mobile banking application.",
+            "start": 0,
+            "end": 36,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "conflict_65c739b6_004",
+        "type": "conflict",
+        "dimension": "conflict",
+        "issue": "Conflicting day estimates (30 vs 60 day)",
+        "why_it_matters": "Two different values are stated for the same subject.",
+        "what_could_go_wrong": "One team builds to 30 day, another to 60 day.",
+        "clarification_question": "Which day timeline is correct?",
+        "title": "Conflicting day estimates (30 vs 60 day)",
+        "detail": "The binding deadline is ambiguous.",
+        "trigger_text": "30 day / 60 day",
+        "severity": "high",
+        "module": "conflicts",
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "We need the MVP in 30 days.",
+            "start": 153,
+            "end": 180,
+            "source": "client_brief"
+          },
+          {
+            "segment_id": "s5",
+            "quote": "Later in this request the delivery deadline is changed to 60 days.",
+            "start": 181,
+            "end": 247,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.9,
+        "source_kind": "client_stated",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_40932f10_005",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "All transfers should be instant.",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "All transfers should be instant.",
+            "start": 248,
+            "end": 280,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_wf_29525016",
+        "requirement": "Instant transfers",
+        "depends_on": "Supported payment networks and transfer limits",
+        "from_requirement": "Instant transfers",
+        "to_decision": "Supported payment networks and transfer limits",
+        "explanation": "Transfer behaviour and limits depend on the selected payment networks.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_conflict_65c739b6_004",
+        "text": "Which day timeline is correct?",
+        "priority": "blocking",
+        "priority_num": 1,
+        "category": "conflict",
+        "finding_id": "conflict_65c739b6_004",
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "We need the MVP in 30 days.",
+            "start": 153,
+            "end": 180,
+            "source": "client_brief"
+          },
+          {
+            "segment_id": "s5",
+            "quote": "Later in this request the delivery deadline is changed to 60 days.",
+            "start": 181,
+            "end": 247,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_8398dd4c_003",
+        "text": "Which payment networks must be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_8398dd4c_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a mobile banking application.",
+            "start": 0,
+            "end": 36,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_acceptance_40932f10_005",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_40932f10_005",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "All transfers should be instant.",
+            "start": 248,
+            "end": 280,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_41c6ba57_002",
+        "text": "Which security standards and threats must be addressed?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_41c6ba57_002",
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "secure",
+            "start": 318,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_56d54238_001",
+        "text": "What maximum response or transfer time defines instant, under what load?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_56d54238_001",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 8,
+      "requirement_count": 11,
+      "confirmed_count": 6,
+      "unclear_count": 4,
+      "missing_count": 1,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "banking",
+        "design_quality",
+        "fintech",
+        "timeline",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "11 requirements extracted from 8 source segments. 6 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 69,
+      "evidence_coverage": 90,
+      "decision_readiness": 94,
+      "requirement_stability": 75
+    },
+    "brief": {
+      "title": "AUDIT-S3 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "confirmed_scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "open_decisions": "- MVP within 30 days — To be confirmed\n- Delivery deadline changed to 60 days — To be confirmed\n- instant is subjective — To be confirmed\n- completely secure is subjective — To be confirmed\n- Which payment networks must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Mobile banking application\n- [ ] Customer can check account balances (check balances)\n- [ ] Customer can view transaction history\n- [ ] Customer can transfer money\n- [ ] Fingerprint login\n- [ ] Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+      "responsibilities": "- Fingerprint login",
+      "clarification_questions": "- [blocking] Which day timeline is correct?\n- [planning] Which payment networks must be supported?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which security standards and threats must be addressed?\n- [refinement] What maximum response or transfer time defines instant, under what load?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "goals": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Which day timeline is correct?\n- Which payment networks must be supported?",
+      "open_questions": "- [ ] Which day timeline is correct?\n- [ ] Which payment networks must be supported?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which security standards and threats must be addressed?\n- [ ] What maximum response or transfer time defines instant, under what load?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 69/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "fintech",
+          "label": "Fintech",
+          "signals": [
+            "fingerprint login",
+            "mobile banking application"
+          ]
+        }
+      ],
+      "primary_domain": "Fintech",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 16,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 15,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 31000,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 16,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 379,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 98,
+      "checks_passed": 98,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 31047
+  },
+  "analysis": {
+    "id": "d37e436f9d0140e7aecab7ff0344d42e",
+    "request_id": "53c3dfb670694dd6b86a39647d1848cc",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:16:33.823012+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 10,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 569,
+        "output_tokens": 269
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S3",
+      "client_name": "",
+      "project_type": "Mobile banking application",
+      "primary_domain": "Fintech",
+      "description": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "purpose": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 379,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Create a mobile banking application.",
+        "start": 0,
+        "end": 36
+      },
+      {
+        "id": "s2",
+        "text": "Customers should check balances, view transaction history and transfer money.",
+        "start": 37,
+        "end": 114
+      },
+      {
+        "id": "s3",
+        "text": "The app should use fingerprint login.",
+        "start": 115,
+        "end": 152
+      },
+      {
+        "id": "s4",
+        "text": "We need the MVP in 30 days.",
+        "start": 153,
+        "end": 180
+      },
+      {
+        "id": "s5",
+        "text": "Later in this request the delivery deadline is changed to 60 days.",
+        "start": 181,
+        "end": 247
+      },
+      {
+        "id": "s6",
+        "text": "All transfers should be instant.",
+        "start": 248,
+        "end": 280
+      },
+      {
+        "id": "s7",
+        "text": "The application should be completely secure.",
+        "start": 281,
+        "end": 325
+      },
+      {
+        "id": "s8",
+        "text": "We have not finalized the supported payment networks.",
+        "start": 326,
+        "end": 379
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_1201a09a_001",
+        "statement": "MVP within 30 days",
+        "text": "MVP within 30 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "unclear",
+        "conflict_flag": true,
+        "evidence_status": "needs_confirmation",
+        "quote": "MVP in 30 days",
+        "start_char": 165,
+        "end_char": 179,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "conflict_65c739b6_004"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "MVP in 30 days",
+            "start": 165,
+            "end": 179,
+            "source": "client_brief"
+          }
+        ],
+        "label": "MVP within 30 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_d59c112a_002",
+        "statement": "Delivery deadline changed to 60 days",
+        "text": "Delivery deadline changed to 60 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "unclear",
+        "conflict_flag": true,
+        "evidence_status": "needs_confirmation",
+        "quote": "the delivery deadline is changed to 60 days",
+        "start_char": 203,
+        "end_char": 246,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Two statements disagree; both quotes preserved, left unresolved.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "conflict_65c739b6_004"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "the delivery deadline is changed to 60 days",
+            "start": 203,
+            "end": 246,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Delivery deadline changed to 60 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_ab3beb63_003",
+        "statement": "Mobile banking application",
+        "text": "Mobile banking application",
+        "type": "project_type",
+        "category": "fintech",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "mobile banking application",
+        "start_char": 9,
+        "end_char": 35,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "mobile banking application",
+            "start": 9,
+            "end": 35,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Mobile banking application",
+        "priority": "should"
+      },
+      {
+        "id": "req_0a058b10_004",
+        "statement": "Customer can check account balances (check balances)",
+        "text": "Customer can check account balances (check balances)",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "check balances",
+        "start_char": 54,
+        "end_char": 68,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "check balances",
+            "start": 54,
+            "end": 68,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can check account balances",
+        "priority": "should"
+      },
+      {
+        "id": "req_a42e3aaf_005",
+        "statement": "Customer can view transaction history",
+        "text": "Customer can view transaction history",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "view transaction history",
+        "start_char": 70,
+        "end_char": 94,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "view transaction history",
+            "start": 70,
+            "end": 94,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can view transaction history",
+        "priority": "should"
+      },
+      {
+        "id": "req_fe1bbc98_006",
+        "statement": "Customer can transfer money",
+        "text": "Customer can transfer money",
+        "type": "feature",
+        "category": "banking",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "transfer money",
+        "start_char": 99,
+        "end_char": 113,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "transfer money",
+            "start": 99,
+            "end": 113,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer can transfer money",
+        "priority": "should"
+      },
+      {
+        "id": "req_2d5f869d_007",
+        "statement": "Fingerprint login",
+        "text": "Fingerprint login",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "fingerprint login",
+        "start_char": 134,
+        "end_char": 151,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "fingerprint login",
+            "start": 134,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Fingerprint login",
+        "priority": "should"
+      },
+      {
+        "id": "req_dcb95120_010",
+        "statement": "instant is subjective",
+        "text": "instant is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "instant",
+        "start_char": 272,
+        "end_char": 279,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_40932f10_005",
+          "vague_56d54238_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "label": "instant is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_ca206c1b_011",
+        "statement": "completely secure is subjective",
+        "text": "completely secure is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "completely secure",
+        "start_char": 307,
+        "end_char": 324,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "vague_41c6ba57_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "completely secure",
+            "start": 307,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "label": "completely secure is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_f42120c3_021",
+        "statement": "Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+        "text": "Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+        "type": "constraint",
+        "category": "constraint",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "We have not finalized the supported payment networks.",
+        "start_char": 326,
+        "end_char": 379,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s8",
+            "quote": "We have not finalized the supported payment networks.",
+            "start": 326,
+            "end": 379,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Supported payment networks are not finalized",
+        "priority": "should"
+      },
+      {
+        "id": "missing_8d755089_which_payment_netw",
+        "statement": "Which payment networks must be supported",
+        "text": "Which payment networks must be supported",
+        "type": "decision",
+        "category": "fintech",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_56d54238_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “instant”",
+        "why_it_matters": "State the maximum latency and test conditions.",
+        "what_could_go_wrong": "Performance is judged subjectively or fails in real conditions.",
+        "clarification_question": "What maximum response or transfer time defines instant, under what load?",
+        "title": "Vague term: “instant”",
+        "detail": "Instant is not a measurable performance target.",
+        "trigger_text": "instant",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_41c6ba57_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “secure”",
+        "why_it_matters": "State the security standard, threats and controls required.",
+        "what_could_go_wrong": "A compliance or security review fails.",
+        "clarification_question": "Which security standards and threats must be addressed?",
+        "title": "Vague term: “secure”",
+        "detail": "Security is not measurable as written.",
+        "trigger_text": "secure",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "secure",
+            "start": 318,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_8398dd4c_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which payment networks must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which payment networks must be supported?",
+        "title": "Which payment networks must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a mobile banking application.",
+            "start": 0,
+            "end": 36,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "conflict_65c739b6_004",
+        "type": "conflict",
+        "dimension": "conflict",
+        "issue": "Conflicting day estimates (30 vs 60 day)",
+        "why_it_matters": "Two different values are stated for the same subject.",
+        "what_could_go_wrong": "One team builds to 30 day, another to 60 day.",
+        "clarification_question": "Which day timeline is correct?",
+        "title": "Conflicting day estimates (30 vs 60 day)",
+        "detail": "The binding deadline is ambiguous.",
+        "trigger_text": "30 day / 60 day",
+        "severity": "high",
+        "module": "conflicts",
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "We need the MVP in 30 days.",
+            "start": 153,
+            "end": 180,
+            "source": "client_brief"
+          },
+          {
+            "segment_id": "s5",
+            "quote": "Later in this request the delivery deadline is changed to 60 days.",
+            "start": 181,
+            "end": 247,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.9,
+        "source_kind": "client_stated",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_40932f10_005",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "All transfers should be instant.",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "All transfers should be instant.",
+            "start": 248,
+            "end": 280,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_wf_29525016",
+        "requirement": "Instant transfers",
+        "depends_on": "Supported payment networks and transfer limits",
+        "from_requirement": "Instant transfers",
+        "to_decision": "Supported payment networks and transfer limits",
+        "explanation": "Transfer behaviour and limits depend on the selected payment networks.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_conflict_65c739b6_004",
+        "text": "Which day timeline is correct?",
+        "priority": "blocking",
+        "priority_num": 1,
+        "category": "conflict",
+        "finding_id": "conflict_65c739b6_004",
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "We need the MVP in 30 days.",
+            "start": 153,
+            "end": 180,
+            "source": "client_brief"
+          },
+          {
+            "segment_id": "s5",
+            "quote": "Later in this request the delivery deadline is changed to 60 days.",
+            "start": 181,
+            "end": 247,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_8398dd4c_003",
+        "text": "Which payment networks must be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_8398dd4c_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a mobile banking application.",
+            "start": 0,
+            "end": 36,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_acceptance_40932f10_005",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_40932f10_005",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "All transfers should be instant.",
+            "start": 248,
+            "end": 280,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_41c6ba57_002",
+        "text": "Which security standards and threats must be addressed?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_41c6ba57_002",
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "secure",
+            "start": 318,
+            "end": 324,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_56d54238_001",
+        "text": "What maximum response or transfer time defines instant, under what load?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_56d54238_001",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "instant",
+            "start": 272,
+            "end": 279,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 8,
+      "requirement_count": 11,
+      "confirmed_count": 6,
+      "unclear_count": 4,
+      "missing_count": 1,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "banking",
+        "design_quality",
+        "fintech",
+        "timeline",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "11 requirements extracted from 8 source segments. 6 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 69,
+      "evidence_coverage": 90,
+      "decision_readiness": 94,
+      "requirement_stability": 75
+    },
+    "brief": {
+      "title": "AUDIT-S3 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "confirmed_scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "open_decisions": "- MVP within 30 days — To be confirmed\n- Delivery deadline changed to 60 days — To be confirmed\n- instant is subjective — To be confirmed\n- completely secure is subjective — To be confirmed\n- Which payment networks must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Mobile banking application\n- [ ] Customer can check account balances (check balances)\n- [ ] Customer can view transaction history\n- [ ] Customer can transfer money\n- [ ] Fingerprint login\n- [ ] Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+      "responsibilities": "- Fingerprint login",
+      "clarification_questions": "- [blocking] Which day timeline is correct?\n- [planning] Which payment networks must be supported?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which security standards and threats must be addressed?\n- [refinement] What maximum response or transfer time defines instant, under what load?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "goals": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Which day timeline is correct?\n- Which payment networks must be supported?",
+      "open_questions": "- [ ] Which day timeline is correct?\n- [ ] Which payment networks must be supported?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which security standards and threats must be addressed?\n- [ ] What maximum response or transfer time defines instant, under what load?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 69/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "fintech",
+          "label": "Fintech",
+          "signals": [
+            "fingerprint login",
+            "mobile banking application"
+          ]
+        }
+      ],
+      "primary_domain": "Fintech",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 16,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 15,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 31000,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 16,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 379,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 98,
+      "checks_passed": 98,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 31047
+  },
+  "brief": {
+    "id": "9e44e5e84e21465a9a1579ac6d0bb764",
+    "request_id": "53c3dfb670694dd6b86a39647d1848cc",
+    "content": {
+      "title": "AUDIT-S3 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "confirmed_scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "open_decisions": "- MVP within 30 days — To be confirmed\n- Delivery deadline changed to 60 days — To be confirmed\n- instant is subjective — To be confirmed\n- completely secure is subjective — To be confirmed\n- Which payment networks must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Mobile banking application\n- [ ] Customer can check account balances (check balances)\n- [ ] Customer can view transaction history\n- [ ] Customer can transfer money\n- [ ] Fingerprint login\n- [ ] Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+      "responsibilities": "- Fingerprint login",
+      "clarification_questions": "- [blocking] Which day timeline is correct?\n- [planning] Which payment networks must be supported?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which security standards and threats must be addressed?\n- [refinement] What maximum response or transfer time defines instant, under what load?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "goals": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Which day timeline is correct?\n- Which payment networks must be supported?",
+      "open_questions": "- [ ] Which day timeline is correct?\n- [ ] Which payment networks must be supported?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which security standards and threats must be addressed?\n- [ ] What maximum response or transfer time defines instant, under what load?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 69/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "sections": {
+      "title": "AUDIT-S3 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "confirmed_scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "open_decisions": "- MVP within 30 days — To be confirmed\n- Delivery deadline changed to 60 days — To be confirmed\n- instant is subjective — To be confirmed\n- completely secure is subjective — To be confirmed\n- Which payment networks must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Mobile banking application\n- [ ] Customer can check account balances (check balances)\n- [ ] Customer can view transaction history\n- [ ] Customer can transfer money\n- [ ] Fingerprint login\n- [ ] Supported payment networks are not finalized (We have not finalized the supported payment networks.)",
+      "responsibilities": "- Fingerprint login",
+      "clarification_questions": "- [blocking] Which day timeline is correct?\n- [planning] Which payment networks must be supported?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which security standards and threats must be addressed?\n- [refinement] What maximum response or transfer time defines instant, under what load?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Mobile banking application; Customer can check account balances (check balances); Customer can view transaction history; Customer can transfer money; Fingerprint login; and 1 more confirmed items.",
+      "goals": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "scope": "- Mobile banking application “mobile banking application”\n- Customer can check account balances (check balances) “check balances”\n- Customer can view transaction history “view transaction history”\n- Customer can transfer money “transfer money”\n- Fingerprint login “fingerprint login”\n- Supported payment networks are not finalized (We have not finalized the supported payment networks.) “We have not finalized the supported payment networks.”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Which day timeline is correct?\n- Which payment networks must be supported?",
+      "open_questions": "- [ ] Which day timeline is correct?\n- [ ] Which payment networks must be supported?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which security standards and threats must be addressed?\n- [ ] What maximum response or transfer time defines instant, under what load?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 69/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:16:33.836688+00:00"
+  },
+  "request": {
+    "id": "53c3dfb670694dd6b86a39647d1848cc",
+    "title": "AUDIT-S3",
+    "client_name": "",
+    "original_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:16:02.670452+00:00",
+    "updated_at": "2026-12-22T06:16:33.828167+00:00",
+    "segments": [
+      {
+        "id": "b26653a010b84e4a9f7afe49d1c2a56d",
+        "index": 0,
+        "text": "Create a mobile banking application.",
+        "start": 0,
+        "end": 36
+      },
+      {
+        "id": "e162428ba71d4ec6ad00a8d2c584e67f",
+        "index": 1,
+        "text": "Customers should check balances, view transaction history and transfer money.",
+        "start": 37,
+        "end": 114
+      },
+      {
+        "id": "d0f00ecb59db45fd9c6330c3869981de",
+        "index": 2,
+        "text": "The app should use fingerprint login.",
+        "start": 115,
+        "end": 152
+      },
+      {
+        "id": "f43a0873c73043dfb86ae37b7b077fff",
+        "index": 3,
+        "text": "We need the MVP in 30 days.",
+        "start": 153,
+        "end": 180
+      },
+      {
+        "id": "b063ddbfebf54707b864d1ee25ca7aa3",
+        "index": 4,
+        "text": "Later in this request the delivery deadline is changed to 60 days.",
+        "start": 181,
+        "end": 247
+      },
+      {
+        "id": "6daee167b23649958a34afcb4a5bb4e3",
+        "index": 5,
+        "text": "All transfers should be instant.",
+        "start": 248,
+        "end": 280
+      },
+      {
+        "id": "9469df1406fc476d8a257121e439d5ad",
+        "index": 6,
+        "text": "The application should be completely secure.",
+        "start": 281,
+        "end": 325
+      },
+      {
+        "id": "7104049277674a369cfdc256e7e66f79",
+        "index": 7,
+        "text": "We have not finalized the supported payment networks.",
+        "start": 326,
+        "end": 379
+      }
+    ],
+    "raw_text": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login. We need the MVP in 30 days. Later in this request the delivery deadline is changed to 60 days. All transfers should be instant. The application should be completely secure. We have not finalized the supported payment networks.",
+    "analysis_summary": {
+      "segment_count": 8,
+      "requirement_count": 11,
+      "confirmed_count": 6,
+      "unclear_count": 4,
+      "missing_count": 1,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "banking",
+        "design_quality",
+        "fintech",
+        "timeline",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "11 requirements extracted from 8 source segments. 6 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

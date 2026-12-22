@@ -1,0 +1,1474 @@
+{
+  "analyze_response": {
+    "id": "39f856b9a0be44dc9e3228d14b3f68f4",
+    "request_id": "1663caf963424103bf8781cce06625cf",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "needs_more_information",
+    "created_at": "2026-12-22T06:17:33.054443+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 507,
+        "output_tokens": 28
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S7",
+      "client_name": "",
+      "project_type": "Business application (app for my business)",
+      "primary_domain": "Business application",
+      "description": "I want to build an app for my business.",
+      "purpose": "Confirmed scope in the brief: Business application (app for my business).",
+      "status": "needs_more_information",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 39,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "I want to build an app for my business.",
+        "start": 0,
+        "end": 39
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_ab5715aa_001",
+        "statement": "Business application (app for my business)",
+        "text": "Business application (app for my business)",
+        "type": "project_type",
+        "category": "business",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "app for my business",
+        "start_char": 19,
+        "end_char": 38,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "app for my business",
+            "start": 19,
+            "end": 38,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Business application",
+        "priority": "should"
+      },
+      {
+        "id": "missing_15d5ce6c_what_does_the_busi",
+        "statement": "What does the business do",
+        "text": "What does the business do",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "The request names no domain or business model, so requirements cannot be derived safely.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_cc1a682f_who_will_use_the_a",
+        "statement": "Who will use the app",
+        "text": "Who will use the app",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "User roles determine the workflows and permissions that are in scope.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_b7726a93_what_should_users",
+        "statement": "What should users be able to do",
+        "text": "What should users be able to do",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "No concrete capability has been stated yet.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_68014222_which_platform_sho",
+        "statement": "Which platform should the app target",
+        "text": "Which platform should the app target",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "Platform choice affects design, testing and delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "missing_7171aac7_001",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What does the business do",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What does your business do, and what services or products does it offer?",
+        "title": "What does the business do",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_ce04006a_002",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Who will use the app",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Who will use the app (customers, staff, managers)?",
+        "title": "Who will use the app",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_64379f9b_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What should users be able to do",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What should users be able to do in the app?",
+        "title": "What should users be able to do",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_626e61f1_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which platform should the app target",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Should the app be mobile, web, or both?",
+        "title": "Which platform should the app target",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      }
+    ],
+    "dependencies": [],
+    "questions": [
+      {
+        "id": "q_missing_626e61f1_004",
+        "text": "Should the app be mobile, web, or both?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_626e61f1_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_64379f9b_003",
+        "text": "What should users be able to do in the app?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_64379f9b_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_7171aac7_001",
+        "text": "What does your business do, and what services or products does it offer?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_7171aac7_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_ce04006a_002",
+        "text": "Who will use the app (customers, staff, managers)?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_ce04006a_002",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 1,
+      "requirement_count": 5,
+      "confirmed_count": 1,
+      "unclear_count": 0,
+      "missing_count": 4,
+      "finding_count": 4,
+      "question_count": 4,
+      "categories": [
+        "business"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "5 requirements extracted from 1 source segments. The request is too underspecified for scope confirmation; focused discovery questions added.",
+      "status": "needs_more_information",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 20,
+      "evidence_coverage": 20,
+      "decision_readiness": 35,
+      "requirement_stability": 50
+    },
+    "brief": {
+      "title": "AUDIT-S7 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Business application (app for my business).",
+      "confirmed_scope": "- Business application (app for my business) “app for my business”",
+      "open_decisions": "- What does the business do — To be confirmed\n- Who will use the app — To be confirmed\n- What should users be able to do — To be confirmed\n- Which platform should the app target — To be confirmed",
+      "deliverables_checklist": "- [ ] Business application (app for my business)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [planning] Should the app be mobile, web, or both?\n- [planning] What should users be able to do in the app?\n- [planning] What does your business do, and what services or products does it offer?\n- [planning] Who will use the app (customers, staff, managers)?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Business application (app for my business).",
+      "goals": "- Business application (app for my business) “app for my business”",
+      "scope": "- Business application (app for my business) “app for my business”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Should the app be mobile, web, or both?\n- What should users be able to do in the app?\n- What does your business do, and what services or products does it offer?\n- Who will use the app (customers, staff, managers)?",
+      "open_questions": "- [ ] Should the app be mobile, web, or both?\n- [ ] What should users be able to do in the app?\n- [ ] What does your business do, and what services or products does it offer?\n- [ ] Who will use the app (customers, staff, managers)?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 20/100 · Evidence coverage 20/100 · Decision readiness 35/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "I want to build an app for my business.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "business",
+          "label": "Business application",
+          "signals": [
+            "app for my business"
+          ]
+        }
+      ],
+      "primary_domain": "Business application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 4219,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 15,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "needs_more_information"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "I want to build an app for my business.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 39,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 51,
+      "checks_passed": 51,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 4250
+  },
+  "analysis": {
+    "id": "39f856b9a0be44dc9e3228d14b3f68f4",
+    "request_id": "1663caf963424103bf8781cce06625cf",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "needs_more_information",
+    "created_at": "2026-12-22T06:17:33.054443+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 1,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 507,
+        "output_tokens": 28
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S7",
+      "client_name": "",
+      "project_type": "Business application (app for my business)",
+      "primary_domain": "Business application",
+      "description": "I want to build an app for my business.",
+      "purpose": "Confirmed scope in the brief: Business application (app for my business).",
+      "status": "needs_more_information",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 39,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "I want to build an app for my business.",
+        "start": 0,
+        "end": 39
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_ab5715aa_001",
+        "statement": "Business application (app for my business)",
+        "text": "Business application (app for my business)",
+        "type": "project_type",
+        "category": "business",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "app for my business",
+        "start_char": 19,
+        "end_char": 38,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "app for my business",
+            "start": 19,
+            "end": 38,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Business application",
+        "priority": "should"
+      },
+      {
+        "id": "missing_15d5ce6c_what_does_the_busi",
+        "statement": "What does the business do",
+        "text": "What does the business do",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "The request names no domain or business model, so requirements cannot be derived safely.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_cc1a682f_who_will_use_the_a",
+        "statement": "Who will use the app",
+        "text": "Who will use the app",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "User roles determine the workflows and permissions that are in scope.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_b7726a93_what_should_users",
+        "statement": "What should users be able to do",
+        "text": "What should users be able to do",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "No concrete capability has been stated yet.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_68014222_which_platform_sho",
+        "statement": "Which platform should the app target",
+        "text": "Which platform should the app target",
+        "type": "decision",
+        "category": "business",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "Platform choice affects design, testing and delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "missing_7171aac7_001",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What does the business do",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What does your business do, and what services or products does it offer?",
+        "title": "What does the business do",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_ce04006a_002",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Who will use the app",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Who will use the app (customers, staff, managers)?",
+        "title": "Who will use the app",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_64379f9b_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What should users be able to do",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What should users be able to do in the app?",
+        "title": "What should users be able to do",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_626e61f1_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which platform should the app target",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Should the app be mobile, web, or both?",
+        "title": "Which platform should the app target",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      }
+    ],
+    "dependencies": [],
+    "questions": [
+      {
+        "id": "q_missing_626e61f1_004",
+        "text": "Should the app be mobile, web, or both?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_626e61f1_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_64379f9b_003",
+        "text": "What should users be able to do in the app?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_64379f9b_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_7171aac7_001",
+        "text": "What does your business do, and what services or products does it offer?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_7171aac7_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_ce04006a_002",
+        "text": "Who will use the app (customers, staff, managers)?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_ce04006a_002",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "I want to build an app for my business.",
+            "start": 0,
+            "end": 39,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 1,
+      "requirement_count": 5,
+      "confirmed_count": 1,
+      "unclear_count": 0,
+      "missing_count": 4,
+      "finding_count": 4,
+      "question_count": 4,
+      "categories": [
+        "business"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "5 requirements extracted from 1 source segments. The request is too underspecified for scope confirmation; focused discovery questions added.",
+      "status": "needs_more_information",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 20,
+      "evidence_coverage": 20,
+      "decision_readiness": 35,
+      "requirement_stability": 50
+    },
+    "brief": {
+      "title": "AUDIT-S7 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Business application (app for my business).",
+      "confirmed_scope": "- Business application (app for my business) “app for my business”",
+      "open_decisions": "- What does the business do — To be confirmed\n- Who will use the app — To be confirmed\n- What should users be able to do — To be confirmed\n- Which platform should the app target — To be confirmed",
+      "deliverables_checklist": "- [ ] Business application (app for my business)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [planning] Should the app be mobile, web, or both?\n- [planning] What should users be able to do in the app?\n- [planning] What does your business do, and what services or products does it offer?\n- [planning] Who will use the app (customers, staff, managers)?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Business application (app for my business).",
+      "goals": "- Business application (app for my business) “app for my business”",
+      "scope": "- Business application (app for my business) “app for my business”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Should the app be mobile, web, or both?\n- What should users be able to do in the app?\n- What does your business do, and what services or products does it offer?\n- Who will use the app (customers, staff, managers)?",
+      "open_questions": "- [ ] Should the app be mobile, web, or both?\n- [ ] What should users be able to do in the app?\n- [ ] What does your business do, and what services or products does it offer?\n- [ ] Who will use the app (customers, staff, managers)?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 20/100 · Evidence coverage 20/100 · Decision readiness 35/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "I want to build an app for my business.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "business",
+          "label": "Business application",
+          "signals": [
+            "app for my business"
+          ]
+        }
+      ],
+      "primary_domain": "Business application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 4219,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 15,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "needs_more_information"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "I want to build an app for my business.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 39,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 51,
+      "checks_passed": 51,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 4250
+  },
+  "brief": {
+    "id": "18d802352f164511b7ac505aa26ebdd4",
+    "request_id": "1663caf963424103bf8781cce06625cf",
+    "content": {
+      "title": "AUDIT-S7 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Business application (app for my business).",
+      "confirmed_scope": "- Business application (app for my business) “app for my business”",
+      "open_decisions": "- What does the business do — To be confirmed\n- Who will use the app — To be confirmed\n- What should users be able to do — To be confirmed\n- Which platform should the app target — To be confirmed",
+      "deliverables_checklist": "- [ ] Business application (app for my business)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [planning] Should the app be mobile, web, or both?\n- [planning] What should users be able to do in the app?\n- [planning] What does your business do, and what services or products does it offer?\n- [planning] Who will use the app (customers, staff, managers)?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Business application (app for my business).",
+      "goals": "- Business application (app for my business) “app for my business”",
+      "scope": "- Business application (app for my business) “app for my business”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Should the app be mobile, web, or both?\n- What should users be able to do in the app?\n- What does your business do, and what services or products does it offer?\n- Who will use the app (customers, staff, managers)?",
+      "open_questions": "- [ ] Should the app be mobile, web, or both?\n- [ ] What should users be able to do in the app?\n- [ ] What does your business do, and what services or products does it offer?\n- [ ] Who will use the app (customers, staff, managers)?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 20/100 · Evidence coverage 20/100 · Decision readiness 35/100"
+    },
+    "sections": {
+      "title": "AUDIT-S7 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Business application (app for my business).",
+      "confirmed_scope": "- Business application (app for my business) “app for my business”",
+      "open_decisions": "- What does the business do — To be confirmed\n- Who will use the app — To be confirmed\n- What should users be able to do — To be confirmed\n- Which platform should the app target — To be confirmed",
+      "deliverables_checklist": "- [ ] Business application (app for my business)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [planning] Should the app be mobile, web, or both?\n- [planning] What should users be able to do in the app?\n- [planning] What does your business do, and what services or products does it offer?\n- [planning] Who will use the app (customers, staff, managers)?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Business application (app for my business).",
+      "goals": "- Business application (app for my business) “app for my business”",
+      "scope": "- Business application (app for my business) “app for my business”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- Should the app be mobile, web, or both?\n- What should users be able to do in the app?\n- What does your business do, and what services or products does it offer?\n- Who will use the app (customers, staff, managers)?",
+      "open_questions": "- [ ] Should the app be mobile, web, or both?\n- [ ] What should users be able to do in the app?\n- [ ] What does your business do, and what services or products does it offer?\n- [ ] Who will use the app (customers, staff, managers)?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 20/100 · Evidence coverage 20/100 · Decision readiness 35/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:17:33.068557+00:00"
+  },
+  "request": {
+    "id": "1663caf963424103bf8781cce06625cf",
+    "title": "AUDIT-S7",
+    "client_name": "",
+    "original_text": "I want to build an app for my business.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:17:28.699739+00:00",
+    "updated_at": "2026-12-22T06:17:33.064544+00:00",
+    "segments": [
+      {
+        "id": "8239898551824732bffab3db126ac607",
+        "index": 0,
+        "text": "I want to build an app for my business.",
+        "start": 0,
+        "end": 39
+      }
+    ],
+    "raw_text": "I want to build an app for my business.",
+    "analysis_summary": {
+      "segment_count": 1,
+      "requirement_count": 5,
+      "confirmed_count": 1,
+      "unclear_count": 0,
+      "missing_count": 4,
+      "finding_count": 4,
+      "question_count": 4,
+      "categories": [
+        "business"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "5 requirements extracted from 1 source segments. The request is too underspecified for scope confirmation; focused discovery questions added.",
+      "status": "needs_more_information",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

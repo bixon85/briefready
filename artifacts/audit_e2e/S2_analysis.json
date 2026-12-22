@@ -1,0 +1,3350 @@
+{
+  "analyze_response": {
+    "id": "fccf095d64d347f7b40a6488c0d4517f",
+    "request_id": "ab66aa32d9724cee9581acad2f6b4559",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:15:58.768981+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 14,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 598,
+        "output_tokens": 294
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S2",
+      "client_name": "",
+      "project_type": "College management application",
+      "primary_domain": "Education technology",
+      "description": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "purpose": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "status": "complete",
+      "roles": [
+        "Student",
+        "Teacher",
+        "Administrator",
+        "Parent"
+      ]
+    },
+    "roles": [
+      {
+        "name": "Student",
+        "quote": "Students",
+        "start": 42,
+        "end": 50
+      },
+      {
+        "name": "Teacher",
+        "quote": "Teachers",
+        "start": 133,
+        "end": 141
+      },
+      {
+        "name": "Administrator",
+        "quote": "admin",
+        "start": 198,
+        "end": 203
+      },
+      {
+        "name": "Parent",
+        "quote": "Parents",
+        "start": 241,
+        "end": 248
+      }
+    ],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 516,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "We need a college management application.",
+        "start": 0,
+        "end": 41
+      },
+      {
+        "id": "s2",
+        "text": "Students should be able to register and view attendance, exam results and their timetable.",
+        "start": 42,
+        "end": 132
+      },
+      {
+        "id": "s3",
+        "text": "Teachers should log in and upload attendance for each class.",
+        "start": 133,
+        "end": 193
+      },
+      {
+        "id": "s4",
+        "text": "The admin should manage students and teachers.",
+        "start": 194,
+        "end": 240
+      },
+      {
+        "id": "s5",
+        "text": "Parents should only view their children's attendance and results.",
+        "start": 241,
+        "end": 306
+      },
+      {
+        "id": "s6",
+        "text": "We also need notifications when attendance is below 75 percent.",
+        "start": 307,
+        "end": 370
+      },
+      {
+        "id": "s7",
+        "text": "The system should handle 1000 active students at the same time.",
+        "start": 371,
+        "end": 434
+      },
+      {
+        "id": "s8",
+        "text": "We want a first release in 45 days.",
+        "start": 435,
+        "end": 470
+      },
+      {
+        "id": "s9",
+        "text": "The design should be simple and professional.",
+        "start": 471,
+        "end": 516
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_4ee7eb08_001",
+        "statement": "First release within 45 days",
+        "text": "First release within 45 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "first release in 45 days",
+        "start_char": 445,
+        "end_char": 469,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s8",
+            "quote": "first release in 45 days",
+            "start": 445,
+            "end": 469,
+            "source": "client_brief"
+          }
+        ],
+        "label": "First release within 45 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_86508d37_002",
+        "statement": "College management application",
+        "text": "College management application",
+        "type": "project_type",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "college management application",
+        "start_char": 10,
+        "end_char": 40,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "college management application",
+            "start": 10,
+            "end": 40,
+            "source": "client_brief"
+          }
+        ],
+        "label": "College management application",
+        "priority": "must"
+      },
+      {
+        "id": "req_0fbbc10f_003",
+        "statement": "User registration (Students should be able to register)",
+        "text": "User registration (Students should be able to register)",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Students should be able to register",
+        "start_char": 42,
+        "end_char": 77,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "Students should be able to register",
+            "start": 42,
+            "end": 77,
+            "source": "client_brief"
+          }
+        ],
+        "label": "User registration",
+        "priority": "should"
+      },
+      {
+        "id": "req_356e9629_005",
+        "statement": "Student can view attendance",
+        "text": "Student can view attendance",
+        "type": "feature",
+        "category": "attendance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "view attendance",
+        "start_char": 82,
+        "end_char": 97,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "view attendance",
+            "start": 82,
+            "end": 97,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view attendance",
+        "priority": "should"
+      },
+      {
+        "id": "req_dae04dcf_006",
+        "statement": "Student can view exam results",
+        "text": "Student can view exam results",
+        "type": "feature",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "exam results",
+        "start_char": 99,
+        "end_char": 111,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "exam results",
+            "start": 99,
+            "end": 111,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view exam results",
+        "priority": "should"
+      },
+      {
+        "id": "req_f42cf325_007",
+        "statement": "Student can view timetable",
+        "text": "Student can view timetable",
+        "type": "feature",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "timetable",
+        "start_char": 122,
+        "end_char": 131,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "timetable",
+            "start": 122,
+            "end": 131,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view timetable",
+        "priority": "should"
+      },
+      {
+        "id": "req_742b5193_008",
+        "statement": "Teacher login (Teachers should log in)",
+        "text": "Teacher login (Teachers should log in)",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Teachers should log in",
+        "start_char": 133,
+        "end_char": 155,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "Teachers should log in",
+            "start": 133,
+            "end": 155,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Teacher login",
+        "priority": "should"
+      },
+      {
+        "id": "req_5d5e27aa_010",
+        "statement": "Uploads attendance for each class",
+        "text": "Uploads attendance for each class",
+        "type": "feature",
+        "category": "attendance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "upload attendance for each class",
+        "start_char": 160,
+        "end_char": 192,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "upload attendance for each class",
+            "start": 160,
+            "end": 192,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Uploads attendance for each class",
+        "priority": "should"
+      },
+      {
+        "id": "req_0cd6b310_012",
+        "statement": "Admin manages students and teachers",
+        "text": "Admin manages students and teachers",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "admin should manage students and teachers",
+        "start_char": 198,
+        "end_char": 239,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "admin should manage students and teachers",
+            "start": 198,
+            "end": 239,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Admin manages students and teachers",
+        "priority": "should"
+      },
+      {
+        "id": "req_5df55676_013",
+        "statement": "Parents view only their children's attendance and results",
+        "text": "Parents view only their children's attendance and results",
+        "type": "constraint",
+        "category": "permissions",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Parents should only view their children's attendance and results",
+        "start_char": 241,
+        "end_char": 305,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "Parents should only view their children's attendance and results",
+            "start": 241,
+            "end": 305,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Parents view only their children's attendance and results",
+        "priority": "should"
+      },
+      {
+        "id": "req_d0432f78_014",
+        "statement": "Notifications when attendance is below 75 percent",
+        "text": "Notifications when attendance is below 75 percent",
+        "type": "feature",
+        "category": "notifications",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "notifications when attendance is below 75 percent",
+        "start_char": 320,
+        "end_char": 369,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "notifications when attendance is below 75 percent",
+            "start": 320,
+            "end": 369,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Notifications when attendance is below 75 percent",
+        "priority": "must"
+      },
+      {
+        "id": "req_21ff3da3_016",
+        "statement": "Handle 1000 active students at the same time",
+        "text": "Handle 1000 active students at the same time",
+        "type": "constraint",
+        "category": "performance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "handle 1000 active students at the same time",
+        "start_char": 389,
+        "end_char": 433,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "handle 1000 active students at the same time",
+            "start": 389,
+            "end": 433,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Handle 1000 active students at the same time",
+        "priority": "should"
+      },
+      {
+        "id": "req_28d1edf1_018",
+        "statement": "simple is subjective",
+        "text": "simple is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "simple",
+        "start_char": 492,
+        "end_char": 498,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_b221e3a3_006",
+          "vague_5510db27_002",
+          "vague_e62aa2cc_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "label": "simple is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2ec74e94_019",
+        "statement": "professional is subjective",
+        "text": "professional is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "professional",
+        "start_char": 503,
+        "end_char": 515,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_b221e3a3_006",
+          "vague_5510db27_002",
+          "vague_e62aa2cc_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "label": "professional is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_172cc631_033",
+        "statement": "Student role",
+        "text": "Student role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Students",
+        "start_char": 42,
+        "end_char": 50,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "Students",
+            "start": 42,
+            "end": 50,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student role",
+        "priority": "should"
+      },
+      {
+        "id": "req_16000b4e_034",
+        "statement": "Teacher role",
+        "text": "Teacher role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Teachers",
+        "start_char": 133,
+        "end_char": 141,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "Teachers",
+            "start": 133,
+            "end": 141,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Teacher role",
+        "priority": "should"
+      },
+      {
+        "id": "req_f3ed5c35_035",
+        "statement": "Administrator role",
+        "text": "Administrator role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "admin",
+        "start_char": 198,
+        "end_char": 203,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "admin",
+            "start": 198,
+            "end": 203,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Administrator role",
+        "priority": "should"
+      },
+      {
+        "id": "req_961e15da_036",
+        "statement": "Parent role",
+        "text": "Parent role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Parents",
+        "start_char": 241,
+        "end_char": 248,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "Parents",
+            "start": 241,
+            "end": 248,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Parent role",
+        "priority": "should"
+      },
+      {
+        "id": "missing_1c4c6923_which_notification",
+        "statement": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "text": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "type": "decision",
+        "category": "notifications",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_851f4bb5_how_will_parents_b",
+        "statement": "How will parents be linked to their children's accounts",
+        "text": "How will parents be linked to their children's accounts",
+        "type": "decision",
+        "category": "education",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "Parent visibility cannot be implemented safely without a verified parent–child relationship.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_8ceb04cf_what_test_environm",
+        "statement": "What test environment and load profile will validate the concurrency target",
+        "text": "What test environment and load profile will validate the concurrency target",
+        "type": "decision",
+        "category": "performance",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "A concurrency figure can only be accepted with an agreed test environment and workload.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_e62aa2cc_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “professional”",
+        "why_it_matters": "Describe the visual and content standards expected.",
+        "what_could_go_wrong": "Design is rejected at review.",
+        "clarification_question": "What brand or design references define professional?",
+        "title": "Vague term: “professional”",
+        "detail": "Professional is subjective.",
+        "trigger_text": "professional",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_5510db27_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “simple”",
+        "why_it_matters": "Describe the exact screens and steps.",
+        "what_could_go_wrong": "A built flow is rejected as too complex.",
+        "clarification_question": "Which screens and steps should the flow include?",
+        "title": "Vague term: “simple”",
+        "detail": "Different users call different flows simple.",
+        "trigger_text": "simple",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "missing_90e5b5a7_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which notification channel(s) should be used (in-app, email, SMS, push)?",
+        "title": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "We also need notifications when attendance is below 75 percent.",
+            "start": 307,
+            "end": 370,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_db2eac59_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "How will parents be linked to their children's accounts",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "How will parents be linked to their children's accounts?",
+        "title": "How will parents be linked to their children's accounts",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_24662b6d_005",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What test environment and load profile will validate the concurrency target",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What test environment and load profile will validate the concurrency target?",
+        "title": "What test environment and load profile will validate the concurrency target",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_b221e3a3_006",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "The design should be simple and professional.",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "The design should be simple and professional.",
+            "start": 471,
+            "end": 516,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_wf_6034869f",
+        "requirement": "Attendance recording",
+        "depends_on": "Attendance calculation and reports",
+        "from_requirement": "Attendance recording",
+        "to_decision": "Attendance calculation and reports",
+        "explanation": "Stored class attendance is the input for percentages and reports.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_96f743dc",
+        "requirement": "Attendance threshold rule",
+        "depends_on": "Notification trigger",
+        "from_requirement": "Attendance threshold rule",
+        "to_decision": "Notification trigger",
+        "explanation": "A notification can only fire once the attendance threshold is evaluated.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_4bad1a0e",
+        "requirement": "Role-based access",
+        "depends_on": "Authentication and role assignment",
+        "from_requirement": "Role-based access",
+        "to_decision": "Authentication and role assignment",
+        "explanation": "Each role's screens and actions depend on verified login and role assignment.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_1163243c",
+        "requirement": "Parent visibility",
+        "depends_on": "Verified parent-child account linking",
+        "from_requirement": "Parent visibility",
+        "to_decision": "Verified parent-child account linking",
+        "explanation": "A parent may only see the records of children linked to their account.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_missing_24662b6d_005",
+        "text": "What test environment and load profile will validate the concurrency target?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_24662b6d_005",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_90e5b5a7_003",
+        "text": "Which notification channel(s) should be used (in-app, email, SMS, push)?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_90e5b5a7_003",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "We also need notifications when attendance is below 75 percent.",
+            "start": 307,
+            "end": 370,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_db2eac59_004",
+        "text": "How will parents be linked to their children's accounts?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_db2eac59_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_acceptance_b221e3a3_006",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_b221e3a3_006",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "The design should be simple and professional.",
+            "start": 471,
+            "end": 516,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_5510db27_002",
+        "text": "Which screens and steps should the flow include?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_5510db27_002",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_e62aa2cc_001",
+        "text": "What brand or design references define professional?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_e62aa2cc_001",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 9,
+      "requirement_count": 21,
+      "confirmed_count": 16,
+      "unclear_count": 2,
+      "missing_count": 3,
+      "finding_count": 6,
+      "question_count": 6,
+      "categories": [
+        "attendance",
+        "design_quality",
+        "edtech",
+        "education",
+        "notifications",
+        "performance",
+        "permissions",
+        "roles",
+        "timeline",
+        "uploads",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "21 requirements extracted from 9 source segments. 16 evidence-confirmed, 6 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 84,
+      "evidence_coverage": 85,
+      "decision_readiness": 82,
+      "requirement_stability": 95
+    },
+    "brief": {
+      "title": "AUDIT-S2 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "confirmed_scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "open_decisions": "- simple is subjective — To be confirmed\n- professional is subjective — To be confirmed\n- Which notification channel(s) should be used (in-app, email, SMS, push) — To be confirmed\n- How will parents be linked to their children's accounts — To be confirmed\n- What test environment and load profile will validate the concurrency target — To be confirmed",
+      "deliverables_checklist": "- [ ] First release within 45 days\n- [ ] College management application\n- [ ] User registration (Students should be able to register)\n- [ ] Student can view attendance\n- [ ] Student can view exam results\n- [ ] Student can view timetable\n- [ ] Teacher login (Teachers should log in)\n- [ ] Uploads attendance for each class\n- [ ] Admin manages students and teachers\n- [ ] Parents view only their children's attendance and results\n- [ ] Notifications when attendance is below 75 percent\n- [ ] Handle 1000 active students at the same time\n- [ ] Student role\n- [ ] Teacher role\n- [ ] Administrator role\n- [ ] Parent role",
+      "responsibilities": "- User registration (Students should be able to register)\n- Teacher login (Teachers should log in)\n- Admin manages students and teachers\n- Student role\n- Teacher role\n- Administrator role\n- Parent role",
+      "clarification_questions": "- [planning] What test environment and load profile will validate the concurrency target?\n- [planning] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [planning] How will parents be linked to their children's accounts?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which screens and steps should the flow include?\n- [refinement] What brand or design references define professional?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "goals": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What test environment and load profile will validate the concurrency target?\n- Which notification channel(s) should be used (in-app, email, SMS, push)?\n- How will parents be linked to their children's accounts?",
+      "open_questions": "- [ ] What test environment and load profile will validate the concurrency target?\n- [ ] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [ ] How will parents be linked to their children's accounts?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which screens and steps should the flow include?\n- [ ] What brand or design references define professional?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 84/100 · Evidence coverage 85/100 · Decision readiness 82/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "edtech",
+          "label": "Education technology",
+          "signals": [
+            "attendance",
+            "college management",
+            "exam results",
+            "timetable"
+          ]
+        }
+      ],
+      "primary_domain": "Education technology",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 31,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 34344,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 16,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 516,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 183,
+      "checks_passed": 183,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 34421
+  },
+  "analysis": {
+    "id": "fccf095d64d347f7b40a6488c0d4517f",
+    "request_id": "ab66aa32d9724cee9581acad2f6b4559",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:15:58.768981+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 14,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 598,
+        "output_tokens": 294
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S2",
+      "client_name": "",
+      "project_type": "College management application",
+      "primary_domain": "Education technology",
+      "description": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "purpose": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "status": "complete",
+      "roles": [
+        "Student",
+        "Teacher",
+        "Administrator",
+        "Parent"
+      ]
+    },
+    "roles": [
+      {
+        "name": "Student",
+        "quote": "Students",
+        "start": 42,
+        "end": 50
+      },
+      {
+        "name": "Teacher",
+        "quote": "Teachers",
+        "start": 133,
+        "end": 141
+      },
+      {
+        "name": "Administrator",
+        "quote": "admin",
+        "start": 198,
+        "end": 203
+      },
+      {
+        "name": "Parent",
+        "quote": "Parents",
+        "start": 241,
+        "end": 248
+      }
+    ],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 516,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "We need a college management application.",
+        "start": 0,
+        "end": 41
+      },
+      {
+        "id": "s2",
+        "text": "Students should be able to register and view attendance, exam results and their timetable.",
+        "start": 42,
+        "end": 132
+      },
+      {
+        "id": "s3",
+        "text": "Teachers should log in and upload attendance for each class.",
+        "start": 133,
+        "end": 193
+      },
+      {
+        "id": "s4",
+        "text": "The admin should manage students and teachers.",
+        "start": 194,
+        "end": 240
+      },
+      {
+        "id": "s5",
+        "text": "Parents should only view their children's attendance and results.",
+        "start": 241,
+        "end": 306
+      },
+      {
+        "id": "s6",
+        "text": "We also need notifications when attendance is below 75 percent.",
+        "start": 307,
+        "end": 370
+      },
+      {
+        "id": "s7",
+        "text": "The system should handle 1000 active students at the same time.",
+        "start": 371,
+        "end": 434
+      },
+      {
+        "id": "s8",
+        "text": "We want a first release in 45 days.",
+        "start": 435,
+        "end": 470
+      },
+      {
+        "id": "s9",
+        "text": "The design should be simple and professional.",
+        "start": 471,
+        "end": 516
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_4ee7eb08_001",
+        "statement": "First release within 45 days",
+        "text": "First release within 45 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "first release in 45 days",
+        "start_char": 445,
+        "end_char": 469,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s8",
+            "quote": "first release in 45 days",
+            "start": 445,
+            "end": 469,
+            "source": "client_brief"
+          }
+        ],
+        "label": "First release within 45 days",
+        "priority": "must"
+      },
+      {
+        "id": "req_86508d37_002",
+        "statement": "College management application",
+        "text": "College management application",
+        "type": "project_type",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "college management application",
+        "start_char": 10,
+        "end_char": 40,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "college management application",
+            "start": 10,
+            "end": 40,
+            "source": "client_brief"
+          }
+        ],
+        "label": "College management application",
+        "priority": "must"
+      },
+      {
+        "id": "req_0fbbc10f_003",
+        "statement": "User registration (Students should be able to register)",
+        "text": "User registration (Students should be able to register)",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Students should be able to register",
+        "start_char": 42,
+        "end_char": 77,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "Students should be able to register",
+            "start": 42,
+            "end": 77,
+            "source": "client_brief"
+          }
+        ],
+        "label": "User registration",
+        "priority": "should"
+      },
+      {
+        "id": "req_356e9629_005",
+        "statement": "Student can view attendance",
+        "text": "Student can view attendance",
+        "type": "feature",
+        "category": "attendance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "view attendance",
+        "start_char": 82,
+        "end_char": 97,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "view attendance",
+            "start": 82,
+            "end": 97,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view attendance",
+        "priority": "should"
+      },
+      {
+        "id": "req_dae04dcf_006",
+        "statement": "Student can view exam results",
+        "text": "Student can view exam results",
+        "type": "feature",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "exam results",
+        "start_char": 99,
+        "end_char": 111,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "exam results",
+            "start": 99,
+            "end": 111,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view exam results",
+        "priority": "should"
+      },
+      {
+        "id": "req_f42cf325_007",
+        "statement": "Student can view timetable",
+        "text": "Student can view timetable",
+        "type": "feature",
+        "category": "education",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "timetable",
+        "start_char": 122,
+        "end_char": 131,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "timetable",
+            "start": 122,
+            "end": 131,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student can view timetable",
+        "priority": "should"
+      },
+      {
+        "id": "req_742b5193_008",
+        "statement": "Teacher login (Teachers should log in)",
+        "text": "Teacher login (Teachers should log in)",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Teachers should log in",
+        "start_char": 133,
+        "end_char": 155,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "Teachers should log in",
+            "start": 133,
+            "end": 155,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Teacher login",
+        "priority": "should"
+      },
+      {
+        "id": "req_5d5e27aa_010",
+        "statement": "Uploads attendance for each class",
+        "text": "Uploads attendance for each class",
+        "type": "feature",
+        "category": "attendance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "upload attendance for each class",
+        "start_char": 160,
+        "end_char": 192,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "upload attendance for each class",
+            "start": 160,
+            "end": 192,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Uploads attendance for each class",
+        "priority": "should"
+      },
+      {
+        "id": "req_0cd6b310_012",
+        "statement": "Admin manages students and teachers",
+        "text": "Admin manages students and teachers",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "admin should manage students and teachers",
+        "start_char": 198,
+        "end_char": 239,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "admin should manage students and teachers",
+            "start": 198,
+            "end": 239,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Admin manages students and teachers",
+        "priority": "should"
+      },
+      {
+        "id": "req_5df55676_013",
+        "statement": "Parents view only their children's attendance and results",
+        "text": "Parents view only their children's attendance and results",
+        "type": "constraint",
+        "category": "permissions",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Parents should only view their children's attendance and results",
+        "start_char": 241,
+        "end_char": 305,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "Parents should only view their children's attendance and results",
+            "start": 241,
+            "end": 305,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Parents view only their children's attendance and results",
+        "priority": "should"
+      },
+      {
+        "id": "req_d0432f78_014",
+        "statement": "Notifications when attendance is below 75 percent",
+        "text": "Notifications when attendance is below 75 percent",
+        "type": "feature",
+        "category": "notifications",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "notifications when attendance is below 75 percent",
+        "start_char": 320,
+        "end_char": 369,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "notifications when attendance is below 75 percent",
+            "start": 320,
+            "end": 369,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Notifications when attendance is below 75 percent",
+        "priority": "must"
+      },
+      {
+        "id": "req_21ff3da3_016",
+        "statement": "Handle 1000 active students at the same time",
+        "text": "Handle 1000 active students at the same time",
+        "type": "constraint",
+        "category": "performance",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "handle 1000 active students at the same time",
+        "start_char": 389,
+        "end_char": 433,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s7",
+            "quote": "handle 1000 active students at the same time",
+            "start": 389,
+            "end": 433,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Handle 1000 active students at the same time",
+        "priority": "should"
+      },
+      {
+        "id": "req_28d1edf1_018",
+        "statement": "simple is subjective",
+        "text": "simple is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "simple",
+        "start_char": 492,
+        "end_char": 498,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_b221e3a3_006",
+          "vague_5510db27_002",
+          "vague_e62aa2cc_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "label": "simple is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2ec74e94_019",
+        "statement": "professional is subjective",
+        "text": "professional is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "professional",
+        "start_char": 503,
+        "end_char": 515,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_b221e3a3_006",
+          "vague_5510db27_002",
+          "vague_e62aa2cc_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "label": "professional is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_172cc631_033",
+        "statement": "Student role",
+        "text": "Student role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Students",
+        "start_char": 42,
+        "end_char": 50,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "Students",
+            "start": 42,
+            "end": 50,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Student role",
+        "priority": "should"
+      },
+      {
+        "id": "req_16000b4e_034",
+        "statement": "Teacher role",
+        "text": "Teacher role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Teachers",
+        "start_char": 133,
+        "end_char": 141,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "Teachers",
+            "start": 133,
+            "end": 141,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Teacher role",
+        "priority": "should"
+      },
+      {
+        "id": "req_f3ed5c35_035",
+        "statement": "Administrator role",
+        "text": "Administrator role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "admin",
+        "start_char": 198,
+        "end_char": 203,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "admin",
+            "start": 198,
+            "end": 203,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Administrator role",
+        "priority": "should"
+      },
+      {
+        "id": "req_961e15da_036",
+        "statement": "Parent role",
+        "text": "Parent role",
+        "type": "responsibility",
+        "category": "roles",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "Parents",
+        "start_char": 241,
+        "end_char": 248,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "Parents",
+            "start": 241,
+            "end": 248,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Parent role",
+        "priority": "should"
+      },
+      {
+        "id": "missing_1c4c6923_which_notification",
+        "statement": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "text": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "type": "decision",
+        "category": "notifications",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_851f4bb5_how_will_parents_b",
+        "statement": "How will parents be linked to their children's accounts",
+        "text": "How will parents be linked to their children's accounts",
+        "type": "decision",
+        "category": "education",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "Parent visibility cannot be implemented safely without a verified parent–child relationship.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_8ceb04cf_what_test_environm",
+        "statement": "What test environment and load profile will validate the concurrency target",
+        "text": "What test environment and load profile will validate the concurrency target",
+        "type": "decision",
+        "category": "performance",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "A concurrency figure can only be accepted with an agreed test environment and workload.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_e62aa2cc_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “professional”",
+        "why_it_matters": "Describe the visual and content standards expected.",
+        "what_could_go_wrong": "Design is rejected at review.",
+        "clarification_question": "What brand or design references define professional?",
+        "title": "Vague term: “professional”",
+        "detail": "Professional is subjective.",
+        "trigger_text": "professional",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_5510db27_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “simple”",
+        "why_it_matters": "Describe the exact screens and steps.",
+        "what_could_go_wrong": "A built flow is rejected as too complex.",
+        "clarification_question": "Which screens and steps should the flow include?",
+        "title": "Vague term: “simple”",
+        "detail": "Different users call different flows simple.",
+        "trigger_text": "simple",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "missing_90e5b5a7_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which notification channel(s) should be used (in-app, email, SMS, push)?",
+        "title": "Which notification channel(s) should be used (in-app, email, SMS, push)",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "We also need notifications when attendance is below 75 percent.",
+            "start": 307,
+            "end": 370,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_db2eac59_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "How will parents be linked to their children's accounts",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "How will parents be linked to their children's accounts?",
+        "title": "How will parents be linked to their children's accounts",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_24662b6d_005",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What test environment and load profile will validate the concurrency target",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What test environment and load profile will validate the concurrency target?",
+        "title": "What test environment and load profile will validate the concurrency target",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_b221e3a3_006",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "The design should be simple and professional.",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "The design should be simple and professional.",
+            "start": 471,
+            "end": 516,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_wf_6034869f",
+        "requirement": "Attendance recording",
+        "depends_on": "Attendance calculation and reports",
+        "from_requirement": "Attendance recording",
+        "to_decision": "Attendance calculation and reports",
+        "explanation": "Stored class attendance is the input for percentages and reports.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_96f743dc",
+        "requirement": "Attendance threshold rule",
+        "depends_on": "Notification trigger",
+        "from_requirement": "Attendance threshold rule",
+        "to_decision": "Notification trigger",
+        "explanation": "A notification can only fire once the attendance threshold is evaluated.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_4bad1a0e",
+        "requirement": "Role-based access",
+        "depends_on": "Authentication and role assignment",
+        "from_requirement": "Role-based access",
+        "to_decision": "Authentication and role assignment",
+        "explanation": "Each role's screens and actions depend on verified login and role assignment.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_1163243c",
+        "requirement": "Parent visibility",
+        "depends_on": "Verified parent-child account linking",
+        "from_requirement": "Parent visibility",
+        "to_decision": "Verified parent-child account linking",
+        "explanation": "A parent may only see the records of children linked to their account.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_missing_24662b6d_005",
+        "text": "What test environment and load profile will validate the concurrency target?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_24662b6d_005",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_90e5b5a7_003",
+        "text": "Which notification channel(s) should be used (in-app, email, SMS, push)?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_90e5b5a7_003",
+        "evidence": [
+          {
+            "segment_id": "s6",
+            "quote": "We also need notifications when attendance is below 75 percent.",
+            "start": 307,
+            "end": 370,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_db2eac59_004",
+        "text": "How will parents be linked to their children's accounts?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_db2eac59_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "We need a college management application.",
+            "start": 0,
+            "end": 41,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_acceptance_b221e3a3_006",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_b221e3a3_006",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "The design should be simple and professional.",
+            "start": 471,
+            "end": 516,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_5510db27_002",
+        "text": "Which screens and steps should the flow include?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_5510db27_002",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "simple",
+            "start": 492,
+            "end": 498,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_e62aa2cc_001",
+        "text": "What brand or design references define professional?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_e62aa2cc_001",
+        "evidence": [
+          {
+            "segment_id": "s9",
+            "quote": "professional",
+            "start": 503,
+            "end": 515,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 9,
+      "requirement_count": 21,
+      "confirmed_count": 16,
+      "unclear_count": 2,
+      "missing_count": 3,
+      "finding_count": 6,
+      "question_count": 6,
+      "categories": [
+        "attendance",
+        "design_quality",
+        "edtech",
+        "education",
+        "notifications",
+        "performance",
+        "permissions",
+        "roles",
+        "timeline",
+        "uploads",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "21 requirements extracted from 9 source segments. 16 evidence-confirmed, 6 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 84,
+      "evidence_coverage": 85,
+      "decision_readiness": 82,
+      "requirement_stability": 95
+    },
+    "brief": {
+      "title": "AUDIT-S2 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "confirmed_scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "open_decisions": "- simple is subjective — To be confirmed\n- professional is subjective — To be confirmed\n- Which notification channel(s) should be used (in-app, email, SMS, push) — To be confirmed\n- How will parents be linked to their children's accounts — To be confirmed\n- What test environment and load profile will validate the concurrency target — To be confirmed",
+      "deliverables_checklist": "- [ ] First release within 45 days\n- [ ] College management application\n- [ ] User registration (Students should be able to register)\n- [ ] Student can view attendance\n- [ ] Student can view exam results\n- [ ] Student can view timetable\n- [ ] Teacher login (Teachers should log in)\n- [ ] Uploads attendance for each class\n- [ ] Admin manages students and teachers\n- [ ] Parents view only their children's attendance and results\n- [ ] Notifications when attendance is below 75 percent\n- [ ] Handle 1000 active students at the same time\n- [ ] Student role\n- [ ] Teacher role\n- [ ] Administrator role\n- [ ] Parent role",
+      "responsibilities": "- User registration (Students should be able to register)\n- Teacher login (Teachers should log in)\n- Admin manages students and teachers\n- Student role\n- Teacher role\n- Administrator role\n- Parent role",
+      "clarification_questions": "- [planning] What test environment and load profile will validate the concurrency target?\n- [planning] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [planning] How will parents be linked to their children's accounts?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which screens and steps should the flow include?\n- [refinement] What brand or design references define professional?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "goals": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What test environment and load profile will validate the concurrency target?\n- Which notification channel(s) should be used (in-app, email, SMS, push)?\n- How will parents be linked to their children's accounts?",
+      "open_questions": "- [ ] What test environment and load profile will validate the concurrency target?\n- [ ] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [ ] How will parents be linked to their children's accounts?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which screens and steps should the flow include?\n- [ ] What brand or design references define professional?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 84/100 · Evidence coverage 85/100 · Decision readiness 82/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "edtech",
+          "label": "Education technology",
+          "signals": [
+            "attendance",
+            "college management",
+            "exam results",
+            "timetable"
+          ]
+        }
+      ],
+      "primary_domain": "Education technology",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 31,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 34344,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 16,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 516,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 183,
+      "checks_passed": 183,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 34421
+  },
+  "brief": {
+    "id": "1a6e6b74181b4317b4a2db32d9c824d2",
+    "request_id": "ab66aa32d9724cee9581acad2f6b4559",
+    "content": {
+      "title": "AUDIT-S2 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "confirmed_scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "open_decisions": "- simple is subjective — To be confirmed\n- professional is subjective — To be confirmed\n- Which notification channel(s) should be used (in-app, email, SMS, push) — To be confirmed\n- How will parents be linked to their children's accounts — To be confirmed\n- What test environment and load profile will validate the concurrency target — To be confirmed",
+      "deliverables_checklist": "- [ ] First release within 45 days\n- [ ] College management application\n- [ ] User registration (Students should be able to register)\n- [ ] Student can view attendance\n- [ ] Student can view exam results\n- [ ] Student can view timetable\n- [ ] Teacher login (Teachers should log in)\n- [ ] Uploads attendance for each class\n- [ ] Admin manages students and teachers\n- [ ] Parents view only their children's attendance and results\n- [ ] Notifications when attendance is below 75 percent\n- [ ] Handle 1000 active students at the same time\n- [ ] Student role\n- [ ] Teacher role\n- [ ] Administrator role\n- [ ] Parent role",
+      "responsibilities": "- User registration (Students should be able to register)\n- Teacher login (Teachers should log in)\n- Admin manages students and teachers\n- Student role\n- Teacher role\n- Administrator role\n- Parent role",
+      "clarification_questions": "- [planning] What test environment and load profile will validate the concurrency target?\n- [planning] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [planning] How will parents be linked to their children's accounts?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which screens and steps should the flow include?\n- [refinement] What brand or design references define professional?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "goals": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What test environment and load profile will validate the concurrency target?\n- Which notification channel(s) should be used (in-app, email, SMS, push)?\n- How will parents be linked to their children's accounts?",
+      "open_questions": "- [ ] What test environment and load profile will validate the concurrency target?\n- [ ] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [ ] How will parents be linked to their children's accounts?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which screens and steps should the flow include?\n- [ ] What brand or design references define professional?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 84/100 · Evidence coverage 85/100 · Decision readiness 82/100"
+    },
+    "sections": {
+      "title": "AUDIT-S2 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "confirmed_scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "open_decisions": "- simple is subjective — To be confirmed\n- professional is subjective — To be confirmed\n- Which notification channel(s) should be used (in-app, email, SMS, push) — To be confirmed\n- How will parents be linked to their children's accounts — To be confirmed\n- What test environment and load profile will validate the concurrency target — To be confirmed",
+      "deliverables_checklist": "- [ ] First release within 45 days\n- [ ] College management application\n- [ ] User registration (Students should be able to register)\n- [ ] Student can view attendance\n- [ ] Student can view exam results\n- [ ] Student can view timetable\n- [ ] Teacher login (Teachers should log in)\n- [ ] Uploads attendance for each class\n- [ ] Admin manages students and teachers\n- [ ] Parents view only their children's attendance and results\n- [ ] Notifications when attendance is below 75 percent\n- [ ] Handle 1000 active students at the same time\n- [ ] Student role\n- [ ] Teacher role\n- [ ] Administrator role\n- [ ] Parent role",
+      "responsibilities": "- User registration (Students should be able to register)\n- Teacher login (Teachers should log in)\n- Admin manages students and teachers\n- Student role\n- Teacher role\n- Administrator role\n- Parent role",
+      "clarification_questions": "- [planning] What test environment and load profile will validate the concurrency target?\n- [planning] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [planning] How will parents be linked to their children's accounts?\n- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] Which screens and steps should the flow include?\n- [refinement] What brand or design references define professional?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: First release within 45 days; College management application; User registration (Students should be able to register); Student can view attendance; Student can view exam results; and 11 more confirmed items.",
+      "goals": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "scope": "- First release within 45 days “first release in 45 days”\n- College management application “college management application”\n- User registration (Students should be able to register) “Students should be able to register”\n- Student can view attendance “view attendance”\n- Student can view exam results “exam results”\n- Student can view timetable “timetable”\n- Teacher login (Teachers should log in) “Teachers should log in”\n- Uploads attendance for each class “upload attendance for each class”\n- Admin manages students and teachers “admin should manage students and teachers”\n- Parents view only their children's attendance and results “Parents should only view their children's attendance and results”\n- Notifications when attendance is below 75 percent “notifications when attendance is below 75 percent”\n- Handle 1000 active students at the same time “handle 1000 active students at the same time”\n- Student role “Students”\n- Teacher role “Teachers”\n- Administrator role “admin”\n- Parent role “Parents”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What test environment and load profile will validate the concurrency target?\n- Which notification channel(s) should be used (in-app, email, SMS, push)?\n- How will parents be linked to their children's accounts?",
+      "open_questions": "- [ ] What test environment and load profile will validate the concurrency target?\n- [ ] Which notification channel(s) should be used (in-app, email, SMS, push)?\n- [ ] How will parents be linked to their children's accounts?\n- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] Which screens and steps should the flow include?\n- [ ] What brand or design references define professional?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 84/100 · Evidence coverage 85/100 · Decision readiness 82/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:15:58.785765+00:00"
+  },
+  "request": {
+    "id": "ab66aa32d9724cee9581acad2f6b4559",
+    "title": "AUDIT-S2",
+    "client_name": "",
+    "original_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:15:24.231962+00:00",
+    "updated_at": "2026-12-22T06:15:58.783760+00:00",
+    "segments": [
+      {
+        "id": "7734d4fa2c3a4571b8083b9a8124c796",
+        "index": 0,
+        "text": "We need a college management application.",
+        "start": 0,
+        "end": 41
+      },
+      {
+        "id": "e9a26d512cd545cdab948da88b4fa636",
+        "index": 1,
+        "text": "Students should be able to register and view attendance, exam results and their timetable.",
+        "start": 42,
+        "end": 132
+      },
+      {
+        "id": "916cefbef29643dfb5b3027abc738dda",
+        "index": 2,
+        "text": "Teachers should log in and upload attendance for each class.",
+        "start": 133,
+        "end": 193
+      },
+      {
+        "id": "8d263e59b92941b9aeb43b1eaeaf2660",
+        "index": 3,
+        "text": "The admin should manage students and teachers.",
+        "start": 194,
+        "end": 240
+      },
+      {
+        "id": "982723b5eba34704a418d183d5f69e5a",
+        "index": 4,
+        "text": "Parents should only view their children's attendance and results.",
+        "start": 241,
+        "end": 306
+      },
+      {
+        "id": "5377b5ad0f3a4e058762d2356fc962e9",
+        "index": 5,
+        "text": "We also need notifications when attendance is below 75 percent.",
+        "start": 307,
+        "end": 370
+      },
+      {
+        "id": "3b6787c51ce8455498eab86a674e4038",
+        "index": 6,
+        "text": "The system should handle 1000 active students at the same time.",
+        "start": 371,
+        "end": 434
+      },
+      {
+        "id": "4ac6300af9a64f0ebd1f2750531f2737",
+        "index": 7,
+        "text": "We want a first release in 45 days.",
+        "start": 435,
+        "end": 470
+      },
+      {
+        "id": "b21ab6947b2c4c96acbb95ad6a187674",
+        "index": 8,
+        "text": "The design should be simple and professional.",
+        "start": 471,
+        "end": 516
+      }
+    ],
+    "raw_text": "We need a college management application. Students should be able to register and view attendance, exam results and their timetable. Teachers should log in and upload attendance for each class. The admin should manage students and teachers. Parents should only view their children's attendance and results. We also need notifications when attendance is below 75 percent. The system should handle 1000 active students at the same time. We want a first release in 45 days. The design should be simple and professional.",
+    "analysis_summary": {
+      "segment_count": 9,
+      "requirement_count": 21,
+      "confirmed_count": 16,
+      "unclear_count": 2,
+      "missing_count": 3,
+      "finding_count": 6,
+      "question_count": 6,
+      "categories": [
+        "attendance",
+        "design_quality",
+        "edtech",
+        "education",
+        "notifications",
+        "performance",
+        "permissions",
+        "roles",
+        "timeline",
+        "uploads",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "21 requirements extracted from 9 source segments. 16 evidence-confirmed, 6 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

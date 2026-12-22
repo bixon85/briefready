@@ -1,0 +1,37 @@
+{
+  "total": 5,
+  "passed": 5,
+  "failed": 0,
+  "results": [
+    {
+      "id": "B1",
+      "name": "New request heading is shown",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B2",
+      "name": "Analyze request is disabled when Client brief is empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B3",
+      "name": "Filling Client brief enables Analyze request",
+      "status": "PASS",
+      "detail": "value_length=84"
+    },
+    {
+      "id": "B4",
+      "name": "Voice assistant remains available alongside paste form",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "B5",
+      "name": "Submitting paste form opens the analyzed workspace",
+      "status": "PASS",
+      "detail": "request_id=1da566334e4a40d6b975a21ee67f4f2a"
+    }
+  ]
+}

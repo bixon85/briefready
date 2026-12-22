@@ -17,6 +17,9 @@ from typing import Any
 # category -> cue phrases. Cues are intentionally conservative: a finding must
 # be defensible from the client's actual words.
 CUE_LEXICON: dict[str, tuple[str, ...]] = {
+    # "manage"/"handle" are only ambiguous when they are not followed by a
+    # concrete object or measurable load target (e.g. "manage products",
+    # "handle 1000 active students"). The contextual filter below skips those.
     "lexical": ("secure", "appropriate", "proper", "valid", "clean", "handle", "manage", "suitable"),
     "vagueness": ("fast", "quickly", "quick", "user-friendly", "robust", "easy", "scalable", "seamless", "modern", "reliable", "intuitive", "stable"),
     "quantitative": ("large", "many", "few", "several", "minimal", "significant", "a lot of"),
@@ -38,6 +41,39 @@ REMEDIATION: dict[str, str] = {
     "comparative": "Name the baseline and the required delta.",
 }
 
+# Concrete objects after "manage"/"handle" make the wording a normal capability
+# statement, not vague language. This keeps contextual ambiguity rather than
+# flagging every occurrence of the word.
+_CONCRETE_MANAGE = re.compile(
+    r"\bmanage\s+(?:the\s+|their\s+|all\s+)?(?:products?|students?|teachers?|users?|accounts?|"
+    r"orders?|bookings?|courses?|classes?|inventory|properties|listings?|content|staff|employees?)\b",
+    re.I,
+)
+_CONCRETE_HANDLE = re.compile(
+    r"\bhandle\s+(?:\d[\d,]*\s+)?(?:active\s+)?(?:concurrent\s+)?(?:students?|users?|customers?|"
+    r"requests?|transactions?|orders?|sessions?)\b",
+    re.I,
+)
+_REFERENTIAL_ARTEFACTS = re.compile(
+    r"\b(?:this|that)\s+(?:request|brief|project|document|message|proposal|scope)\b",
+    re.I,
+)
+
+
+def _contextually_clear(text: str, cue: str, start: int, end: int) -> bool:
+    lowered = cue.lower()
+    if lowered in {"manage", "handle"}:
+        window = text[max(0, start - 4) : min(len(text), end + 70)]
+        if lowered == "manage" and _CONCRETE_MANAGE.search(window):
+            return True
+        if lowered == "handle" and _CONCRETE_HANDLE.search(window):
+            return True
+    if lowered in {"this", "that"}:
+        window = text[start : min(len(text), end + 20)]
+        if _REFERENTIAL_ARTEFACTS.match(window):
+            return True
+    return False
+
 
 def find_cue_spans(text: str, offset: int = 0) -> list[dict[str, Any]]:
     """Longest-match-first cue detection with exact character offsets.
@@ -53,6 +89,8 @@ def find_cue_spans(text: str, offset: int = 0) -> list[dict[str, Any]]:
             for match in re.finditer(pattern, text, re.I):
                 start, end = match.span()
                 if any(s <= start and end <= e for s, e in claimed):
+                    continue
+                if _contextually_clear(text, cue, start, end):
                     continue
                 claimed.append((start, end))
                 spans.append(

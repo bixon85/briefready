@@ -1,0 +1,64 @@
+{
+  "dataset_version": "1.0.0",
+  "reviewed_by": "Human reviewer (product QA)",
+  "reviewed_at": "2026-12-22",
+  "note": "Human-reviewed semantic equivalence pairs. Labels are authored independently of the application output; quotes must remain the client's original wording.",
+  "pairs": [
+    {
+      "id": "EQ-01",
+      "left": "Build an online store with customer accounts, product search and checkout.",
+      "right": "We need a shopping website where people can make accounts, find products and buy things.",
+      "label": "equivalent",
+      "expected_concepts": ["ecommerce_website", "customer_accounts", "product_search", "checkout_purchase"],
+      "rationale": "Both describe an online shop with customer accounts, product search and checkout/purchase; wording and verbosity differ."
+    },
+    {
+      "id": "EQ-02",
+      "left": "Build an online store with customer accounts, product search and checkout.",
+      "right": "Create an e-commerce platform. Customers must be able to register, search for items and complete purchases.",
+      "label": "equivalent",
+      "expected_concepts": ["ecommerce_website", "customer_accounts", "product_search", "checkout_purchase"],
+      "rationale": "Register/accounts, search for items/product search and complete purchases/checkout are paraphrases of the same four core requirements."
+    },
+    {
+      "id": "EQ-03",
+      "left": "We need a shopping website where people can make accounts, find products and buy things.",
+      "right": "Create an e-commerce platform. Customers must be able to register, search for items and complete purchases.",
+      "label": "equivalent",
+      "expected_concepts": ["ecommerce_website", "customer_accounts", "product_search", "checkout_purchase"],
+      "rationale": "The two informal/formal variants state the same e-commerce scope with different vocabulary."
+    },
+    {
+      "id": "EQ-04",
+      "left": "Build an online store with customer accounts, product search and checkout.",
+      "right": "Build an online store with customer accounts and product search.",
+      "label": "not_equivalent",
+      "expected_concepts": ["ecommerce_website", "customer_accounts", "product_search"],
+      "rationale": "The right-hand brief omits checkout/purchase, so the confirmed scope is not equivalent."
+    },
+    {
+      "id": "EQ-05",
+      "left": "Create a notes application with offline mode, automatic saving and search.",
+      "right": "Build an online store with customer accounts, product search and checkout.",
+      "label": "not_equivalent",
+      "expected_concepts": [],
+      "rationale": "A notes/productivity app and an online store are different domains."
+    },
+    {
+      "id": "EQ-06",
+      "left": "Create a mobile banking application. Customers should check balances, view transaction history and transfer money. The app should use fingerprint login.",
+      "right": "Create a professional food delivery website. Customers should browse restaurants and place orders.",
+      "label": "not_equivalent",
+      "expected_concepts": [],
+      "rationale": "Mobile banking and food delivery have unrelated users, capabilities and risks."
+    },
+    {
+      "id": "EQ-07",
+      "left": "Create a portfolio website with a homepage, about page, project gallery and contact form.",
+      "right": "Create a portfolio website with a homepage, about page and project gallery.",
+      "label": "not_equivalent",
+      "expected_concepts": ["portfolio_website", "home_page", "about_page", "project_gallery"],
+      "rationale": "The right-hand brief omits the contact form, a distinct deliverable page."
+    }
+  ]
+}

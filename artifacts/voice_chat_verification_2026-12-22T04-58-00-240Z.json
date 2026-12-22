@@ -1,0 +1,233 @@
+{
+  "timestamp": "2026-12-22T04:59:26.397Z",
+  "url": "http://127.0.0.1:3000",
+  "total": 35,
+  "passed": 35,
+  "failed": 0,
+  "real_microphone": false,
+  "speech_recognition": "Web Speech API stubbed in Playwright for deterministic interim/final/error events; backend pipeline is real",
+  "created_request_ids": [
+    "ea4eae16b0b34ca2a3b6f781eb7b29b4",
+    "c8a783f21ecb4ce0ba1db43e14ec25c3",
+    "cb56e4b45b4b46c1923f73e5e2b64819",
+    "963bec44fe5945128f556c852a80f0f5",
+    "98ebbc19774848ec8209ce5df13923db",
+    "119880c60d3a4e99a31fa9b84001f155",
+    "b45e5f234b1142c6844df87bcc4dbd80",
+    "fc99fbcabeff466b8d12d51b3cd5fd23",
+    "2f895559243449d4bc90624ad5a91ced"
+  ],
+  "results": [
+    {
+      "id": "V01",
+      "name": "Idle state shows prompt and enabled microphone",
+      "status": "PASS",
+      "detail": "Speak your project request"
+    },
+    {
+      "id": "V02",
+      "name": "Composer includes privacy note and no audio storage",
+      "status": "PASS",
+      "detail": "privacy note + audio elements=0"
+    },
+    {
+      "id": "V03",
+      "name": "Send is disabled while composer is empty",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V04",
+      "name": "Permission denial shows actionable error and recovers",
+      "status": "PASS",
+      "detail": "Microphone permission was denied. Allow microphone access in your browser or type your request instead."
+    },
+    {
+      "id": "V05",
+      "name": "Listening state shows pulsing indicator, timer and prompt",
+      "status": "PASS",
+      "detail": "pulse=1 timer 0:00->0:01"
+    },
+    {
+      "id": "V06",
+      "name": "Microphone button switches to Stop voice input",
+      "status": "PASS",
+      "detail": "Stop voice input"
+    },
+    {
+      "id": "V07",
+      "name": "Interim transcript appears live in composer input",
+      "status": "PASS",
+      "detail": "value=\"Build a portfolio\""
+    },
+    {
+      "id": "V08",
+      "name": "Final transcript replaces interim text in composer",
+      "status": "PASS",
+      "detail": "value=\"Build a portfolio website with a home page, about page, project gallery and cont...\""
+    },
+    {
+      "id": "V09",
+      "name": "Stopping recognition keeps final transcript editable",
+      "status": "PASS",
+      "detail": "Transcript stopped. Review or edit it, then send."
+    },
+    {
+      "id": "V10",
+      "name": "Edited transcript is accepted by composer",
+      "status": "PASS",
+      "detail": "length=158"
+    },
+    {
+      "id": "V11",
+      "name": "Stopping mid-utterance preserves partial transcript",
+      "status": "PASS",
+      "detail": "value ends \"top and mobile devices. Additional notes\""
+    },
+    {
+      "id": "V12",
+      "name": "Send shows visible user message and loading state",
+      "status": "PASS",
+      "detail": "loading=true"
+    },
+    {
+      "id": "V13",
+      "name": "Duplicate send is prevented during analysis",
+      "status": "PASS",
+      "detail": "POST /api/requests delta=1, user messages=1"
+    },
+    {
+      "id": "V14",
+      "name": "Loading state clears after real analysis completes",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "V15",
+      "name": "Assistant reply is built from the real saved analysis",
+      "status": "PASS",
+      "detail": "request=ea4eae16b0b34ca2a3b6f781eb7b29b4 analysis=714575e6 req=8 findings=2 questions=4 engine=ollama/qwen3.5:4b+deterministic"
+    },
+    {
+      "id": "V16",
+      "name": "Assistant response exposes all five action links",
+      "status": "PASS",
+      "detail": "actions=5"
+    },
+    {
+      "id": "V17",
+      "name": "No raw audio recorded and composer resets after send",
+      "status": "PASS",
+      "detail": "MediaRecorder calls=0"
+    },
+    {
+      "id": "V18",
+      "name": "View requirements opens the saved request requirements tab",
+      "status": "PASS",
+      "detail": "aria-pressed=true"
+    },
+    {
+      "id": "V19",
+      "name": "Typed input works and conversation history keeps both turns",
+      "status": "PASS",
+      "detail": "user=2 assistant=2"
+    },
+    {
+      "id": "V20",
+      "name": "View evidence opens the source tab with saved evidence",
+      "status": "PASS",
+      "detail": "aria-pressed=true"
+    },
+    {
+      "id": "V21",
+      "name": "View risks opens Findings panel on Risk Radar",
+      "status": "PASS",
+      "detail": "aria-pressed=true"
+    },
+    {
+      "id": "V22",
+      "name": "Review clarification questions opens Questions tab",
+      "status": "PASS",
+      "detail": "aria-pressed=true answerInputs=13"
+    },
+    {
+      "id": "V23",
+      "name": "User can switch from voice to typing before sending",
+      "status": "PASS",
+      "detail": "value=\"Develop a learning platform for students and teachers with login.\""
+    },
+    {
+      "id": "V24",
+      "name": "Open project brief opens the Scope Brief tab",
+      "status": "PASS",
+      "detail": "aria-pressed=true"
+    },
+    {
+      "id": "V25",
+      "name": "Analysis failure shows error state with Retry",
+      "status": "PASS",
+      "detail": "Analysis failed |  | Simulated analysis outage |  | Retry analysis"
+    },
+    {
+      "id": "V26",
+      "name": "Retry succeeds without duplicating the user message",
+      "status": "PASS",
+      "detail": "user=1 errors=0 assistant=1"
+    },
+    {
+      "id": "V27",
+      "name": "Speech network interruption shows error and preserves partial transcript",
+      "status": "PASS",
+      "detail": "Speech recognition lost its network connection. Check your connection and try again, or type your request instead."
+    },
+    {
+      "id": "V28",
+      "name": "Generic recognition error is handled gracefully",
+      "status": "PASS",
+      "detail": "Speech recognition hit an error. Try again, or type your request instead."
+    },
+    {
+      "id": "V29",
+      "name": "Long voice transcript is accepted within the 8000 character limit",
+      "status": "PASS",
+      "detail": "length=1332"
+    },
+    {
+      "id": "V30",
+      "name": "Unsupported browser disables microphone with fallback guidance",
+      "status": "PASS",
+      "detail": "Voice input isn't supported in this browser. Type your project request instead."
+    },
+    {
+      "id": "V31",
+      "name": "Typed request still works when voice is unsupported",
+      "status": "PASS",
+      "detail": "assistant=1"
+    },
+    {
+      "id": "V32",
+      "name": "Mobile layout fits composer, microphone and send in viewport",
+      "status": "PASS",
+      "detail": "overflowFree=true boxes={\"inputBox\":{\"x\":88,\"y\":560.75,\"width\":83.859375,\"height\":52.625},\"micBox\":{\"x\":179.859375,\"y\":573.375,\"width\":40,\"height\":40},\"sendBox\":{\"x\":227.859375,\"y\":573.375,\"width\":74.140625,\"height\":40}}"
+    },
+    {
+      "id": "V33",
+      "name": "Mobile voice send produces assistant reply without overflow",
+      "status": "PASS",
+      "detail": "overflowFree=true actions=5"
+    },
+    {
+      "id": "V34",
+      "name": "Mobile action navigation to project brief works",
+      "status": "PASS",
+      "detail": "overflowFree=true"
+    },
+    {
+      "id": "B01",
+      "name": "No unexpected browser console errors",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "console_errors": []
+}

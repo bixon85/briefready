@@ -64,7 +64,11 @@ def evaluate(ctx: dict[str, Any]) -> dict[str, Any]:
     quoted_text = " ".join((r.get("quote") or "") for r in reqs).lower()
     for seg in segments:
         text = seg.get("text", "")
-        if len(text) < 12:
+        if len(text.strip()) < 12:
+            continue
+        # Masked injection spans leave whitespace and punctuation only; they
+        # are covered by the security record and are not substantive text.
+        if len(re.sub(r"[^A-Za-z0-9]", "", text)) < 3:
             continue
         trace = any(
             (r.get("quote") or "").lower() in text.lower() or text.lower()[:40] in (r.get("quote") or "").lower()

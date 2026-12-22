@@ -56,7 +56,7 @@ def compose_brief(
     open_lines = [f"- {r['statement']} — To be confirmed" for r in open_items] or ["- None."]
     checklist = [f"- [ ] {r['statement']}" for r in confirmed] or ["- [ ] No confirmed deliverables yet."]
     responsibilities = [
-        f"- {r['statement']}" for r in requirements if r.get("category") in {"responsibility", "user_auth"}
+        f"- {r['statement']}" for r in requirements if r.get("category") in {"responsibility", "roles", "user_auth"}
     ] or ["- No responsibilities stated by the client."]
 
     question_lines = [f"- [{q['priority']}] {q['text']}" for q in questions] or ["- None."]

@@ -1,0 +1,16 @@
+import { chromium } from "playwright";
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const page = await browser.newPage({ viewport: { width: 1600, height: 1000 } });
+await page.goto("http://127.0.0.1:3000", { waitUntil: "networkidle" });
+await page.getByRole("button", { name: "Requests", exact: true }).first().click();
+await page.waitForTimeout(500);
+await page.getByText("AUDIT-S1", { exact: true }).first().click();
+await page.getByTestId("tab-requirements").click();
+await page.waitForTimeout(400);
+const asideCount = await page.locator("aside").count();
+console.log("asides", asideCount, "firewall buttons", await page.locator('aside button[aria-label="Firewall"]').count());
+await page.locator('aside button[aria-label="Firewall"]').click();
+await page.waitForTimeout(400);
+console.log("panel count", await page.getByTestId("firewall-panel").count());
+console.log((await page.getByTestId("firewall-panel").innerText()).slice(0, 500));
+await browser.close();

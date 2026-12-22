@@ -1,6 +1,7 @@
 "use client";
 
-import { Quote, ShieldCheck } from "lucide-react";
+import { useState } from "react";
+import { ChevronDown, ChevronRight, Quote, ShieldCheck } from "lucide-react";
 import type { Dependency, Finding, Requirement } from "@/lib/types";
 import { ConflictBadge, EvidenceTag, StatusBadge } from "./StatusBadge";
 
@@ -22,92 +23,177 @@ export function RequirementsView({
   onSelect?: (id: string) => void;
   dependencies?: Dependency[];
 }) {
+  const [expanded, setExpanded] = useState<string | null>(null);
   if (requirements.length === 0) {
     return <p className="py-10 text-center text-[13px] text-slate-400">No requirements extracted yet.</p>;
   }
+  const confirmed = requirements.filter((r) => r.status === "confirmed" && !r.conflict_flag);
+  const unclear = requirements.filter((r) => r.status === "unclear" || r.conflict_flag);
+  const missing = requirements.filter((r) => r.status === "missing");
+  const suggested = requirements.filter((r) => r.evidence_status === "suggested_idea");
   return (
-    <div className="space-y-2.5">
-      {requirements.map((req) => {
-        // A confirmed item can share a source segment with vague wording that
-        // belongs to a different phrase. Only show a chip on a confirmed card
-        // when the finding's trigger actually occurs in that item's evidence.
-        const linked = findings.filter((f) => {
-          if (!req.finding_ids.includes(f.id)) return false;
-          if (req.status !== "confirmed") return true;
-          // Confirmed scope is evidence-backed: ambiguity/vague-term chips on
-          // the same source segment belong to other phrases, not to this item.
-          if (/unclear|vague|ambig|acceptance/i.test(`${f.type} ${f.dimension} ${f.title}`)) return false;
-          const trigger = (f.trigger_text || "").toLowerCase();
-          return trigger.length > 0 && (req.quote || req.statement).toLowerCase().includes(trigger);
-        });
-        return (
-          <button
-            key={req.id}
-            onClick={() => onSelect?.(req.id)}
-            className={`block w-full rounded-xl border bg-white p-3.5 text-left transition hover:border-indigo-200 hover:shadow-sm ${
-              activeId === req.id ? "border-indigo-300 ring-2 ring-indigo-50" : "border-line"
-            }`}
-          >
-            <div className="flex flex-wrap items-start gap-2">
-              <StatusBadge status={req.status} />
-              <ConflictBadge conflict={req.conflict_flag} />
-              <EvidenceTag status={req.evidence_status} />
-              {req.quote_found && req.semantic_support === "supported" && (
-                <span className="flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700">
-                  <ShieldCheck size={10} /> Evidence verified
-                </span>
-              )}
-              {req.evidence_status === "suggested_idea" && (
-                <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">
-                  Suggested idea — not client scope
-                </span>
-              )}
-              <span className="ml-auto text-[10px] text-slate-400">
-                {typeLabel(req.type)}
-                {req.priority ? ` · ${req.priority}` : ""}
-              </span>
-            </div>
-            <p className="mt-2 text-[13px] font-semibold leading-snug text-ink">{req.statement}</p>
-            {req.quote ? (
-              <div className="mt-2 flex gap-2 rounded-lg bg-slate-50 px-3 py-2">
-                <Quote size={12} className="mt-0.5 shrink-0 text-slate-400" />
-                <p className="text-[11.5px] italic leading-relaxed text-slate-500">“{req.quote}”</p>
-              </div>
-            ) : (
-              <p className="mt-2 rounded-lg bg-rose-50/60 px-3 py-2 text-[11px] text-rose-700">
-                No source quote — this is a missing decision, not a commitment.
-              </p>
-            )}
-            <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">
-              {req.reason} · Semantic support: {req.semantic_support}
-            </p>
-            {req.why_it_matters && (
-              <p className="mt-1.5 text-[10.5px] leading-relaxed text-indigo-600">Why it matters: {req.why_it_matters}</p>
-            )}
-            {linked.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {linked.map((finding) => (
-                  <span key={finding.id} className="rounded-md bg-amber-50 px-2 py-0.5 text-[9.5px] text-amber-700">
-                    {finding.title}
+    <div className="space-y-3">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="assumption-firewall">
+        <div className="rounded-lg border border-emerald-100 bg-emerald-50/60 px-3 py-2">
+          <p className="text-[14px] font-bold text-emerald-800">{confirmed.length}</p>
+          <p className="text-[9.5px] text-emerald-700">Evidence-backed confirmed scope</p>
+        </div>
+        <div className="rounded-lg border border-amber-100 bg-amber-50/60 px-3 py-2">
+          <p className="text-[14px] font-bold text-amber-800">{unclear.length}</p>
+          <p className="text-[9.5px] text-amber-700">Unclear / conflicting — needs confirmation</p>
+        </div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+          <p className="text-[14px] font-bold text-slate-700">{missing.length}</p>
+          <p className="text-[9.5px] text-slate-500">Missing decisions — never commitments</p>
+        </div>
+        <div className="rounded-lg border border-indigo-100 bg-indigo-50/60 px-3 py-2">
+          <p className="text-[14px] font-bold text-indigo-800">{suggested.length}</p>
+          <p className="text-[9.5px] text-indigo-700">AI suggestions — separate from scope</p>
+        </div>
+      </div>
+      <p className="text-[10px] leading-relaxed text-slate-400">
+        Assumption firewall: only confirmed items with exact source quotes enter the scope brief and checklist.
+        Unclear, missing and suggested items stay outside approved scope.
+      </p>
+      <div className="space-y-2.5">
+        {requirements.map((req) => {
+          // A confirmed item can share a source segment with vague wording that
+          // belongs to a different phrase. Only show a chip on a confirmed card
+          // when the finding's trigger actually occurs in that item's evidence.
+          const linked = findings.filter((f) => {
+            if (!req.finding_ids.includes(f.id)) return false;
+            if (req.status !== "confirmed") return true;
+            // Confirmed scope is evidence-backed: ambiguity/vague-term chips on
+            // the same source segment belong to other phrases, not to this item.
+            if (/unclear|vague|ambig|acceptance/i.test(`${f.type} ${f.dimension} ${f.title}`)) return false;
+            const trigger = (f.trigger_text || "").toLowerCase();
+            return trigger.length > 0 && (req.quote || req.statement).toLowerCase().includes(trigger);
+          });
+          const isOpen = expanded === req.id;
+          return (
+            <button
+              key={req.id}
+              onClick={() => onSelect?.(req.id)}
+              data-testid={`requirement-card-${req.status}`}
+              className={`block w-full rounded-xl border bg-white p-3.5 text-left transition hover:border-indigo-200 hover:shadow-sm ${
+                activeId === req.id ? "border-indigo-300 ring-2 ring-indigo-50" : "border-line"
+              }`}
+            >
+              <div className="flex flex-wrap items-start gap-2">
+                <StatusBadge status={req.status} />
+                <ConflictBadge conflict={req.conflict_flag} />
+                <EvidenceTag status={req.evidence_status} />
+                {req.quote_found && req.semantic_support === "supported" && (
+                  <span className="flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700">
+                    <ShieldCheck size={10} /> Evidence verified
                   </span>
-                ))}
+                )}
+                {req.evidence_status === "suggested_idea" && (
+                  <span className="rounded-md bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold text-amber-700">
+                    Suggested idea — not client scope
+                  </span>
+                )}
+                <span className="ml-auto text-[10px] text-slate-400">
+                  {typeLabel(req.type)}
+                  {req.category ? ` · ${req.category.replace(/_/g, " ")}` : ""}
+                  {req.priority ? ` · ${req.priority}` : ""}
+                </span>
               </div>
-            )}
-            {dependencies.some((dep) => dep.from_requirement === req.statement) && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {dependencies
-                  .filter((dep) => dep.from_requirement === req.statement)
-                  .slice(0, 3)
-                  .map((dep) => (
-                    <span key={dep.id} className="rounded-md bg-indigo-50 px-2 py-0.5 text-[9.5px] text-indigo-700">
-                      Depends on: {dep.to_decision} ({dep.kind === "explicit" ? "client-stated" : "suggested"})
+              <p className="mt-2 text-[13px] font-semibold leading-snug text-ink">{req.statement}</p>
+              {req.label && req.label !== req.statement && (
+                <p className="mt-0.5 text-[10px] text-slate-400">{req.label}</p>
+              )}
+              {req.quote ? (
+                <div className="mt-2 flex gap-2 rounded-lg bg-slate-50 px-3 py-2">
+                  <Quote size={12} className="mt-0.5 shrink-0 text-slate-400" />
+                  <p className="text-[11.5px] italic leading-relaxed text-slate-500">&ldquo;{req.quote}&rdquo;</p>
+                </div>
+              ) : (
+                <p className="mt-2 rounded-lg bg-rose-50/60 px-3 py-2 text-[11px] text-rose-700">
+                  No source quote — this is a missing decision, not a commitment.
+                </p>
+              )}
+              <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">
+                {req.reason} · Semantic support: {req.semantic_support}
+              </p>
+              {req.why_it_matters && (
+                <p className="mt-1.5 text-[10.5px] leading-relaxed text-indigo-600">Why it matters: {req.why_it_matters}</p>
+              )}
+              {linked.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {linked.map((finding) => (
+                    <span key={finding.id} className="rounded-md bg-amber-50 px-2 py-0.5 text-[9.5px] text-amber-700">
+                      {finding.title}
                     </span>
                   ))}
-              </div>
-            )}
-          </button>
-        );
-      })}
+                </div>
+              )}
+              {dependencies.some((dep) => dep.from_requirement === req.statement) && (
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {dependencies
+                    .filter((dep) => dep.from_requirement === req.statement)
+                    .slice(0, 3)
+                    .map((dep) => (
+                      <span key={dep.id} className="rounded-md bg-indigo-50 px-2 py-0.5 text-[9.5px] text-indigo-700">
+                        Depends on: {dep.to_decision} ({dep.kind === "explicit" ? "client-stated" : "suggested"})
+                      </span>
+                    ))}
+                </div>
+              )}
+              <span
+                role="button"
+                tabIndex={0}
+                data-testid={`requirement-details-${req.id}`}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  setExpanded(isOpen ? null : req.id);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    setExpanded(isOpen ? null : req.id);
+                  }
+                }}
+                className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-indigo-600"
+              >
+                {isOpen ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                {isOpen ? "Hide details" : "Details"}
+              </span>
+              {isOpen && (
+                <div
+                  data-testid="requirement-detail-body"
+                  className="mt-2 space-y-1 rounded-lg bg-slate-50 p-2.5 text-[10px] leading-relaxed text-slate-500"
+                >
+                  <p><span className="font-semibold text-slate-600">Description: </span>{req.text || req.statement}</p>
+                  <p><span className="font-semibold text-slate-600">Type / category: </span>{req.type} / {req.category}</p>
+                  <p>
+                    <span className="font-semibold text-slate-600">Evidence: </span>
+                    {req.quote ? (
+                      <>
+                        quote_found={String(req.quote_found)} · offsets {req.start_char}–{req.end_char} ·{" "}
+                        {req.evidence[0]?.source || "client_brief"} · segment {req.evidence[0]?.segment_id || "—"}
+                      </>
+                    ) : (
+                      "none (missing decision)"
+                    )}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-slate-600">Validation: </span>
+                    {req.semantic_support}
+                    {req.semantic_support_detail?.method ? ` via ${req.semantic_support_detail.method}` : ""}
+                    {req.semantic_support_detail?.note ? ` — ${req.semantic_support_detail.note}` : ""}
+                  </p>
+                  <p>
+                    <span className="font-semibold text-slate-600">Assumption firewall: </span>
+                    {req.evidence_status} · confidence {Math.round((req.confidence || 0) * 100)}%
+                  </p>
+                </div>
+              )}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

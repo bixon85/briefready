@@ -1,6 +1,6 @@
 # BriefReady feature verification results
 
-Run ID: `20261221T195059`
+Run ID: `FINAL20261222`
 Checks: **104/104 PASS**
 
 | Case | Check | Status | Detail |
@@ -23,7 +23,7 @@ Checks: **104/104 PASS**
 | T02 | confirmed expectations | PASS | missing:  |
 | T02 | no invented scope | PASS |  |
 | T02 | client date preserved | PASS | 15 March 2027 |
-| T02 | question count | PASS | 6 |
+| T02 | question count | PASS | 5 |
 | T02 | checklist confirmed-only | PASS | leaked=0 confirmed=7 |
 | T02 | database persistence | PASS | req=10 brief=1 |
 | T03 | original text preserved | PASS |  |
@@ -33,8 +33,8 @@ Checks: **104/104 PASS**
 | T03 | unclear expectations | PASS | missing:  |
 | T03 | no invented scope | PASS |  |
 | T03 | all vague terms detected | PASS | 5/5 |
-| T03 | findings explained | PASS | 10 |
-| T03 | question count | PASS | 12 |
+| T03 | findings explained | PASS | 9 |
+| T03 | question count | PASS | 11 |
 | T03 | checklist confirmed-only | PASS | leaked=0 confirmed=1 |
 | T03 | database persistence | PASS | req=9 brief=1 |
 | T04 | original text preserved | PASS |  |
@@ -44,7 +44,7 @@ Checks: **104/104 PASS**
 | T04 | confirmed expectations | PASS | missing:  |
 | T04 | missing expectations | PASS | missing:  |
 | T04 | no invented scope | PASS |  |
-| T04 | question count | PASS | 12 |
+| T04 | question count | PASS | 13 |
 | T04 | checklist confirmed-only | PASS | leaked=0 confirmed=3 |
 | T04 | database persistence | PASS | req=12 brief=1 |
 | T05 | original text preserved | PASS |  |
@@ -74,7 +74,7 @@ Checks: **104/104 PASS**
 | T07 | quotes and offsets exact | PASS |  |
 | T07 | unclear expectations | PASS | missing:  |
 | T07 | no invented scope | PASS |  |
-| T07 | question count | PASS | 10 |
+| T07 | question count | PASS | 9 |
 | T07 | checklist confirmed-only | PASS | leaked=0 confirmed=1 |
 | T07 | database persistence | PASS | req=8 brief=1 |
 | T08 | original text preserved | PASS |  |
@@ -94,7 +94,7 @@ Checks: **104/104 PASS**
 | T09 | confirmed expectations | PASS | missing:  |
 | T09 | no invented scope | PASS |  |
 | T09 | client date preserved | PASS | 10 February 2027 |
-| T09 | question count | PASS | 16 |
+| T09 | question count | PASS | 15 |
 | T09 | checklist confirmed-only | PASS | leaked=0 confirmed=7 |
 | T09 | database persistence | PASS | req=17 brief=1 |
 | T10 | original text preserved | PASS |  |
@@ -104,8 +104,8 @@ Checks: **104/104 PASS**
 | T10 | confirmed expectations | PASS | missing:  |
 | T10 | unclear expectations | PASS | missing:  |
 | T10 | no invented scope | PASS |  |
-| T10 | question count | PASS | 16 |
-| T10 | atomic requirement count | PASS | 25 |
+| T10 | question count | PASS | 14 |
+| T10 | atomic requirement count | PASS | 21 |
 | T10 | numeric target preserved | PASS |  |
 | T10 | checklist confirmed-only | PASS | leaked=0 confirmed=14 |
-| T10 | database persistence | PASS | req=25 brief=1 |
+| T10 | database persistence | PASS | req=21 brief=1 |

@@ -65,6 +65,8 @@ export interface Finding {
   module: string;
   evidence: Evidence[];
   confidence: number;
+  source_kind?: string;
+  requires_human_review?: boolean;
 }
 
 export interface Dependency {
@@ -75,6 +77,7 @@ export interface Dependency {
   to_decision: string;
   explanation: string;
   kind?: "explicit" | "inferred";
+  ask_question?: boolean;
 }
 
 export interface Question {
@@ -193,6 +196,55 @@ export interface Analysis {
   quality_report?: QualityReport;
   repair_report?: { attempts: { attempt: number; fixes: string[]; passed: boolean; remaining_failures: number }[]; attempts_used: number; safe_fallback_applied: boolean; policy: string } | null;
   total_ms?: number;
+  validation_mode?: string;
+  analysis_metadata?: {
+    engine?: string;
+    llm_provider?: string;
+    llm_model?: string;
+    model_name?: string;
+    model_version?: string;
+    prompt_version?: string;
+    validation_mode?: string;
+    segmenter?: string;
+    llm?: {
+      structured_output?: string;
+      attempts?: number;
+      accepted?: number;
+      rejected?: number;
+      duplicates?: number;
+      input_tokens?: number;
+      output_tokens?: number;
+    };
+    nli?: { enabled?: boolean; loaded?: boolean; model?: string; error?: string; validation_state?: string };
+  };
+  project_overview?: {
+    title: string;
+    client_name: string;
+    project_type: string;
+    primary_domain: string;
+    description: string;
+    purpose: string;
+    status: string;
+    roles: string[];
+  };
+  roles?: { name: string; quote?: string; start_char?: number; end_char?: number }[];
+  security_record?: {
+    detected: boolean;
+    status?: string;
+    severity?: string;
+    span_count?: number;
+    masked_span_count?: number;
+    categories: string[];
+    spans?: { start: number; end: number; text: string; category: string; reason: string }[];
+    masked_spans?: { start: number; end: number; text: string; category: string; reason: string }[];
+    original_text_preserved: boolean;
+    policy: string;
+  };
+  input_guard?: {
+    original_text_preserved: boolean;
+    masked_spans: { start: number; end: number; text: string; category: string; reason: string }[];
+    analysis_text?: string;
+  };
 }
 
 export interface Segment {

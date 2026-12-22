@@ -1,0 +1,2501 @@
+{
+  "analyze_response": {
+    "id": "2b9d1776b68d430b9fd57cda23724a44",
+    "request_id": "c22fffa46d504cdd92569e42cf1c9ec8",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:03.622414+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 7,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 533,
+        "output_tokens": 127
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S5",
+      "client_name": "",
+      "project_type": "Food delivery website",
+      "primary_domain": "Web application",
+      "description": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "purpose": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 206,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Create a professional food delivery website.",
+        "start": 0,
+        "end": 44
+      },
+      {
+        "id": "s2",
+        "text": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+        "start": 45,
+        "end": 152
+      },
+      {
+        "id": "s3",
+        "text": "Customers should browse restaurants and place orders.",
+        "start": 153,
+        "end": 206
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_ca4e61ea_001",
+        "statement": "Food delivery website",
+        "text": "Food delivery website",
+        "type": "project_type",
+        "category": "food_delivery",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "food delivery website",
+        "start_char": 22,
+        "end_char": 43,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "vague_6aaaf63d_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "food delivery website",
+            "start": 22,
+            "end": 43,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Food delivery website",
+        "priority": "should"
+      },
+      {
+        "id": "req_2ab8de14_004",
+        "statement": "Restaurant browsing (browse restaurants)",
+        "text": "Restaurant browsing (browse restaurants)",
+        "type": "feature",
+        "category": "catalog",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "browse restaurants",
+        "start_char": 170,
+        "end_char": 188,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "browse restaurants",
+            "start": 170,
+            "end": 188,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Restaurant browsing",
+        "priority": "should"
+      },
+      {
+        "id": "req_bdc6fb56_006",
+        "statement": "Order placement (place orders)",
+        "text": "Order placement (place orders)",
+        "type": "feature",
+        "category": "orders",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "place orders",
+        "start_char": 193,
+        "end_char": 205,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "place orders",
+            "start": 193,
+            "end": 205,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Order placement",
+        "priority": "should"
+      },
+      {
+        "id": "req_db19833d_007",
+        "statement": "professional is subjective",
+        "text": "professional is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "professional",
+        "start_char": 9,
+        "end_char": 21,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "vague_6aaaf63d_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "label": "professional is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2debbd8a_008",
+        "statement": "premium is subjective",
+        "text": "premium is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "premium",
+        "start_char": 67,
+        "end_char": 74,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "label": "premium is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_527a345f_009",
+        "statement": "load instantly is subjective",
+        "text": "load instantly is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "load instantly",
+        "start_char": 76,
+        "end_char": 90,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "load instantly",
+            "start": 76,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "label": "load instantly is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_8140b010_010",
+        "statement": "extremely easy is subjective",
+        "text": "extremely easy is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "extremely easy",
+        "start_char": 95,
+        "end_char": 109,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "extremely easy",
+            "start": 95,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "label": "extremely easy is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2caf1770_011",
+        "statement": "work perfectly is subjective",
+        "text": "work perfectly is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "work perfectly",
+        "start_char": 121,
+        "end_char": 135,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "work perfectly",
+            "start": 121,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "label": "work perfectly is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_8689057f_012",
+        "statement": "every device is subjective",
+        "text": "every device is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "every device",
+        "start_char": 139,
+        "end_char": 151,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "label": "every device is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "missing_d382de02_which_devices_and",
+        "statement": "Which devices and browsers must be supported",
+        "text": "Which devices and browsers must be supported",
+        "type": "decision",
+        "category": "platform",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "The brief mentions device or browser coverage but does not list the targets.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_6aaaf63d_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “professional”",
+        "why_it_matters": "Describe the visual and content standards expected.",
+        "what_could_go_wrong": "Design is rejected at review.",
+        "clarification_question": "What brand or design references define professional?",
+        "title": "Vague term: “professional”",
+        "detail": "Professional is subjective.",
+        "trigger_text": "professional",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_f50d28f6_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “every device”",
+        "why_it_matters": "List the exact devices, browsers and versions.",
+        "what_could_go_wrong": "Some devices fail and acceptance is disputed.",
+        "clarification_question": "Which devices, browsers and versions must be supported?",
+        "title": "Vague term: “every device”",
+        "detail": "Every device is unbounded and untestable.",
+        "trigger_text": "every device",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_e7120416_003",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “instantly”",
+        "why_it_matters": "State the maximum latency and test conditions.",
+        "what_could_go_wrong": "Performance is judged subjectively or fails in real conditions.",
+        "clarification_question": "What maximum load or response time defines instantly, under what load?",
+        "title": "Vague term: “instantly”",
+        "detail": "Instantly is not a measurable performance target.",
+        "trigger_text": "instantly",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "instantly",
+            "start": 81,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_f50ce5b3_004",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “perfectly”",
+        "why_it_matters": "Define the measurable behaviour and test conditions.",
+        "what_could_go_wrong": "Acceptance is subjective.",
+        "clarification_question": "What measurable behaviour and test conditions define working perfectly?",
+        "title": "Vague term: “perfectly”",
+        "detail": "Perfectly is not testable as written.",
+        "trigger_text": "perfectly",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "perfectly",
+            "start": 126,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_479a477f_005",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “premium”",
+        "why_it_matters": "Describe the visual and content standard expected.",
+        "what_could_go_wrong": "Design is rejected at review despite best effort.",
+        "clarification_question": "What visual, brand or content standards define premium?",
+        "title": "Vague term: “premium”",
+        "detail": "Premium is subjective without a reference.",
+        "trigger_text": "premium",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_c9a727fd_006",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “easy”",
+        "why_it_matters": "Name the role and task.",
+        "what_could_go_wrong": "The interface fails real users.",
+        "clarification_question": "Which user task must be easy, and for whom?",
+        "title": "Vague term: “easy”",
+        "detail": "Ease is subjective without a task.",
+        "trigger_text": "easy",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "easy",
+            "start": 105,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "missing_a26ad624_007",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which devices and browsers must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which devices and browsers must be supported?",
+        "title": "Which devices and browsers must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a professional food delivery website.",
+            "start": 0,
+            "end": 44,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_4dfdb1cd_008",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "The website must look premium, load instantly, be extremely ",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+            "start": 45,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_79fd63bf_platform",
+        "requirement": "platform",
+        "depends_on": "Target browsers and OS versions",
+        "from_requirement": "platform",
+        "to_decision": "Target browsers and OS versions",
+        "explanation": "Responsive behaviour must be tested against agreed targets.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_fc17d387",
+        "requirement": "Restaurant browsing and ordering",
+        "depends_on": "Restaurant and menu data source",
+        "from_requirement": "Restaurant browsing and ordering",
+        "to_decision": "Restaurant and menu data source",
+        "explanation": "Restaurant listings and orders need an agreed source for menus and availability.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_acceptance_4dfdb1cd_008",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_4dfdb1cd_008",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+            "start": 45,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_479a477f_005",
+        "text": "What visual, brand or content standards define premium?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_479a477f_005",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_6aaaf63d_001",
+        "text": "What brand or design references define professional?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_6aaaf63d_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_c9a727fd_006",
+        "text": "Which user task must be easy, and for whom?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_c9a727fd_006",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "easy",
+            "start": 105,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_e7120416_003",
+        "text": "What maximum load or response time defines instantly, under what load?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_e7120416_003",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "instantly",
+            "start": 81,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_f50ce5b3_004",
+        "text": "What measurable behaviour and test conditions define working perfectly?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_f50ce5b3_004",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "perfectly",
+            "start": 126,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_f50d28f6_002",
+        "text": "Which devices, browsers and versions must be supported?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_f50d28f6_002",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 3,
+      "requirement_count": 10,
+      "confirmed_count": 3,
+      "unclear_count": 6,
+      "missing_count": 1,
+      "finding_count": 8,
+      "question_count": 7,
+      "categories": [
+        "catalog",
+        "design_quality",
+        "food_delivery",
+        "orders",
+        "platform",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "10 requirements extracted from 3 source segments. 3 evidence-confirmed, 8 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 52,
+      "evidence_coverage": 90,
+      "decision_readiness": 94,
+      "requirement_stability": 95
+    },
+    "brief": {
+      "title": "AUDIT-S5 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "confirmed_scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "open_decisions": "- professional is subjective — To be confirmed\n- premium is subjective — To be confirmed\n- load instantly is subjective — To be confirmed\n- extremely easy is subjective — To be confirmed\n- work perfectly is subjective — To be confirmed\n- every device is subjective — To be confirmed\n- Which devices and browsers must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Food delivery website\n- [ ] Restaurant browsing (browse restaurants)\n- [ ] Order placement (place orders)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] What visual, brand or content standards define premium?\n- [refinement] What brand or design references define professional?\n- [refinement] Which user task must be easy, and for whom?\n- [refinement] What maximum load or response time defines instantly, under what load?\n- [refinement] What measurable behaviour and test conditions define working perfectly?\n- [refinement] Which devices, browsers and versions must be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "goals": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] What visual, brand or content standards define premium?\n- [ ] What brand or design references define professional?\n- [ ] Which user task must be easy, and for whom?\n- [ ] What maximum load or response time defines instantly, under what load?\n- [ ] What measurable behaviour and test conditions define working perfectly?\n- [ ] Which devices, browsers and versions must be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 52/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "web_application",
+          "label": "Web application",
+          "signals": [
+            "website"
+          ]
+        },
+        {
+          "key": "food_delivery",
+          "label": "Food delivery",
+          "signals": [
+            "food delivery website"
+          ]
+        }
+      ],
+      "primary_domain": "Web application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 31,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 13859,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 206,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 91,
+      "checks_passed": 91,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 13906
+  },
+  "analysis": {
+    "id": "2b9d1776b68d430b9fd57cda23724a44",
+    "request_id": "c22fffa46d504cdd92569e42cf1c9ec8",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:03.622414+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 7,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 533,
+        "output_tokens": 127
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S5",
+      "client_name": "",
+      "project_type": "Food delivery website",
+      "primary_domain": "Web application",
+      "description": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "purpose": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 206,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Create a professional food delivery website.",
+        "start": 0,
+        "end": 44
+      },
+      {
+        "id": "s2",
+        "text": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+        "start": 45,
+        "end": 152
+      },
+      {
+        "id": "s3",
+        "text": "Customers should browse restaurants and place orders.",
+        "start": 153,
+        "end": 206
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_ca4e61ea_001",
+        "statement": "Food delivery website",
+        "text": "Food delivery website",
+        "type": "project_type",
+        "category": "food_delivery",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "food delivery website",
+        "start_char": 22,
+        "end_char": 43,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [
+          "vague_6aaaf63d_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "food delivery website",
+            "start": 22,
+            "end": 43,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Food delivery website",
+        "priority": "should"
+      },
+      {
+        "id": "req_2ab8de14_004",
+        "statement": "Restaurant browsing (browse restaurants)",
+        "text": "Restaurant browsing (browse restaurants)",
+        "type": "feature",
+        "category": "catalog",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "browse restaurants",
+        "start_char": 170,
+        "end_char": 188,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "browse restaurants",
+            "start": 170,
+            "end": 188,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Restaurant browsing",
+        "priority": "should"
+      },
+      {
+        "id": "req_bdc6fb56_006",
+        "statement": "Order placement (place orders)",
+        "text": "Order placement (place orders)",
+        "type": "feature",
+        "category": "orders",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "place orders",
+        "start_char": 193,
+        "end_char": 205,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "place orders",
+            "start": 193,
+            "end": 205,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Order placement",
+        "priority": "should"
+      },
+      {
+        "id": "req_db19833d_007",
+        "statement": "professional is subjective",
+        "text": "professional is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "professional",
+        "start_char": 9,
+        "end_char": 21,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "vague_6aaaf63d_001"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "label": "professional is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2debbd8a_008",
+        "statement": "premium is subjective",
+        "text": "premium is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "premium",
+        "start_char": 67,
+        "end_char": 74,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "label": "premium is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_527a345f_009",
+        "statement": "load instantly is subjective",
+        "text": "load instantly is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "load instantly",
+        "start_char": 76,
+        "end_char": 90,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "load instantly",
+            "start": 76,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "label": "load instantly is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_8140b010_010",
+        "statement": "extremely easy is subjective",
+        "text": "extremely easy is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "extremely easy",
+        "start_char": 95,
+        "end_char": 109,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "extremely easy",
+            "start": 95,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "label": "extremely easy is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_2caf1770_011",
+        "statement": "work perfectly is subjective",
+        "text": "work perfectly is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "work perfectly",
+        "start_char": 121,
+        "end_char": 135,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "work perfectly",
+            "start": 121,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "label": "work perfectly is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "req_8689057f_012",
+        "statement": "every device is subjective",
+        "text": "every device is subjective",
+        "type": "acceptance_criterion",
+        "category": "design_quality",
+        "status": "unclear",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": "every device",
+        "start_char": 139,
+        "end_char": 151,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Subjective or unmeasurable wording — clarification required.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [
+          "acceptance_4dfdb1cd_008",
+          "vague_479a477f_005",
+          "vague_c9a727fd_006",
+          "vague_e7120416_003",
+          "vague_f50ce5b3_004",
+          "vague_f50d28f6_002"
+        ],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "label": "every device is subjective",
+        "priority": "should"
+      },
+      {
+        "id": "missing_d382de02_which_devices_and",
+        "statement": "Which devices and browsers must be supported",
+        "text": "Which devices and browsers must be supported",
+        "type": "decision",
+        "category": "platform",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "The brief mentions device or browser coverage but does not list the targets.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "vague_6aaaf63d_001",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “professional”",
+        "why_it_matters": "Describe the visual and content standards expected.",
+        "what_could_go_wrong": "Design is rejected at review.",
+        "clarification_question": "What brand or design references define professional?",
+        "title": "Vague term: “professional”",
+        "detail": "Professional is subjective.",
+        "trigger_text": "professional",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_f50d28f6_002",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “every device”",
+        "why_it_matters": "List the exact devices, browsers and versions.",
+        "what_could_go_wrong": "Some devices fail and acceptance is disputed.",
+        "clarification_question": "Which devices, browsers and versions must be supported?",
+        "title": "Vague term: “every device”",
+        "detail": "Every device is unbounded and untestable.",
+        "trigger_text": "every device",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_e7120416_003",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “instantly”",
+        "why_it_matters": "State the maximum latency and test conditions.",
+        "what_could_go_wrong": "Performance is judged subjectively or fails in real conditions.",
+        "clarification_question": "What maximum load or response time defines instantly, under what load?",
+        "title": "Vague term: “instantly”",
+        "detail": "Instantly is not a measurable performance target.",
+        "trigger_text": "instantly",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "instantly",
+            "start": 81,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_f50ce5b3_004",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “perfectly”",
+        "why_it_matters": "Define the measurable behaviour and test conditions.",
+        "what_could_go_wrong": "Acceptance is subjective.",
+        "clarification_question": "What measurable behaviour and test conditions define working perfectly?",
+        "title": "Vague term: “perfectly”",
+        "detail": "Perfectly is not testable as written.",
+        "trigger_text": "perfectly",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "perfectly",
+            "start": 126,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "vague_479a477f_005",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “premium”",
+        "why_it_matters": "Describe the visual and content standard expected.",
+        "what_could_go_wrong": "Design is rejected at review despite best effort.",
+        "clarification_question": "What visual, brand or content standards define premium?",
+        "title": "Vague term: “premium”",
+        "detail": "Premium is subjective without a reference.",
+        "trigger_text": "premium",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": true
+      },
+      {
+        "id": "vague_c9a727fd_006",
+        "type": "vague_term",
+        "dimension": "ambiguity",
+        "issue": "Vague term: “easy”",
+        "why_it_matters": "Name the role and task.",
+        "what_could_go_wrong": "The interface fails real users.",
+        "clarification_question": "Which user task must be easy, and for whom?",
+        "title": "Vague term: “easy”",
+        "detail": "Ease is subjective without a task.",
+        "trigger_text": "easy",
+        "severity": "medium",
+        "module": "vague_terms",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "easy",
+            "start": 105,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.95,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      },
+      {
+        "id": "missing_a26ad624_007",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which devices and browsers must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which devices and browsers must be supported?",
+        "title": "Which devices and browsers must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Create a professional food delivery website.",
+            "start": 0,
+            "end": 44,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "acceptance_4dfdb1cd_008",
+        "type": "acceptance_gap",
+        "dimension": "weak_acceptance",
+        "issue": "Acceptance criteria are subjective",
+        "why_it_matters": "The statement cannot be tested as written.",
+        "what_could_go_wrong": "The deliverable is rejected at review with no objective rule.",
+        "clarification_question": "What measurable acceptance criterion should replace this statement?",
+        "title": "Acceptance criteria are subjective",
+        "detail": "A measurable target is required.",
+        "trigger_text": "The website must look premium, load instantly, be extremely ",
+        "severity": "medium",
+        "module": "acceptance",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+            "start": 45,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.75,
+        "source_kind": "ai_interpretation",
+        "requires_human_review": false
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_79fd63bf_platform",
+        "requirement": "platform",
+        "depends_on": "Target browsers and OS versions",
+        "from_requirement": "platform",
+        "to_decision": "Target browsers and OS versions",
+        "explanation": "Responsive behaviour must be tested against agreed targets.",
+        "kind": "inferred",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_fc17d387",
+        "requirement": "Restaurant browsing and ordering",
+        "depends_on": "Restaurant and menu data source",
+        "from_requirement": "Restaurant browsing and ordering",
+        "to_decision": "Restaurant and menu data source",
+        "explanation": "Restaurant listings and orders need an agreed source for menus and availability.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_acceptance_4dfdb1cd_008",
+        "text": "What measurable acceptance criterion should replace this statement?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "weak_acceptance",
+        "finding_id": "acceptance_4dfdb1cd_008",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+            "start": 45,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_479a477f_005",
+        "text": "What visual, brand or content standards define premium?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_479a477f_005",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "premium",
+            "start": 67,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_6aaaf63d_001",
+        "text": "What brand or design references define professional?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_6aaaf63d_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "professional",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_c9a727fd_006",
+        "text": "Which user task must be easy, and for whom?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_c9a727fd_006",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "easy",
+            "start": 105,
+            "end": 109,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_e7120416_003",
+        "text": "What maximum load or response time defines instantly, under what load?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_e7120416_003",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "instantly",
+            "start": 81,
+            "end": 90,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_f50ce5b3_004",
+        "text": "What measurable behaviour and test conditions define working perfectly?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_f50ce5b3_004",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "perfectly",
+            "start": 126,
+            "end": 135,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_vague_f50d28f6_002",
+        "text": "Which devices, browsers and versions must be supported?",
+        "priority": "refinement",
+        "priority_num": 3,
+        "category": "ambiguity",
+        "finding_id": "vague_f50d28f6_002",
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "every device",
+            "start": 139,
+            "end": 151,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 3,
+      "requirement_count": 10,
+      "confirmed_count": 3,
+      "unclear_count": 6,
+      "missing_count": 1,
+      "finding_count": 8,
+      "question_count": 7,
+      "categories": [
+        "catalog",
+        "design_quality",
+        "food_delivery",
+        "orders",
+        "platform",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "10 requirements extracted from 3 source segments. 3 evidence-confirmed, 8 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 52,
+      "evidence_coverage": 90,
+      "decision_readiness": 94,
+      "requirement_stability": 95
+    },
+    "brief": {
+      "title": "AUDIT-S5 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "confirmed_scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "open_decisions": "- professional is subjective — To be confirmed\n- premium is subjective — To be confirmed\n- load instantly is subjective — To be confirmed\n- extremely easy is subjective — To be confirmed\n- work perfectly is subjective — To be confirmed\n- every device is subjective — To be confirmed\n- Which devices and browsers must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Food delivery website\n- [ ] Restaurant browsing (browse restaurants)\n- [ ] Order placement (place orders)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] What visual, brand or content standards define premium?\n- [refinement] What brand or design references define professional?\n- [refinement] Which user task must be easy, and for whom?\n- [refinement] What maximum load or response time defines instantly, under what load?\n- [refinement] What measurable behaviour and test conditions define working perfectly?\n- [refinement] Which devices, browsers and versions must be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "goals": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] What visual, brand or content standards define premium?\n- [ ] What brand or design references define professional?\n- [ ] Which user task must be easy, and for whom?\n- [ ] What maximum load or response time defines instantly, under what load?\n- [ ] What measurable behaviour and test conditions define working perfectly?\n- [ ] Which devices, browsers and versions must be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 52/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "web_application",
+          "label": "Web application",
+          "signals": [
+            "website"
+          ]
+        },
+        {
+          "key": "food_delivery",
+          "label": "Food delivery",
+          "signals": [
+            "food delivery website"
+          ]
+        }
+      ],
+      "primary_domain": "Web application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 31,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 13859,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 206,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 91,
+      "checks_passed": 91,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 13906
+  },
+  "brief": {
+    "id": "4c2ba21cf5d64d45bd44570aa5eaf905",
+    "request_id": "c22fffa46d504cdd92569e42cf1c9ec8",
+    "content": {
+      "title": "AUDIT-S5 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "confirmed_scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "open_decisions": "- professional is subjective — To be confirmed\n- premium is subjective — To be confirmed\n- load instantly is subjective — To be confirmed\n- extremely easy is subjective — To be confirmed\n- work perfectly is subjective — To be confirmed\n- every device is subjective — To be confirmed\n- Which devices and browsers must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Food delivery website\n- [ ] Restaurant browsing (browse restaurants)\n- [ ] Order placement (place orders)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] What visual, brand or content standards define premium?\n- [refinement] What brand or design references define professional?\n- [refinement] Which user task must be easy, and for whom?\n- [refinement] What maximum load or response time defines instantly, under what load?\n- [refinement] What measurable behaviour and test conditions define working perfectly?\n- [refinement] Which devices, browsers and versions must be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "goals": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] What visual, brand or content standards define premium?\n- [ ] What brand or design references define professional?\n- [ ] Which user task must be easy, and for whom?\n- [ ] What maximum load or response time defines instantly, under what load?\n- [ ] What measurable behaviour and test conditions define working perfectly?\n- [ ] Which devices, browsers and versions must be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 52/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "sections": {
+      "title": "AUDIT-S5 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "confirmed_scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "open_decisions": "- professional is subjective — To be confirmed\n- premium is subjective — To be confirmed\n- load instantly is subjective — To be confirmed\n- extremely easy is subjective — To be confirmed\n- work perfectly is subjective — To be confirmed\n- every device is subjective — To be confirmed\n- Which devices and browsers must be supported — To be confirmed",
+      "deliverables_checklist": "- [ ] Food delivery website\n- [ ] Restaurant browsing (browse restaurants)\n- [ ] Order placement (place orders)",
+      "responsibilities": "- No responsibilities stated by the client.",
+      "clarification_questions": "- [refinement] What measurable acceptance criterion should replace this statement?\n- [refinement] What visual, brand or content standards define premium?\n- [refinement] What brand or design references define professional?\n- [refinement] Which user task must be easy, and for whom?\n- [refinement] What maximum load or response time defines instantly, under what load?\n- [refinement] What measurable behaviour and test conditions define working perfectly?\n- [refinement] Which devices, browsers and versions must be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Food delivery website; Restaurant browsing (browse restaurants); Order placement (place orders).",
+      "goals": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "scope": "- Food delivery website “food delivery website”\n- Restaurant browsing (browse restaurants) “browse restaurants”\n- Order placement (place orders) “place orders”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "- [ ] What measurable acceptance criterion should replace this statement?\n- [ ] What visual, brand or content standards define premium?\n- [ ] What brand or design references define professional?\n- [ ] Which user task must be easy, and for whom?\n- [ ] What maximum load or response time defines instantly, under what load?\n- [ ] What measurable behaviour and test conditions define working perfectly?\n- [ ] Which devices, browsers and versions must be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 52/100 · Evidence coverage 90/100 · Decision readiness 94/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:17:03.634014+00:00"
+  },
+  "request": {
+    "id": "c22fffa46d504cdd92569e42cf1c9ec8",
+    "title": "AUDIT-S5",
+    "client_name": "",
+    "original_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:16:49.587311+00:00",
+    "updated_at": "2026-12-22T06:17:03.632008+00:00",
+    "segments": [
+      {
+        "id": "30000bbd136147e897b7325e716ff232",
+        "index": 0,
+        "text": "Create a professional food delivery website.",
+        "start": 0,
+        "end": 44
+      },
+      {
+        "id": "e96653ef46884298b61c5c4429b13f43",
+        "index": 1,
+        "text": "The website must look premium, load instantly, be extremely easy to use and work perfectly on every device.",
+        "start": 45,
+        "end": 152
+      },
+      {
+        "id": "a7aae3b2bb1c4bd8b8c1999a46567e88",
+        "index": 2,
+        "text": "Customers should browse restaurants and place orders.",
+        "start": 153,
+        "end": 206
+      }
+    ],
+    "raw_text": "Create a professional food delivery website. The website must look premium, load instantly, be extremely easy to use and work perfectly on every device. Customers should browse restaurants and place orders.",
+    "analysis_summary": {
+      "segment_count": 3,
+      "requirement_count": 10,
+      "confirmed_count": 3,
+      "unclear_count": 6,
+      "missing_count": 1,
+      "finding_count": 8,
+      "question_count": 7,
+      "categories": [
+        "catalog",
+        "design_quality",
+        "food_delivery",
+        "orders",
+        "platform",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "10 requirements extracted from 3 source segments. 3 evidence-confirmed, 8 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

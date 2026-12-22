@@ -81,6 +81,8 @@ class RequirementOut(BaseModel):
     confidence: float = 0.0
     finding_ids: list[str] = Field(default_factory=list)
     evidence: list[Evidence] = Field(default_factory=list)
+    label: str = ""
+    priority: str = "should"
 
 
 class FindingOut(BaseModel):
@@ -98,6 +100,8 @@ class FindingOut(BaseModel):
     module: str = ""
     evidence: list[Evidence] = Field(default_factory=list)
     confidence: float = 0.9
+    source_kind: str = "ai_interpretation"
+    requires_human_review: bool = False
 
 
 class DependencyOut(BaseModel):
@@ -108,6 +112,7 @@ class DependencyOut(BaseModel):
     to_decision: str = ""
     explanation: str = ""
     kind: str = "inferred"
+    ask_question: bool = False
 
 
 class QuestionOut(BaseModel):
@@ -190,6 +195,11 @@ class AnalysisOut(BaseModel):
     model_name: str = ""
     model_version: str = ""
     prompt_version: str = ""
+    validation_mode: str = "deterministic_overlap"
+    analysis_metadata: dict[str, Any] = Field(default_factory=dict)
+    project_overview: dict[str, Any] = Field(default_factory=dict)
+    roles: list[dict[str, Any]] = Field(default_factory=list)
+    security_record: dict[str, Any] = Field(default_factory=dict)
     segments: list[dict[str, Any]] = Field(default_factory=list)
     requirements: list[RequirementOut] = Field(default_factory=list)
     findings: list[FindingOut] = Field(default_factory=list)
@@ -268,6 +278,29 @@ class AskOut(BaseModel):
     inferences: list[str] = Field(default_factory=list)
     recommendations: list[str] = Field(default_factory=list)
     sources: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class CompareIn(BaseModel):
+    left_text: str = Field(min_length=1, max_length=8000)
+    right_text: str = Field(min_length=1, max_length=8000)
+    left_title: str = "Left request"
+    right_title: str = "Right request"
+
+
+class CompareOut(BaseModel):
+    method: str = "canonical_concept_alignment_v1"
+    equivalent: bool = False
+    score: float = 0.0
+    precision: float = 0.0
+    recall: float = 0.0
+    threshold: float = 0.9
+    matched: list[dict[str, Any]] = Field(default_factory=list)
+    left_only: list[dict[str, Any]] = Field(default_factory=list)
+    right_only: list[dict[str, Any]] = Field(default_factory=list)
+    missing_decisions: dict[str, Any] = Field(default_factory=dict)
+    left_confirmed: list[dict[str, Any]] = Field(default_factory=list)
+    right_confirmed: list[dict[str, Any]] = Field(default_factory=list)
+    note: str = ""
     unanswered: list[str] = Field(default_factory=list)
     followups: list[str] = Field(default_factory=list)
     mode: str = "context_grounded"

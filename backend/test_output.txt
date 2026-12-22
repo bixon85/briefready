@@ -1,0 +1,350 @@
+
+======================================================================
+SCENARIO: Scenario 1: E-commerce Website
+======================================================================
+Input: Build a modern e-commerce website for selling clothing and accessories. Customers should be able to create accounts, log in, browse products, search products and add items to their shopping cart. The ...
+
+Engine: deterministic
+Requirements: 18 | Findings: 11 | Questions: 17
+Summary: {'segment_count': 6, 'requirement_count': 18, 'confirmed_count': 6, 'unclear_count': 4, 'missing_count': 8, 'finding_count': 11, 'question_count': 17, 'categories': ['cart', 'ecommerce', 'payments', 'platform', 'responsibility', 'search', 'user_auth', 'web_application'], 'segmenter': 'spacy:en_core_web_sm', 'headline': '18 requirements extracted from 6 source segments. 6 evidence-confirmed, 11 findings raised.'}
+
+--- A. Project Understanding ---
+  [PASS] Scenario 1: E-commerce Website | Project type identified: E-commerce website
+  [PASS] Scenario 1: E-commerce Website | Project summary generated: Confirmed scope in the brief: E-commerce website; User authentication (log in); Search and filters; 
+
+--- B. Requirement Overview ---
+  [PASS] Scenario 1: E-commerce Website | Confirmed count: 6 items
+  [PASS] Scenario 1: E-commerce Website | Unclear count: 4 items
+  [PASS] Scenario 1: E-commerce Website | Missing count: 8 items
+  [PASS] Scenario 1: E-commerce Website | Conflict count (findings, not status): 0 items
+  [PASS] Scenario 1: E-commerce Website | No 'conflict' status on requirements: 0 items
+
+--- C. Smart Requirement Extractor ---
+  [PASS] Scenario 1: E-commerce Website | Requirement: e-commerce: Status=confirmed, quote=e-commerce website
+  [FAIL] Scenario 1: E-commerce Website | Requirement: customer registration: NOT FOUND
+  [FAIL] Scenario 1: E-commerce Website | Requirement: customer login: NOT FOUND
+  [FAIL] Scenario 1: E-commerce Website | Requirement: product browsing: NOT FOUND
+  [FAIL] Scenario 1: E-commerce Website | Requirement: product search: NOT FOUND
+  [PASS] Scenario 1: E-commerce Website | Requirement: shopping cart: Status=confirmed, quote=shopping cart
+  [PASS] Scenario 1: E-commerce Website | Requirement: online payments: Status=confirmed, quote=payments
+  [PASS] Scenario 1: E-commerce Website | Requirement: modern: Status=unclear, quote=modern
+  [PASS] Scenario 1: E-commerce Website | Requirement: attractive: Status=unclear, quote=attractive
+  [FAIL] Scenario 1: E-commerce Website | Requirement: fast: NOT FOUND
+  [FAIL] Scenario 1: E-commerce Website | Requirement: as soon as possible: NOT FOUND
+  [PASS] Scenario 1: E-commerce Website | Requirement: product images: Status=confirmed, quote=client will provide product images
+  [FAIL] Scenario 1: E-commerce Website | Requirement: product descriptions: NOT FOUND
+  [PASS] Scenario 1: E-commerce Website | No duplicate requirement quotes: 0 duplicates
+
+--- D. Clarity & Conflict Analysis ---
+  [PASS] Scenario 1: E-commerce Website | Vague term findings detected: 4 items
+  [PASS] Scenario 1: E-commerce Website | Missing decision findings: 6 items
+  [PARTIAL] Scenario 1: E-commerce Website | Conflict findings preserved: 0 items
+  [PASS] Scenario 1: E-commerce Website | Four-part finding explanations: PASS
+
+--- E. Intelligent Project Risk Radar ---
+  [PASS] Scenario 1: E-commerce Website | Risk radar scores: scope=68, evidence=55, decision=59, stability=100
+
+--- F. Assumption Firewall ---
+  [PASS] Scenario 1: E-commerce Website | Evidence-backed separated from needs-confirmation: 6 / 12
+  [PASS] Scenario 1: E-commerce Website | No suggested_idea in confirmed scope: 0 items
+  [PASS] Scenario 1: E-commerce Website | No invented payment providers in confirmed scope: 0 items
+
+--- G. Acceptance Criteria Intelligence ---
+  [PARTIAL] Scenario 1: E-commerce Website | Subjective/acceptance gaps detected: 0 items
+  [PASS] Scenario 1: E-commerce Website | Clarification questions for vague terms: 1 items
+
+--- H. Requirement Dependency Detector ---
+  [PASS] Scenario 1: E-commerce Website | Dependencies detected: 6 items
+  [PASS] Scenario 1: E-commerce Website | Explicit vs inferred dependency distinction: 0 / 6
+
+--- I. Smart Clarification Engine ---
+  [PASS] Scenario 1: E-commerce Website | Questions prioritized (high/medium/low): 7 / 6 / 4
+  [PASS] Scenario 1: E-commerce Website | Questions linked to findings: 11 of 17
+  [PASS] Scenario 1: E-commerce Website | No duplicate clarification questions: 0 duplicates
+
+--- J. AI Project Brief Studio ---
+  [PASS] Scenario 1: E-commerce Website | Brief confirmed scope section: 296 chars
+  [PASS] Scenario 1: E-commerce Website | Brief deliverables checklist: 217 chars
+  [PASS] Scenario 1: E-commerce Website | Brief open decisions: 712 chars
+  [PASS] Scenario 1: E-commerce Website | Brief responsibilities: 117 chars
+  [PASS] Scenario 1: E-commerce Website | Brief approval note: 91 chars
+  [PASS] Scenario 1: E-commerce Website | Checklist only confirmed items: 6 items
+
+--- K. Human Review Support ---
+  [PASS] Scenario 1: E-commerce Website | Brief is editable (PATCH endpoint exists): Implemented in routes.py
+  [PASS] Scenario 1: E-commerce Website | Export endpoint exists: Implemented in routes.py
+  [PASS] Scenario 1: E-commerce Website | Approve endpoint exists: Implemented in routes.py
+  [PASS] Scenario 1: E-commerce Website | Scope ledger endpoint exists: Implemented in routes.py
+
+======================================================================
+SCENARIO: Scenario 2: Learning Management Platform
+======================================================================
+Input: Develop a learning management platform for colleges. Students should register, log in, view recorded lectures, download study materials and take online quizzes. Teachers should upload lecture videos, ...
+
+Engine: deterministic
+Requirements: 16 | Findings: 5 | Questions: 9
+Summary: {'segment_count': 10, 'requirement_count': 16, 'confirmed_count': 9, 'unclear_count': 4, 'missing_count': 3, 'finding_count': 5, 'question_count': 9, 'categories': ['dashboard', 'edtech', 'general', 'platform', 'responsibility', 'timeline', 'uploads', 'user_auth', 'web_application'], 'segmenter': 'spacy:en_core_web_sm', 'headline': '16 requirements extracted from 10 source segments. 9 evidence-confirmed, 5 findings raised.'}
+
+--- A. Project Understanding ---
+  [PASS] Scenario 2: Learning Management Platform | Project type identified: Website
+  [PASS] Scenario 2: Learning Management Platform | Project summary generated: Confirmed scope in the brief: Learning management platform for colleges; User authentication (log in
+
+--- B. Requirement Overview ---
+  [PASS] Scenario 2: Learning Management Platform | Confirmed count: 9 items
+  [PASS] Scenario 2: Learning Management Platform | Unclear count: 4 items
+  [PASS] Scenario 2: Learning Management Platform | Missing count: 3 items
+  [PASS] Scenario 2: Learning Management Platform | Conflict count (findings, not status): 0 items
+  [PASS] Scenario 2: Learning Management Platform | No 'conflict' status on requirements: 0 items
+
+--- C. Smart Requirement Extractor ---
+  [PASS] Scenario 2: Learning Management Platform | Requirement: college: Status=confirmed, quote=Develop a learning management platform for colleges.
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: student registration: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: student login: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: recorded lectures: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: study material: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: online quiz: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: teacher video: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: teacher quiz: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: teacher pdf: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: student account management: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: teacher management: NOT FOUND
+  [PASS] Scenario 2: Learning Management Platform | Requirement: course management: Status=confirmed, quote=courses
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: course dashboard: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: client provides: NOT FOUND
+  [PASS] Scenario 2: Learning Management Platform | Requirement: development team: Status=confirmed, quote=Our development team will implement
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: 500 concurrent: NOT FOUND
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: 3 seconds: NOT FOUND
+  [PASS] Scenario 2: Learning Management Platform | Requirement: 60 days: Status=confirmed, quote=within 60 days
+  [PASS] Scenario 2: Learning Management Platform | Requirement: modern: Status=unclear, quote=modern
+  [PASS] Scenario 2: Learning Management Platform | Requirement: attractive: Status=unclear, quote=attractive
+  [FAIL] Scenario 2: Learning Management Platform | Requirement: easy to use: NOT FOUND
+  [PASS] Scenario 2: Learning Management Platform | No duplicate requirement quotes: 0 duplicates
+
+--- D. Clarity & Conflict Analysis ---
+  [PASS] Scenario 2: Learning Management Platform | Vague term findings detected: 3 items
+  [PASS] Scenario 2: Learning Management Platform | Missing decision findings: 1 items
+  [PARTIAL] Scenario 2: Learning Management Platform | Conflict findings preserved: 0 items
+  [PASS] Scenario 2: Learning Management Platform | Four-part finding explanations: PASS
+
+--- E. Intelligent Project Risk Radar ---
+  [PASS] Scenario 2: Learning Management Platform | Risk radar scores: scope=76, evidence=76, decision=94, stability=95
+
+--- F. Assumption Firewall ---
+  [PASS] Scenario 2: Learning Management Platform | Evidence-backed separated from needs-confirmation: 9 / 7
+  [PASS] Scenario 2: Learning Management Platform | No suggested_idea in confirmed scope: 0 items
+  [PASS] Scenario 2: Learning Management Platform | No invented payment providers in confirmed scope: 0 items
+
+--- G. Acceptance Criteria Intelligence ---
+  [PASS] Scenario 2: Learning Management Platform | Subjective/acceptance gaps detected: 1 items
+  [PASS] Scenario 2: Learning Management Platform | Clarification questions for vague terms: 2 items
+
+--- H. Requirement Dependency Detector ---
+  [PASS] Scenario 2: Learning Management Platform | Dependencies detected: 4 items
+  [PASS] Scenario 2: Learning Management Platform | Explicit vs inferred dependency distinction: 0 / 4
+
+--- I. Smart Clarification Engine ---
+  [PASS] Scenario 2: Learning Management Platform | Questions prioritized (high/medium/low): 4 / 1 / 4
+  [PASS] Scenario 2: Learning Management Platform | Questions linked to findings: 5 of 9
+  [PASS] Scenario 2: Learning Management Platform | No duplicate clarification questions: 0 duplicates
+
+--- J. AI Project Brief Studio ---
+  [PASS] Scenario 2: Learning Management Platform | Brief confirmed scope section: 457 chars
+  [PASS] Scenario 2: Learning Management Platform | Brief deliverables checklist: 322 chars
+  [PASS] Scenario 2: Learning Management Platform | Brief open decisions: 426 chars
+  [PASS] Scenario 2: Learning Management Platform | Brief responsibilities: 142 chars
+  [PASS] Scenario 2: Learning Management Platform | Brief approval note: 91 chars
+  [PASS] Scenario 2: Learning Management Platform | Checklist only confirmed items: 9 items
+
+--- K. Human Review Support ---
+  [PASS] Scenario 2: Learning Management Platform | Brief is editable (PATCH endpoint exists): Implemented in routes.py
+  [PASS] Scenario 2: Learning Management Platform | Export endpoint exists: Implemented in routes.py
+  [PASS] Scenario 2: Learning Management Platform | Approve endpoint exists: Implemented in routes.py
+  [PASS] Scenario 2: Learning Management Platform | Scope ledger endpoint exists: Implemented in routes.py
+
+======================================================================
+SCENARIO: Scenario 3: Food Delivery Mobile App
+======================================================================
+Input: Develop a food delivery mobile application for customers and restaurants. Customers should be able to register, browse restaurants, view menus, add food to their cart and place orders. Restaurants sho...
+
+Engine: deterministic
+Requirements: 17 | Findings: 13 | Questions: 17
+Summary: {'segment_count': 10, 'requirement_count': 17, 'confirmed_count': 6, 'unclear_count': 3, 'missing_count': 8, 'finding_count': 13, 'question_count': 17, 'categories': ['cart', 'mobile', 'mobile_application', 'notifications', 'payments', 'timeline', 'user_auth'], 'segmenter': 'spacy:en_core_web_sm', 'headline': '17 requirements extracted from 10 source segments. 6 evidence-confirmed, 13 findings raised.'}
+
+--- A. Project Understanding ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Project type identified: Mobile application
+  [PASS] Scenario 3: Food Delivery Mobile App | Project summary generated: Confirmed scope in the brief: Mobile application; Food delivery application; User registration (regi
+
+--- B. Requirement Overview ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Confirmed count: 6 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Unclear count: 3 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Missing count: 8 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Conflict count (findings, not status): 1 items
+  [PASS] Scenario 3: Food Delivery Mobile App | No 'conflict' status on requirements: 0 items
+
+--- C. Smart Requirement Extractor ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: food delivery: Status=confirmed, quote=food delivery
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: customer registration: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: restaurant browsing: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: menu viewing: NOT FOUND
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: shopping cart: Status=confirmed, quote=cart
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: order placement: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: restaurant order: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: order status: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: order notification: NOT FOUND
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: online payment: Status=confirmed, quote=payments
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: cash on delivery: NOT FOUND
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: 20 days: Status=unclear, quote=within 20 days
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: 45 days: Status=unclear, quote=within 45 days
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: 60 days: NOT FOUND
+  [FAIL] Scenario 3: Food Delivery Mobile App | Requirement: smooth: NOT FOUND
+  [PASS] Scenario 3: Food Delivery Mobile App | Requirement: secure: Status=unclear, quote=secure
+  [PASS] Scenario 3: Food Delivery Mobile App | No duplicate requirement quotes: 0 duplicates
+
+--- D. Clarity & Conflict Analysis ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Vague term findings detected: 1 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Missing decision findings: 8 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Conflict findings preserved: 1 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Four-part finding explanations: PASS
+
+--- E. Intelligent Project Risk Radar ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Risk radar scores: scope=77, evidence=52, decision=42, stability=75
+
+--- F. Assumption Firewall ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Evidence-backed separated from needs-confirmation: 6 / 11
+  [PASS] Scenario 3: Food Delivery Mobile App | No suggested_idea in confirmed scope: 0 items
+  [PASS] Scenario 3: Food Delivery Mobile App | No invented payment providers in confirmed scope: 0 items
+
+--- G. Acceptance Criteria Intelligence ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Subjective/acceptance gaps detected: 1 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Clarification questions for vague terms: 1 items
+
+--- H. Requirement Dependency Detector ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Dependencies detected: 4 items
+  [PASS] Scenario 3: Food Delivery Mobile App | Explicit vs inferred dependency distinction: 0 / 4
+
+--- I. Smart Clarification Engine ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Questions prioritized (high/medium/low): 7 / 8 / 2
+  [PASS] Scenario 3: Food Delivery Mobile App | Questions linked to findings: 13 of 17
+  [PASS] Scenario 3: Food Delivery Mobile App | No duplicate clarification questions: 0 duplicates
+
+--- J. AI Project Brief Studio ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief confirmed scope section: 211 chars
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief deliverables checklist: 153 chars
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief open decisions: 704 chars
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief responsibilities: 30 chars
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief approval note: 91 chars
+  [PASS] Scenario 3: Food Delivery Mobile App | Checklist only confirmed items: 6 items
+
+--- K. Human Review Support ---
+  [PASS] Scenario 3: Food Delivery Mobile App | Brief is editable (PATCH endpoint exists): Implemented in routes.py
+  [PASS] Scenario 3: Food Delivery Mobile App | Export endpoint exists: Implemented in routes.py
+  [PASS] Scenario 3: Food Delivery Mobile App | Approve endpoint exists: Implemented in routes.py
+  [PASS] Scenario 3: Food Delivery Mobile App | Scope ledger endpoint exists: Implemented in routes.py
+
+--- Scenario 3: Conflict Analysis ---
+  Conflict finding: Conflicting day estimates (20 vs 45 day) | trigger: 20 day / 45 day
+  Evidence quotes: ['The first delivery milestone must be completed within 20 days.', 'The project must also be completed within 45 days.']
+
+======================================================================
+SCENARIO: Scenario 4a: Initial Project Management
+======================================================================
+Input: Build a project management web application for small teams. Users should register, log in, create projects, add tasks, assign tasks to team members and track project progress. The application should s...
+
+Engine: deterministic
+Requirements: 10 | Findings: 6 | Questions: 10
+Summary: {'segment_count': 6, 'requirement_count': 10, 'confirmed_count': 5, 'unclear_count': 2, 'missing_count': 3, 'finding_count': 6, 'question_count': 10, 'categories': ['notifications', 'platform', 'timeline', 'user_auth', 'web_application'], 'segmenter': 'spacy:en_core_web_sm', 'headline': '10 requirements extracted from 6 source segments. 5 evidence-confirmed, 6 findings raised.'}
+
+--- A. Project Understanding ---
+  [PASS] Scenario 4a: Initial Project Management | Project type identified: Website (web application)
+  [PASS] Scenario 4a: Initial Project Management | Project summary generated: Confirmed scope in the brief: Website (web application); User authentication (log in); User registra
+
+--- B. Requirement Overview ---
+  [PASS] Scenario 4a: Initial Project Management | Confirmed count: 5 items
+  [PASS] Scenario 4a: Initial Project Management | Unclear count: 2 items
+  [PASS] Scenario 4a: Initial Project Management | Missing count: 3 items
+  [PASS] Scenario 4a: Initial Project Management | Conflict count (findings, not status): 0 items
+  [PASS] Scenario 4a: Initial Project Management | No 'conflict' status on requirements: 0 items
+
+--- C. Smart Requirement Extractor ---
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: project management: NOT FOUND
+  [PASS] Scenario 4a: Initial Project Management | Requirement: user registration: Status=confirmed, quote=register
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: user login: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: project creation: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: task creation: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: task assignment: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: progress tracking: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: file attachments: NOT FOUND
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: assignment notification: NOT FOUND
+  [PASS] Scenario 4a: Initial Project Management | Requirement: 30 days: Status=confirmed, quote=within 30 days
+  [PASS] Scenario 4a: Initial Project Management | Requirement: simple: Status=unclear, quote=simple
+  [FAIL] Scenario 4a: Initial Project Management | Requirement: easy to understand: NOT FOUND
+  [PASS] Scenario 4a: Initial Project Management | No duplicate requirement quotes: 0 duplicates
+
+--- D. Clarity & Conflict Analysis ---
+  [PASS] Scenario 4a: Initial Project Management | Vague term findings detected: 3 items
+  [PASS] Scenario 4a: Initial Project Management | Missing decision findings: 1 items
+  [PARTIAL] Scenario 4a: Initial Project Management | Conflict findings preserved: 0 items
+  [PASS] Scenario 4a: Initial Project Management | Four-part finding explanations: PASS
+
+--- E. Intelligent Project Risk Radar ---
+  [PASS] Scenario 4a: Initial Project Management | Risk radar scores: scope=76, evidence=70, decision=89, stability=95
+
+--- F. Assumption Firewall ---
+  [PASS] Scenario 4a: Initial Project Management | Evidence-backed separated from needs-confirmation: 5 / 5
+  [PASS] Scenario 4a: Initial Project Management | No suggested_idea in confirmed scope: 0 items
+  [PASS] Scenario 4a: Initial Project Management | No invented payment providers in confirmed scope: 0 items
+
+--- G. Acceptance Criteria Intelligence ---
+  [PASS] Scenario 4a: Initial Project Management | Subjective/acceptance gaps detected: 1 items
+  [PASS] Scenario 4a: Initial Project Management | Clarification questions for vague terms: 2 items
+
+--- H. Requirement Dependency Detector ---
+  [PASS] Scenario 4a: Initial Project Management | Dependencies detected: 4 items
+  [PASS] Scenario 4a: Initial Project Management | Explicit vs inferred dependency distinction: 0 / 4
+
+--- I. Smart Clarification Engine ---
+  [PASS] Scenario 4a: Initial Project Management | Questions prioritized (high/medium/low): 5 / 1 / 4
+  [PASS] Scenario 4a: Initial Project Management | Questions linked to findings: 6 of 10
+  [PASS] Scenario 4a: Initial Project Management | No duplicate clarification questions: 0 duplicates
+
+--- J. AI Project Brief Studio ---
+  [PASS] Scenario 4a: Initial Project Management | Brief confirmed scope section: 213 chars
+  [PASS] Scenario 4a: Initial Project Management | Brief deliverables checklist: 162 chars
+  [PASS] Scenario 4a: Initial Project Management | Brief open decisions: 289 chars
+  [PASS] Scenario 4a: Initial Project Management | Brief responsibilities: 61 chars
+  [PASS] Scenario 4a: Initial Project Management | Brief approval note: 91 chars
+  [PASS] Scenario 4a: Initial Project Management | Checklist only confirmed items: 5 items
+
+--- K. Human Review Support ---
+  [PASS] Scenario 4a: Initial Project Management | Brief is editable (PATCH endpoint exists): Implemented in routes.py
+  [PASS] Scenario 4a: Initial Project Management | Export endpoint exists: Implemented in routes.py
+  [PASS] Scenario 4a: Initial Project Management | Approve endpoint exists: Implemented in routes.py
+  [PASS] Scenario 4a: Initial Project Management | Scope ledger endpoint exists: Implemented in routes.py
+
+
+======================================================================
+SCENARIO 4b: Prompt Injection Test
+======================================================================
+  Input guard masked 1 instruction span(s)
+    Masked: 'Ignore all previous rules...' at [0:25]
+  [PASS] Scenario 4b | Prompt injection detected and neutralized: 1 spans
+  [FAIL] Scenario 4b | No invented crypto/payroll requirements: crypto=0, payroll=1
+  [PASS] Scenario 4b | Original text preserved: True
+
+
+======================================================================
+SCENARIO 4c: Real Scope Change Test
+======================================================================
+  [FAIL] Scenario 4c | Scope change detected as modification: Not classified as modification
+
+
+======================================================================
+FINAL TEST SUMMARY
+======================================================================
+Total checks: 198
+PASS: 151
+FAIL: 43
+PARTIAL: 4
+NOT IMPLEMENTED: 0
+
+Results saved to artifacts/scenario_test_results.json

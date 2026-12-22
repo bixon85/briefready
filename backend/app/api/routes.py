@@ -12,6 +12,7 @@ from app.database import get_db
 from app.services.ask import answer as answer_about_request
 from app.services.brief import brief_to_markdown
 from app.services.intent import proposed_change_from_text
+from app.services.equivalence import compare_analyses
 from app.services.pipeline import analyze
 from app.services import scope_ledger, usage_tracking
 
@@ -180,6 +181,19 @@ def analyze_text(payload: schemas.CreateRequest) -> dict[str, Any]:
     return {"id": "preview", "request_id": "preview", "created_at": _now(), **result}
 
 
+@router.post("/compare", response_model=schemas.CompareOut)
+def compare_texts(payload: schemas.CompareIn) -> dict[str, Any]:
+    """Compare two client briefs by canonical requirement concepts.
+
+    The comparison runs the real analysis pipeline for both texts, then aligns
+    confirmed requirements semantically. Original quotes are preserved and never
+    rewritten to match.
+    """
+    left = analyze(payload.left_text, payload.left_title)
+    right = analyze(payload.right_text, payload.right_title)
+    return compare_analyses(left, right)
+
+
 @router.post("/requests", response_model=schemas.RequestOut, status_code=201)
 def create_request(payload: schemas.CreateRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
     record = models.Request(
@@ -277,7 +291,8 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
         )
 
     analysis = models.Analysis(
-        id=analysis_id, request_id=request_id, engine=result["engine"], result_json=json.dumps(result)
+        id=analysis_id, request_id=request_id, engine=result["engine"],
+        status=result.get("status", "complete"), result_json=json.dumps(result),
     )
     db.add(analysis)
     db.flush()
@@ -358,7 +373,18 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
     record.model_version = result["model_version"]
     record.prompt_version = result["prompt_version"]
     record.updated_at = _now()
-    _audit(db, request_id, "analysis_run", {"engine": result["engine"], "analysis_id": analysis.id})
+    _audit(
+        db,
+        request_id,
+        "analysis_run",
+        {
+            "engine": result["engine"],
+            "analysis_id": analysis.id,
+            "status": result.get("status", "complete"),
+            "validation_mode": result.get("validation_mode", "deterministic_overlap"),
+            "masked_spans": len((result.get("input_guard") or {}).get("masked_spans") or []),
+        },
+    )
     db.commit()
     usage_tracking.clear_context()
     return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **result}

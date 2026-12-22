@@ -1,5 +1,6 @@
 """Question builder: findings and dependencies become a prioritised queue."""
 
+import re
 from typing import Any
 
 PRIORITY = {
@@ -16,11 +17,37 @@ SEVERITY_PRIORITY = {
 }
 
 
+_STOP_QUESTION_WORDS = {
+    "which", "should", "what", "when", "that", "with", "this", "have", "from", "must",
+    "whose", "where", "about", "please", "confirm", "the", "and", "for", "are", "will",
+    "how", "does", "need", "handled", "your", "you",
+}
+
+
+def _question_key(text: str) -> str:
+    words = [w for w in re.findall(r"[a-z]{3,}", (text or "").lower()) if w not in _STOP_QUESTION_WORDS]
+    return " ".join(sorted(set(words)))
+
+
 def build_questions(findings: list[dict[str, Any]], dependencies: list[dict[str, Any]]) -> list[dict[str, Any]]:
     questions: list[dict[str, Any]] = []
+    seen_text: set[str] = set()
+    seen_topics: list[frozenset[str]] = []
     for finding in findings:
         number = SEVERITY_PRIORITY.get(finding["type"], 3)
         question = finding.get("clarification_question") or finding["title"]
+        key = _question_key(question)
+        if key and key in seen_text:
+            continue
+        topic = frozenset(w for w in key.split() if len(w) >= 4)
+        if topic and any(
+            len(topic & existing) / max(1, len(topic | existing)) >= 0.75
+            for existing in seen_topics
+        ):
+            continue
+        seen_text.add(key)
+        if topic:
+            seen_topics.append(topic)
         questions.append(
             {
                 "id": f"q_{finding['id']}",
@@ -36,10 +63,24 @@ def build_questions(findings: list[dict[str, Any]], dependencies: list[dict[str,
             }
         )
     for dependency in dependencies:
+        if dependency.get("ask_question") is False:
+            continue
+        target = dependency.get("to_decision", "")
+        key = _question_key(target)
+        if not key or key in seen_text:
+            continue
+        # Do not add a "Please confirm: X" question when an existing question
+        # already asks about the same decision in natural language.
+        topic = frozenset(w for w in key.split() if len(w) >= 4)
+        if topic and any(len(topic & existing) / max(1, len(topic | existing)) >= 0.5 for existing in seen_topics):
+            continue
+        seen_text.add(key)
+        if topic:
+            seen_topics.append(topic)
         questions.append(
             {
                 "id": f"q_{dependency['id']}",
-                "text": f"Please confirm: {dependency['to_decision']}",
+                "text": f"Please confirm: {target}",
                 "category": "dependencies",
                 "priority": "blocking",
                 "priority_num": 1,

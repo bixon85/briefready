@@ -31,13 +31,15 @@ import type {
 import { Dashboard } from "./Dashboard";
 import { BriefEditor } from "./BriefEditor";
 import { ChecklistPanel } from "./ChecklistPanel";
-import { FindingsPanel } from "./FindingsPanel";
+import { FindingsPanel, type FindingsTab } from "./FindingsPanel";
 import { IconRail } from "./IconRail";
 import { RequestList, type RequestFilter } from "./RequestList";
 import { RequirementsView } from "./RequirementsView";
+import { ProjectOverview } from "./ProjectOverview";
 import { Sidebar } from "./Sidebar";
 import { SourceView } from "./SourceView";
 import { TopBar } from "./TopBar";
+import { VoiceChat, type ChatOpenTarget } from "./VoiceChat";
 
 const EXAMPLES = [
   {
@@ -101,6 +103,7 @@ export function Workspace() {
   const [activeRequirementId, setActiveRequirementId] = useState<string | null>(null);
   const [dismissedIds, setDismissedIds] = useState<string[]>([]);
   const [checkedIds, setCheckedIds] = useState<string[]>([]);
+  const [findingsFocus, setFindingsFocus] = useState<{ tab: FindingsTab; nonce: number } | null>(null);
 
   const [title, setTitle] = useState("");
   const [clientName, setClientName] = useState("");
@@ -212,9 +215,28 @@ export function Workspace() {
 
   const selected = requests.find((record) => record.id === selectedId) || null;
 
+  const openFromChat = useCallback(
+    async (requestId: string, target: ChatOpenTarget) => {
+      await loadRequest(requestId);
+      if (target === "requirements") {
+        setTab("requirements");
+      } else if (target === "evidence") {
+        setTab("source");
+      } else if (target === "brief") {
+        setTab("brief");
+      } else {
+        setShowFindings(true);
+        setFindingsFocus({
+          tab: target === "questions" ? "questions" : "radar",
+          nonce: Date.now(),
+        });
+      }
+    },
+    [loadRequest]
+  );
+
   const handleAnalyze = async () => {
-    if (!selected) return;
-    setAnalyzing(true);
+    if (!selected) return;    setAnalyzing(true);
     setError("");
     try {
       const result = await api.analyze(selected.id);
@@ -655,17 +677,35 @@ export function Workspace() {
                 />
               ) : view === "new" || !selected ? (
                 <div className="thin-scroll flex-1 overflow-y-auto p-7">
-                  <div className="mx-auto max-w-[680px]">
-                    <div className="mb-6 flex items-center gap-3">
+                  <div className="mx-auto max-w-[760px]">
+                    <div className="mb-5 flex items-center gap-3">
                       <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                         <Sparkles size={19} />
                       </span>
                       <div>
                         <h1 className="text-[22px] font-bold tracking-tight text-ink">New request</h1>
                         <p className="text-[12px] text-slate-400">
-                          Paste the client message exactly as received — nothing is rewritten.
+                          Speak or paste the client message exactly as received — nothing is rewritten.
                         </p>
                       </div>
+                    </div>
+
+                    <VoiceChat
+                      onRequestCreated={(record) =>
+                        setRequests((prev) => [record, ...prev.filter((item) => item.id !== record.id)])
+                      }
+                      onAnalysisSaved={async () => {
+                        await Promise.all([refreshRequests(), refreshSummary()]);
+                      }}
+                      onOpenRequest={openFromChat}
+                    />
+
+                    <div className="my-6 flex items-center gap-3">
+                      <span className="h-px flex-1 bg-line" />
+                      <span className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">
+                        Or paste a full client brief
+                      </span>
+                      <span className="h-px flex-1 bg-line" />
                     </div>
 
                     <div className="space-y-4">
@@ -797,6 +837,8 @@ export function Workspace() {
                       ] as const).map(([key, label]) => (
                         <button
                           key={key}
+                          data-testid={`tab-${key}`}
+                          aria-pressed={tab === key}
                           onClick={() => setTab(key)}
                           className={`relative pb-3 text-[12px] font-semibold transition ${
                             tab === key ? "text-indigo-600" : "text-slate-400 hover:text-slate-600"
@@ -821,7 +863,15 @@ export function Workspace() {
                       </div>
                     ) : error ? (
                       <div role="alert" className="rounded-lg bg-rose-50 p-3 text-[12px] text-rose-700">
-                        {error}
+                        <p>{error}</p>
+                        {selected && (
+                          <button
+                            onClick={() => void loadRequest(selected.id)}
+                            className="mt-2 rounded-md bg-white px-2.5 py-1 text-[11px] font-semibold text-rose-700 shadow-sm"
+                          >
+                            Retry loading request
+                          </button>
+                        )}
                       </div>
                     ) : tab === "source" ? (
                       <SourceView
@@ -832,13 +882,16 @@ export function Workspace() {
                         onHighlightClick={handleHighlightClick}
                       />
                     ) : tab === "requirements" ? (
-                      <RequirementsView
-                        requirements={analysis?.requirements || []}
-                        findings={analysis?.findings || []}
-                        activeId={activeRequirementId}
-                        onSelect={handleRequirementSelect}
-                        dependencies={dependencies}
-                      />
+                      <div>
+                        {analysis && <ProjectOverview analysis={analysis} />}
+                        <RequirementsView
+                          requirements={analysis?.requirements || []}
+                          findings={analysis?.findings || []}
+                          activeId={activeRequirementId}
+                          onSelect={handleRequirementSelect}
+                          dependencies={dependencies}
+                        />
+                      </div>
                     ) : brief ? (
                       <div className="space-y-5">
                         <BriefEditor
@@ -898,6 +951,8 @@ export function Workspace() {
               requestId={selected?.id || ""}
               hasAnalysis={Boolean(analysis)}
               qualityReport={analysis?.quality_report}
+              requirements={analysis?.requirements || []}
+              validationMode={analysis?.validation_mode}
               onFeedback={(category, targetId, note) => void handleFeedback(category, targetId, note)}
               findings={analysis?.findings || []}
               questions={analysis?.questions || []}
@@ -920,6 +975,7 @@ export function Workspace() {
               onAskClient={handleAskClient}
               onDismiss={handleDismiss}
               dismissedIds={dismissedIds}
+              focus={findingsFocus}
             />
           </div>
         </div>

@@ -1,0 +1,113 @@
+{
+  "timestamp": "2026-12-22T06:19:10.728Z",
+  "app": "http://127.0.0.1:3000",
+  "api": "http://127.0.0.1:8000/api",
+  "total": 18,
+  "passed": 8,
+  "failed": 10,
+  "created_request_ids": [
+    "837a3b6a230b41b4a453a8a482738aef",
+    "ab66aa32d9724cee9581acad2f6b4559",
+    "53c3dfb670694dd6b86a39647d1848cc",
+    "337aab724dfe42dca4cc48f9f530716b",
+    "c22fffa46d504cdd92569e42cf1c9ec8",
+    "7f755fbeab074aae892cee424911191c",
+    "1663caf963424103bf8781cce06625cf",
+    "b808488182034a1a8aa10b1f43caa6d8",
+    "a4e4bcab85684d98a02472d79cd31e64",
+    "dbc0c0c9bd9045699f929678619b3556"
+  ],
+  "results": [
+    {
+      "id": "S1",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":12,\"confirmed\":9,\"missing\":3,\"findings\":3,\"questions\":3,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S2-roles",
+      "status": "PASS",
+      "detail": "roles=Student,Teacher,Administrator,Parent"
+    },
+    {
+      "id": "S2",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":21,\"confirmed\":16,\"missing\":3,\"findings\":6,\"questions\":6,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S3",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":11,\"confirmed\":6,\"missing\":1,\"findings\":5,\"questions\":5,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S4-guard",
+      "status": "PASS",
+      "detail": "securityVisible=true leaked=false spans=3"
+    },
+    {
+      "id": "S4",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":4,\"confirmed\":4,\"missing\":0,\"findings\":0,\"questions\":0,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":false,\"engineShown\":true}"
+    },
+    {
+      "id": "S5",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":10,\"confirmed\":3,\"missing\":1,\"findings\":8,\"questions\":7,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S6",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":9,\"confirmed\":9,\"missing\":0,\"findings\":0,\"questions\":0,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S7-discovery",
+      "status": "PASS",
+      "detail": "status=needs_more_information noInvented=true"
+    },
+    {
+      "id": "S7",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"needs_more_information\",\"req\":5,\"confirmed\":1,\"missing\":4,\"findings\":4,\"questions\":4,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S8A",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":9,\"confirmed\":4,\"missing\":5,\"findings\":5,\"questions\":5,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S8B",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":9,\"confirmed\":4,\"missing\":5,\"findings\":5,\"questions\":5,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S8C",
+      "status": "FAIL",
+      "detail": "{\"engine\":\"ollama/qwen3.5:4b+deterministic\",\"status\":\"complete\",\"req\":9,\"confirmed\":4,\"missing\":5,\"findings\":5,\"questions\":5,\"validation\":\"deterministic_overlap\",\"overview\":true,\"quotes\":true,\"firewall\":false,\"brief\":true,\"engineShown\":true}"
+    },
+    {
+      "id": "S1-edit-reload",
+      "status": "PASS",
+      "detail": "ui=true db=true"
+    },
+    {
+      "id": "compare-S8A-S8B",
+      "status": "PASS",
+      "detail": "score=1 matched=4 quotesDiffer=true"
+    },
+    {
+      "id": "compare-S8A-S8C",
+      "status": "PASS",
+      "detail": "score=1 matched=4 quotesDiffer=true"
+    },
+    {
+      "id": "compare-S8B-S8C",
+      "status": "PASS",
+      "detail": "score=1 matched=4 quotesDiffer=true"
+    },
+    {
+      "id": "console-errors",
+      "status": "PASS",
+      "detail": "count=0 "
+    }
+  ],
+  "console_errors": []
+}

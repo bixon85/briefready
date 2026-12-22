@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-21T14:45:56.570Z",
+  "run_at": "2026-12-22T05:02:07.034Z",
   "total": 50,
   "passed": 50,
   "failed": 0,
@@ -11,21 +11,21 @@
       "area": "Home",
       "action": "Dashboard renders workspace overview",
       "status": "PASS",
-      "detail": "stat cards: 12"
+      "detail": "stat cards: 8"
     },
     {
       "id": "A2",
       "area": "Home",
       "action": "Stat counts match /api/dashboard/summary",
       "status": "PASS",
-      "detail": "total=29, needs_review=23, approved=2"
+      "detail": "total=57, needs_review=54, approved=3"
     },
     {
       "id": "A3",
       "area": "Home",
       "action": "Sidebar folder counts match backend",
       "status": "PASS",
-      "detail": "all=29 review=23 approved=2"
+      "detail": "all=57 review=54 approved=3"
     },
     {
       "id": "A4",
@@ -214,7 +214,7 @@
       "area": "Sidebar",
       "action": "Approved folder filters the list",
       "status": "PASS",
-      "detail": "rows=3"
+      "detail": "rows=4"
     },
     {
       "id": "D2",

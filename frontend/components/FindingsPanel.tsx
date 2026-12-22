@@ -1,11 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ChevronDown, ChevronRight, CircleAlert, Copy, Flag, MessageSquareText,
   Send, Sparkles, X,
 } from "lucide-react";
-import type { Comment, Dependency, Finding, ProposedChange, QualityReport, Question, Radar, ScopeLedger } from "@/lib/types";
+import type { Comment, Dependency, Finding, ProposedChange, QualityReport, Question, Radar, Requirement, ScopeLedger } from "@/lib/types";
 import { AskPanel } from "./AskPanel";
 import { Avatar } from "./Avatar";
 import { ConflictView } from "./ConflictView";
@@ -32,7 +32,7 @@ const DIMENSION_LABELS: Record<string, string> = {
   unclear_responsibility: "Unclear responsibility",
 };
 
-type Tab = "radar" | "conflicts" | "dependencies" | "questions" | "ask" | "quality" | "changes" | "comments";
+export type FindingsTab = "radar" | "conflicts" | "firewall" | "dependencies" | "questions" | "ask" | "quality" | "changes" | "comments";
 
 export function FindingsPanel({
   visible,
@@ -40,6 +40,8 @@ export function FindingsPanel({
   requestId,
   hasAnalysis,
   qualityReport,
+  requirements = [],
+  validationMode,
   onFeedback,
   findings,
   questions,
@@ -55,12 +57,15 @@ export function FindingsPanel({
   onAskClient,
   onDismiss,
   dismissedIds,
+  focus,
 }: {
   visible: boolean;
   onClose: () => void;
   requestId: string;
   hasAnalysis: boolean;
   qualityReport?: QualityReport;
+  requirements?: Requirement[];
+  validationMode?: string;
   onFeedback: (category: string, targetId: string, note: string) => void;
   findings: Finding[];
   questions: Question[];
@@ -76,8 +81,9 @@ export function FindingsPanel({
   onAskClient: (finding: Finding) => void;
   onDismiss: (findingId: string, note: string) => void;
   dismissedIds: string[];
+  focus?: { tab: FindingsTab; nonce: number } | null;
 }) {
-  const [tab, setTab] = useState<Tab>("radar");
+  const [tab, setTab] = useState<FindingsTab>("radar");
   const [draft, setDraft] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [expanded, setExpanded] = useState<string | null>(null);
@@ -87,6 +93,10 @@ export function FindingsPanel({
   const [feedbackSent, setFeedbackSent] = useState(false);
   const [changeDraft, setChangeDraft] = useState("");
   const [changeNotes, setChangeNotes] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (focus) setTab(focus.tab);
+  }, [focus]);
 
   if (!visible) return null;
 
@@ -117,8 +127,9 @@ export function FindingsPanel({
       </div>
 
       <div className="grid grid-cols-3 gap-1 border-b border-line px-3 py-2">
-        {(["radar", "conflicts", "dependencies", "questions", "ask", "quality", "changes", "comments"] as Tab[]).map((key) => {
+        {(["radar", "conflicts", "firewall", "dependencies", "questions", "ask", "quality", "changes", "comments"] as FindingsTab[]).map((key) => {
           const label = key === "radar" ? "Risk Radar"
+            : key === "firewall" ? "Firewall"
             : key === "ask" ? "Ask BriefReady"
             : key === "quality" ? "QA"
             : key === "changes" ? "Changes"
@@ -193,6 +204,10 @@ export function FindingsPanel({
                           {finding.evidence[0] && (
                             <p className="italic text-slate-400">“{finding.evidence[0].quote}”</p>
                           )}
+                          <p className="text-[9.5px] text-slate-400">
+                            Source: {(finding.source_kind || "ai_interpretation").replace(/_/g, " ")}
+                            {finding.requires_human_review ? " · human review required" : ""}
+                          </p>
                           <button
                             onClick={() => onFeedback("finding_incorrect", finding.id, finding.issue)}
                             className="flex items-center gap-1 text-[9.5px] text-slate-400 hover:text-rose-600"
@@ -221,6 +236,59 @@ export function FindingsPanel({
               </div>
             ))}
             {visibleFindings.length === 0 && <p className="text-[11px] text-slate-400">No findings yet.</p>}
+          </div>
+        )}
+
+        {tab === "firewall" && (
+          <div className="animate-in space-y-4" data-testid="firewall-panel">
+            <p className="text-[10px] leading-relaxed text-slate-400">
+              Assumption firewall: confirmed scope is separated from unclear, missing and AI-suggested items.
+              Only confirmed requirements appear in acceptance criteria and the deliverables checklist.
+            </p>
+            {[
+              ["confirmed", "Confirmed scope (evidence-backed)"],
+              ["unclear", "Unclear / conflicting"],
+              ["missing", "Missing decisions"],
+            ].map(([status, label]) => {
+              const items = requirements.filter((r) => r.status === status);
+              return (
+                <div key={status}>
+                  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                    {label} · {items.length}
+                  </p>
+                  {items.length === 0 ? (
+                    <p className="text-[10px] text-slate-400">None.</p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      {items.map((req) => (
+                        <div key={req.id} className="rounded-lg border border-line p-2">
+                          <p className="text-[10.5px] font-medium text-slate-700">{req.statement}</p>
+                          <p className="mt-0.5 text-[9px] text-slate-400">
+                            {req.evidence_status.replace(/_/g, " ")}
+                            {req.quote ? ` · “${req.quote}”` : " · no source quote"}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            <div>
+              <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Acceptance criteria (confirmed only) ·{" "}
+                {requirements.filter((r) => r.status === "confirmed" && !r.conflict_flag).length}
+              </p>
+              <ul className="space-y-1 text-[10.5px] text-slate-600">
+                {requirements
+                  .filter((r) => r.status === "confirmed" && !r.conflict_flag)
+                  .map((req) => (
+                    <li key={`ac-${req.id}`} className="rounded-lg bg-emerald-50/50 px-2 py-1">
+                      {req.statement}
+                    </li>
+                  ))}
+              </ul>
+            </div>
           </div>
         )}
 
@@ -312,6 +380,9 @@ export function FindingsPanel({
                   </p>
                   <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
                     {qualityReport.checks_passed}/{qualityReport.checks_total} transparent checks passed. {qualityReport.ratio_meaning}
+                  </p>
+                  <p className="mt-1 text-[9.5px] text-slate-400">
+                    Validation mode: {validationMode || "deterministic_overlap"} · evaluator: {qualityReport.evaluator}
                   </p>
                 </div>
                 {qualityReport.failures.length > 0 ? (

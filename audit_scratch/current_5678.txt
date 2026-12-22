@@ -1,0 +1,139 @@
+﻿================================================================================
+S5 | engine: deterministic | status: complete | segmenter: spacy:en_core_web_sm
+domains: [('web_application', ['website']), ('food_delivery', ['food delivery website'])] | categories: ['catalog', 'design_quality', 'food_delivery', 'orders', 'platform', 'web_application']
+-- requirements:
+  [confirmed] [food_delivery ] [project_type] Food delivery website | q='food delivery website'
+  [confirmed] [catalog       ] [feature     ] Restaurant browsing (browse restaurants) | q='browse restaurants'
+  [confirmed] [orders        ] [feature     ] Order placement (place orders) | q='place orders'
+  [unclear  ] [design_quality] [acceptance_criterion] professional is subjective | q='professional'
+  [unclear  ] [design_quality] [acceptance_criterion] premium is subjective | q='premium'
+  [unclear  ] [design_quality] [acceptance_criterion] load instantly is subjective | q='load instantly'
+  [unclear  ] [design_quality] [acceptance_criterion] extremely easy is subjective | q='extremely easy'
+  [unclear  ] [design_quality] [acceptance_criterion] work perfectly is subjective | q='work perfectly'
+  [unclear  ] [design_quality] [acceptance_criterion] every device is subjective | q='every device'
+  [missing  ] [platform      ] [decision    ] Which devices and browsers must be supported | q=None
+-- findings:
+  [vague_term     ] Vague term: ôprofessionalö | trig='professional'
+  [vague_term     ] Vague term: ôevery deviceö | trig='every device'
+  [vague_term     ] Vague term: ôinstantlyö | trig='instantly'
+  [vague_term     ] Vague term: ôperfectlyö | trig='perfectly'
+  [vague_term     ] Vague term: ôpremiumö | trig='premium'
+  [vague_term     ] Vague term: ôeasyö | trig='easy'
+  [missing_decision] Which devices and browsers must be supported | trig=''
+  [acceptance_gap ] Acceptance criteria are subjective | trig='The website must look premium, load instantly, be extremely '
+-- dependencies:
+  [inferred] platform -> Target browsers and OS versions
+  [inferred] Restaurant browsing and ordering -> Restaurant and menu data source
+-- questions: ['Which devices and browsers must be supported?', 'What measurable acceptance criterion should replace this statement?', 'What maximum load or response time defines instantly, under what load?', 'What visual, brand or content standards define premium?', 'What brand or design references define professional?', 'What measurable behaviour and test conditions define working perfectly?', 'Which user task must be easy, and for whom?', 'Which devices, browsers and versions must be supported?']
+-- guard: []
+-- radar: {'scope_confidence': 52, 'evidence_coverage': 90, 'decision_readiness': 94, 'requirement_stability': 95} | quality: True 94 / 94 []
+================================================================================
+S6 | engine: deterministic | status: complete | segmenter: spacy:en_core_web_sm
+domains: [('web_application', ['website']), ('real_estate', ['property listing', 'property search', 'real estate agency'])] | categories: ['platform', 'real_estate', 'responsibility', 'search', 'timeline', 'web_application']
+-- requirements:
+  [confirmed] [responsibility] [responsibility] Client provides property images | q='property images'
+  [confirmed] [responsibility] [responsibility] Client provides videos | q='videos'
+  [confirmed] [responsibility] [responsibility] Our team builds property listing pages | q='property listing pages'
+  [confirmed] [responsibility] [responsibility] Our team builds property search | q='property search'
+  [confirmed] [responsibility] [responsibility] Our team builds enquiry forms | q='enquiry forms'
+  [confirmed] [responsibility] [responsibility] Client's marketing team reviews all descriptions before publication | q="The client's marketing team will review all descriptions before publication"
+  [confirmed] [timeline      ] [date        ] First demo within 20 days | q='first demo should be delivered within 20 days'
+  [confirmed] [platform      ] [project_type] Website | q='website'
+  [confirmed] [real_estate   ] [project_type] Real estate | q='real estate agency'
+-- findings:
+-- dependencies:
+  [explicit] Property listing pages -> Client-provided property images, videos and descriptions
+  [explicit] Publication of property descriptions -> Client marketing team review
+-- questions: []
+-- guard: []
+-- radar: {'scope_confidence': 100, 'evidence_coverage': 100, 'decision_readiness': 100, 'requirement_stability': 100} | quality: True 75 / 75 []
+================================================================================
+S7 | engine: deterministic | status: needs_more_information | segmenter: spacy:en_core_web_sm
+domains: [('business', ['app for my business'])] | categories: ['business']
+-- requirements:
+  [confirmed] [business      ] [project_type] Business application (app for my business) | q='app for my business'
+  [missing  ] [business      ] [decision    ] What does the business do | q=None
+  [missing  ] [business      ] [decision    ] Who will use the app | q=None
+  [missing  ] [business      ] [decision    ] What should users be able to do | q=None
+  [missing  ] [business      ] [decision    ] Which platform should the app target | q=None
+-- findings:
+  [missing_decision] What does the business do | trig=''
+  [missing_decision] Who will use the app | trig=''
+  [missing_decision] What should users be able to do | trig=''
+  [missing_decision] Which platform should the app target | trig=''
+-- dependencies:
+-- questions: ['Should the app be mobile, web, or both?', 'What does your business do, and what services or products does it offer?', 'Who will use the app (customers, staff, managers)?', 'What should users be able to do in the app?']
+-- guard: []
+-- radar: {'scope_confidence': 100, 'evidence_coverage': 20, 'decision_readiness': 76, 'requirement_stability': 100} | quality: True 51 / 51 []
+================================================================================
+S8A | engine: deterministic | status: complete | segmenter: spacy:en_core_web_sm
+domains: [('ecommerce', ['online store'])] | categories: ['ecommerce', 'orders', 'payments', 'search', 'user_auth']
+-- requirements:
+  [confirmed] [ecommerce     ] [project_type] E-commerce website (online store) | q='online store'
+  [confirmed] [user_auth     ] [feature     ] Customer accounts | q='customer accounts'
+  [confirmed] [search        ] [feature     ] Product search | q='product search'
+  [confirmed] [orders        ] [feature     ] Checkout and purchases | q='checkout'
+  [missing  ] [ecommerce     ] [decision    ] Who provides product names, descriptions, images and content | q=None
+  [missing  ] [ecommerce     ] [decision    ] What are the delivery and shipping requirements | q=None
+  [missing  ] [payments      ] [decision    ] Which payment provider or methods should be supported | q=None
+  [missing  ] [payments      ] [decision    ] Which currencies and payment methods must be supported | q=None
+  [missing  ] [payments      ] [decision    ] What is the refund and failed-payment handling policy | q=None
+-- findings:
+  [missing_decision] Who provides product names, descriptions, images and content | trig=''
+  [missing_decision] What are the delivery and shipping requirements | trig=''
+  [missing_decision] Which payment provider or methods should be supported | trig=''
+  [missing_decision] Which currencies and payment methods must be supported | trig=''
+  [missing_decision] What is the refund and failed-payment handling policy | trig=''
+-- dependencies:
+  [inferred] payments -> Payment provider and API credentials
+-- questions: ['Which currencies and payment methods must be supported?', 'What are the delivery and shipping requirements?', 'Which payment provider or methods should be supported?', 'Who provides product names, descriptions, images and content?', 'What is the refund and failed-payment handling policy?']
+-- guard: []
+-- radar: {'scope_confidence': 100, 'evidence_coverage': 44, 'decision_readiness': 70, 'requirement_stability': 100} | quality: True 84 / 84 []
+================================================================================
+S8B | engine: deterministic | status: complete | segmenter: spacy:en_core_web_sm
+domains: [('web_application', ['website']), ('ecommerce', ['shopping website'])] | categories: ['ecommerce', 'orders', 'payments', 'platform', 'search', 'user_auth', 'web_application']
+-- requirements:
+  [confirmed] [ecommerce     ] [project_type] E-commerce website (shopping website) | q='shopping website'
+  [confirmed] [user_auth     ] [feature     ] Customer accounts (people can make accounts) | q='people can make accounts'
+  [confirmed] [search        ] [feature     ] Product search (find products) | q='find products'
+  [confirmed] [orders        ] [feature     ] Checkout and purchases (buy things) | q='buy things'
+  [missing  ] [ecommerce     ] [decision    ] Who provides product names, descriptions, images and content | q=None
+  [missing  ] [ecommerce     ] [decision    ] What are the delivery and shipping requirements | q=None
+  [missing  ] [payments      ] [decision    ] Which payment provider or methods should be supported | q=None
+  [missing  ] [payments      ] [decision    ] Which currencies and payment methods must be supported | q=None
+  [missing  ] [payments      ] [decision    ] What is the refund and failed-payment handling policy | q=None
+-- findings:
+  [missing_decision] Who provides product names, descriptions, images and content | trig=''
+  [missing_decision] What are the delivery and shipping requirements | trig=''
+  [missing_decision] Which payment provider or methods should be supported | trig=''
+  [missing_decision] Which currencies and payment methods must be supported | trig=''
+  [missing_decision] What is the refund and failed-payment handling policy | trig=''
+-- dependencies:
+  [inferred] payments -> Payment provider and API credentials
+-- questions: ['Which payment provider or methods should be supported?', 'What is the refund and failed-payment handling policy?', 'What are the delivery and shipping requirements?', 'Which currencies and payment methods must be supported?', 'Who provides product names, descriptions, images and content?']
+-- guard: []
+-- radar: {'scope_confidence': 100, 'evidence_coverage': 44, 'decision_readiness': 70, 'requirement_stability': 100} | quality: True 84 / 84 []
+================================================================================
+S8C | engine: deterministic | status: complete | segmenter: spacy:en_core_web_sm
+domains: [('ecommerce', ['e-commerce'])] | categories: ['ecommerce', 'orders', 'payments', 'search', 'user_auth']
+-- requirements:
+  [confirmed] [ecommerce     ] [project_type] E-commerce website (e-commerce platform) | q='e-commerce platform'
+  [confirmed] [user_auth     ] [feature     ] Customer accounts (Customers must be able to register) | q='Customers must be able to register'
+  [confirmed] [search        ] [feature     ] Product search (search for items) | q='search for items'
+  [confirmed] [orders        ] [feature     ] Checkout and purchases (complete purchases) | q='complete purchases'
+  [missing  ] [ecommerce     ] [decision    ] Who provides product names, descriptions, images and content | q=None
+  [missing  ] [ecommerce     ] [decision    ] What are the delivery and shipping requirements | q=None
+  [missing  ] [payments      ] [decision    ] Which payment provider or methods should be supported | q=None
+  [missing  ] [payments      ] [decision    ] Which currencies and payment methods must be supported | q=None
+  [missing  ] [payments      ] [decision    ] What is the refund and failed-payment handling policy | q=None
+-- findings:
+  [missing_decision] Who provides product names, descriptions, images and content | trig=''
+  [missing_decision] What are the delivery and shipping requirements | trig=''
+  [missing_decision] Which payment provider or methods should be supported | trig=''
+  [missing_decision] Which currencies and payment methods must be supported | trig=''
+  [missing_decision] What is the refund and failed-payment handling policy | trig=''
+-- dependencies:
+  [inferred] payments -> Payment provider and API credentials
+-- questions: ['Which currencies and payment methods must be supported?', 'Which payment provider or methods should be supported?', 'What are the delivery and shipping requirements?', 'What is the refund and failed-payment handling policy?', 'Who provides product names, descriptions, images and content?']
+-- guard: []
+-- radar: {'scope_confidence': 100, 'evidence_coverage': 44, 'decision_readiness': 70, 'requirement_stability': 100} | quality: True 85 / 85 []

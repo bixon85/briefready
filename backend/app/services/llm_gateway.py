@@ -7,14 +7,72 @@ only in the user turn.
 """
 
 import json
+import re
 import time
-from typing import Any
+from typing import Any, Literal
 
 import httpx
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field, ValidationError
 
 from app.config import get_settings
 from app.services import usage_tracking
+
+ALLOWED_REQUIREMENT_TYPES = (
+    "project_type", "feature", "deliverable", "constraint", "date",
+    "responsibility", "acceptance_criterion", "decision",
+)
+
+# Authoritative structured-output contract sent to Ollama's `format` option
+# (JSON Schema) and used to validate every returned record.
+class StructuredRequirement(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    statement: str = Field(min_length=1, max_length=240)
+    type: Literal[
+        "project_type", "feature", "deliverable", "constraint", "date",
+        "responsibility", "acceptance_criterion", "decision",
+    ] = "feature"
+    quote: str = Field(min_length=1, max_length=600)
+    confidence: float = Field(default=0.8, ge=0.0, le=1.0)
+
+
+class StructuredResponse(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    requirements: list[StructuredRequirement] = Field(default_factory=list, max_length=25)
+
+
+_LAST_CALL_META: dict[str, Any] = {
+    "provider": "",
+    "model": "",
+    "prompt_version": "",
+    "structured_output": "not_called",
+    "attempts": 0,
+    "accepted": 0,
+    "rejected": 0,
+    "duplicates": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+}
+
+
+def get_last_call_meta() -> dict[str, Any]:
+    return dict(_LAST_CALL_META)
+
+
+def _reset_meta(settings: Any) -> None:
+    _LAST_CALL_META.update(
+        {
+            "provider": settings.llm_provider,
+            "model": settings.llm_model,
+            "prompt_version": settings.prompt_version,
+            "structured_output": "not_called",
+            "attempts": 0,
+            "accepted": 0,
+            "rejected": 0,
+            "duplicates": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+        }
+    )
 
 SYSTEM_PROMPT = """You are a requirements analyst. Extract ATOMIC requirements from client text.
 
@@ -115,12 +173,17 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
     settings = get_settings()
     provider = settings.llm_provider.lower()
     started = time.monotonic()
-
+    _reset_meta(settings)
     if provider == "ollama":
         if not settings.llm_base_url:
             return None
+        schema_json = StructuredResponse.model_json_schema() if schema is LLMResponse else schema.model_json_schema()
         for attempt in range(2):
             attempt_started = time.monotonic()
+            _LAST_CALL_META["attempts"] = attempt + 1
+            # Attempt 0 requests JSON Schema structured output; attempt 1 falls
+            # back to JSON mode if the local model rejects the schema.
+            format_value: Any = schema_json if attempt == 0 else "json"
             try:
                 response = httpx.post(
                     f"{settings.llm_base_url.rstrip('/')}/api/generate",
@@ -128,11 +191,11 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
                         "model": settings.llm_model,
                         "system": system,
                         "prompt": user,
-                        "format": "json",
+                        "format": format_value,
                         "stream": False,
                         "think": False,
                         "keep_alive": "30m",
-                        "options": {"temperature": 0, "num_predict": 600},
+                        "options": {"temperature": 0, "num_predict": 800},
                     },
                     timeout=300,
                 )
@@ -140,6 +203,8 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
                 payload = response.json()
                 input_tokens = int(payload.get("prompt_eval_count", 0) or 0)
                 output_tokens = int(payload.get("eval_count", 0) or 0)
+                _LAST_CALL_META["input_tokens"] += input_tokens
+                _LAST_CALL_META["output_tokens"] += output_tokens
                 parsed = _parse(payload.get("response", ""), schema)
                 if parsed is None:
                     _log_metadata(settings, attempt, input_tokens + output_tokens, time.monotonic() - started, "invalid_json")
@@ -150,6 +215,7 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
                         status="invalid_json",
                     )
                     continue
+                _LAST_CALL_META["structured_output"] = "json_schema" if attempt == 0 else "json_mode"
                 _log_metadata(settings, attempt, input_tokens + output_tokens, time.monotonic() - started, "ok")
                 usage_tracking.record_call(
                     provider="ollama", model=settings.llm_model, model_version=settings.model_version,
@@ -165,6 +231,10 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
                     input_tokens=0, output_tokens=0, duration_ms=(time.monotonic() - attempt_started) * 1000,
                     retry_count=attempt, status="error", error_type=type(exc).__name__,
                 )
+                if attempt == 0:
+                    # Some Ollama versions/models reject an object schema for
+                    # `format`; retry once with plain JSON mode and record it.
+                    continue
                 return None
         return None
 
@@ -191,6 +261,7 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
             response.raise_for_status()
             payload = response.json()
             content = payload["choices"][0]["message"]["content"]
+            _LAST_CALL_META["structured_output"] = "json_object"
             usage = payload.get("usage", {})
             input_tokens = int(usage.get("prompt_tokens", 0) or 0)
             output_tokens = int(usage.get("completion_tokens", 0) or 0)
@@ -224,9 +295,41 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
 
 
 def extract(original_text: str) -> list[dict[str, Any]] | None:
-    """Return LLM-proposed requirements, or None to use the rule-based engine."""
+    """Return LLM-proposed requirements, or None to use the rule-based engine.
+
+    Every proposed record is validated against the authoritative Pydantic
+    schema. Malformed, duplicate or unsupported records are rejected and the
+    counts are recorded in analysis metadata; the deterministic rules remain
+    authoritative for scope.
+    """
     user = "<client_message>\n" + original_text + "\n</client_message>"
     result = call_llm(SYSTEM_PROMPT, user, LLMResponse)
     if result is None:
         return None
-    return [item.model_dump() for item in result.requirements]
+    accepted: list[dict[str, Any]] = []
+    seen_quotes: set[str] = set()
+    seen_statements: set[str] = set()
+    for item in result.requirements:
+        raw = item.model_dump()
+        try:
+            strict = StructuredRequirement.model_validate(
+                {
+                    "statement": str(raw.get("statement") or "").strip(),
+                    "type": str(raw.get("type") or "feature").strip().lower().replace(" ", "_"),
+                    "quote": str(raw.get("quote") or "").strip(),
+                    "confidence": raw.get("confidence", 0.8),
+                }
+            )
+        except (ValidationError, ValueError, TypeError):
+            _LAST_CALL_META["rejected"] += 1
+            continue
+        quote_key = re.sub(r"\s+", " ", strict.quote.lower()).strip()
+        statement_key = re.sub(r"\s+", " ", strict.statement.lower()).strip()
+        if quote_key in seen_quotes or statement_key in seen_statements:
+            _LAST_CALL_META["duplicates"] += 1
+            continue
+        seen_quotes.add(quote_key)
+        seen_statements.add(statement_key)
+        accepted.append(strict.model_dump())
+    _LAST_CALL_META["accepted"] = len(accepted)
+    return accepted or None

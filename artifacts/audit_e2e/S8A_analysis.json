@@ -1,0 +1,1894 @@
+{
+  "analyze_response": {
+    "id": "fec17d57ef124de2bcb81e14ce869bca",
+    "request_id": "b808488182034a1a8aa10b1f43caa6d8",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:46.882523+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 4,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 510,
+        "output_tokens": 84
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S8A",
+      "client_name": "",
+      "project_type": "E-commerce website (online store)",
+      "primary_domain": "E-commerce",
+      "description": "Build an online store with customer accounts, product search and checkout.",
+      "purpose": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 74,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Build an online store with customer accounts, product search and checkout.",
+        "start": 0,
+        "end": 74
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_c73a4b16_001",
+        "statement": "E-commerce website (online store)",
+        "text": "E-commerce website (online store)",
+        "type": "project_type",
+        "category": "ecommerce",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "online store",
+        "start_char": 9,
+        "end_char": 21,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "online store",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "label": "E-commerce website",
+        "priority": "should"
+      },
+      {
+        "id": "req_77b4d558_002",
+        "statement": "Customer accounts",
+        "text": "Customer accounts",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "customer accounts",
+        "start_char": 27,
+        "end_char": 44,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "customer accounts",
+            "start": 27,
+            "end": 44,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer accounts",
+        "priority": "should"
+      },
+      {
+        "id": "req_5872fd66_003",
+        "statement": "Product search",
+        "text": "Product search",
+        "type": "feature",
+        "category": "search",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "product search",
+        "start_char": 46,
+        "end_char": 60,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "product search",
+            "start": 46,
+            "end": 60,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Product search",
+        "priority": "should"
+      },
+      {
+        "id": "req_b2d0b0bb_005",
+        "statement": "Checkout and purchases",
+        "text": "Checkout and purchases",
+        "type": "feature",
+        "category": "orders",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "checkout",
+        "start_char": 65,
+        "end_char": 73,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "checkout",
+            "start": 65,
+            "end": 73,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Checkout and purchases",
+        "priority": "should"
+      },
+      {
+        "id": "missing_2db804e0_who_provides_produ",
+        "statement": "Who provides product names, descriptions, images and content",
+        "text": "Who provides product names, descriptions, images and content",
+        "type": "decision",
+        "category": "ecommerce",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_055f999d_what_are_the_deliv",
+        "statement": "What are the delivery and shipping requirements",
+        "text": "What are the delivery and shipping requirements",
+        "type": "decision",
+        "category": "ecommerce",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_87859105_which_payment_prov",
+        "statement": "Which payment provider or methods should be supported",
+        "text": "Which payment provider or methods should be supported",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_32c8aa05_which_currencies_a",
+        "statement": "Which currencies and payment methods must be supported",
+        "text": "Which currencies and payment methods must be supported",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_1de3b1a1_what_is_the_refund",
+        "statement": "What is the refund and failed-payment handling policy",
+        "text": "What is the refund and failed-payment handling policy",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "missing_d047e675_001",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Who provides product names, descriptions, images and content",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Who provides product names, descriptions, images and content?",
+        "title": "Who provides product names, descriptions, images and content",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_1af235a9_002",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What are the delivery and shipping requirements",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What are the delivery and shipping requirements?",
+        "title": "What are the delivery and shipping requirements",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_e23e949a_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which payment provider or methods should be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which payment provider or methods should be supported?",
+        "title": "Which payment provider or methods should be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_4fdb043b_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which currencies and payment methods must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which currencies and payment methods must be supported?",
+        "title": "Which currencies and payment methods must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_3015a7bd_005",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What is the refund and failed-payment handling policy",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What is the refund and failed-payment handling policy?",
+        "title": "What is the refund and failed-payment handling policy",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_79cb77c7_payments",
+        "requirement": "payments",
+        "depends_on": "Payment provider and API credentials",
+        "from_requirement": "payments",
+        "to_decision": "Payment provider and API credentials",
+        "explanation": "Integration cannot start until a provider is chosen.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_missing_1af235a9_002",
+        "text": "What are the delivery and shipping requirements?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_1af235a9_002",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_3015a7bd_005",
+        "text": "What is the refund and failed-payment handling policy?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_3015a7bd_005",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_4fdb043b_004",
+        "text": "Which currencies and payment methods must be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_4fdb043b_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_d047e675_001",
+        "text": "Who provides product names, descriptions, images and content?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_d047e675_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_e23e949a_003",
+        "text": "Which payment provider or methods should be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_e23e949a_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 1,
+      "requirement_count": 9,
+      "confirmed_count": 4,
+      "unclear_count": 0,
+      "missing_count": 5,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "ecommerce",
+        "orders",
+        "payments",
+        "search",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 1 source segments. 4 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 100,
+      "evidence_coverage": 44,
+      "decision_readiness": 70,
+      "requirement_stability": 100
+    },
+    "brief": {
+      "title": "AUDIT-S8A — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "confirmed_scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "open_decisions": "- Who provides product names, descriptions, images and content — To be confirmed\n- What are the delivery and shipping requirements — To be confirmed\n- Which payment provider or methods should be supported — To be confirmed\n- Which currencies and payment methods must be supported — To be confirmed\n- What is the refund and failed-payment handling policy — To be confirmed",
+      "deliverables_checklist": "- [ ] E-commerce website (online store)\n- [ ] Customer accounts\n- [ ] Product search\n- [ ] Checkout and purchases",
+      "responsibilities": "- Customer accounts",
+      "clarification_questions": "- [planning] What are the delivery and shipping requirements?\n- [planning] What is the refund and failed-payment handling policy?\n- [planning] Which currencies and payment methods must be supported?\n- [planning] Who provides product names, descriptions, images and content?\n- [planning] Which payment provider or methods should be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "goals": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What are the delivery and shipping requirements?\n- What is the refund and failed-payment handling policy?\n- Which currencies and payment methods must be supported?\n- Who provides product names, descriptions, images and content?\n- Which payment provider or methods should be supported?",
+      "open_questions": "- [ ] What are the delivery and shipping requirements?\n- [ ] What is the refund and failed-payment handling policy?\n- [ ] Which currencies and payment methods must be supported?\n- [ ] Who provides product names, descriptions, images and content?\n- [ ] Which payment provider or methods should be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 44/100 · Decision readiness 70/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Build an online store with customer accounts, product search and checkout.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "ecommerce",
+          "label": "E-commerce",
+          "signals": [
+            "online store"
+          ]
+        }
+      ],
+      "primary_domain": "E-commerce",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 9672,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Build an online store with customer accounts, product search and checkout.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 74,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 84,
+      "checks_passed": 84,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 9703
+  },
+  "analysis": {
+    "id": "fec17d57ef124de2bcb81e14ce869bca",
+    "request_id": "b808488182034a1a8aa10b1f43caa6d8",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:46.882523+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 4,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 510,
+        "output_tokens": 84
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S8A",
+      "client_name": "",
+      "project_type": "E-commerce website (online store)",
+      "primary_domain": "E-commerce",
+      "description": "Build an online store with customer accounts, product search and checkout.",
+      "purpose": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 74,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Build an online store with customer accounts, product search and checkout.",
+        "start": 0,
+        "end": 74
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_c73a4b16_001",
+        "statement": "E-commerce website (online store)",
+        "text": "E-commerce website (online store)",
+        "type": "project_type",
+        "category": "ecommerce",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "online store",
+        "start_char": 9,
+        "end_char": 21,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "online store",
+            "start": 9,
+            "end": 21,
+            "source": "client_brief"
+          }
+        ],
+        "label": "E-commerce website",
+        "priority": "should"
+      },
+      {
+        "id": "req_77b4d558_002",
+        "statement": "Customer accounts",
+        "text": "Customer accounts",
+        "type": "feature",
+        "category": "user_auth",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "customer accounts",
+        "start_char": 27,
+        "end_char": 44,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "customer accounts",
+            "start": 27,
+            "end": 44,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Customer accounts",
+        "priority": "should"
+      },
+      {
+        "id": "req_5872fd66_003",
+        "statement": "Product search",
+        "text": "Product search",
+        "type": "feature",
+        "category": "search",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "product search",
+        "start_char": 46,
+        "end_char": 60,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "product search",
+            "start": 46,
+            "end": 60,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Product search",
+        "priority": "should"
+      },
+      {
+        "id": "req_b2d0b0bb_005",
+        "statement": "Checkout and purchases",
+        "text": "Checkout and purchases",
+        "type": "feature",
+        "category": "orders",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "checkout",
+        "start_char": 65,
+        "end_char": 73,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "checkout",
+            "start": 65,
+            "end": 73,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Checkout and purchases",
+        "priority": "should"
+      },
+      {
+        "id": "missing_2db804e0_who_provides_produ",
+        "statement": "Who provides product names, descriptions, images and content",
+        "text": "Who provides product names, descriptions, images and content",
+        "type": "decision",
+        "category": "ecommerce",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_055f999d_what_are_the_deliv",
+        "statement": "What are the delivery and shipping requirements",
+        "text": "What are the delivery and shipping requirements",
+        "type": "decision",
+        "category": "ecommerce",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_87859105_which_payment_prov",
+        "statement": "Which payment provider or methods should be supported",
+        "text": "Which payment provider or methods should be supported",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_32c8aa05_which_currencies_a",
+        "statement": "Which currencies and payment methods must be supported",
+        "text": "Which currencies and payment methods must be supported",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      },
+      {
+        "id": "missing_1de3b1a1_what_is_the_refund",
+        "statement": "What is the refund and failed-payment handling policy",
+        "text": "What is the refund and failed-payment handling policy",
+        "type": "decision",
+        "category": "payments",
+        "status": "missing",
+        "conflict_flag": false,
+        "evidence_status": "needs_confirmation",
+        "quote": null,
+        "start_char": -1,
+        "end_char": -1,
+        "quote_found": false,
+        "semantic_support": "unsupported",
+        "semantic_support_detail": {},
+        "nli_contradiction": false,
+        "reason": "Relevant decision not stated by the client — to be confirmed.",
+        "why_it_matters": "This decision affects scope, cost or delivery.",
+        "confidence": 0.8,
+        "finding_ids": [],
+        "evidence": [],
+        "label": "Missing decision",
+        "priority": "must"
+      }
+    ],
+    "findings": [
+      {
+        "id": "missing_d047e675_001",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Who provides product names, descriptions, images and content",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Who provides product names, descriptions, images and content?",
+        "title": "Who provides product names, descriptions, images and content",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_1af235a9_002",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What are the delivery and shipping requirements",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What are the delivery and shipping requirements?",
+        "title": "What are the delivery and shipping requirements",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_e23e949a_003",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which payment provider or methods should be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which payment provider or methods should be supported?",
+        "title": "Which payment provider or methods should be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_4fdb043b_004",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "Which currencies and payment methods must be supported",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "Which currencies and payment methods must be supported?",
+        "title": "Which currencies and payment methods must be supported",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      },
+      {
+        "id": "missing_3015a7bd_005",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": "What is the refund and failed-payment handling policy",
+        "why_it_matters": "This decision is not stated in the client brief.",
+        "what_could_go_wrong": "An assumption is built into scope and later rejected.",
+        "clarification_question": "What is the refund and failed-payment handling policy?",
+        "title": "What is the refund and failed-payment handling policy",
+        "detail": "Confirm before drafting the final scope.",
+        "trigger_text": "",
+        "severity": "high",
+        "module": "missing_decisions",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+        "requires_human_review": true
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "dep_79cb77c7_payments",
+        "requirement": "payments",
+        "depends_on": "Payment provider and API credentials",
+        "from_requirement": "payments",
+        "to_decision": "Payment provider and API credentials",
+        "explanation": "Integration cannot start until a provider is chosen.",
+        "kind": "inferred",
+        "ask_question": false
+      }
+    ],
+    "questions": [
+      {
+        "id": "q_missing_1af235a9_002",
+        "text": "What are the delivery and shipping requirements?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_1af235a9_002",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_3015a7bd_005",
+        "text": "What is the refund and failed-payment handling policy?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_3015a7bd_005",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_4fdb043b_004",
+        "text": "Which currencies and payment methods must be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_4fdb043b_004",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_d047e675_001",
+        "text": "Who provides product names, descriptions, images and content?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_d047e675_001",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      },
+      {
+        "id": "q_missing_e23e949a_003",
+        "text": "Which payment provider or methods should be supported?",
+        "priority": "planning",
+        "priority_num": 2,
+        "category": "missing_decision",
+        "finding_id": "missing_e23e949a_003",
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "Build an online store with customer accounts, product search and checkout.",
+            "start": 0,
+            "end": 74,
+            "source": "client_brief"
+          }
+        ],
+        "status": "open",
+        "resolved": false,
+        "answer": ""
+      }
+    ],
+    "summary": {
+      "segment_count": 1,
+      "requirement_count": 9,
+      "confirmed_count": 4,
+      "unclear_count": 0,
+      "missing_count": 5,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "ecommerce",
+        "orders",
+        "payments",
+        "search",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 1 source segments. 4 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 100,
+      "evidence_coverage": 44,
+      "decision_readiness": 70,
+      "requirement_stability": 100
+    },
+    "brief": {
+      "title": "AUDIT-S8A — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "confirmed_scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "open_decisions": "- Who provides product names, descriptions, images and content — To be confirmed\n- What are the delivery and shipping requirements — To be confirmed\n- Which payment provider or methods should be supported — To be confirmed\n- Which currencies and payment methods must be supported — To be confirmed\n- What is the refund and failed-payment handling policy — To be confirmed",
+      "deliverables_checklist": "- [ ] E-commerce website (online store)\n- [ ] Customer accounts\n- [ ] Product search\n- [ ] Checkout and purchases",
+      "responsibilities": "- Customer accounts",
+      "clarification_questions": "- [planning] What are the delivery and shipping requirements?\n- [planning] What is the refund and failed-payment handling policy?\n- [planning] Which currencies and payment methods must be supported?\n- [planning] Who provides product names, descriptions, images and content?\n- [planning] Which payment provider or methods should be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "goals": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What are the delivery and shipping requirements?\n- What is the refund and failed-payment handling policy?\n- Which currencies and payment methods must be supported?\n- Who provides product names, descriptions, images and content?\n- Which payment provider or methods should be supported?",
+      "open_questions": "- [ ] What are the delivery and shipping requirements?\n- [ ] What is the refund and failed-payment handling policy?\n- [ ] Which currencies and payment methods must be supported?\n- [ ] Who provides product names, descriptions, images and content?\n- [ ] Which payment provider or methods should be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 44/100 · Decision readiness 70/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Build an online store with customer accounts, product search and checkout.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "ecommerce",
+          "label": "E-commerce",
+          "signals": [
+            "online store"
+          ]
+        }
+      ],
+      "primary_domain": "E-commerce",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 9672,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 15,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Build an online store with customer accounts, product search and checkout.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 74,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 84,
+      "checks_passed": 84,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 9703
+  },
+  "brief": {
+    "id": "503273fe19b24f4b8cd36523c4d974ba",
+    "request_id": "b808488182034a1a8aa10b1f43caa6d8",
+    "content": {
+      "title": "AUDIT-S8A — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "confirmed_scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "open_decisions": "- Who provides product names, descriptions, images and content — To be confirmed\n- What are the delivery and shipping requirements — To be confirmed\n- Which payment provider or methods should be supported — To be confirmed\n- Which currencies and payment methods must be supported — To be confirmed\n- What is the refund and failed-payment handling policy — To be confirmed",
+      "deliverables_checklist": "- [ ] E-commerce website (online store)\n- [ ] Customer accounts\n- [ ] Product search\n- [ ] Checkout and purchases",
+      "responsibilities": "- Customer accounts",
+      "clarification_questions": "- [planning] What are the delivery and shipping requirements?\n- [planning] What is the refund and failed-payment handling policy?\n- [planning] Which currencies and payment methods must be supported?\n- [planning] Who provides product names, descriptions, images and content?\n- [planning] Which payment provider or methods should be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "goals": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What are the delivery and shipping requirements?\n- What is the refund and failed-payment handling policy?\n- Which currencies and payment methods must be supported?\n- Who provides product names, descriptions, images and content?\n- Which payment provider or methods should be supported?",
+      "open_questions": "- [ ] What are the delivery and shipping requirements?\n- [ ] What is the refund and failed-payment handling policy?\n- [ ] Which currencies and payment methods must be supported?\n- [ ] Who provides product names, descriptions, images and content?\n- [ ] Which payment provider or methods should be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 44/100 · Decision readiness 70/100"
+    },
+    "sections": {
+      "title": "AUDIT-S8A — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "confirmed_scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "open_decisions": "- Who provides product names, descriptions, images and content — To be confirmed\n- What are the delivery and shipping requirements — To be confirmed\n- Which payment provider or methods should be supported — To be confirmed\n- Which currencies and payment methods must be supported — To be confirmed\n- What is the refund and failed-payment handling policy — To be confirmed",
+      "deliverables_checklist": "- [ ] E-commerce website (online store)\n- [ ] Customer accounts\n- [ ] Product search\n- [ ] Checkout and purchases",
+      "responsibilities": "- Customer accounts",
+      "clarification_questions": "- [planning] What are the delivery and shipping requirements?\n- [planning] What is the refund and failed-payment handling policy?\n- [planning] Which currencies and payment methods must be supported?\n- [planning] Who provides product names, descriptions, images and content?\n- [planning] Which payment provider or methods should be supported?",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: E-commerce website (online store); Customer accounts; Product search; Checkout and purchases.",
+      "goals": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "scope": "- E-commerce website (online store) “online store”\n- Customer accounts “customer accounts”\n- Product search “product search”\n- Checkout and purchases “checkout”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "- What are the delivery and shipping requirements?\n- What is the refund and failed-payment handling policy?\n- Which currencies and payment methods must be supported?\n- Who provides product names, descriptions, images and content?\n- Which payment provider or methods should be supported?",
+      "open_questions": "- [ ] What are the delivery and shipping requirements?\n- [ ] What is the refund and failed-payment handling policy?\n- [ ] Which currencies and payment methods must be supported?\n- [ ] Who provides product names, descriptions, images and content?\n- [ ] Which payment provider or methods should be supported?",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 44/100 · Decision readiness 70/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:17:46.897158+00:00"
+  },
+  "request": {
+    "id": "b808488182034a1a8aa10b1f43caa6d8",
+    "title": "AUDIT-S8A",
+    "client_name": "",
+    "original_text": "Build an online store with customer accounts, product search and checkout.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:17:36.829419+00:00",
+    "updated_at": "2026-12-22T06:17:46.892873+00:00",
+    "segments": [
+      {
+        "id": "79348633b3f344888407a8e8f83269a9",
+        "index": 0,
+        "text": "Build an online store with customer accounts, product search and checkout.",
+        "start": 0,
+        "end": 74
+      }
+    ],
+    "raw_text": "Build an online store with customer accounts, product search and checkout.",
+    "analysis_summary": {
+      "segment_count": 1,
+      "requirement_count": 9,
+      "confirmed_count": 4,
+      "unclear_count": 0,
+      "missing_count": 5,
+      "finding_count": 5,
+      "question_count": 5,
+      "categories": [
+        "ecommerce",
+        "orders",
+        "payments",
+        "search",
+        "user_auth"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 1 source segments. 4 evidence-confirmed, 5 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

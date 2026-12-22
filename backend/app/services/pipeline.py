@@ -58,14 +58,49 @@ def _missing_requirement(spec: dict[str, Any]) -> dict[str, Any]:
 
 
 def _dedupe_requirements(requirements: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Keep the first canonical statement for each source phrase."""
+    """Keep the first canonical statement for each source phrase.
+
+    Requirements from the same sentence deduplicate on phrase overlap; distinct
+    sentences only collapse when they state the same canonical phrase, so
+    separate responsibilities that mention the same noun are preserved.
+    """
     kept: list[dict[str, Any]] = []
-    quotes: list[str] = []
+    quotes: list[tuple[str, str]] = []
     for req in requirements:
         quote = req.get("quote") or ""
-        if quote and any(extractor._phrases_match(quote, other) for other in quotes):
+        segment_id = extractor._segment_id_of(req)
+        if quote and any(
+            extractor._quotes_duplicate(quote, segment_id, other, other_segment)
+            for other, other_segment in quotes
+        ):
             continue
-        quotes.append(quote)
+        if quote:
+            quotes.append((quote, segment_id))
+        kept.append(req)
+    return kept
+
+
+def _merge_project_types(requirements: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep one specific project type when generic platform wording coexists."""
+    generic = {"website", "mobile application", "desktop application", "api service"}
+    specific = [
+        r for r in requirements
+        if r.get("type") == "project_type"
+        and r.get("status") == "confirmed"
+        and (r.get("statement") or "").strip().lower() not in generic
+    ]
+    if not specific:
+        return requirements
+    kept: list[dict[str, Any]] = []
+    for req in requirements:
+        if (
+            req.get("type") == "project_type"
+            and req.get("status") == "confirmed"
+            and (req.get("statement") or "").strip().lower() in generic
+        ):
+            continue
+        if req.get("type") == "project_type" and req.get("statement") == "Real estate":
+            req = {**req, "statement": "Real estate website", "text": "Real estate website", "label": "Real estate website"}
         kept.append(req)
     return kept
 
@@ -182,9 +217,20 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     categories |= set(dom_categories)
     for match in domain_matches:
         categories.add(match["key"])
+    # Purchase language implies a payment decision even when no payment
+    # category was extracted; keep the category set consistent for rules and QA.
+    if re.search(r"\b(?:purchase|purchases|purchasing|buy|buying|checkout|order placement)\b", raw_text, re.I):
+        categories.add("payments")
 
     # 04 Atomic normalization + 05/06 evidence + 07 semantic support
     requirements = stage("04_atomic_normalization", lambda: _dedupe_requirements(requirements), "quote-key dedup") or requirements
+    role_requirements, roles_meta = stage(
+        "04b_role_extraction",
+        lambda: extractor.extract_roles(raw_text, segments),
+        "named user roles",
+    ) or ([], [])
+    requirements = requirements + list(role_requirements)
+    requirements = _merge_project_types(requirements)
     requirements = stage("05_evidence_mapping", lambda: requirements, "offsets already mapped") or requirements
     requirements = stage("06_exact_quote_validation", lambda: requirements, "assumption firewall") or requirements
     from app.services.semantic_support import model_health
@@ -204,9 +250,20 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     def ambiguity_stage() -> list[dict[str, Any]]:
         found: list[dict[str, Any]] = []
         for seg in segments:
+            prior_text = raw_text[: seg["start"]]
+            named_artefact = bool(re.search(
+                r"\b(?:website|web app(?:lication)?|application|app|platform|system|software|portal|store|shop|dashboard|model|service|api|tool)\b",
+                prior_text,
+                re.I,
+            ))
             for span in ambiguity_taxonomy.analyse(seg["text"], seg["start"])["spans"]:
+                cue = span["cue"].lower()
                 if span["category"] == "vagueness":
                     continue  # covered by the existing vague-term rules
+                if cue in rules.VAGUE_TERMS:
+                    continue  # already reported once by the vague-term rules
+                if cue == "it" and named_artefact:
+                    continue  # pronoun clearly refers to the named project artefact
                 found.append(_finding_from_span(span, seg, raw_text))
             if lang.get("code") in {"hi", "mr", "devanagari"} or lang.get("mixed_language"):
                 for span in multilingual_rules.analyse(seg["text"], seg["start"], lang.get("code", "en")):
@@ -230,11 +287,120 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     requirements = _dedupe_missing(requirements)
 
     findings = ambiguity_findings + legacy_findings
+
+    def workflow_dependencies() -> list[dict[str, Any]]:
+        """Meaningful capability chains stated by the brief itself."""
+        text = " ".join(s["text"] for s in segments)
+        lower = text.lower()
+        edges: list[dict[str, Any]] = []
+
+        def add(source: str, target: str, why: str, kind: str = "inferred", ask: bool = False) -> None:
+            if any(e["from_requirement"].lower() == source.lower() and e["to_decision"].lower() == target.lower() for e in edges):
+                return
+            edges.append(
+                {
+                    "id": f"dep_wf_{uuid.uuid4().hex[:8]}",
+                    "from_requirement": source,
+                    "to_decision": target,
+                    "requirement": source,
+                    "depends_on": target,
+                    "explanation": why,
+                    "kind": kind,
+                    "ask_question": ask,
+                }
+            )
+
+        # Education: attendance recording feeds calculation, threshold and parent visibility.
+        if re.search(r"\battendance\b", lower) and re.search(r"\b(?:upload|record|mark|take)\b[^.]{0,40}\battendance\b", lower):
+            add("Attendance recording", "Attendance calculation and reports", "Stored class attendance is the input for percentages and reports.", "inferred")
+        if re.search(r"\b(?:below|under|less\s+than|threshold)\b[^.]{0,30}\d+\s*(?:%|percent)|\d+\s*(?:%|percent)[^.]{0,30}\b(?:below|threshold|attendance)\b", lower) and "notification" in lower:
+            add("Attendance threshold rule", "Notification trigger", "A notification can only fire once the attendance threshold is evaluated.", "inferred")
+        if roles_meta and (
+            len(roles_meta) >= 3 or re.search(r"\b(?:only|permission|permissions|restrict(?:ed)?)\b", lower)
+        ) and re.search(r"\b(?:login|log\s?in|register|account)\b", lower):
+            add("Role-based access", "Authentication and role assignment", "Each role's screens and actions depend on verified login and role assignment.", "inferred")
+        if re.search(r"\bparents?\b", lower) and re.search(r"\b(?:children|child)\b", lower):
+            add("Parent visibility", "Verified parent-child account linking", "A parent may only see the records of children linked to their account.", "inferred")
+        # Real estate: content hand-off and review gate before publication.
+        if re.search(r"\bproperty\s+(?:images?|videos?|descriptions?)\b", lower) and re.search(r"\bclient\b[^.]{0,50}\bprovide\b", lower):
+            add("Property listing pages", "Client-provided property images, videos and descriptions", "Listing pages cannot be published until the client supplies the property content.", "explicit")
+        if re.search(r"\bmarketing\s+team\b[^.]{0,40}\breview\b", lower) and re.search(r"\bpublication\b", lower):
+            add("Publication of property descriptions", "Client marketing team review", "Descriptions must pass marketing review before they are published.", "explicit")
+        # Food delivery: menu/catalogue data source.
+        if re.search(r"\bfood\s+delivery\b", lower):
+            add("Restaurant browsing and ordering", "Restaurant and menu data source", "Restaurant listings and orders need an agreed source for menus and availability.", "inferred")
+        # Admin dashboard needs role permissions.
+        if re.search(r"\badmin\s+(?:dashboard|panel|portal)\b", lower):
+            add("Admin dashboard", "Admin roles and permissions", "Dashboard actions depend on which administrator permissions are required.", "inferred", True)
+        # Payments: provider selection feeds integration. Banking transfers use
+        # their own payment-network chain below instead of a generic payment edge.
+        is_banking = bool(re.search(r"\b(?:banking|transfers?)\b", lower))
+        if not is_banking and re.search(r"\bpayments?\b|\bpay\s+online\b|\bpurchase\b|\bcheckout\b|\bbuy\b", lower):
+            add("Online payments", "Payment provider selection and credentials", "Payment integration cannot start until a provider and credentials are chosen.", "inferred")
+        # Banking: network selection limits transfer rules.
+        if is_banking and re.search(r"\bpayment\s+networks?\b|\bbank(?:ing)?\b", lower):
+            add("Instant transfers", "Supported payment networks and transfer limits", "Transfer behaviour and limits depend on the selected payment networks.", "inferred")
+        return edges
+
     def dependency_stage() -> list[dict[str, Any]]:
+        content_owner_assigned = bool(
+            re.search(
+                r"\b(?:client|we|our|team|agency|business|company)\b[^.]{0,50}\b(?:will\s+|to\s+)?"
+                r"(?:provide|supply|deliver|write|create)\b[^.]{0,60}\b(?:images?|videos?|descriptions?|content|photos?)\b",
+                all_text,
+                re.I,
+            )
+        )
+        missing_questions = " ".join(spec.get("question", "") for spec in combined_specs).lower()
         legacy = build_legacy_dependencies(categories)
+        kept: list[dict[str, Any]] = []
         for edge in legacy:
+            source = edge.get("requirement", "")
+            target = (edge.get("to_decision", "") + " " + edge.get("depends_on", "")).lower()
             edge.setdefault("kind", "inferred")
-        return legacy + domain_engine.domain_dependencies(domain_matches, all_text)
+            edge.setdefault("ask_question", False)
+            if source == "user_auth":
+                continue
+            if source == "notifications":
+                # Notification channel/trigger dependencies are emitted by the
+                # contextual workflow edges (e.g. attendance threshold -> alert).
+                continue
+            if source == "platform" and not re.search(r"\b(?:browser|cross[- ]browser|responsive|desktop and mobile|every device)\b", all_text):
+                continue
+            if source == "catalog" and (
+                content_owner_assigned
+                or not re.search(r"\b(?:ecommerce|e-commerce|products?|catalogue|catalog)\b", all_text)
+            ):
+                continue
+            if source == "ecommerce" and "pages" not in missing_questions:
+                continue
+            if "payment provider" in target:
+                edge["ask_question"] = False
+            if content_owner_assigned and re.search(r"content owner|content source|product data owner", target):
+                continue
+            kept.append(edge)
+        workflow = workflow_dependencies()
+        # Deduplicate dependency targets (canonical phrase overlap) while
+        # preserving meaningful chains. Legacy payment-provider edges win.
+        seen_targets: list[str] = []
+        result: list[dict[str, Any]] = []
+        for edge in kept + workflow + domain_engine.domain_dependencies(domain_matches, all_text):
+            target = edge.get("to_decision") or ""
+            canonical = extractor._canonical_phrase(target)
+            if any(
+                extractor._phrases_match(target, existing)
+                or (
+                    len(set(canonical.split()) & set(existing.split()))
+                    / max(1, len(set(canonical.split()) | set(existing.split()))) >= 0.6
+                )
+                for existing in seen_targets
+            ):
+                continue
+            if canonical:
+                seen_targets.append(canonical)
+            edge.setdefault("ask_question", False)
+            result.append(edge)
+        return result
 
     dependencies = stage("11_dependency_analysis", dependency_stage, "directed graph") or []
 
@@ -316,21 +482,91 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     )
 
     # 18 Human review / persistence metadata
+    incomplete_request = rules._has_business_stub(all_text)
+    if incomplete_request:
+        # A bare "app for my business" request has almost no stated scope;
+        # the radar must not present 100% scope confidence.
+        radar = {
+            "scope_confidence": min(int(radar.get("scope_confidence", 0)), 20),
+            "evidence_coverage": int(radar.get("evidence_coverage", 0)),
+            "decision_readiness": min(int(radar.get("decision_readiness", 0)), 35),
+            "requirement_stability": min(int(radar.get("requirement_stability", 0)), 50),
+        }
+        brief["risk_summary"] = (
+            f"Scope confidence {radar['scope_confidence']}/100 · Evidence coverage "
+            f"{radar['evidence_coverage']}/100 · Decision readiness {radar['decision_readiness']}/100"
+        )
+    validation_methods = {
+        (req.get("semantic_support_detail") or {}).get("method")
+        for req in requirements
+    }
+    validation_mode = (
+        "cross_encoder_nli"
+        if any(str(m or "").startswith("cross_encoder_nli") for m in validation_methods)
+        else "deterministic_overlap"
+    )
+    from app.services.input_guard import security_record as build_security_record
+    from app.services.llm_gateway import get_last_call_meta
+
+    security = build_security_record(masked_instructions, original_text)
+    llm_meta = get_last_call_meta()
+    project_types = [
+        r["statement"] for r in requirements
+        if r.get("type") == "project_type" and r.get("status") == "confirmed"
+    ]
+    primary_domain_label = ctx["domains"][0]["label"] if ctx["domains"] else "Other / mixed domain"
+    project_overview = {
+        "title": title,
+        "client_name": client_name,
+        "project_type": project_types[0] if project_types else primary_domain_label,
+        "primary_domain": primary_domain_label,
+        "description": original_text,
+        "purpose": brief.get("project_summary", ""),
+        "status": "needs_more_information" if incomplete_request else ("complete" if final_quality.get("passed", False) else "needs_review"),
+        "roles": [role["name"] for role in roles_meta],
+    }
+    analysis_status = "needs_more_information" if incomplete_request else ("complete" if final_quality.get("passed", False) else "needs_review")
+    summary["status"] = analysis_status
+    summary["validation_mode"] = validation_mode
+    summary["llm_structured_output"] = llm_meta.get("structured_output", "not_called")
+    if incomplete_request:
+        summary["headline"] = (
+            f"{len(requirements)} requirements extracted from {len(segments)} source segments. "
+            "The request is too underspecified for scope confirmation; focused discovery questions added."
+        )
     stage_report.append(
         {
             "name": "18_human_review_ready",
             "status": "ok",
             "ms": 0.0,
-            "detail": "needs_human_review" if final_quality.get("needs_human_review") else "clear",
+            "detail": "needs_more_information" if incomplete_request else (
+                "needs_human_review" if final_quality.get("needs_human_review") else "clear"
+            ),
         }
     )
 
     return {
         "engine": engine,
-        "status": "complete" if final_quality.get("passed", False) else "needs_review",
+        "status": analysis_status,
         "model_name": settings.model_name,
         "model_version": settings.model_version,
         "prompt_version": settings.prompt_version,
+        "validation_mode": validation_mode,
+        "analysis_metadata": {
+            "engine": engine,
+            "llm_provider": settings.llm_provider,
+            "llm_model": settings.llm_model,
+            "model_name": settings.model_name,
+            "model_version": settings.model_version,
+            "prompt_version": settings.prompt_version,
+            "validation_mode": validation_mode,
+            "segmenter": segmenter_engine(),
+            "llm": llm_meta,
+            "nli": nli_health,
+        },
+        "project_overview": project_overview,
+        "roles": roles_meta,
+        "security_record": security,
         "segments": segments,
         "requirements": requirements,
         "findings": findings,
@@ -343,7 +579,7 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         "language": lang,
         "project_profile": {
             "domains": ctx["domains"],
-            "primary_domain": ctx["domains"][0]["label"] if ctx["domains"] else "Other / mixed domain",
+            "primary_domain": primary_domain_label,
             "generic_fallback": not ctx["domains"],
         },
         "stage_report": stage_report,
@@ -351,6 +587,7 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
             "original_text_preserved": True,
             "masked_spans": masked_instructions,
             "analysis_text": raw_text,
+            "security_record": security,
         },
         "quality_report": final_quality,
         "repair_report": repair_report,

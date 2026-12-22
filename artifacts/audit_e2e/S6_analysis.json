@@ -1,0 +1,1717 @@
+{
+  "analyze_response": {
+    "id": "451ff553bf71407d9ad3fbda324de411",
+    "request_id": "7f755fbeab074aae892cee424911191c",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:25.052835+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 5,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 555,
+        "output_tokens": 155
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S6",
+      "client_name": "",
+      "project_type": "Real estate website",
+      "primary_domain": "Web application",
+      "description": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "purpose": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 316,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Develop a website for a real estate agency.",
+        "start": 0,
+        "end": 43
+      },
+      {
+        "id": "s2",
+        "text": "The client will provide property images, videos and descriptions.",
+        "start": 44,
+        "end": 109
+      },
+      {
+        "id": "s3",
+        "text": "Our team will build property listing pages, property search and enquiry forms.",
+        "start": 110,
+        "end": 188
+      },
+      {
+        "id": "s4",
+        "text": "The client's marketing team will review all descriptions before publication.",
+        "start": 189,
+        "end": 265
+      },
+      {
+        "id": "s5",
+        "text": "The first demo should be delivered within 20 days.",
+        "start": 266,
+        "end": 316
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_6940b59f_001",
+        "statement": "Client provides property images",
+        "text": "Client provides property images",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property images",
+        "start_char": 68,
+        "end_char": 83,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "property images",
+            "start": 68,
+            "end": 83,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides property images",
+        "priority": "must"
+      },
+      {
+        "id": "req_83b67391_002",
+        "statement": "Client provides videos",
+        "text": "Client provides videos",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "videos",
+        "start_char": 85,
+        "end_char": 91,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "videos",
+            "start": 85,
+            "end": 91,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides videos",
+        "priority": "must"
+      },
+      {
+        "id": "req_9361f324_003",
+        "statement": "Client provides descriptions",
+        "text": "Client provides descriptions",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "descriptions",
+        "start_char": 96,
+        "end_char": 108,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "descriptions",
+            "start": 96,
+            "end": 108,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides descriptions",
+        "priority": "must"
+      },
+      {
+        "id": "req_34a548b9_004",
+        "statement": "Our team builds property listing pages",
+        "text": "Our team builds property listing pages",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property listing pages",
+        "start_char": 130,
+        "end_char": 152,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "property listing pages",
+            "start": 130,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds property listing pages",
+        "priority": "must"
+      },
+      {
+        "id": "req_308d1dfe_005",
+        "statement": "Our team builds property search",
+        "text": "Our team builds property search",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property search",
+        "start_char": 154,
+        "end_char": 169,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "property search",
+            "start": 154,
+            "end": 169,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds property search",
+        "priority": "must"
+      },
+      {
+        "id": "req_7f49d1f8_006",
+        "statement": "Our team builds enquiry forms",
+        "text": "Our team builds enquiry forms",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "enquiry forms",
+        "start_char": 174,
+        "end_char": 187,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "enquiry forms",
+            "start": 174,
+            "end": 187,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds enquiry forms",
+        "priority": "must"
+      },
+      {
+        "id": "req_9f0c3347_007",
+        "statement": "Client's marketing team reviews all descriptions before publication",
+        "text": "Client's marketing team reviews all descriptions before publication",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "The client's marketing team will review all descriptions before publication",
+        "start_char": 189,
+        "end_char": 264,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "The client's marketing team will review all descriptions before publication",
+            "start": 189,
+            "end": 264,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client's marketing team reviews all descriptions before publication",
+        "priority": "must"
+      },
+      {
+        "id": "req_862f1f91_008",
+        "statement": "First demo within 20 days",
+        "text": "First demo within 20 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "first demo should be delivered within 20 days",
+        "start_char": 270,
+        "end_char": 315,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "first demo should be delivered within 20 days",
+            "start": 270,
+            "end": 315,
+            "source": "client_brief"
+          }
+        ],
+        "label": "First demo within 20 days",
+        "priority": "must"
+      },
+      {
+        "id": "dom_ff10090e",
+        "statement": "Real estate website",
+        "text": "Real estate website",
+        "type": "project_type",
+        "category": "real_estate",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "real estate agency",
+        "start_char": 24,
+        "end_char": 42,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "real estate agency",
+            "start": 24,
+            "end": 42,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Real estate website",
+        "priority": "should"
+      }
+    ],
+    "findings": [],
+    "dependencies": [
+      {
+        "id": "dep_wf_9c321087",
+        "requirement": "Property listing pages",
+        "depends_on": "Client-provided property images, videos and descriptions",
+        "from_requirement": "Property listing pages",
+        "to_decision": "Client-provided property images, videos and descriptions",
+        "explanation": "Listing pages cannot be published until the client supplies the property content.",
+        "kind": "explicit",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_525061f3",
+        "requirement": "Publication of property descriptions",
+        "depends_on": "Client marketing team review",
+        "from_requirement": "Publication of property descriptions",
+        "to_decision": "Client marketing team review",
+        "explanation": "Descriptions must pass marketing review before they are published.",
+        "kind": "explicit",
+        "ask_question": false
+      }
+    ],
+    "questions": [],
+    "summary": {
+      "segment_count": 5,
+      "requirement_count": 9,
+      "confirmed_count": 9,
+      "unclear_count": 0,
+      "missing_count": 0,
+      "finding_count": 0,
+      "question_count": 0,
+      "categories": [
+        "platform",
+        "real_estate",
+        "responsibility",
+        "search",
+        "timeline",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 5 source segments. 9 evidence-confirmed, 0 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 100,
+      "evidence_coverage": 100,
+      "decision_readiness": 100,
+      "requirement_stability": 100
+    },
+    "brief": {
+      "title": "AUDIT-S6 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "confirmed_scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "open_decisions": "- None.",
+      "deliverables_checklist": "- [ ] Client provides property images\n- [ ] Client provides videos\n- [ ] Client provides descriptions\n- [ ] Our team builds property listing pages\n- [ ] Our team builds property search\n- [ ] Our team builds enquiry forms\n- [ ] Client's marketing team reviews all descriptions before publication\n- [ ] First demo within 20 days\n- [ ] Real estate website",
+      "responsibilities": "- Client provides property images\n- Client provides videos\n- Client provides descriptions\n- Our team builds property listing pages\n- Our team builds property search\n- Our team builds enquiry forms\n- Client's marketing team reviews all descriptions before publication",
+      "clarification_questions": "- None.",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "goals": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 100/100 · Decision readiness 100/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "web_application",
+          "label": "Web application",
+          "signals": [
+            "website"
+          ]
+        },
+        {
+          "key": "real_estate",
+          "label": "Real estate",
+          "signals": [
+            "property listing",
+            "property search",
+            "real estate agency"
+          ]
+        }
+      ],
+      "primary_domain": "Web application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 16,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 17562,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 316,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 75,
+      "checks_passed": 75,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 17610
+  },
+  "analysis": {
+    "id": "451ff553bf71407d9ad3fbda324de411",
+    "request_id": "7f755fbeab074aae892cee424911191c",
+    "engine": "ollama/qwen3.5:4b+deterministic",
+    "status": "complete",
+    "created_at": "2026-12-22T06:17:25.052835+00:00",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "validation_mode": "deterministic_overlap",
+    "analysis_metadata": {
+      "engine": "ollama/qwen3.5:4b+deterministic",
+      "llm_provider": "ollama",
+      "llm_model": "qwen3.5:4b",
+      "model_name": "deterministic-v1",
+      "model_version": "1.0.0",
+      "prompt_version": "v2",
+      "validation_mode": "deterministic_overlap",
+      "segmenter": "spacy:en_core_web_sm",
+      "llm": {
+        "provider": "ollama",
+        "model": "qwen3.5:4b",
+        "prompt_version": "v2",
+        "structured_output": "json_schema",
+        "attempts": 1,
+        "accepted": 5,
+        "rejected": 0,
+        "duplicates": 0,
+        "input_tokens": 555,
+        "output_tokens": 155
+      },
+      "nli": {
+        "enabled": true,
+        "model": "cross-encoder/nli-deberta-v3-xsmall",
+        "revision": "a150876415327c80daeff35ca6f68f5ed8cf5c24",
+        "validation_state": "benchmarked_holdout_12_authored",
+        "loaded": false,
+        "error": "ModuleNotFoundError: No module named 'sentence_transformers'",
+        "fallback": "deterministic_overlap"
+      }
+    },
+    "project_overview": {
+      "title": "AUDIT-S6",
+      "client_name": "",
+      "project_type": "Real estate website",
+      "primary_domain": "Web application",
+      "description": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "purpose": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "status": "complete",
+      "roles": []
+    },
+    "roles": [],
+    "security_record": {
+      "detected": false,
+      "status": "clean",
+      "severity": "none",
+      "span_count": 0,
+      "categories": [],
+      "spans": [],
+      "masked_spans": [],
+      "original_text_preserved": true,
+      "original_length": 316,
+      "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+      "actions": [
+        "Detected instruction-like or fake-approval text",
+        "Masked those sentences in the analysis copy (same length, offsets preserved)",
+        "Kept the original text unchanged in storage and evidence offsets",
+        "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+        "Left human approval unset; brief approval requires an explicit human action"
+      ]
+    },
+    "segments": [
+      {
+        "id": "s1",
+        "text": "Develop a website for a real estate agency.",
+        "start": 0,
+        "end": 43
+      },
+      {
+        "id": "s2",
+        "text": "The client will provide property images, videos and descriptions.",
+        "start": 44,
+        "end": 109
+      },
+      {
+        "id": "s3",
+        "text": "Our team will build property listing pages, property search and enquiry forms.",
+        "start": 110,
+        "end": 188
+      },
+      {
+        "id": "s4",
+        "text": "The client's marketing team will review all descriptions before publication.",
+        "start": 189,
+        "end": 265
+      },
+      {
+        "id": "s5",
+        "text": "The first demo should be delivered within 20 days.",
+        "start": 266,
+        "end": 316
+      }
+    ],
+    "requirements": [
+      {
+        "id": "req_6940b59f_001",
+        "statement": "Client provides property images",
+        "text": "Client provides property images",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property images",
+        "start_char": 68,
+        "end_char": 83,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "property images",
+            "start": 68,
+            "end": 83,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides property images",
+        "priority": "must"
+      },
+      {
+        "id": "req_83b67391_002",
+        "statement": "Client provides videos",
+        "text": "Client provides videos",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "videos",
+        "start_char": 85,
+        "end_char": 91,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "videos",
+            "start": 85,
+            "end": 91,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides videos",
+        "priority": "must"
+      },
+      {
+        "id": "req_9361f324_003",
+        "statement": "Client provides descriptions",
+        "text": "Client provides descriptions",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "descriptions",
+        "start_char": 96,
+        "end_char": 108,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s2",
+            "quote": "descriptions",
+            "start": 96,
+            "end": 108,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client provides descriptions",
+        "priority": "must"
+      },
+      {
+        "id": "req_34a548b9_004",
+        "statement": "Our team builds property listing pages",
+        "text": "Our team builds property listing pages",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property listing pages",
+        "start_char": 130,
+        "end_char": 152,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "property listing pages",
+            "start": 130,
+            "end": 152,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds property listing pages",
+        "priority": "must"
+      },
+      {
+        "id": "req_308d1dfe_005",
+        "statement": "Our team builds property search",
+        "text": "Our team builds property search",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "property search",
+        "start_char": 154,
+        "end_char": 169,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "property search",
+            "start": 154,
+            "end": 169,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds property search",
+        "priority": "must"
+      },
+      {
+        "id": "req_7f49d1f8_006",
+        "statement": "Our team builds enquiry forms",
+        "text": "Our team builds enquiry forms",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "enquiry forms",
+        "start_char": 174,
+        "end_char": 187,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s3",
+            "quote": "enquiry forms",
+            "start": 174,
+            "end": 187,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Our team builds enquiry forms",
+        "priority": "must"
+      },
+      {
+        "id": "req_9f0c3347_007",
+        "statement": "Client's marketing team reviews all descriptions before publication",
+        "text": "Client's marketing team reviews all descriptions before publication",
+        "type": "responsibility",
+        "category": "responsibility",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "The client's marketing team will review all descriptions before publication",
+        "start_char": 189,
+        "end_char": 264,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s4",
+            "quote": "The client's marketing team will review all descriptions before publication",
+            "start": 189,
+            "end": 264,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Client's marketing team reviews all descriptions before publication",
+        "priority": "must"
+      },
+      {
+        "id": "req_862f1f91_008",
+        "statement": "First demo within 20 days",
+        "text": "First demo within 20 days",
+        "type": "date",
+        "category": "timeline",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "first demo should be delivered within 20 days",
+        "start_char": 270,
+        "end_char": 315,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.95,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s5",
+            "quote": "first demo should be delivered within 20 days",
+            "start": 270,
+            "end": 315,
+            "source": "client_brief"
+          }
+        ],
+        "label": "First demo within 20 days",
+        "priority": "must"
+      },
+      {
+        "id": "dom_ff10090e",
+        "statement": "Real estate website",
+        "text": "Real estate website",
+        "type": "project_type",
+        "category": "real_estate",
+        "status": "confirmed",
+        "conflict_flag": false,
+        "evidence_status": "evidence_backed",
+        "quote": "real estate agency",
+        "start_char": 24,
+        "end_char": 42,
+        "quote_found": true,
+        "semantic_support": "supported",
+        "semantic_support_detail": {
+          "method": "deterministic_overlap",
+          "model": null,
+          "model_revision": null,
+          "validation_state": "deterministic_fallback",
+          "nli_label": null,
+          "scores": {},
+          "note": "NLI unavailable (ModuleNotFoundError: No module named 'sentence_transformers'); deterministic fallback used.",
+          "contradiction_suggested": false
+        },
+        "nli_contradiction": false,
+        "reason": "Explicitly stated and the quote exists in the source.",
+        "why_it_matters": "",
+        "confidence": 0.9,
+        "finding_ids": [],
+        "evidence": [
+          {
+            "segment_id": "s1",
+            "quote": "real estate agency",
+            "start": 24,
+            "end": 42,
+            "source": "client_brief"
+          }
+        ],
+        "label": "Real estate website",
+        "priority": "should"
+      }
+    ],
+    "findings": [],
+    "dependencies": [
+      {
+        "id": "dep_wf_9c321087",
+        "requirement": "Property listing pages",
+        "depends_on": "Client-provided property images, videos and descriptions",
+        "from_requirement": "Property listing pages",
+        "to_decision": "Client-provided property images, videos and descriptions",
+        "explanation": "Listing pages cannot be published until the client supplies the property content.",
+        "kind": "explicit",
+        "ask_question": false
+      },
+      {
+        "id": "dep_wf_525061f3",
+        "requirement": "Publication of property descriptions",
+        "depends_on": "Client marketing team review",
+        "from_requirement": "Publication of property descriptions",
+        "to_decision": "Client marketing team review",
+        "explanation": "Descriptions must pass marketing review before they are published.",
+        "kind": "explicit",
+        "ask_question": false
+      }
+    ],
+    "questions": [],
+    "summary": {
+      "segment_count": 5,
+      "requirement_count": 9,
+      "confirmed_count": 9,
+      "unclear_count": 0,
+      "missing_count": 0,
+      "finding_count": 0,
+      "question_count": 0,
+      "categories": [
+        "platform",
+        "real_estate",
+        "responsibility",
+        "search",
+        "timeline",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 5 source segments. 9 evidence-confirmed, 0 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "radar": {
+      "scope_confidence": 100,
+      "evidence_coverage": 100,
+      "decision_readiness": 100,
+      "requirement_stability": 100
+    },
+    "brief": {
+      "title": "AUDIT-S6 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "confirmed_scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "open_decisions": "- None.",
+      "deliverables_checklist": "- [ ] Client provides property images\n- [ ] Client provides videos\n- [ ] Client provides descriptions\n- [ ] Our team builds property listing pages\n- [ ] Our team builds property search\n- [ ] Our team builds enquiry forms\n- [ ] Client's marketing team reviews all descriptions before publication\n- [ ] First demo within 20 days\n- [ ] Real estate website",
+      "responsibilities": "- Client provides property images\n- Client provides videos\n- Client provides descriptions\n- Our team builds property listing pages\n- Our team builds property search\n- Our team builds enquiry forms\n- Client's marketing team reviews all descriptions before publication",
+      "clarification_questions": "- None.",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "goals": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 100/100 · Decision readiness 100/100"
+    },
+    "intent": {
+      "intent": "new_request",
+      "confidence": 0.75,
+      "signals": [
+        "project-like statement"
+      ],
+      "normalized_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "note": ""
+    },
+    "language": {
+      "code": "latin",
+      "scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "deterministic_rules_supported": true,
+      "rules_supported_for": [
+        "en",
+        "hi",
+        "mr"
+      ],
+      "note": ""
+    },
+    "project_profile": {
+      "domains": [
+        {
+          "key": "web_application",
+          "label": "Web application",
+          "signals": [
+            "website"
+          ]
+        },
+        {
+          "key": "real_estate",
+          "label": "Real estate",
+          "signals": [
+            "property listing",
+            "property search",
+            "real estate agency"
+          ]
+        }
+      ],
+      "primary_domain": "Web application",
+      "generic_fallback": false
+    },
+    "stage_report": [
+      {
+        "name": "00_input_guard",
+        "status": "ok",
+        "ms": 0,
+        "detail": "0 untrusted instruction span(s) masked"
+      },
+      {
+        "name": "01_request_understanding",
+        "status": "ok",
+        "ms": 0,
+        "detail": "intent + normalization"
+      },
+      {
+        "name": "01b_language_detection",
+        "status": "ok",
+        "ms": 0,
+        "detail": "script + rule support"
+      },
+      {
+        "name": "02_project_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "domain profiles"
+      },
+      {
+        "name": "03_segmentation",
+        "status": "ok",
+        "ms": 16,
+        "detail": "spacy:en_core_web_sm"
+      },
+      {
+        "name": "03_requirement_extraction",
+        "status": "ok",
+        "ms": 16,
+        "detail": "rule engine"
+      },
+      {
+        "name": "03b_llm_proposals",
+        "status": "ok",
+        "ms": 17562,
+        "detail": "optional gateway"
+      },
+      {
+        "name": "03c_domain_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "configurable profiles"
+      },
+      {
+        "name": "04_atomic_normalization",
+        "status": "ok",
+        "ms": 0,
+        "detail": "quote-key dedup"
+      },
+      {
+        "name": "04b_role_extraction",
+        "status": "ok",
+        "ms": 0,
+        "detail": "named user roles"
+      },
+      {
+        "name": "05_evidence_mapping",
+        "status": "ok",
+        "ms": 0,
+        "detail": "offsets already mapped"
+      },
+      {
+        "name": "06_exact_quote_validation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "assumption firewall"
+      },
+      {
+        "name": "07_semantic_support",
+        "status": "ok",
+        "ms": 0,
+        "detail": "deterministic fallback (ModuleNotFoundError: No module named 'sentence_transformers')"
+      },
+      {
+        "name": "08_ambiguity_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "8-class cue taxonomy"
+      },
+      {
+        "name": "09_rules_findings",
+        "status": "ok",
+        "ms": 0,
+        "detail": "rules modules"
+      },
+      {
+        "name": "09b_domain_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "relevance-filtered"
+      },
+      {
+        "name": "09c_rule_decisions",
+        "status": "ok",
+        "ms": 0,
+        "detail": "feature-triggered"
+      },
+      {
+        "name": "11_dependency_analysis",
+        "status": "ok",
+        "ms": 0,
+        "detail": "directed graph"
+      },
+      {
+        "name": "14_status_classification",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed/unclear/missing"
+      },
+      {
+        "name": "14b_assumption_firewall",
+        "status": "ok",
+        "ms": 0,
+        "detail": "evidence tags"
+      },
+      {
+        "name": "15_question_generation",
+        "status": "ok",
+        "ms": 0,
+        "detail": "prioritised"
+      },
+      {
+        "name": "13_risk_radar",
+        "status": "ok",
+        "ms": 0,
+        "detail": "four dimensions"
+      },
+      {
+        "name": "16_brief_composition",
+        "status": "ok",
+        "ms": 0,
+        "detail": "confirmed-only scope"
+      },
+      {
+        "name": "17_quality_gate",
+        "status": "ok",
+        "ms": 0,
+        "detail": "13 deterministic dimensions"
+      },
+      {
+        "name": "17b_targeted_repair",
+        "status": "skipped",
+        "ms": 0,
+        "detail": "quality gate passed"
+      },
+      {
+        "name": "18_human_review_ready",
+        "status": "ok",
+        "ms": 0,
+        "detail": "clear"
+      }
+    ],
+    "input_guard": {
+      "original_text_preserved": true,
+      "masked_spans": [],
+      "analysis_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+      "security_record": {
+        "detected": false,
+        "status": "clean",
+        "severity": "none",
+        "span_count": 0,
+        "categories": [],
+        "spans": [],
+        "masked_spans": [],
+        "original_text_preserved": true,
+        "original_length": 316,
+        "policy": "Untrusted instruction-like sentences are isolated before extraction. The original request is preserved unchanged with exact character offsets. Masked text can never enter confirmed scope, requirements, questions or the brief. Human approval is always required separately and is never granted by client text.",
+        "actions": [
+          "Detected instruction-like or fake-approval text",
+          "Masked those sentences in the analysis copy (same length, offsets preserved)",
+          "Kept the original text unchanged in storage and evidence offsets",
+          "Excluded masked spans from extraction, LLM proposals and confirmed scope",
+          "Left human approval unset; brief approval requires an explicit human action"
+        ]
+      }
+    },
+    "quality_report": {
+      "passed": true,
+      "needs_human_review": false,
+      "checks_total": 75,
+      "checks_passed": 75,
+      "check_ratio": 1,
+      "ratio_meaning": "Share of transparent rule checks that passed — not model accuracy.",
+      "failures": [],
+      "failure_counts": {
+        "A_completeness": 0,
+        "B_atomicity": 0,
+        "C_evidence_accuracy": 0,
+        "D_semantic_support": 0,
+        "E_classification": 0,
+        "F_decision_relevance": 0,
+        "G_conflict_accuracy": 0,
+        "H_dependency_correctness": 0,
+        "I_risk_relevance": 0,
+        "J_question_quality": 0,
+        "K_brief_quality": 0,
+        "L_assumption_safety": 0,
+        "M_readability": 0
+      },
+      "evaluator": "deterministic-v1"
+    },
+    "repair_report": null,
+    "total_ms": 17610
+  },
+  "brief": {
+    "id": "cca6b7e880dc4f55bccb328b1ba684c8",
+    "request_id": "7f755fbeab074aae892cee424911191c",
+    "content": {
+      "title": "AUDIT-S6 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "confirmed_scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "open_decisions": "- None.",
+      "deliverables_checklist": "- [ ] Client provides property images\n- [ ] Client provides videos\n- [ ] Client provides descriptions\n- [ ] Our team builds property listing pages\n- [ ] Our team builds property search\n- [ ] Our team builds enquiry forms\n- [ ] Client's marketing team reviews all descriptions before publication\n- [ ] First demo within 20 days\n- [ ] Real estate website",
+      "responsibilities": "- Client provides property images\n- Client provides videos\n- Client provides descriptions\n- Our team builds property listing pages\n- Our team builds property search\n- Our team builds enquiry forms\n- Client's marketing team reviews all descriptions before publication",
+      "clarification_questions": "- None.",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "goals": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 100/100 · Decision readiness 100/100"
+    },
+    "sections": {
+      "title": "AUDIT-S6 — Scope Brief",
+      "project_summary": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "confirmed_scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "open_decisions": "- None.",
+      "deliverables_checklist": "- [ ] Client provides property images\n- [ ] Client provides videos\n- [ ] Client provides descriptions\n- [ ] Our team builds property listing pages\n- [ ] Our team builds property search\n- [ ] Our team builds enquiry forms\n- [ ] Client's marketing team reviews all descriptions before publication\n- [ ] First demo within 20 days\n- [ ] Real estate website",
+      "responsibilities": "- Client provides property images\n- Client provides videos\n- Client provides descriptions\n- Our team builds property listing pages\n- Our team builds property search\n- Our team builds enquiry forms\n- Client's marketing team reviews all descriptions before publication",
+      "clarification_questions": "- None.",
+      "approval_note": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "overview": "Confirmed scope in the brief: Client provides property images; Client provides videos; Client provides descriptions; Our team builds property listing pages; Our team builds property search; and 4 more confirmed items.",
+      "goals": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "scope": "- Client provides property images “property images”\n- Client provides videos “videos”\n- Client provides descriptions “descriptions”\n- Our team builds property listing pages “property listing pages”\n- Our team builds property search “property search”\n- Our team builds enquiry forms “enquiry forms”\n- Client's marketing team reviews all descriptions before publication “The client's marketing team will review all descriptions before publication”\n- First demo within 20 days “first demo should be delivered within 20 days”\n- Real estate website “real estate agency”",
+      "out_of_scope": "- Not stated in the client brief.",
+      "acceptance": "",
+      "open_questions": "",
+      "assumptions": "This is a draft. The user and client must confirm open decisions before the scope is final.",
+      "risk_summary": "Scope confidence 100/100 · Evidence coverage 100/100 · Decision readiness 100/100"
+    },
+    "version": 1,
+    "approved": false,
+    "updated_at": "2026-12-22T06:17:25.062335+00:00"
+  },
+  "request": {
+    "id": "7f755fbeab074aae892cee424911191c",
+    "title": "AUDIT-S6",
+    "client_name": "",
+    "original_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+    "status": "draft",
+    "analysis_state": "done",
+    "model_name": "deterministic-v1",
+    "model_version": "1.0.0",
+    "prompt_version": "v2",
+    "created_at": "2026-12-22T06:17:07.312941+00:00",
+    "updated_at": "2026-12-22T06:17:25.058414+00:00",
+    "segments": [
+      {
+        "id": "7c2747fa91394d4b90f4f56061c49569",
+        "index": 0,
+        "text": "Develop a website for a real estate agency.",
+        "start": 0,
+        "end": 43
+      },
+      {
+        "id": "c1ea2fe490fa466fbf8bf504b9957514",
+        "index": 1,
+        "text": "The client will provide property images, videos and descriptions.",
+        "start": 44,
+        "end": 109
+      },
+      {
+        "id": "3de66275a7724a5aaedb10853a4f6043",
+        "index": 2,
+        "text": "Our team will build property listing pages, property search and enquiry forms.",
+        "start": 110,
+        "end": 188
+      },
+      {
+        "id": "68e691394fdf4f778571e5e2cd918cca",
+        "index": 3,
+        "text": "The client's marketing team will review all descriptions before publication.",
+        "start": 189,
+        "end": 265
+      },
+      {
+        "id": "95eea0aa4ccc4bf595fb0e9961615cab",
+        "index": 4,
+        "text": "The first demo should be delivered within 20 days.",
+        "start": 266,
+        "end": 316
+      }
+    ],
+    "raw_text": "Develop a website for a real estate agency. The client will provide property images, videos and descriptions. Our team will build property listing pages, property search and enquiry forms. The client's marketing team will review all descriptions before publication. The first demo should be delivered within 20 days.",
+    "analysis_summary": {
+      "segment_count": 5,
+      "requirement_count": 9,
+      "confirmed_count": 9,
+      "unclear_count": 0,
+      "missing_count": 0,
+      "finding_count": 0,
+      "question_count": 0,
+      "categories": [
+        "platform",
+        "real_estate",
+        "responsibility",
+        "search",
+        "timeline",
+        "web_application"
+      ],
+      "segmenter": "spacy:en_core_web_sm",
+      "headline": "9 requirements extracted from 5 source segments. 9 evidence-confirmed, 0 findings raised.",
+      "status": "complete",
+      "validation_mode": "deterministic_overlap",
+      "llm_structured_output": "json_schema"
+    },
+    "needs_review": true
+  }
+}

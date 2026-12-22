@@ -1,0 +1,8 @@
+Engine: deterministic
+Requirements: 3
+Findings: 0
+Questions: 2
+  - Website [confirmed] quote='website'
+  - Which pages must exist at launch [missing] quote='None'
+  - Which devices and browsers must be supported [missing] quote='None'
+SUCCESS

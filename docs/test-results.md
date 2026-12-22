@@ -1,8 +1,8 @@
 # Test results
 
-Run: 2026-12-20T17:53:41.672826+00:00
+Run: 2026-12-22T05:11:14.953472+00:00
 Labelled cases: 16 · Passed: 16 · Failed: 0
-Total pipeline time: 101.448s · Mean: 6.341s per case
+Total pipeline time: 72.563s · Mean: 4.535s per case
 
 | Case | Result | Notes |
 |---|---|---|

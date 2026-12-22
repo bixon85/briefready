@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.services.evidence import make_evidence, verified
+from app.services.rules import decision_answered_by_role_or_workflow
 
 FeatureRule = tuple[str, str, str]  # regex, canonical statement, requirement type
 DependencyRule = tuple[str, str, str]  # from capability, to decision, why it matters
@@ -42,8 +43,8 @@ DOMAIN_PROFILES: dict[str, DomainProfile] = {
             (r"\b(?:responsive|mobile[- ]friendly)\b", "Responsive layout", "constraint"),
             (r"\b(?:browser support|cross[- ]browser)\b", "Cross-browser support", "constraint"),
         ),
-        decisions=("Which pages must exist at launch?", "Which devices and browsers must be supported?"),
-        dependencies=(("Web application", "Page list and navigation map", "Design and build cannot be sized without a page list."),),
+        decisions=(),
+        dependencies=(),
     ),
     "mobile_application": DomainProfile(
         key="mobile_application",
@@ -162,8 +163,40 @@ DOMAIN_PROFILES: dict[str, DomainProfile] = {
             (r"\b(?:shopping cart|basket)\b", "Shopping cart", "feature"),
             (r"\b(?:checkout|order placement)\b", "Checkout flow", "deliverable"),
         ),
-        decisions=("Which pages should the website include at launch?", "Who provides product content and images?",),
-        dependencies=(("E-commerce store", "Product content owner", "The catalogue cannot be populated without named content ownership."),),
+        decisions=(),
+        dependencies=(),
+    ),
+    "food_delivery": DomainProfile(
+        key="food_delivery",
+        label="Food delivery",
+        signals=(r"\bfood\s+delivery\s+(?:website|application|app|platform)\b",),
+        features=(),
+        decisions=(),
+        dependencies=(),
+    ),
+    "real_estate": DomainProfile(
+        key="real_estate",
+        label="Real estate",
+        signals=(r"\breal\s+estate\s+(?:agency|website|platform|app|application)\b|\bproperty\s+(?:listing|search)\b",),
+        features=(),
+        decisions=(),
+        dependencies=(),
+    ),
+    "productivity": DomainProfile(
+        key="productivity",
+        label="Notes / productivity",
+        signals=(r"\bnotes?\s+(?:app|application)\b",),
+        features=(),
+        decisions=(),
+        dependencies=(),
+    ),
+    "business": DomainProfile(
+        key="business",
+        label="Business application",
+        signals=(r"\b(?:app|application|website|system|software)\s+for\s+my\s+business\b",),
+        features=(),
+        decisions=(),
+        dependencies=(),
     ),
     "healthcare": DomainProfile(
         key="healthcare",
@@ -183,29 +216,33 @@ DOMAIN_PROFILES: dict[str, DomainProfile] = {
     "fintech": DomainProfile(
         key="fintech",
         label="Fintech",
-        signals=(r"\b(?:fintech|banking apis?|banking platform|payment reconciliation|ledger|kyc|multi[- ]bank)\b",),
+        signals=(
+            r"\b(?:fintech|banking apis?|banking platform|payment reconciliation|ledger|kyc|multi[- ]bank|"
+            r"mobile\s+banking\s+(?:application|app)|banking\s+(?:application|app)|fingerprint\s+login)\b",
+        ),
         features=(
             (r"\b(?:payment reconciliation|reconciliation engine)\b", "Payment reconciliation", "feature"),
             (r"\b(?:ledger|double[- ]entry)\b", "Ledger", "deliverable"),
             (r"\b(?:kyc|known your customer|identity verification)\b", "Identity verification", "constraint"),
         ),
         decisions=(
-            "Which regulatory and KYC obligations apply?",
-            "Which banking or payment providers must integrate?",
-            "What reconciliation and audit-trail rules apply?",
+            "Which payment networks must be supported?",
         ),
-        dependencies=(("Reconciliation engine", "Banking API credentials and contracts", "Integration and testing cannot start without provider access."),),
+        dependencies=(),
     ),
     "edtech": DomainProfile(
         key="edtech",
         label="Education technology",
-        signals=(r"\b(?:education technology|e[- ]?learning|lms|learning platform|school management|student management|courses?)\b",),
+        signals=(
+            r"\b(?:education technology|e[- ]?learning|lms|learning platform|school management|student management|"
+            r"college management|attendance|timetable|exam results)\b",
+        ),
         features=(
             (r"\b(?:course management|courses?)\b", "Course management", "feature"),
             (r"\b(?:student|teacher) (?:roles?|accounts?)\b", "User roles", "constraint"),
         ),
-        decisions=("Which user roles are required?", "Which learning workflows are in scope?", "How should student data be protected?",),
-        dependencies=(("Learning platform", "User roles and permissions", "Access control depends on the role model."),),
+        decisions=(),
+        dependencies=(),
     ),
     "enterprise_erp": DomainProfile(
         key="enterprise_erp",
@@ -280,12 +317,8 @@ GENERIC_PROFILE = DomainProfile(
     key="other_mixed",
     label="Other / mixed domain",
     signals=(),
-    decisions=(
-        "Who will use the system, and what is their main task?",
-        "On which platform should it run?",
-        "What data does it need to read or write?",
-    ),
-    dependencies=(("Requested system", "Core users and platform", "Design constraints depend on who uses the system and where."),),
+    decisions=(),
+    dependencies=(),
 )
 
 # Explicit dependency phrases in the client's own words are treated as explicit;
@@ -388,6 +421,8 @@ def extract_domain_requirements(
 
 
 def _answered(question: str, all_text: str) -> bool:
+    if decision_answered_by_role_or_workflow(question, all_text):
+        return True
     keywords = {w for w in re.findall(r"[a-z]{4,}", question.lower()) if w not in {"which", "should", "what", "when", "that", "with", "this", "have", "from", "must", "whose", "where", "about"}}
     return sum(1 for k in keywords if k in all_text) >= max(2, len(keywords) // 2)
 

@@ -207,55 +207,6 @@ export function Dashboard({
               </div>
             )}
 
-            {usage && (
-              <div className="mt-6 rounded-card border border-line bg-white p-5 shadow-card">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-[13px] font-bold text-ink">AI usage</h2>
-                  <span className="text-[10.5px] text-slate-400">
-                    {usage.cost_note}
-                  </span>
-                </div>
-                <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Calls</p>
-                    <p className="mt-1 text-[20px] font-bold leading-none text-ink">{usage.calls}</p>
-                    <p className="mt-1 text-[10.5px] text-slate-400">{usage.failed_calls} failed · {usage.retry_count} retries</p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Total tokens</p>
-                    <p className="mt-1 text-[20px] font-bold leading-none text-ink">{usage.total_tokens.toLocaleString()}</p>
-                    <p className="mt-1 text-[10.5px] text-slate-400">{usage.input_tokens.toLocaleString()} in · {usage.output_tokens.toLocaleString()} out</p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Avg latency</p>
-                    <p className="mt-1 text-[20px] font-bold leading-none text-ink">
-                      {usage.calls ? `${(usage.average_latency_ms / 1000).toFixed(1)}s` : "—"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-wide text-slate-400">Est. cost</p>
-                    <p className="mt-1 text-[20px] font-bold leading-none text-ink">
-                      {usage.average_estimated_cost == null
-                        ? "—"
-                        : `${usage.currency === "USD" ? "$" : ""}${usage.average_estimated_cost.toFixed(4)}`}
-                    </p>
-                    <p className="mt-1 text-[10.5px] text-slate-400">
-                      {usage.average_estimated_cost == null ? "Not priced" : "Per call"}
-                    </p>
-                  </div>
-                </div>
-                {usage.by_provider_model.length > 0 && (
-                  <div className="mt-3 space-y-1 border-t border-line pt-3">
-                    {usage.by_provider_model.map((row) => (
-                      <p key={`${row.provider}-${row.model}`} className="text-[11px] text-slate-500">
-                        {row.provider} / {row.model}: {row.calls} calls · {row.total_tokens.toLocaleString()} tokens
-                      </p>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
             <div className="mt-6 rounded-card border border-line bg-white shadow-card">
               <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
                 <h2 className="text-[13px] font-bold text-ink">Recent requests</h2>
