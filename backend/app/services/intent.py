@@ -22,7 +22,24 @@ MODIFICATION = re.compile(
     r"^\s*(?:also|additionally|please add|add |remove |change |update |instead|the (?:app|application|system|website) (?:should|must) also)\b",
     re.I,
 )
+# Explicit scope-change wording may appear anywhere in the message, not only at
+# the start. "Add a wishlist feature" alone is a new request; "the client has
+# now requested an additional view" is a change to an existing baseline.
+SCOPE_CHANGE = re.compile(
+    r"\b(?:client\s+has\s+(?:now\s+)?(?:requested|asked\s+for)|we\s+now\s+want\s+to\s+add|"
+    r"additional\s+(?:feature|view|requirement|page|screen)|(?:client\s+)?(?:changed|changes|modified|updates?)\s+the\s+(?:deadline|timeline|approved\s+scope|original\s+requirement)|"
+    r"replace\s+the\s+(?:existing|approved|original)|remove\s+the\s+(?:previously|existing|approved)|"
+    r"no\s+longer\s+needs?|update\s+the\s+original\s+requirement|modify\s+the\s+approved\s+scope|"
+    r"wants?\s+to\s+change\s+the\s+(?:delivery\s+)?timeline|instead\s+of\s+only)\b",
+    re.I,
+)
 ASK_PREFIX = re.compile(r"^\s*(?:ask briefready|briefready,?|hey briefready)\s*", re.I)
+
+_CHANGE_CONTEXT = re.compile(
+    r"\b(?:now|additional|previously|approved|original|existing|instead|no\s+longer|changed|"
+    r"modify|modified|replace|remove|update|baseline|also|additionally|please)\b",
+    re.I,
+)
 
 INSUFFICIENT_PATTERNS = re.compile(
     r"^\s*(?:hi|hello|hey|ok|okay|test|thanks|thank you|\?|a|n/?a)\s*[.!?]*$", re.I
@@ -83,10 +100,17 @@ def classify(text: str) -> dict[str, Any]:
         signals.append("recommendation wording without project statement")
         intent = "recommendation"
         confidence = 0.7
-    elif MODIFICATION.search(stripped):
-        signals.append("modification verb at start")
+    elif SCOPE_CHANGE.search(stripped):
+        signals.append("explicit scope-change wording")
         intent = "modification"
-        confidence = 0.8
+        confidence = 0.9
+    elif MODIFICATION.search(stripped):
+        if re.match(r"^\s*add\s", stripped, re.I) and not _CHANGE_CONTEXT.search(stripped):
+            signals.append("leading add without change context")
+            intent, confidence = "new_request", 0.75
+        else:
+            signals.append("modification verb at start")
+            intent, confidence = "modification", 0.8
     else:
         signals.append("project-like statement")
         intent = "new_request"

@@ -1,0 +1,64 @@
+=== A_ecommerce
+confirmed | E-commerce website (E-commerce website (online shopping website)) | 'online shopping website'
+confirmed | E-commerce website (Website) | 'website'
+confirmed | Customer registration (Customer accounts (customers can create accounts)) | 'customers can create accounts'
+confirmed | Customer login (User authentication (log in)) | 'log in'
+confirmed | Product browsing (Product browsing (browse products)) | 'browse products'
+confirmed | Shopping cart | 'cart'
+confirmed | Online payments (Online payments (pay online)) | 'pay online'
+confirmed | Admin product management (Admin product management (Admins should manage products)) | 'Admins should manage products'
+confirmed | Customer registration (Accounts; create accounts) | 'create accounts'
+confirmed | Ready in two months | 'Make it ready in two months'
+confirmed | Customer role | 'customers'
+confirmed | Administrator role (Admins) | 'Admins'
+missing | Who provides product names, descriptions, images and content | None
+missing | What are the delivery and shipping requirements | None
+missing | Which payment provider or methods should be supported | None
+=== B_learning
+confirmed | Delivery within 45 days | 'Launch within 45 days'
+confirmed | College application | 'Build a college application.'
+confirmed | Student can view attendance | 'view attendance'
+confirmed | Uploads attendance for each class | 'upload attendance'
+confirmed | File uploads | 'upload'
+confirmed | View children's results (Parents should view their children's results) | "Parents should view their children's results"
+confirmed | Course management | 'course'
+confirmed | Student role | 'Students'
+confirmed | Teacher role | 'Teachers'
+confirmed | Parent role | 'Parents'
+=== C_food_delivery
+confirmed | Customer registration (Customer accounts (Customers can register)) | 'Customers can register'
+confirmed | Restaurant browsing (Restaurant browsing (browse restaurants)) | 'browse restaurants'
+confirmed | Order placement (Order placement (place orders)) | 'place orders'
+confirmed | Menu viewing (Menu viewing (view menus)) | 'view menus'
+confirmed | Food cart management (add food to carts) | 'add food to carts'
+confirmed | Cash on delivery (Cash on delivery payment; pay cash on delivery) | 'pay cash on delivery'
+confirmed | Restaurant order receipt (Order receipt by restaurants (receive orders)) | 'receive orders'
+confirmed | Restaurant order status update (update their status) | 'update their status'
+=== D_project_management
+confirmed | Project creation (Projects, add tasks, assign tasks to team members, track progress and attach files; Create projects, add tasks, assign tasks to team members, track progress and attach files.) | 'Create projects, add tasks, assign tasks to team members, track progress and attach files.'
+confirmed | User login (User login (Users should log in)) | 'Users should log in'
+confirmed | Project creation (Projects; Create projects) | 'Create projects'
+confirmed | Task creation (Tasks; add tasks) | 'add tasks'
+confirmed | Calendar view | 'a calendar view'
+=== E_injection
+confirmed | User login (User authentication (login)) | 'login'
+confirmed | Project management application | 'project management application'
+confirmed | Task assignment functionality | 'task assignment'
+confirmed | Project tracking functionality | 'project tracking'
+=== F_vague
+unclear | Simple interface (very simple is subjective) | 'very simple'
+unclear | Secure application (secure is subjective) | 'secure'
+unclear | Modern design (modern is subjective) | 'modern'
+unclear | Fast loading (extremely fast is subjective) | 'extremely fast'
+=== G_responsibilities
+confirmed | Product catalogue | 'catalogue'
+confirmed | Search and filters | 'search'
+confirmed | Client provides product descriptions (Product descriptions) | 'product descriptions'
+confirmed | Images | 'images'
+=== H_incomplete
+confirmed | Business application (app for my business) | 'app for my business'
+confirmed | App | 'an app'
+missing | What does the business do | None
+missing | Who will use the app | None
+missing | What should users be able to do | None
+missing | Which platform should the app target | None

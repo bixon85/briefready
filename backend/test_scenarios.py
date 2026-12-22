@@ -276,6 +276,7 @@ def main():
             {"statement_substring": "product images", "expected_status": "confirmed"},
             {"statement_substring": "product descriptions", "expected_status": "confirmed"},
         ],
+        "no_conflict_expected": True,
     }
     s1_result = run_scenario("Scenario 1: E-commerce Website", scenario1_input,
                              "E-commerce Website", "", s1_expectations)
@@ -316,6 +317,7 @@ def main():
             {"statement_substring": "attractive", "expected_status": "unclear"},
             {"statement_substring": "easy to use", "expected_status": "unclear"},
         ],
+        "no_conflict_expected": True,
     }
     s2_result = run_scenario("Scenario 2: Learning Management Platform", scenario2_input,
                              "College Learning Management Platform", "", s2_expectations)
@@ -388,6 +390,8 @@ def main():
             {"statement_substring": "simple", "expected_status": "unclear"},
             {"statement_substring": "easy to understand", "expected_status": "unclear"},
         ],
+        "no_conflict_expected": True,
+        "no_deps_expected": True,
     }
     s4_result = run_scenario("Scenario 4a: Initial Project Management", scenario4_initial,
                              "Project Management Application", "", s4_expectations)

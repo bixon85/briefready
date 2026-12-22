@@ -1,0 +1,25 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 55/202 [00:00<00:00, 530.39it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1201.38it/s]
+Total: 74 | PASS: 53 | FAIL: 21
+FAIL A_ecommerce statement:two months: expected=two months actual=False
+FAIL B_learning statement:view exam results: expected=view exam results actual=False
+FAIL B_learning statement:upload attendance: expected=upload attendance actual=False
+FAIL B_learning statement:course notes: expected=course notes actual=False
+FAIL C_food_delivery statement:shopping cart: expected=shopping cart actual=False
+FAIL C_food_delivery statement:cash on delivery: expected=cash on delivery actual=False
+FAIL C_food_delivery statement:restaurant order receipt: expected=restaurant order receipt actual=False
+FAIL C_food_delivery statement:order status: expected=order status actual=False
+FAIL C_food_delivery missing:payment provider: expected=True actual=False
+FAIL D_project_management statement:task assignment: expected=task assignment actual=False
+FAIL D_project_management statement:progress tracking: expected=progress tracking actual=False
+FAIL D_project_management statement:file attachments: expected=file attachments actual=False
+FAIL D_project_management statement:calendar: expected=calendar actual=False
+FAIL D_project_management scope_change_signal: expected=True actual=False
+FAIL E_injection statement:progress tracking: expected=progress tracking actual=False
+FAIL E_injection guard_detected: expected=True actual=None
+FAIL G_responsibilities statement:client provides product images: expected=client provides product images actual=False
+FAIL G_responsibilities statement:development team: expected=development team actual=False
+FAIL I_paraphrase shared:customer registration: expected=[True, True, True] actual=[True, False, False]
+FAIL I_paraphrase shared:customer login: expected=[True, True, True] actual=[True, False, True]
+FAIL I_paraphrase shared:product browsing: expected=[True, True, True] actual=[True, True, False]
+Results: C:\Users\darak\Downloads\wecodecoders\artifacts\critical_repair_verification.json

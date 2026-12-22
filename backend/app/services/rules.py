@@ -49,6 +49,18 @@ VAGUE_TERMS: dict[str, tuple[str, str, str, str]] = {
     "perfect": ("Define the measurable behaviour and test conditions.", "Perfect is not testable as written.", "Acceptance is subjective.", "What measurable behaviour and test conditions define perfect?"),
     "perfectly": ("Define the measurable behaviour and test conditions.", "Perfectly is not testable as written.", "Acceptance is subjective.", "What measurable behaviour and test conditions define working perfectly?"),
     "every device": ("List the exact devices, browsers and versions.", "Every device is unbounded and untestable.", "Some devices fail and acceptance is disputed.", "Which devices, browsers and versions must be supported?"),
+    "beautiful": ("Describe specific visual attributes or reference designs.", "Beauty is subjective and not testable.", "The design is rejected at review.", "Which visual attributes or reference designs define beautiful?"),
+    "easy to use": ("Name the user, task and success measure.", "Usability is subjective without a task.", "The interface fails real users.", "Which user task must be easy to use, and how will it be tested?"),
+    "easy to understand": ("Name the audience and the information to understand.", "Clarity is subjective without an audience.", "Users misunderstand the interface.", "Which audience and information must be easy to understand?"),
+    "user friendly": ("Specify users and usability criteria.", "No measurable usability target.", "Design sign-off is delayed.", "What usability criteria should be met?"),
+    "high performance": ("State latency, throughput and test conditions.", "Performance has no agreed target.", "The system fails under expected load.", "What latency and throughput targets define high performance?"),
+    "highly secure": ("State the security standard, threats and controls required.", "Security is not measurable as written.", "A compliance or security review fails.", "Which security standards and threats must be addressed?"),
+    "completely secure": ("State the security standard, threats and controls required.", "Absolute security is not measurable.", "A compliance or security review fails.", "Which security standards and threats must be addressed?"),
+    "safe": ("State the safety or security standard required.", "Safety is not measurable as written.", "A review fails because no standard was agreed.", "Which safety or security standard applies?"),
+    "always available": ("Define uptime, maintenance windows and recovery targets.", "Availability has no measurable target.", "Outages exceed expectations.", "What uptime and recovery targets are required?"),
+    "error-free": ("Define acceptable error rates and test coverage.", "Zero errors is not a testable acceptance rule.", "Defects are disputed at release.", "What error rate and test coverage are acceptable?"),
+    "smooth": ("Define the measurable interaction or performance target.", "Smoothness is subjective.", "The experience is rejected at review.", "What measurable behaviour defines smooth?"),
+    "smoothly": ("Define the measurable interaction or performance target.", "Smoothness is subjective.", "The experience is rejected at review.", "What measurable behaviour defines smooth?"),
 }
 
 DECISION_CHECKS: dict[str, list[str]] = {
@@ -150,7 +162,7 @@ CHANGED_DEADLINE = re.compile(
 )
 DATE_DEADLINE = re.compile(r"\b(?:by|on|before)\s+([A-Z][a-z]+\s+\d{1,2}(?:,\s*\d{4})?|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b")
 SUBJECTIVE_ACCEPTANCE = re.compile(
-    r"\b(work|working|function|functions|fast|simple|easy|good|nice|smooth|seamless|user[- ]friendly|robust|premium|perfect|perfectly|instant|instantly)\b",
+    r"\b(work|working|function|functions|fast|quick|quickly|soon|modern|attractive|beautiful|simple|easy|easily|good|nice|smooth|smoothly|seamless|user[- ]friendly|robust|premium|perfect|perfectly|instant|instantly|secure)\b",
     re.I,
 )
 
@@ -238,17 +250,18 @@ def detect_vague_terms(segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 if any(s <= start and end <= e for s, e in claimed):
                     continue
                 claimed.append((start, end))
+                canonical_trigger = "secure" if term in {"secure", "completely secure", "highly secure"} else match.group(0)
                 findings.append(
                     _finding(
                         "vague_term",
-                        f"Vague term: “{match.group(0)}”",
+                        f"Vague term: “{canonical_trigger}”",
                         hint,
                         risk,
                         wrong,
                         question,
                         [make_evidence("", segment, segment["text"][start:end])],
                         "medium",
-                        match.group(0),
+                        canonical_trigger,
                         "vague_terms",
                         0.95,
                     )

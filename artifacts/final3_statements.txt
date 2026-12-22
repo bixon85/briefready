@@ -1,0 +1,79 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  24%|██▍       | 49/202 [00:00<00:00, 487.25it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1458.25it/s]
+=== S1
+confirmed | responsibility | Client provides product images | 'product images'
+confirmed | responsibility | Client provides product descriptions (descriptions) | 'descriptions'
+confirmed | project_type | E-commerce website | 'e-commerce website'
+confirmed | feature | Customer registration (Customers should be able to create accounts) | 'Customers should be able to create accounts'
+confirmed | feature | Customer login (log in) | 'log in'
+confirmed | feature | Product search | 'search products'
+confirmed | feature | Product browsing (browse products) | 'browse products'
+confirmed | feature | Shopping cart | 'shopping cart'
+confirmed | feature | Online payments | 'online payments'
+unclear | acceptance_criterion | Modern design | 'modern'
+unclear | acceptance_criterion | Attractive design | 'attractive'
+unclear | acceptance_criterion | quickly is subjective | 'quickly'
+unclear | acceptance_criterion | As soon as possible delivery | 'soon'
+confirmed | feature | Selling clothing and accessories | 'for selling clothing and accessories'
+confirmed | feature | Customer registration (create accounts) | 'create accounts'
+missing | decision | What are the delivery and shipping requirements | None
+missing | decision | Which payment provider or methods should be supported | None
+missing | decision | Which currencies and payment methods must be supported | None
+missing | decision | What is the refund and failed-payment handling policy | None
+=== S2
+confirmed | responsibility | Client provides lecture videos | 'lecture videos'
+confirmed | responsibility | Client provides course content | 'course content'
+confirmed | responsibility | Our team builds the student portal | 'the student portal'
+confirmed | responsibility | Our team builds teacher portal | 'teacher portal'
+confirmed | responsibility | Our team builds administration dashboard | 'administration dashboard'
+confirmed | date | Delivery within 60 days (first version ready within 60 days) | 'first version ready within 60 days'
+confirmed | feature | College learning management platform | 'Develop a learning management platform for colleges.'
+confirmed | feature | Student registration (Students should register) | 'Students should register'
+confirmed | feature | Student login (log in) | 'log in'
+confirmed | feature | File uploads | 'upload'
+confirmed | feature | Admin dashboard | 'dashboard'
+confirmed | project_type | Website | 'website'
+unclear | acceptance_criterion | Modern design | 'modern'
+unclear | acceptance_criterion | Attractive design | 'attractive'
+unclear | acceptance_criterion | Easy to use (easy) | 'easy'
+confirmed | feature | View recorded lectures | 'view recorded lectures'
+confirmed | feature | Download study materials | 'download study materials'
+confirmed | feature | Take online quizzes | 'take online quizzes'
+confirmed | feature | Teacher PDF notes upload | 'upload PDF notes'
+confirmed | feature | Student account management (Administrators should manage student accounts) | 'Administrators should manage student accounts'
+confirmed | feature | Course dashboard (Each course should have a separate dashboard) | 'Each course should have a separate dashboard'
+confirmed | constraint | Support 500 concurrent users | 'The website must support at least 500 concurrent users'
+confirmed | constraint | Load within 3 seconds under normal testing conditions | 'should load within 3 seconds under normal testing conditions'
+confirmed | feature | Teacher video upload (upload lecture videos) | 'upload lecture videos'
+confirmed | feature | Teacher quiz creation (create quizzes) | 'create quizzes'
+confirmed | responsibility | Student account management (manage student accounts) | 'manage student accounts'
+confirmed | responsibility | Teacher management (manage student accounts, teachers) | 'manage student accounts, teachers'
+confirmed | responsibility | Course management (manage student accounts, teachers and courses) | 'manage student accounts, teachers and courses'
+confirmed | responsibility | Student role | 'Students'
+confirmed | responsibility | Teacher role | 'Teachers'
+confirmed | responsibility | Administrator role | 'Administrators'
+=== S3
+unclear | date | Delivery within 20 days (delivery milestone must be completed within 20 days) | 'delivery milestone must be completed within 20 days'
+unclear | date | Delivery within 45 days | 'completed within 45 days'
+confirmed | project_type | Food delivery application | 'mobile application'
+confirmed | feature | Customer registration (Customers should be able to register) | 'Customers should be able to register'
+confirmed | feature | Restaurant browsing (browse restaurants) | 'browse restaurants'
+confirmed | feature | Shopping cart | 'cart'
+confirmed | feature | Order placement (place orders) | 'place orders'
+confirmed | feature | Notifications | 'notifications'
+confirmed | feature | Online payments | 'online payments'
+unclear | acceptance_criterion | Secure application (completely secure) | 'completely secure'
+confirmed | feature | Menu viewing (view menus) | 'view menus'
+confirmed | feature | Restaurant order receipt (receive orders) | 'receive orders'
+confirmed | feature | Update order status | 'update order status'
+confirmed | feature | Cash on delivery | 'cash on delivery'
+unclear | date | Complete within 60 days | '60 days'
+unclear | constraint | Smooth operation (smoothly) | 'smoothly'
+missing | decision | Which Android and iOS versions must be supported | None
+missing | decision | Who owns the app store accounts | None
+missing | decision | Does the app need to work offline | None
+missing | decision | Which push notification events are required | None
+missing | decision | Which notification channel(s) should be used (in-app, email, SMS, push) | None
+missing | decision | Which payment provider or methods should be supported | None
+missing | decision | Which currencies and payment methods must be supported | None
+missing | decision | What is the refund and failed-payment handling policy | None

@@ -1,0 +1,12 @@
+
+> briefready-frontend@1.0.0 build
+> next build
+
+   ▲ Next.js 15.5.31
+
+
+> Build error occurred
+Error: [safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {"count":50,"threshold":50,"scope":"turn","targets":["C:\\Users\\darak\\Downloads\\wecodecoders\\frontend\\.next\\server\\pages\\_app.js.nft.json"],"targetCount":1}
+    at checkBulkDeleteGuard (C:\Users\darak\AppData\Local\Programs\WorkBuddyAI\versions\5.12.5\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:277:15)
+    at tryTrash (C:\Users\darak\AppData\Local\Programs\WorkBuddyAI\versions\5.12.5\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:628:5)
+    at Object.unlink (C:\Users\darak\AppData\Local\Programs\WorkBuddyAI\versions\5.12.5\resources\app.asar.unpacked\cli\vendor\sandbox-center-runtime-kit\shim\node-safe-delete-shim.cjs:808:14)

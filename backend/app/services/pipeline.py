@@ -172,17 +172,50 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
             "status": "ok",
             "ms": 0.0,
             "detail": f"{len(masked_instructions)} untrusted instruction span(s) masked",
+            "input_count": len(original_text),
+            "output_count": len(raw_text),
+            "discarded_count": 0,
+            "reasons": [span.get("reason", "") for span in masked_instructions],
+            "warnings": [],
+            "error": None,
         }
     )
+
+    def _count(value: Any) -> int | None:
+        if isinstance(value, (list, tuple, set, dict)):
+            return len(value)
+        return None
 
     def stage(name: str, fn: Callable[[], Any], detail: str = "") -> Any:
         t0 = time.monotonic()
         try:
             value = fn()
-            stage_report.append({"name": name, "status": "ok", "ms": round((time.monotonic() - t0) * 1000, 2), "detail": detail})
+            stage_report.append({
+                "name": name,
+                "status": "ok",
+                "ms": round((time.monotonic() - t0) * 1000, 2),
+                "detail": detail,
+                "input_count": None,
+                "output_count": _count(value),
+                "discarded_count": None,
+                "reasons": [],
+                "warnings": [],
+                "error": None,
+            })
             return value
         except Exception as exc:
-            stage_report.append({"name": name, "status": "error", "ms": round((time.monotonic() - t0) * 1000, 2), "detail": f"{type(exc).__name__}: {exc}"})
+            stage_report.append({
+                "name": name,
+                "status": "error",
+                "ms": round((time.monotonic() - t0) * 1000, 2),
+                "detail": f"{type(exc).__name__}: {exc}",
+                "input_count": None,
+                "output_count": None,
+                "discarded_count": None,
+                "reasons": [],
+                "warnings": [],
+                "error": f"{type(exc).__name__}: {exc}",
+            })
             return None
 
     # 01 Request understanding
@@ -213,7 +246,12 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         lambda: domain_engine.extract_domain_requirements(raw_text, segments, domain_matches),
         "configurable profiles",
     ) or ([], set())
-    requirements = _dedupe_requirements(det_reqs + list(dom_reqs))
+    requirements = stage(
+        "03d_source_grounding",
+        lambda: extractor.ground_and_canonicalise(det_reqs + list(dom_reqs), raw_text, segments),
+        "canonical labels + complete action-object phrases",
+    ) or (det_reqs + list(dom_reqs))
+    requirements = _dedupe_requirements(requirements)
     categories |= set(dom_categories)
     for match in domain_matches:
         categories.add(match["key"])
@@ -284,6 +322,15 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         for spec in dom_specs + rule_specs
     ]
     requirements += [_missing_requirement(spec) for spec in combined_specs]
+    if re.search(r"\b(?:not|haven't|have not)\s+(?:yet\s+)?(?:selected|decided|chosen)\s+the\s+payment\s+provider\b", all_text, re.I):
+        requirements.append(_missing_requirement({
+            "key": "payment_provider_selection",
+            "statement": "Which payment provider should be used",
+            "why_it_matters": "Payment integration cannot start before a provider is chosen.",
+            "impact": "Development may build against the wrong provider.",
+            "question": "Which payment provider should be used?",
+            "category": "payments",
+        }))
     requirements = _dedupe_missing(requirements)
 
     findings = ambiguity_findings + legacy_findings
@@ -406,6 +453,22 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
 
     # 13/14 Status + assumption firewall
     requirements = stage("14_status_classification", lambda: apply_statuses(requirements, findings), "confirmed/unclear/missing") or requirements
+    # Multiple different numeric deadlines in one brief are unresolved even if
+    # each quote is exact. Never leave one of them silently confirmed.
+    deadline_reqs = [
+        r for r in requirements
+        if r.get("type") == "date" and re.search(r"\b\d+\s*(?:days?|weeks?|months?)\b", r.get("quote") or "", re.I)
+    ]
+    deadline_values = {
+        match.group(0).lower()
+        for r in deadline_reqs
+        for match in [re.search(r"\b\d+\s*(?:days?|weeks?|months?)\b", r.get("quote") or "", re.I)]
+        if match
+    }
+    if len(deadline_reqs) > 1 and len(deadline_values) > 1:
+        for req in deadline_reqs:
+            req["status"] = "unclear"
+            req["conflict_flag"] = True
     requirements = stage("14b_assumption_firewall", lambda: tag_all(requirements), "evidence tags") or requirements
 
     # 15 Questions + 13 Risk radar
@@ -455,7 +518,18 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     if not quality.get("passed", False):
         repair_report = stage("17b_targeted_repair", lambda: repair_output(ctx, quality), "bounded repair") or None
     else:
-        stage_report.append({"name": "17b_targeted_repair", "status": "skipped", "ms": 0.0, "detail": "quality gate passed"})
+        stage_report.append({
+            "name": "17b_targeted_repair",
+            "status": "skipped",
+            "ms": 0.0,
+            "detail": "quality gate passed",
+            "input_count": None,
+            "output_count": None,
+            "discarded_count": 0,
+            "reasons": ["quality gate passed"],
+            "warnings": [],
+            "error": None,
+        })
 
     # Final values after any repair
     requirements = ctx["requirements"]

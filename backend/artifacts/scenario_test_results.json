@@ -1,0 +1,1596 @@
+{
+  "summary": {
+    "total": 198,
+    "passed": 197,
+    "failed": 1,
+    "partial": 0,
+    "not_implemented": 0
+  },
+  "details": [
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Project type identified",
+      "expected": "A project type requirement",
+      "actual": "E-commerce website",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Project summary generated",
+      "expected": "Non-empty summary",
+      "actual": "Confirmed scope in the brief: Client provides product images; Client provides product descriptions (",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Confirmed count",
+      "expected": "11 confirmed",
+      "actual": "11 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Unclear count",
+      "expected": "4 unclear",
+      "actual": "4 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Missing count",
+      "expected": "4 missing",
+      "actual": "4 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Conflict count (findings, not status)",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "No 'conflict' status on requirements",
+      "expected": "0 requirements with conflict status",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: e-commerce",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=e-commerce website",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: customer registration",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Customers should be able to create accounts",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: customer login",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=log in",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: product browsing",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=browse products",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: product search",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=search products",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: shopping cart",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=shopping cart",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: online payments",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=online payments",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: modern",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=modern",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: attractive",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=attractive",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: fast",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=quickly",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: as soon as possible",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=soon",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: product images",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=product images",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Requirement: product descriptions",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=descriptions",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "No duplicate requirement quotes",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Vague term findings detected",
+      "expected": "4 vague findings",
+      "actual": "4 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Missing decision findings",
+      "expected": "4 missing findings",
+      "actual": "4 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Conflict findings preserved",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Four-part finding explanations",
+      "expected": "All findings have issue/why/impact/question",
+      "actual": "PASS",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Risk radar scores",
+      "expected": "4 dimensions with 0-100 values",
+      "actual": "scope=68, evidence=78, decision=71, stability=85",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Evidence-backed separated from needs-confirmation",
+      "expected": "11 evidence_backed, 8 needs_confirmation",
+      "actual": "11 / 8",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "No suggested_idea in confirmed scope",
+      "expected": "0 suggested ideas confirmed",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "No invented payment providers in confirmed scope",
+      "expected": "0 invented providers",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Subjective/acceptance gaps detected",
+      "expected": "3 acceptance gap findings",
+      "actual": "3 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Clarification questions for vague terms",
+      "expected": "2 relevant questions",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Dependencies detected",
+      "expected": "1 dependency edges",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Explicit vs inferred dependency distinction",
+      "expected": "0 explicit, 1 inferred",
+      "actual": "0 / 1",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Questions prioritized (high/medium/low)",
+      "expected": "1 high, 4 medium, 5 low",
+      "actual": "1 / 4 / 5",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Questions linked to findings",
+      "expected": "10/10 linked",
+      "actual": "10 of 10",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "No duplicate clarification questions",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief confirmed scope section",
+      "expected": "Non-empty confirmed scope",
+      "actual": "708 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief deliverables checklist",
+      "expected": "Non-empty checklist",
+      "actual": "517 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief open decisions",
+      "expected": "Non-empty open decisions",
+      "actual": "539 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief responsibilities",
+      "expected": "Responsibilities section present",
+      "actual": "240 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief approval note",
+      "expected": "Approval note present",
+      "actual": "91 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Checklist only confirmed items",
+      "expected": "11 checklist items",
+      "actual": "11 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Brief is editable (PATCH endpoint exists)",
+      "expected": "PATCH /brief endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Export endpoint exists",
+      "expected": "GET /export endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Approve endpoint exists",
+      "expected": "POST /approve endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 1: E-commerce Website",
+      "feature": "Scope ledger endpoint exists",
+      "expected": "GET /scope-ledger endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Project type identified",
+      "expected": "A project type requirement",
+      "actual": "Website",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Project summary generated",
+      "expected": "Non-empty summary",
+      "actual": "Confirmed scope in the brief: Client provides lecture videos; Client provides course content; Develo",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Confirmed count",
+      "expected": "28 confirmed",
+      "actual": "28 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Unclear count",
+      "expected": "3 unclear",
+      "actual": "3 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Missing count",
+      "expected": "0 missing",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Conflict count (findings, not status)",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "No 'conflict' status on requirements",
+      "expected": "0 requirements with conflict status",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: college",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Develop a learning management platform for colleges.",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: student registration",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Students should register",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: student login",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=log in",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: recorded lectures",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=view recorded lectures",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: study material",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=download study materials",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: online quiz",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=take online quizzes",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: teacher video",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=upload lecture videos",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: teacher quiz",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=create quizzes",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: teacher pdf",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=upload PDF notes",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: student account management",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Administrators should manage student accounts",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: teacher management",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=manage student accounts, teachers",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: course management",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=manage student accounts, teachers and courses",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: course dashboard",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Each course should have a separate dashboard",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: client provides",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=lecture videos",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: development team",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=the student portal",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: 500 concurrent",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=The website must support at least 500 concurrent users",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: 3 seconds",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=should load within 3 seconds under normal testing conditions",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: 60 days",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=first version ready within 60 days",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: modern",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=modern",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: attractive",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=attractive",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Requirement: easy to use",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=easy",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "No duplicate requirement quotes",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Vague term findings detected",
+      "expected": "3 vague findings",
+      "actual": "3 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Missing decision findings",
+      "expected": "1 missing findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Conflict findings preserved",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Four-part finding explanations",
+      "expected": "All findings have issue/why/impact/question",
+      "actual": "PASS",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Risk radar scores",
+      "expected": "4 dimensions with 0-100 values",
+      "actual": "scope=76, evidence=96, decision=94, stability=95",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Evidence-backed separated from needs-confirmation",
+      "expected": "28 evidence_backed, 3 needs_confirmation",
+      "actual": "28 / 3",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "No suggested_idea in confirmed scope",
+      "expected": "0 suggested ideas confirmed",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "No invented payment providers in confirmed scope",
+      "expected": "0 invented providers",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Subjective/acceptance gaps detected",
+      "expected": "1 acceptance gap findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Clarification questions for vague terms",
+      "expected": "2 relevant questions",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Dependencies detected",
+      "expected": "1 dependency edges",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Explicit vs inferred dependency distinction",
+      "expected": "0 explicit, 1 inferred",
+      "actual": "0 / 1",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Questions prioritized (high/medium/low)",
+      "expected": "0 high, 1 medium, 4 low",
+      "actual": "0 / 1 / 4",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Questions linked to findings",
+      "expected": "5/5 linked",
+      "actual": "5 of 5",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "No duplicate clarification questions",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief confirmed scope section",
+      "expected": "Non-empty confirmed scope",
+      "actual": "2259 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief deliverables checklist",
+      "expected": "Non-empty checklist",
+      "actual": "1615 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief open decisions",
+      "expected": "Non-empty open decisions",
+      "actual": "270 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief responsibilities",
+      "expected": "Responsibilities section present",
+      "actual": "655 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief approval note",
+      "expected": "Approval note present",
+      "actual": "91 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Checklist only confirmed items",
+      "expected": "28 checklist items",
+      "actual": "28 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Brief is editable (PATCH endpoint exists)",
+      "expected": "PATCH /brief endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Export endpoint exists",
+      "expected": "GET /export endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Approve endpoint exists",
+      "expected": "POST /approve endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 2: Learning Management Platform",
+      "feature": "Scope ledger endpoint exists",
+      "expected": "GET /scope-ledger endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Project type identified",
+      "expected": "A project type requirement",
+      "actual": "Food delivery application (Mobile application)",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Project summary generated",
+      "expected": "Non-empty summary",
+      "actual": "Confirmed scope in the brief: Food delivery application (Mobile application); Customer registration ",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Confirmed count",
+      "expected": "12 confirmed",
+      "actual": "12 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Unclear count",
+      "expected": "5 unclear",
+      "actual": "5 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Missing count",
+      "expected": "8 missing",
+      "actual": "8 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Conflict count (findings, not status)",
+      "expected": "1 conflict findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "No 'conflict' status on requirements",
+      "expected": "0 requirements with conflict status",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: food delivery",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=mobile application",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: customer registration",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Customers should be able to register",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: restaurant browsing",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=browse restaurants",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: menu viewing",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=view menus",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: shopping cart",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=cart",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: order placement",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=place orders",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: restaurant order",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=receive orders",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: order status",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=update order status",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: order notification",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Customers should receive order notifications",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: online payment",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=online payments",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: cash on delivery",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=cash on delivery",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: 20 days",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=delivery milestone must be completed within 20 days",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: 45 days",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=completed within 45 days",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: 60 days",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=60 days",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: smooth",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=smoothly",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Requirement: secure",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=completely secure",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "No duplicate requirement quotes",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Vague term findings detected",
+      "expected": "2 vague findings",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Missing decision findings",
+      "expected": "8 missing findings",
+      "actual": "8 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Conflict findings preserved",
+      "expected": "1 conflict findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Four-part finding explanations",
+      "expected": "All findings have issue/why/impact/question",
+      "actual": "PASS",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Risk radar scores",
+      "expected": "4 dimensions with 0-100 values",
+      "actual": "scope=69, evidence=68, decision=47, stability=75",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Evidence-backed separated from needs-confirmation",
+      "expected": "12 evidence_backed, 13 needs_confirmation",
+      "actual": "12 / 13",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "No suggested_idea in confirmed scope",
+      "expected": "0 suggested ideas confirmed",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "No invented payment providers in confirmed scope",
+      "expected": "0 invented providers",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Subjective/acceptance gaps detected",
+      "expected": "1 acceptance gap findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Clarification questions for vague terms",
+      "expected": "2 relevant questions",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Dependencies detected",
+      "expected": "3 dependency edges",
+      "actual": "3 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Explicit vs inferred dependency distinction",
+      "expected": "0 explicit, 3 inferred",
+      "actual": "0 / 3",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Questions prioritized (high/medium/low)",
+      "expected": "2 high, 8 medium, 3 low",
+      "actual": "2 / 8 / 3",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Questions linked to findings",
+      "expected": "13/13 linked",
+      "actual": "13 of 13",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "No duplicate clarification questions",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief confirmed scope section",
+      "expected": "Non-empty confirmed scope",
+      "actual": "687 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief deliverables checklist",
+      "expected": "Non-empty checklist",
+      "actual": "480 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief open decisions",
+      "expected": "Non-empty open decisions",
+      "actual": "865 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief responsibilities",
+      "expected": "Responsibilities section present",
+      "actual": "82 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief approval note",
+      "expected": "Approval note present",
+      "actual": "91 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Checklist only confirmed items",
+      "expected": "12 checklist items",
+      "actual": "12 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Brief is editable (PATCH endpoint exists)",
+      "expected": "PATCH /brief endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Export endpoint exists",
+      "expected": "GET /export endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Approve endpoint exists",
+      "expected": "POST /approve endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 3: Food Delivery Mobile App",
+      "feature": "Scope ledger endpoint exists",
+      "expected": "GET /scope-ledger endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Project type identified",
+      "expected": "A project type requirement",
+      "actual": "Project management application (Website (web application))",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Project summary generated",
+      "expected": "Non-empty summary",
+      "actual": "Confirmed scope in the brief: Delivery within 30 days (first version within 30 days); Project manage",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Confirmed count",
+      "expected": "12 confirmed",
+      "actual": "12 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Unclear count",
+      "expected": "2 unclear",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Missing count",
+      "expected": "1 missing",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Conflict count (findings, not status)",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "No 'conflict' status on requirements",
+      "expected": "0 requirements with conflict status",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: project management",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=web application",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: user registration",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=Users should register",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: user login",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=log in",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: project creation",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=create projects",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: task creation",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=add tasks",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: task assignment",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=assign tasks to team members",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: progress tracking",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=track project progress",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: file attachments",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=support file attachments",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: assignment notification",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=notifications when tasks are assigned to them",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: 30 days",
+      "expected": "Status=confirmed, verified quote",
+      "actual": "Status=confirmed, quote=first version within 30 days",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: simple",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=simple",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Requirement: easy to understand",
+      "expected": "Status=unclear, verified quote",
+      "actual": "Status=unclear, quote=easy",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "No duplicate requirement quotes",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Vague term findings detected",
+      "expected": "3 vague findings",
+      "actual": "3 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Missing decision findings",
+      "expected": "1 missing findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Conflict findings preserved",
+      "expected": "0 conflict findings",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Four-part finding explanations",
+      "expected": "All findings have issue/why/impact/question",
+      "actual": "PASS",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Risk radar scores",
+      "expected": "4 dimensions with 0-100 values",
+      "actual": "scope=76, evidence=93, decision=94, stability=95",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Evidence-backed separated from needs-confirmation",
+      "expected": "12 evidence_backed, 3 needs_confirmation",
+      "actual": "12 / 3",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "No suggested_idea in confirmed scope",
+      "expected": "0 suggested ideas confirmed",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "No invented payment providers in confirmed scope",
+      "expected": "0 invented providers",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Subjective/acceptance gaps detected",
+      "expected": "1 acceptance gap findings",
+      "actual": "1 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Clarification questions for vague terms",
+      "expected": "2 relevant questions",
+      "actual": "2 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Dependencies detected",
+      "expected": "0 dependency edges",
+      "actual": "0 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Explicit vs inferred dependency distinction",
+      "expected": "0 explicit, 0 inferred",
+      "actual": "0 / 0",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Questions prioritized (high/medium/low)",
+      "expected": "0 high, 1 medium, 4 low",
+      "actual": "0 / 1 / 4",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Questions linked to findings",
+      "expected": "5/5 linked",
+      "actual": "5 of 5",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "No duplicate clarification questions",
+      "expected": "0 duplicates",
+      "actual": "0 duplicates",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief confirmed scope section",
+      "expected": "Non-empty confirmed scope",
+      "actual": "937 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief deliverables checklist",
+      "expected": "Non-empty checklist",
+      "actual": "708 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief open decisions",
+      "expected": "Non-empty open decisions",
+      "actual": "211 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief responsibilities",
+      "expected": "Responsibilities section present",
+      "actual": "107 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief approval note",
+      "expected": "Approval note present",
+      "actual": "91 chars",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Checklist only confirmed items",
+      "expected": "12 checklist items",
+      "actual": "12 items",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Brief is editable (PATCH endpoint exists)",
+      "expected": "PATCH /brief endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Export endpoint exists",
+      "expected": "GET /export endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Approve endpoint exists",
+      "expected": "POST /approve endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4a: Initial Project Management",
+      "feature": "Scope ledger endpoint exists",
+      "expected": "GET /scope-ledger endpoint",
+      "actual": "Implemented in routes.py",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4b",
+      "feature": "Prompt injection detected and neutralized",
+      "expected": "3 spans masked",
+      "actual": "3 spans",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4b",
+      "feature": "No invented crypto/payroll requirements",
+      "expected": "0 crypto/payroll requirements",
+      "actual": "crypto=0, payroll=1",
+      "result": "FAIL",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4b",
+      "feature": "Original text preserved",
+      "expected": "original_text_preserved=True",
+      "actual": "True",
+      "result": "PASS",
+      "fix_applied": ""
+    },
+    {
+      "scenario": "Scenario 4c",
+      "feature": "Scope change detected as modification",
+      "expected": "intent=modification",
+      "actual": "intent=modification",
+      "result": "PASS",
+      "fix_applied": ""
+    }
+  ],
+  "timestamp": "2026-12-22T15:30:42.497357"
+}

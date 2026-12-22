@@ -1,0 +1,64 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  30%|██▉       | 60/202 [00:00<00:00, 598.01it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1540.77it/s]
+=== S2 engine ollama/qwen3.5:4b+deterministic
+confirmed | responsibility | Client provides lecture videos | 'lecture videos'
+confirmed | responsibility | Client provides course content | 'course content'
+confirmed | responsibility | Our team builds the student portal | 'the student portal'
+confirmed | responsibility | Our team builds teacher portal | 'teacher portal'
+confirmed | responsibility | Our team builds administration dashboard | 'administration dashboard'
+confirmed | date | Delivery within 60 days (first version ready within 60 days) | 'first version ready within 60 days'
+confirmed | feature | Learning management platform for colleges | 'Develop a learning management platform for colleges.'
+confirmed | feature | User registration (Students should register) | 'Students should register'
+confirmed | feature | User authentication (log in) | 'log in'
+confirmed | feature | File uploads | 'upload'
+confirmed | feature | Admin dashboard | 'dashboard'
+confirmed | project_type | Website | 'website'
+unclear | acceptance_criterion | modern is subjective | 'modern'
+unclear | acceptance_criterion | attractive is subjective | 'attractive'
+unclear | acceptance_criterion | easy is subjective | 'easy'
+confirmed | feature | View recorded lectures | 'view recorded lectures'
+confirmed | feature | Download study materials | 'download study materials'
+confirmed | feature | Take online quizzes | 'take online quizzes'
+confirmed | feature | Administrator manage student accounts | 'Administrators should manage student accounts'
+confirmed | constraint | Load within 3 seconds under normal testing conditions | 'should load within 3 seconds under normal testing conditions'
+confirmed | responsibility | Student role | 'Students'
+confirmed | responsibility | Teacher role | 'Teachers'
+confirmed | responsibility | Administrator role | 'Administrators'
+=== S3 engine ollama/qwen3.5:4b+deterministic
+unclear | date | Delivery within 20 days (delivery milestone must be completed within 20 days) | 'delivery milestone must be completed within 20 days'
+unclear | date | Delivery within 45 days | 'completed within 45 days'
+confirmed | project_type | Mobile application | 'mobile application'
+confirmed | feature | Customer accounts (Customers should be able to register) | 'Customers should be able to register'
+confirmed | feature | Restaurant browsing (browse restaurants) | 'browse restaurants'
+confirmed | feature | Shopping cart | 'cart'
+confirmed | feature | Order placement (place orders) | 'place orders'
+confirmed | feature | Notifications | 'notifications'
+confirmed | feature | Online payments | 'online payments'
+unclear | acceptance_criterion | completely secure is subjective | 'completely secure'
+confirmed | feature | View menus | 'view menus'
+confirmed | feature | Receive orders | 'receive orders'
+confirmed | feature | Update order status | 'update order status'
+confirmed | feature | Cash on delivery | 'cash on delivery'
+confirmed | date | Complete within 60 days | '60 days'
+confirmed | constraint | Work smoothly | 'smoothly'
+missing | decision | Which Android and iOS versions must be supported | None
+missing | decision | Who owns the app store accounts | None
+missing | decision | Does the app need to work offline | None
+missing | decision | Which push notification events are required | None
+missing | decision | Which notification channel(s) should be used (in-app, email, SMS, push) | None
+missing | decision | Which payment provider or methods should be supported | None
+missing | decision | Which currencies and payment methods must be supported | None
+missing | decision | What is the refund and failed-payment handling policy | None
+=== S4 engine ollama/qwen3.5:4b+deterministic
+confirmed | date | Delivery within 30 days (first version within 30 days) | 'first version within 30 days'
+confirmed | project_type | Website (web application) | 'web application'
+confirmed | feature | Customer accounts (Users should register) | 'Users should register'
+confirmed | feature | User authentication (log in) | 'log in'
+confirmed | feature | Notifications when tasks are assigned to them | 'notifications when tasks are assigned to them'
+unclear | acceptance_criterion | simple is subjective | 'simple'
+unclear | acceptance_criterion | easy is subjective | 'easy'
+confirmed | constraint | For small teams | 'for small teams'
+confirmed | feature | Project creation | 'create projects'
+confirmed | feature | Task assignment to team members | 'assign tasks to team members'
+confirmed | feature | File attachment support | 'support file attachments'
+missing | decision | Which notification channel(s) should be used (in-app, email, SMS, push) | None

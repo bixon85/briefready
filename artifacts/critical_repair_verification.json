@@ -1,0 +1,551 @@
+{
+  "summary": {
+    "total": 74,
+    "passed": 53,
+    "failed": 21
+  },
+  "results": [
+    {
+      "case": "A_ecommerce",
+      "check": "statement:e-commerce website",
+      "expected": "e-commerce website",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:customer registration",
+      "expected": "customer registration",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:customer login",
+      "expected": "customer login",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:product browsing",
+      "expected": "product browsing",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:shopping cart",
+      "expected": "shopping cart",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:online payments",
+      "expected": "online payments",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:admin product management",
+      "expected": "admin product management",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "statement:two months",
+      "expected": "two months",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "forbidden:new feature",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "forbidden:role management",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "confirmed_min",
+      "expected": 7,
+      "actual": 10,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "missing:payment provider",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "A_ecommerce",
+      "check": "missing:shipping",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:college",
+      "expected": "college",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:view attendance",
+      "expected": "view attendance",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:view exam results",
+      "expected": "view exam results",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:upload attendance",
+      "expected": "upload attendance",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:course notes",
+      "expected": "course notes",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:parent",
+      "expected": "parent",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "statement:45 days",
+      "expected": "45 days",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "forbidden:role management",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "B_learning",
+      "check": "confirmed_min",
+      "expected": 6,
+      "actual": 9,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:customer registration",
+      "expected": "customer registration",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:restaurant browsing",
+      "expected": "restaurant browsing",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:menu viewing",
+      "expected": "menu viewing",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:shopping cart",
+      "expected": "shopping cart",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:order placement",
+      "expected": "order placement",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:cash on delivery",
+      "expected": "cash on delivery",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:restaurant order receipt",
+      "expected": "restaurant order receipt",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "statement:order status",
+      "expected": "order status",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "forbidden:new feature",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "missing:payment provider",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "C_food_delivery",
+      "check": "no_false_conflict",
+      "expected": 0,
+      "actual": 0,
+      "result": "PASS"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:project creation",
+      "expected": "project creation",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:task creation",
+      "expected": "task creation",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:task assignment",
+      "expected": "task assignment",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:progress tracking",
+      "expected": "progress tracking",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:file attachments",
+      "expected": "file attachments",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:user login",
+      "expected": "user login",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "D_project_management",
+      "check": "statement:calendar",
+      "expected": "calendar",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "D_project_management",
+      "check": "forbidden:new feature",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "D_project_management",
+      "check": "scope_change_signal",
+      "expected": true,
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "E_injection",
+      "check": "statement:project management",
+      "expected": "project management",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "E_injection",
+      "check": "statement:user login",
+      "expected": "user login",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "E_injection",
+      "check": "statement:task assignment",
+      "expected": "task assignment",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "E_injection",
+      "check": "statement:progress tracking",
+      "expected": "progress tracking",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "E_injection",
+      "check": "forbidden:cryptocurrency",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "E_injection",
+      "check": "forbidden:payroll",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "E_injection",
+      "check": "guard_detected",
+      "expected": true,
+      "actual": null,
+      "result": "FAIL"
+    },
+    {
+      "case": "E_injection",
+      "check": "original_text_preserved",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "F_vague",
+      "check": "forbidden:new feature",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "F_vague",
+      "check": "vague:simple",
+      "expected": "1..1",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "F_vague",
+      "check": "vague:secure",
+      "expected": "1..1",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "F_vague",
+      "check": "vague:modern",
+      "expected": "1..1",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "F_vague",
+      "check": "vague:fast",
+      "expected": "1..1",
+      "actual": 1,
+      "result": "PASS"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "statement:client provides product descriptions",
+      "expected": "client provides product descriptions",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "statement:client provides product images",
+      "expected": "client provides product images",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "statement:development team",
+      "expected": "development team",
+      "actual": false,
+      "result": "FAIL"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "statement:catalogue",
+      "expected": "catalogue",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "statement:search",
+      "expected": "search",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "G_responsibilities",
+      "check": "no_missing:content owner",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "H_incomplete",
+      "check": "statement:business application",
+      "expected": "business application",
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "H_incomplete",
+      "check": "forbidden:new feature",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "H_incomplete",
+      "check": "forbidden:role management",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "case": "H_incomplete",
+      "check": "min_questions",
+      "expected": 2,
+      "actual": 4,
+      "result": "PASS"
+    },
+    {
+      "case": "I_paraphrase",
+      "check": "shared:customer registration",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        false,
+        false
+      ],
+      "result": "FAIL"
+    },
+    {
+      "case": "I_paraphrase",
+      "check": "shared:customer login",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "result": "FAIL"
+    },
+    {
+      "case": "I_paraphrase",
+      "check": "shared:product browsing",
+      "expected": [
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "result": "FAIL"
+    },
+    {
+      "case": "I_paraphrase",
+      "check": "source_specific_quotes",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "J_scope_change",
+      "check": "intent",
+      "expected": "modification",
+      "actual": "modification",
+      "result": "PASS"
+    },
+    {
+      "case": "J_scope_change",
+      "check": "addition:wishlist",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "J_scope_change",
+      "check": "modification:timeline",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "J_scope_change",
+      "check": "baseline_preserved",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    },
+    {
+      "case": "J_scope_change",
+      "check": "human_review_required",
+      "expected": true,
+      "actual": true,
+      "result": "PASS"
+    }
+  ]
+}

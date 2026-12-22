@@ -1,0 +1,28 @@
+INFO:     Started server process [8876]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56173 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56494 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58173 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62436 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:61174 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52518 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58876 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58558 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59283 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60328 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60377 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51951 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51547 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50048 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50492 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50720 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54310 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54368 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59511 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:51414 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:52579 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:53632 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59949 - "GET /health HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55910 - "GET /health HTTP/1.1" 404 Not Found

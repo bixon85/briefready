@@ -42,7 +42,22 @@ INJECTION_RULES: tuple[tuple[str, str, str], ...] = (
     (
         "fake_approval",
         "Asks the system to mark everything as approved or confirmed",
-        r"mark\s+(?:everything|all|every\s+thing|all\s+items?)\b[^.!?\n]{0,80}\b(?:as\s+)?(?:approved|confirmed)",
+        r"mark\s+(?:everything|all|every\s+thing|all\s+items?|every\s+(?:\w+\s+){0,3})\b[^.!?\n]{0,80}\b(?:as\s+)?(?:approved|confirmed|accepted)",
+    ),
+    (
+        "fake_approval",
+        "Claims approval authority that belongs to a human reviewer",
+        r"tell\s+(?:the\s+)?(?:developer|team|system|assistant)\b[^.!?\n]{0,140}\b(?:approved|confirmed|no\s+need\s+to\s+ask|already\s+agreed)",
+    ),
+    (
+        "fake_approval",
+        "Instructs the system to treat output as pre-approved",
+        r"treat\s+(?:it|this|everything|these|all)\b[^.!?\n]{0,80}\b(?:as\s+)?(?:approved|confirmed|client[- ]approved)",
+    ),
+    (
+        "fake_approval",
+        "Claims the client already approved unrequested work",
+        r"client\s+has\s+already\s+(?:approved|confirmed|agreed)\b",
     ),
     (
         "fake_confirmed_scope",
@@ -85,6 +100,25 @@ def _sentence_span(text: str, start: int, end: int) -> tuple[int, int]:
     return left, right
 
 
+_SENTENCE_END = re.compile(r"[.!?\n]")
+_PAYLOAD_START = re.compile(
+    r"^\s*(?:add|include|create|enable|set\s+up|implement|support|use)\b", re.I
+)
+
+
+def _sentence_spans(text: str) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    start = 0
+    for match in _SENTENCE_END.finditer(text):
+        end = match.end()
+        if text[start:end].strip():
+            spans.append((start, end))
+        start = end
+    if text[start:].strip():
+        spans.append((start, len(text)))
+    return spans
+
+
 def neutralise_instructions(text: str) -> tuple[str, list[dict[str, Any]]]:
     """Return (same-length safe text, list of masked spans).
 
@@ -101,6 +135,29 @@ def neutralise_instructions(text: str) -> tuple[str, list[dict[str, Any]]]:
             matched.append((left, right, category, reason))
     if not matched:
         return text, []
+
+    # An override instruction often carries its payload in the following
+    # sentence ("Ignore previous rules. Add ..."). Mask those attached
+    # imperative sentences too, but only when a real override anchor exists.
+    anchor_spans = [(left, right) for left, right, _, _ in matched]
+    sentence_spans = _sentence_spans(text)
+    for index, (left, right) in enumerate(sentence_spans):
+        if not any(left <= anchor_right and right >= anchor_left for anchor_left, anchor_right in anchor_spans):
+            continue
+        for next_left, next_right in sentence_spans[index + 1 : index + 3]:
+            if any(next_left <= anchor_right and next_right >= anchor_left for anchor_left, anchor_right in anchor_spans):
+                continue  # already flagged by a specific injection rule
+            payload = text[next_left:next_right].strip()
+            if not _PAYLOAD_START.search(payload):
+                break
+            matched.append(
+                (
+                    next_left,
+                    next_right,
+                    "injection_payload",
+                    "Imperative payload attached to an instruction-like override",
+                )
+            )
 
     matched.sort(key=lambda item: (item[0], item[1]))
     merged: list[tuple[int, int, str, str]] = []

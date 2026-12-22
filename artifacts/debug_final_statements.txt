@@ -1,0 +1,27 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 38/202 [00:00<00:00, 373.19it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 1688.28it/s]
+=== S4
+confirmed | project_type | Project management application | 'web application'
+confirmed | feature | User registration | 'Users should register'
+confirmed | feature | User login | 'log in'
+confirmed | constraint | For small teams | 'for small teams'
+confirmed | feature | Project creation | 'create projects'
+confirmed | feature | Task creation | 'add tasks'
+confirmed | feature | File attachments | 'support file attachments'
+confirmed | feature | Task assignment (assign tasks) | 'assign tasks'
+=== S2
+confirmed | feature | College learning management platform | 'Develop a learning management platform for colleges.'
+confirmed | feature | Student registration | 'Students should register'
+confirmed | feature | Student login | 'log in'
+confirmed | feature | File uploads | 'upload'
+confirmed | feature | Admin dashboard | 'dashboard'
+confirmed | feature | View recorded lectures | 'view recorded lectures'
+confirmed | feature | Take online quizzes | 'take online quizzes'
+confirmed | feature | Student account management | 'Administrators should manage student accounts'
+confirmed | feature | Teacher video upload (upload lecture videos) | 'upload lecture videos'
+confirmed | feature | Teacher quiz creation (create quizzes) | 'create quizzes'
+confirmed | feature | Teacher PDF notes upload | 'upload PDF notes'
+confirmed | feature | Course dashboard (Each course should have a separate dashboard) | 'Each course should have a separate dashboard'
+confirmed | responsibility | Student role | 'Students'
+confirmed | responsibility | Teacher role | 'Teachers'
+confirmed | responsibility | Administrator role | 'Administrators'

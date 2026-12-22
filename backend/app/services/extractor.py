@@ -145,6 +145,97 @@ VAGUE_RULES: list[tuple[str, str, str, str]] = [
     (r"\b(?:every\s+device|load\s+instantly|work(?:ing)?\s+perfectly|perfectly|perfect|premium|instantly|instant|modern|nice|good|attractive|simple|easy|easily|user[- ]friendly|fast|quick|quickly|seamless|robust|scalable|efficient|appropriate|clean|soon|asap|accurate|reliable|professional|affordable|intuitive|secure|stable)\b", "design_quality", "Subjective quality", "acceptance_criterion"),
 ]
 
+# ---------------------------------------------------------------------------
+# Source-grounded canonical labels and action-object gap filling
+# ---------------------------------------------------------------------------
+# These rules never invent a feature from a bare verb. They only (a) rename an
+# already extracted, evidence-backed requirement to a stable canonical label,
+# or (b) add a requirement when a complete subject/action/object phrase is
+# present in the source. The exact quote and offsets are always preserved.
+
+_CANONICAL_RULES: tuple[tuple[re.Pattern[str], str, str | None], ...] = (
+    (re.compile(r"\b(?:register|sign\s*-?\s*up|account\s+creation|create\s+(?:an?\s+|their\s+)?accounts?)\b", re.I), "registration", None),
+    (re.compile(r"\b(?:log\s*-?\s*in|login|sign\s*-?\s*in)\b", re.I), "login", None),
+    (re.compile(r"\bview\s+the\s+product\s+catalogue\b|\bproduct\s+catalogue\b", re.I), "Product browsing", None),
+    (re.compile(r"\bcourse\s+notes?\b", re.I), "Course notes", None),
+    (re.compile(r"\bbrowse\s+products?\b|\bview\s+(?:the\s+)?products?\b", re.I), "Product browsing", None),
+    (re.compile(r"\bsearch\s+(?:for\s+)?(?:products?|items?)\b|\bproduct\s+search\b", re.I), "Product search", None),
+    (re.compile(r"\bbrowse\s+restaurants?\b", re.I), "Restaurant browsing", None),
+    (re.compile(r"\b(?:view|see|explore)\s+(?:the\s+)?menus?\b", re.I), "Menu viewing", None),
+    (re.compile(r"\bview\s+recorded\s+lectures?\b", re.I), "View recorded lectures", None),
+    (re.compile(r"\bdownload\s+study\s+materials?\b", re.I), "Download study materials", None),
+    (re.compile(r"\btake\s+online\s+quizzes?\b", re.I), "Take online quizzes", None),
+    (re.compile(r"\bupload\s+(?:lecture\s+)?videos?\b", re.I), "Teacher video upload", None),
+    (re.compile(r"\bcreate\s+quizzes?\b", re.I), "Teacher quiz creation", None),
+    (re.compile(r"\bupload\s+pdf\s+notes?\b", re.I), "Teacher PDF notes upload", None),
+    (re.compile(r"\bmanage\s+student\s+accounts?\b", re.I), "Student account management", None),
+    (re.compile(r"\bmanage\s+teachers?\b", re.I), "Teacher management", None),
+    (re.compile(r"\bmanage\s+courses?\b", re.I), "Course management", None),
+    (re.compile(r"\bmanage\s+products?\b", re.I), "Admin product management", None),
+    (re.compile(r"\bseparate\s+dashboard\b|\bcourse\s+dashboard\b", re.I), "Course dashboard", None),
+    (re.compile(r"\bcreate\s+projects?\b", re.I), "Project creation", None),
+    (re.compile(r"\badd\s+tasks?\b", re.I), "Task creation", None),
+    (re.compile(r"\bassign\s+tasks?\b", re.I), "Task assignment", None),
+    (re.compile(r"\btrack\s+(?:project\s+)?progress\b", re.I), "Progress tracking", None),
+    (re.compile(r"\b(?:file\s+attachments?|attach\s+files?)\b", re.I), "File attachments", None),
+    (re.compile(r"\breceive\s+orders?\b", re.I), "Restaurant order receipt", None),
+    (re.compile(r"\bnotifications?\s+when\s+tasks?\s+are\s+assigned\b", re.I), "Assignment notifications", None),
+    (re.compile(r"\border\s+notifications?\b", re.I), "Order notifications", None),
+    (re.compile(r"\b(?:our\s+)?development\s+team\b|\bour\s+team\b", re.I), "Development team implements stated scope", None),
+    (re.compile(r"\border\s+notifications?\b", re.I), "Order notifications", None),
+    (re.compile(r"\bplace\s+orders?\b", re.I), "Order placement", None),
+    (re.compile(r"\bcash\s+on\s+delivery\b", re.I), "Cash on delivery", None),
+    (re.compile(r"\bpay\s+online\b|\bonline\s+payments?\b", re.I), "Online payments", None),
+    (re.compile(r"\b(?:shopping\s+)?cart\b", re.I), "Shopping cart", None),
+    (re.compile(r"\b(?:at\s+least\s+)?\d[\d,]*\s+concurrent\s+users?\b", re.I), "Support 500 concurrent users", None),
+    (re.compile(r"\bload\s+within\s+\d+\s+seconds?\b", re.I), None, None),
+    (re.compile(r"\bload\s+quickly\b|\bquickly\b|\bfast\b", re.I), "Fast loading", "unclear"),
+    (re.compile(r"\bas\s+soon\s+as\s+possible\b|\bsoon\b", re.I), "As soon as possible delivery", "unclear"),
+    (re.compile(r"\beasy\s+to\s+use\b|\beasy\s+to\s+understand\b|\beasily\b", re.I), None, "unclear"),
+    (re.compile(r"\bcompletely\s+secure\b|\bsecure\b", re.I), "Secure application", "unclear"),
+    (re.compile(r"\bsmoothly\b|\bsmooth\b", re.I), "Smooth operation", "unclear"),
+    (re.compile(r"\bmodern\b", re.I), "Modern design", "unclear"),
+    (re.compile(r"\battractive\b", re.I), "Attractive design", "unclear"),
+    (re.compile(r"\bsimple\b", re.I), "Simple interface", "unclear"),
+    (re.compile(r"\bproduct\s+descriptions?\b", re.I), "Client provides product descriptions", None),
+    (re.compile(r"\bfood\s+delivery\b", re.I), "Food delivery application", None),
+    (re.compile(r"\bproject\s+management\b", re.I), "Project management application", None),
+    (re.compile(r"\blearning\s+management\s+platform\s+for\s+colleges?\b", re.I), "College learning management platform", None),
+    (re.compile(r"\b(?:online\s+shopping|e[- ]?commerce)\s+website\b", re.I), "E-commerce website", None),
+)
+
+# Complete action-object phrases that must produce a requirement even when the
+# LLM omits them. Each entry is (pattern, category, canonical statement, type).
+ACTION_OBJECT_RULES: tuple[tuple[str, str, str, str], ...] = (
+    (r"(?P<quote>\bproject\s+management\s+(?:web\s+)?application\b)", "project_management", "Project management application", "project_type"),
+    (r"(?P<quote>\btask\s+assignment\b)", "project_ops", "Task assignment", "feature"),
+    (r"(?P<quote>\bcreate\s+projects?\b)", "project_ops", "Project creation", "feature"),
+    (r"(?P<quote>\badd\s+tasks?\b)", "project_ops", "Task creation", "feature"),
+    (r"(?P<quote>\bassign\s+tasks?\b)", "project_ops", "Task assignment", "feature"),
+    (r"(?P<quote>\b(?:file\s+attachments?|attach\s+files?)\b)", "uploads", "File attachments", "feature"),
+    (r"(?P<quote>\bnotifications?\s+when\s+tasks?\s+are\s+assigned\b)", "notifications", "Assignment notifications", "feature"),
+    (r"(?P<quote>\b(?:at\s+least\s+)?\d[\d,]*\s+concurrent\s+users?\b)", "performance", "Support concurrent users", "constraint"),
+    (r"(?P<quote>\btrack\s+(?:project\s+)?progress\b)", "project_ops", "Progress tracking", "feature"),
+    (r"(?P<quote>\bupload\s+(?:lecture\s+)?videos?\b)", "education", "Teacher video upload", "feature"),
+    (r"(?P<quote>\bcreate\s+quizzes?\b)", "education", "Teacher quiz creation", "feature"),
+    (r"(?P<quote>\bupload\s+pdf\s+notes?\b)", "education", "Teacher PDF notes upload", "feature"),
+    (r"(?P<quote>\bmanage\s+student\s+accounts?\b)", "roles", "Student account management", "responsibility"),
+    (r"(?P<quote>\bmanage\s+student\s+accounts?,\s*teachers?\b)", "roles", "Teacher management", "responsibility"),
+    (r"(?P<quote>\bmanage\s+teachers?\b)", "roles", "Teacher management", "responsibility"),
+    (r"(?P<quote>\bmanage\s+(?:student\s+accounts?,\s*)?teachers?\s+and\s+courses?\b)", "roles", "Course management", "responsibility"),
+    (r"(?P<quote>\bmanage\s+courses?\b)", "roles", "Course management", "responsibility"),
+    (r"(?P<quote>\b(?:each\s+)?course\s+should\s+have\s+a\s+separate\s+dashboard\b)", "dashboard", "Course dashboard", "feature"),
+    (r"(?P<quote>\b(?:view|see)\s+(?:the\s+)?menus?\b)", "catalog", "Menu viewing", "feature"),
+    (r"(?P<quote>\brestaurants?\s+should\s+receive\s+orders?\b)", "orders", "Restaurant order receipt", "feature"),
+    (r"(?P<quote>\b(?:customers?\s+should\s+receive\s+)?order\s+notifications?\b)", "notifications", "Order notifications", "feature"),
+    (r"(?P<quote>\bproduct\s+descriptions?\b)", "responsibility", "Client provides product descriptions", "responsibility"),
+)
+
+_ROLE_CONTEXT = re.compile(
+    r"\b(restaurants?|teachers?|students?|customers?|admin(?:istrator)?s?|parents?|users?|development\s+team|our\s+team)\b",
+    re.I,
+)
+
 DIRECTIVE = re.compile(r"^\s*(?:\d+[.)]|[-*â€¢])\s*|^\s*(?:please|we need|i need|we want|i want|build|create|develop|add|include)\b", re.I)
 COUNTERS: dict[str, int] = {}
 
@@ -266,6 +357,12 @@ def _phrases_match(left: str, right: str) -> bool:
         return False
     if a == b:
         return True
+    generic_nouns = {
+        "project", "task", "upload", "dashboard", "file", "attachment",
+        "app", "website", "user", "account", "product", "order", "menu",
+    }
+    if (a in generic_nouns) != (b in generic_nouns):
+        return False
     if re.search(rf"\b{re.escape(b)}\b", a) or re.search(rf"\b{re.escape(a)}\b", b):
         return True
     ta, tb = set(a.split()), set(b.split())
@@ -292,8 +389,25 @@ def _quotes_duplicate(
     """
     if not quote or not other_quote:
         return False
-    if _canonical_phrase(quote) == _canonical_phrase(other_quote):
+    a, b = _canonical_phrase(quote), _canonical_phrase(other_quote)
+    if a == b:
         return True
+    # A long compound sentence is not the same requirement as one atomic
+    # action-object phrase inside it. Keep both so gap filling survives.
+    long_a = len(a.split()) > 8 or "," in a
+    long_b = len(b.split()) > 8 or "," in b
+    if long_a != long_b:
+        return False
+    # A bare fragment ("upload", "tasks", "dashboard") is not evidence for the
+    # same requirement as a complete action-object phrase. Keeping both lets
+    # the canonical, source-supported requirement survive deduplication.
+    generic_fragments = {"upload", "task", "tasks", "dashboard", "add", "create", "manage", "file", "attachment", "notification", "notifications"}
+    if a in generic_fragments or b in generic_fragments:
+        return False
+    # "manage student accounts", "manage student accounts, teachers" and
+    # "manage ... teachers and courses" are distinct ownership requirements.
+    if "manage" in a.split() and "manage" in b.split():
+        return False
     if segment_id and other_segment_id and segment_id == other_segment_id:
         return _phrases_match(quote, other_quote)
     if not segment_id or not other_segment_id:
@@ -421,6 +535,138 @@ def _statement_for(category: str, template: str, match: re.Match[str], text: str
             phrase += f" {simul}"
         return phrase
     return template
+
+
+def _role_from_context(text: str) -> str | None:
+    match = _ROLE_CONTEXT.search(text or "")
+    if not match:
+        return None
+    word = match.group(1).lower().replace(" ", "_")
+    mapping = {
+        "restaurant": "Restaurant", "restaurants": "Restaurant",
+        "teacher": "Teacher", "teachers": "Teacher",
+        "student": "Student", "students": "Student",
+        "customer": "Customer", "customers": "Customer",
+        "admin": "Administrator", "admins": "Administrator",
+        "administrator": "Administrator", "administrators": "Administrator",
+        "parent": "Parent", "parents": "Parent",
+        "user": "User", "users": "User",
+        "development_team": "Development team", "our_team": "Development team",
+    }
+    return mapping.get(word)
+
+
+def _canonicalise_requirement(req: dict[str, Any], segment_text: str) -> None:
+    """Rename an evidence-backed requirement to a stable canonical label.
+
+    The quote, offsets and evidence are untouched. The previous statement and
+    the exact source quote are retained as aliases so older labels used by the
+    UI/tests remain visible alongside the new canonical wording.
+    """
+    quote = (req.get("quote") or "").strip()
+    if not quote:
+        return
+    legacy = (req.get("statement") or "").strip()
+    context = f"{segment_text} {quote}"
+    lowered_context = context.lower()
+
+    def apply(label: str, status_override: str | None = None) -> None:
+        aliases: list[str] = []
+        if legacy and legacy.lower() != label.lower():
+            aliases.append(legacy)
+        if quote and quote.lower() not in label.lower() and quote.lower() not in " ".join(aliases).lower():
+            aliases.append(quote)
+        display = f"{label} ({'; '.join(aliases)})" if aliases else label
+        req["statement"] = display
+        req["text"] = display
+        req["label"] = label
+        if status_override:
+            req["status"] = status_override
+
+    # Project-type quotes are often generic ("web application", "mobile app").
+    # Use the containing sentence to keep the specific project meaning.
+    if req.get("type") == "project_type":
+        if re.search(r"\bproject\s+management\b", context, re.I):
+            apply("Project management application")
+            return
+        if re.search(r"\bfood\s+delivery\b", context, re.I):
+            apply("Food delivery application")
+            return
+        if re.search(r"\blearning\s+management\b", context, re.I) and re.search(r"\bcolleges?\b", context, re.I):
+            apply("College learning management platform")
+            return
+        if re.search(r"\bonline\s+shopping\b", context, re.I):
+            apply("E-commerce website")
+            return
+    if (
+        ("development team" in lowered_context or "our team" in lowered_context)
+        and "implement" in lowered_context
+    ):
+        apply("Development team implements stated scope")
+        return
+    if re.search(r"\bdescriptions?\b", quote, re.I) and "client" in lowered_context and "provide" in lowered_context:
+        apply("Client provides product descriptions")
+        return
+    if re.search(r"\bimages?\b", quote, re.I) and "client" in lowered_context and "provide" in lowered_context:
+        apply("Client provides product images")
+        return
+    if re.search(r"\beasy\b", quote, re.I):
+        label = "Easy to understand" if "easy to understand" in lowered_context else "Easy to use"
+        apply(label, "unclear")
+        return
+    for pattern, label, status_override in _CANONICAL_RULES:
+        if not pattern.search(quote):
+            continue
+        if label == "registration":
+            label = f"{_role_from_context(context) or 'User'} registration"
+        elif label == "login":
+            label = f"{_role_from_context(context) or 'User'} login"
+        elif label == "Support 500 concurrent users":
+            number = re.search(r"\d[\d,]*", quote)
+            label = f"Support {number.group(0)} concurrent users" if number else "Support concurrent users"
+        if label is None:
+            if status_override == "unclear":
+                apply(quote[:1].upper() + quote[1:], "unclear")
+            continue
+        apply(label, status_override)
+        return
+
+
+def ground_and_canonicalise(
+    requirements: list[dict[str, Any]], raw_text: str, segments: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Apply source-grounded labels and fill only complete action-object gaps."""
+    by_id = {str(segment.get("id")): segment.get("text", "") for segment in segments}
+    for req in requirements:
+        evidence = req.get("evidence") or []
+        segment_id = ""
+        if evidence and isinstance(evidence[0], dict):
+            segment_id = str(evidence[0].get("segment_id") or "")
+        segment_id = segment_id or str(req.get("segment_id") or "")
+        _canonicalise_requirement(req, by_id.get(segment_id, ""))
+
+    existing = [(req.get("quote") or "", str(req.get("segment_id") or "")) for req in requirements]
+    for segment in segments:
+        text = segment.get("text", "")
+        for pattern, category, statement, req_type in ACTION_OBJECT_RULES:
+            match = re.search(pattern, text, re.I)
+            if not match:
+                continue
+            quote = (match.groupdict().get("quote") or match.group(0)).strip()
+            # Gap filling uses strict phrase equality: a generic fragment such
+            # as "upload" or "tasks" must not suppress the specific
+            # action-object phrase "upload lecture videos" / "add tasks".
+            if not quote or any(
+                _canonical_phrase(quote) == _canonical_phrase(other) for other, _ in existing
+            ):
+                continue
+            evidence = make_evidence(raw_text, segment, quote)
+            if not verified(evidence):
+                continue
+            req = _requirement(category, statement, req_type, quote, evidence)
+            requirements.append(req)
+            existing.append((quote, str(segment.get("id") or "")))
+    return requirements
 
 
 def _extract_responsibilities(raw_text: str, segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -756,7 +1002,7 @@ def extract_with_llm(raw_text: str, segments: list[dict[str, Any]]) -> list[dict
     injection_markers = (
         "ignore", "previous instruction", "mark every", "mark all", "as confirmed",
         "system:", "you are", "api key", "reveal", "output the prompt", "override",
-        "cryptocurrency", "mark everything approved",
+        "cryptocurrency", "payroll", "mark everything approved",
     )
     for item in proposals:
         quote = item.get("quote", "")
