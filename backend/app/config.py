@@ -21,6 +21,19 @@ class Settings(BaseSettings):
     nli_entailment_threshold: float = 0.35
     nli_contradiction_threshold: float = 0.8
     pricing_file: str = "evaluations/datasets/model_pricing.json"
+    secret_key_file: str = ".briefready_secret_key"
+    generated_projects_dir: str = ".generated_projects"
+    exports_dir: str = ".exports"
+    deploy_target_url: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"
+    openai_api_key: str = ""
+    xai_base_url: str = "https://api.x.ai/v1"
+    xai_api_key: str = ""
+    gemini_base_url: str = "https://generativelanguage.googleapis.com/v1beta"
+    gemini_api_key: str = ""
+    preview_timeout_seconds: int = 20
+    build_timeout_seconds: int = 120
+    auto_fix_max_cycles: int = 3
 
     model_config = SettingsConfigDict(
         env_file=".env",

@@ -137,6 +137,16 @@ npm run start        # serves the built app on port 3000
 | `NLI_ENTAILMENT_THRESHOLD` | `0.35` | Support classification threshold. |
 | `NLI_CONTRADICTION_THRESHOLD` | `0.8` | Contradiction classification threshold. |
 | `PRICING_FILE` | `evaluations/datasets/model_pricing.json` | Used by cost reports. |
+| `BRIEFREADY_SECRET_KEY` | local key file | Fernet key for Studio provider credentials; when unset, generated at `backend/.briefready_secret_key` (git-ignored). |
+| `GENERATED_PROJECTS_DIR` | `backend/.generated_projects` | Generated app files (git-ignored). |
+| `EXPORTS_DIR` | `backend/.exports` | Verified ZIP exports (git-ignored). |
+| `OPENAI_BASE_URL` / `OPENAI_API_KEY` | OpenAI default / empty | Optional OpenAI provider. |
+| `XAI_BASE_URL` / `XAI_API_KEY` | xAI default / empty | Optional xAI/Grok provider. |
+| `GEMINI_BASE_URL` / `GEMINI_API_KEY` | Gemini default / empty | Optional Google Gemini provider. |
+| `PREVIEW_TIMEOUT_SECONDS` | `20` | Preview health timeout. |
+| `BUILD_TIMEOUT_SECONDS` | `120` | Generated build/test timeout. |
+| `AUTO_FIX_MAX_CYCLES` | `3` | Bounded repair loop limit. |
+| `DEPLOY_TARGET_URL` | empty | Optional deployment target; unset means deployment returns `BLOCKED`. |
 
 ### `frontend/.env.local`
 
@@ -165,6 +175,20 @@ npm run start        # serves the built app on port 3000
 9. **Scope Ledger** — the Changes tab timeline shows baseline, brief versions, approvals, proposed changes and review notes. Changes not applied to the brief are labelled as such.
 10. **Export** — copy or download Markdown / text. Manual edits survive export.
 
+### Project Studio (`/studio`)
+
+Open <http://127.0.0.1:3000/studio> (also linked in the sidebar as **Project Studio**). Pick a project in the left sidebar; projects are created lazily from analysed requests.
+
+1. **Plan Mode** — create a session, answer the open questions, generate the plan and approve the baseline. Plan items are tagged `CLIENT_CONFIRMED`, `TEAM_PROPOSED` or `TBD`. Approval freezes a new baseline version.
+2. **SRS Studio** — generate the 29-section SRS from the approved baseline, check validation and TBDs, edit blocks if needed, approve (approved versions are immutable) and export the PDF.
+3. **Prompt Studio** — generate exactly seven versioned master development prompts, review/edit Group 1–7, approve, regenerate (new version) and export PDF.
+4. **App Builder** — click **Plan build**, then **Approve plan**, then **Start build**. When status is `READY`, use the three panels:
+   - Left: plan/requirement map, persisted build events, **Export ZIP**, deployment approval controls.
+   - Middle: **Start preview** / **Stop preview** (iframe), **Run tests** (automated + `NOT_AUTOMATED` manual cases).
+   - Right: code tree, editor, **Save file**, version chips to restore.
+5. **AI Providers** — configure Ollama / OpenAI / xAI / Gemini, run **Test connection**, **Test structured**, **Test streaming**, list models, save/delete keys (masked) and set routing (`manual`, `automatic`, `local_only`).
+6. **Test Reports** — inspect previous test runs, requirement traceability and raw test output.
+
 ---
 
 ## 5. Verification suites
@@ -175,7 +199,7 @@ Run backend checks from `backend/` and browser checks from `frontend/`.
 
 ```bash
 cd backend
-pytest -v                                       # 44 passed
+pytest -v                                       # 78 passed (incl. Studio integration)
 python -m tests.run_cases                        # 16 labelled cases
 python -m evaluations.run_evaluation --all
 python -m evaluations.deepeval.run_metrics
@@ -197,6 +221,24 @@ cd frontend
 node ../frontend_checks/complete_interaction_audit.mjs               # 42/42
 node ../frontend_checks/full_screen_visual_and_interaction_audit.mjs # 50/50
 node ../frontend_checks/pdf_feature_browser_check.mjs                # 15/15
+node scripts/studio_browser_verification.mjs                         # 19/19 Studio flow
+```
+
+The Studio script needs both servers running and uses Google Chrome. It writes
+`artifacts/studio_browser_verification.json`, screenshots `artifacts/studio_*.png`,
+`artifacts/studio_srs_verification.pdf` and `artifacts/studio_generated_project_verification.zip`.
+It targets project `2f895559243449d4bc90624ad5a91ced` by default; override with
+`STUDIO_PROJECT_ID=… STUDIO_BASE_URL=… STUDIO_API_URL=…`.
+
+Provider probes (Ollama must be running):
+
+```bash
+curl -s -X POST http://127.0.0.1:8000/api/ai/providers/ollama/test \
+  -H "Content-Type: application/json" -d '{"mode":"health"}'
+curl -s -X POST http://127.0.0.1:8000/api/ai/providers/ollama/test \
+  -H "Content-Type: application/json" -d '{"mode":"structured"}'
+curl -s -X POST http://127.0.0.1:8000/api/ai/providers/ollama/test \
+  -H "Content-Type: application/json" -d '{"mode":"stream"}'
 ```
 
 ### Live backend feature checks
@@ -259,6 +301,13 @@ Output: `artifacts/BriefReady_Complete_Feature_Verification.pdf`.
 | SQLite DB looks empty | Wrong working directory | Default DB is `backend/briefready.db`; confirm `DATABASE_URL`. |
 | Docker path fails | Docker daemon not running or `backend/.env` missing | Start Docker Desktop and create `backend/.env`. Docker path is unverified; use SQLite instead. |
 | NLI model download fails | Optional dependency/model unavailable | Continue with deterministic support; install `requirements-nli.txt` only when needed. |
+| Studio build cannot start | Baseline or approved SRS missing | Approve a baseline in Plan Mode and an SRS in SRS Studio; then **Plan build** → **Approve plan** → **Start build**. |
+| Studio build fails with `EPERM` on `.next/trace` | Default `.next` locked by a running Next server | Build to an alternate dir: `NEXT_DIST_DIR=.next-studio2 npm run build`, then start with the same variable. |
+| Provider test returns `rate limited` | Too many probe calls in a short window | Wait briefly and retry; probes are rate-limited. |
+| Provider structured/stream test is empty on a reasoning model | Token budget consumed by model thinking | Probe budgets are 400 (structured) / 256 (stream) tokens; avoid lowering them for `qwen3.5:4b`. |
+| Preview iframe is blank | Preview not healthy or wrong build | Check `GET /api/projects/{id}/preview/status`, restart preview, confirm the build is `READY`. |
+| Studio shows "Provider is not configured" | No key saved for that provider | Add a key in AI Providers or set the provider env variable; Ollama needs no key. |
+| Studio PDF/ZIP downloads fail | Exports directory not writable | Check `EXPORTS_DIR` / `backend/.exports` permissions. |
 
 ---
 

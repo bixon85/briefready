@@ -1,6 +1,6 @@
 "use client";
 
-import { CircleHelp, FolderOpen, House, Settings2, Sparkles } from "lucide-react";
+import { CircleHelp, FolderOpen, House, PanelsTopLeft, Settings2, Sparkles } from "lucide-react";
 
 export type RailView = "home" | "requests" | "new" | "analysis";
 
@@ -52,6 +52,14 @@ export function IconRail({
             </button>
           );
         })}
+        <a
+          href="/studio"
+          title="Project Studio"
+          aria-label="Project Studio"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-slate-400 transition hover:bg-indigo-50 hover:text-indigo-600"
+        >
+          <PanelsTopLeft size={19} strokeWidth={1.8} />
+        </a>
       </nav>
       <div className="mt-auto flex flex-col items-center gap-2">
         <button

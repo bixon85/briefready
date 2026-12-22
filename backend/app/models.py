@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import Boolean, Float, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, Float, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -250,3 +250,238 @@ class Audit(Base):
     created_at: Mapped[str] = mapped_column(String(40), default=_now)
 
     request: Mapped[Request] = relationship(back_populates="audits")
+
+
+# ---------------------------------------------------------------------------
+# Master integration entities.  These are additive tables; existing Request
+# tables and routes remain the requirement-analysis core.
+# ---------------------------------------------------------------------------
+
+
+class Project(Base):
+    __tablename__ = "projects"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    request_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("requests.id", ondelete="CASCADE"), nullable=True, unique=True
+    )
+    name: Mapped[str] = mapped_column(String(300), default="Untitled project")
+    slug: Mapped[str] = mapped_column(String(160), default="")
+    description: Mapped[str] = mapped_column(Text, default="")
+    project_type: Mapped[str] = mapped_column(String(120), default="software")
+    lifecycle_status: Mapped[str] = mapped_column(String(40), default="requirements")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class PlanningSession(Base):
+    __tablename__ = "planning_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    baseline_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    status: Mapped[str] = mapped_column(String(30), default="active")
+    plan_version: Mapped[int] = mapped_column(Integer, default=0)
+    plan_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class PlanMessage(Base):
+    __tablename__ = "plan_messages"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("planning_sessions.id", ondelete="CASCADE"))
+    role: Mapped[str] = mapped_column(String(20), default="assistant")
+    kind: Mapped[str] = mapped_column(String(30), default="message")
+    content: Mapped[str] = mapped_column(Text, default="")
+    question_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class PlanAnswer(Base):
+    __tablename__ = "plan_answers"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("planning_sessions.id", ondelete="CASCADE"))
+    question_id: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    question: Mapped[str] = mapped_column(Text, default="")
+    answer: Mapped[str] = mapped_column(Text, default="")
+    source: Mapped[str] = mapped_column(String(30), default="user")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class ProjectBaseline(Base):
+    __tablename__ = "project_baselines"
+    __table_args__ = (UniqueConstraint("project_id", "version", name="uq_baseline_project_version"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    snapshot_json: Mapped[str] = mapped_column(Text, default="{}")
+    approval_state: Mapped[str] = mapped_column(String(30), default="approved")
+    approved_by: Mapped[str] = mapped_column(String(120), default="project owner")
+    approved_at: Mapped[str] = mapped_column(String(40), default=_now)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class SrsDocument(Base):
+    __tablename__ = "srs_documents"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    baseline_id: Mapped[str] = mapped_column(ForeignKey("project_baselines.id", ondelete="CASCADE"))
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(String(30), default="draft")
+    content_json: Mapped[str] = mapped_column(Text, default="{}")
+    provider: Mapped[str] = mapped_column(String(60), default="deterministic")
+    model: Mapped[str] = mapped_column(String(120), default="deterministic-v1")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+    approved_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class PromptGroup(Base):
+    __tablename__ = "prompt_groups"
+    __table_args__ = (UniqueConstraint("project_id", "group_number", "version", name="uq_prompt_group_version"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    srs_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    group_number: Mapped[int] = mapped_column(Integer)
+    title: Mapped[str] = mapped_column(String(200), default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(String(30), default="draft")
+    content_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+    approved_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class BuildJob(Base):
+    __tablename__ = "build_jobs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    baseline_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    srs_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    prompt_group_ids_json: Mapped[str] = mapped_column(Text, default="[]")
+    status: Mapped[str] = mapped_column(String(30), default="QUEUED")
+    phase: Mapped[str] = mapped_column(String(40), default="QUEUED")
+    progress: Mapped[int] = mapped_column(Integer, default=0)
+    plan_json: Mapped[str] = mapped_column(Text, default="{}")
+    approved_plan: Mapped[bool] = mapped_column(Boolean, default=False)
+    current_file: Mapped[str] = mapped_column(String(300), default="")
+    error: Mapped[str] = mapped_column(Text, default="")
+    provider: Mapped[str] = mapped_column(String(60), default="deterministic")
+    model: Mapped[str] = mapped_column(String(120), default="deterministic-v1")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+    started_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    finished_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class BuildEvent(Base):
+    __tablename__ = "build_events"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    job_id: Mapped[str] = mapped_column(ForeignKey("build_jobs.id", ondelete="CASCADE"))
+    seq: Mapped[int] = mapped_column(Integer, default=1)
+    phase: Mapped[str] = mapped_column(String(40), default="")
+    message: Mapped[str] = mapped_column(Text, default="")
+    file_ref: Mapped[str] = mapped_column(String(300), default="")
+    meta_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class GeneratedFile(Base):
+    __tablename__ = "generated_files"
+    __table_args__ = (UniqueConstraint("project_id", "path", name="uq_generated_file_path"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    job_id: Mapped[str] = mapped_column(String(36), default="")
+    path: Mapped[str] = mapped_column(String(400), default="")
+    content: Mapped[str] = mapped_column(Text, default="")
+    language: Mapped[str] = mapped_column(String(40), default="text")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class FileVersion(Base):
+    __tablename__ = "file_versions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    file_id: Mapped[str] = mapped_column(ForeignKey("generated_files.id", ondelete="CASCADE"))
+    project_id: Mapped[str] = mapped_column(String(36), default="")
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    content: Mapped[str] = mapped_column(Text, default="")
+    source: Mapped[str] = mapped_column(String(40), default="generated")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class TestRun(Base):
+    __tablename__ = "test_runs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    build_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    status: Mapped[str] = mapped_column(String(30), default="RUNNING")
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    passed: Mapped[int] = mapped_column(Integer, default=0)
+    failed: Mapped[int] = mapped_column(Integer, default=0)
+    skipped: Mapped[int] = mapped_column(Integer, default=0)
+    results_json: Mapped[str] = mapped_column(Text, default="{}")
+    traceability_json: Mapped[str] = mapped_column(Text, default="[]")
+    started_at: Mapped[str] = mapped_column(String(40), default=_now)
+    finished_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class Deployment(Base):
+    __tablename__ = "deployments"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    build_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    status: Mapped[str] = mapped_column(String(40), default="BLOCKED")
+    target: Mapped[str] = mapped_column(String(300), default="")
+    approved_by: Mapped[str] = mapped_column(String(120), default="")
+    approval_text: Mapped[str] = mapped_column(Text, default="")
+    detail_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class ProviderCredential(Base):
+    __tablename__ = "provider_credentials"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    provider: Mapped[str] = mapped_column(String(40), unique=True)
+    encrypted_key: Mapped[str] = mapped_column(Text, default="")
+    key_last4: Mapped[str] = mapped_column(String(8), default="")
+    configured: Mapped[bool] = mapped_column(Boolean, default=False)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class AppSetting(Base):
+    __tablename__ = "app_settings"
+
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+    value_json: Mapped[str] = mapped_column(Text, default="{}")
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+class PreviewSession(Base):
+    __tablename__ = "preview_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(ForeignKey("projects.id", ondelete="CASCADE"))
+    build_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    status: Mapped[str] = mapped_column(String(30), default="stopped")
+    port: Mapped[int] = mapped_column(Integer, default=0)
+    pid: Mapped[int] = mapped_column(Integer, default=0)
+    url: Mapped[str] = mapped_column(String(300), default="")
+    logs: Mapped[str] = mapped_column(Text, default="")
+    started_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    stopped_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    last_health: Mapped[str] = mapped_column(String(40), default="")

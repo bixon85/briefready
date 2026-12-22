@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.status import HTTP_429_TOO_MANY_REQUESTS
 
 from app.api.routes import router
+from app.api.studio_routes import router as studio_router
 from app.config import get_settings
 from app.database import init_db
 
@@ -29,6 +30,7 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(studio_router)
 
 # Lightweight in-memory rate limit on analysis endpoints (100 requests/minute/IP).
 _hits: dict[str, deque[float]] = defaultdict(deque)

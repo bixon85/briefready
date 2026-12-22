@@ -8,6 +8,8 @@ __pycache__/
 # Node
 node_modules/
 .next/
+.next-old*/
+.next-studio*/
 out/
 *.tsbuildinfo
 
@@ -34,3 +36,12 @@ artifacts/pdf_recheck_*/
 
 # Local PostgreSQL verification cluster (runtime data)
 backend/.pgdata_verify/
+
+# Master-plan integration runtime data and audit scratch
+_aspark_audit/
+_aspark_audit_arch/
+backend/.generated_projects/
+backend/.exports/
+backend/.briefready_secret_key
+backend/.preview_logs/
+prompt to proj.zip

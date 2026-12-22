@@ -1,0 +1,157 @@
+{
+  "started_at": "2026-12-22T11:01:43.487Z",
+  "base_url": "http://127.0.0.1:3000",
+  "api_url": "http://127.0.0.1:8000",
+  "project_id": "2f895559243449d4bc90624ad5a91ced",
+  "browser": "Google Chrome via Playwright",
+  "steps": [
+    {
+      "name": "Studio route loads",
+      "status": "PASS",
+      "detail": "HTTP 200 with six workspace tabs",
+      "at": "2026-12-22T11:02:04.873Z"
+    },
+    {
+      "name": "Plan session created",
+      "status": "PASS",
+      "detail": "Open questions rendered from real analysis",
+      "at": "2026-12-22T11:02:06.117Z"
+    },
+    {
+      "name": "Planning answer persisted",
+      "status": "PASS",
+      "detail": "Answer submitted with question id and session",
+      "at": "2026-12-22T11:02:07.595Z"
+    },
+    {
+      "name": "Plan generated",
+      "status": "PASS",
+      "detail": "Plan v1 contains CLIENT_CONFIRMED, TEAM_PROPOSED and TBD items",
+      "at": "2026-12-22T11:02:07.799Z"
+    },
+    {
+      "name": "Baseline approved",
+      "status": "PASS",
+      "detail": "Baseline frozen and shown as immutable",
+      "at": "2026-12-22T11:02:08.122Z"
+    },
+    {
+      "name": "SRS generated and validated",
+      "status": "PASS",
+      "detail": "All structural checks passed; TBD list present",
+      "at": "2026-12-22T11:02:08.335Z"
+    },
+    {
+      "name": "SRS approved",
+      "status": "PASS",
+      "detail": "Approved version is immutable",
+      "at": "2026-12-22T11:02:08.533Z"
+    },
+    {
+      "name": "SRS PDF downloaded",
+      "status": "PASS",
+      "detail": "16271 bytes",
+      "at": "2026-12-22T11:02:09.056Z"
+    },
+    {
+      "name": "Seven prompt groups generated",
+      "status": "PASS",
+      "detail": "7/7 groups; Group 4 is project-specific and approved",
+      "at": "2026-12-22T11:02:09.602Z"
+    },
+    {
+      "name": "Build plan created",
+      "status": "PASS",
+      "detail": "Plan waits for explicit approval before writing files",
+      "at": "2026-12-22T11:02:09.806Z"
+    },
+    {
+      "name": "Build plan approved",
+      "status": "PASS",
+      "detail": "Job moved to QUEUED",
+      "at": "2026-12-22T11:02:09.900Z"
+    },
+    {
+      "name": "Build reached READY",
+      "status": "PASS",
+      "detail": "Persisted events and generated files present",
+      "at": "2026-12-22T11:02:13.396Z"
+    },
+    {
+      "name": "Preview running",
+      "status": "PASS",
+      "detail": "Iframe loaded \"Build a website with login and product listings.\" with 3 scope items",
+      "at": "2026-12-22T11:02:14.368Z"
+    },
+    {
+      "name": "Preview stopped",
+      "status": "PASS",
+      "detail": "Preview process stopped and state persisted",
+      "at": "2026-12-22T11:02:14.504Z"
+    },
+    {
+      "name": "Requirement tests run",
+      "status": "PASS",
+      "detail": "Automated tests passed; uncovered requirements marked manual/not automated",
+      "at": "2026-12-22T11:02:16.476Z"
+    },
+    {
+      "name": "ZIP export downloaded",
+      "status": "PASS",
+      "detail": "8765 bytes",
+      "at": "2026-12-22T11:02:16.691Z"
+    },
+    {
+      "name": "Generated file edited and versioned",
+      "status": "PASS",
+      "detail": "README.md saved as v2 with manual version history",
+      "at": "2026-12-22T11:02:17.638Z"
+    },
+    {
+      "name": "Provider health test",
+      "status": "PASS",
+      "detail": "Ollama health check returned OK from the settings UI",
+      "at": "2026-12-22T11:02:18.060Z"
+    },
+    {
+      "name": "Mobile layout",
+      "status": "PASS",
+      "detail": "No horizontal overflow at 390px (390px content vs 390px viewport)",
+      "at": "2026-12-22T11:02:18.862Z"
+    }
+  ],
+  "console_errors": [],
+  "page_errors": [],
+  "screenshots": [
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_01_plan_generated.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_02_baseline_approved.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_03_srs_approved.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_04_prompts.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_05_build_ready.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_06_preview_running.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_07_tests.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_08_file_edit.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_09_providers.png",
+    "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_10_mobile.png"
+  ],
+  "downloads": [
+    {
+      "name": "SRS PDF",
+      "path": "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_srs_verification.pdf",
+      "size": 16271
+    },
+    {
+      "name": "Generated project ZIP",
+      "path": "C:\\Users\\darak\\Downloads\\wecodecoders\\artifacts\\studio_generated_project_verification.zip",
+      "size": 8765
+    }
+  ],
+  "mobile": {
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "bodyScrollWidth": 390,
+    "overflow": false
+  },
+  "passed": true,
+  "finished_at": "2026-12-22T11:02:18.862Z"
+}
