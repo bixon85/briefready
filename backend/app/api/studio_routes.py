@@ -421,9 +421,19 @@ def file_versions(project_id: str, file_id: str, db: Session = Depends(get_db)) 
     return app_builder.file_versions(db, project_id, file_id)
 
 
+@router.get("/projects/{project_id}/files/{file_id}/versions/{version}")
+def file_version(project_id: str, file_id: str, version: int, db: Session = Depends(get_db)) -> dict[str, Any]:
+    return app_builder.get_file_version(db, project_id, file_id, version)
+
+
 @router.post("/projects/{project_id}/files/{file_id}/restore")
 def file_restore(project_id: str, file_id: str, payload: studio_schemas.FileRestoreIn, db: Session = Depends(get_db)) -> dict[str, Any]:
     return app_builder.restore_file_version(db, project_id, file_id, payload.version)
+
+
+@router.post("/projects/{project_id}/builds/{build_id}/chat")
+def build_chat(project_id: str, build_id: str, payload: studio_schemas.BuildChatIn, db: Session = Depends(get_db)) -> dict[str, Any]:
+    return app_builder.chat_edit_build(db, project_id, build_id, payload.instruction)
 
 
 @router.post("/projects/{project_id}/preview/start")

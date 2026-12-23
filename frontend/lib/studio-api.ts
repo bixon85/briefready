@@ -107,8 +107,12 @@ export const studioApi = {
     request<AnyRecord>(`/api/projects/${projectId}/files/${fileId}`, patch({ content, note })),
   fileVersions: (projectId: string, fileId: string) =>
     request<AnyRecord[]>(`/api/projects/${projectId}/files/${fileId}/versions`),
+  fileVersion: (projectId: string, fileId: string, version: number) =>
+    request<AnyRecord>(`/api/projects/${projectId}/files/${fileId}/versions/${version}`),
   restoreFile: (projectId: string, fileId: string, version: number) =>
     request<AnyRecord>(`/api/projects/${projectId}/files/${fileId}/restore`, post({ version })),
+  chatEdit: (projectId: string, buildId: string, instruction: string) =>
+    request<AnyRecord>(`/api/projects/${projectId}/builds/${buildId}/chat`, post({ instruction })),
 
   startPreview: (projectId: string, buildId: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/preview/start`, post({ build_id: buildId })),

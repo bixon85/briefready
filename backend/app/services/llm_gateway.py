@@ -168,12 +168,48 @@ def _parse(content: str, schema: type[BaseModel]) -> BaseModel | None:
         return None
 
 
-def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | None:
+def _call_provider_router(db: Any, system: str, user: str, schema: type[BaseModel]) -> BaseModel | None:
+    """Use the DB-configured provider routing when available.
+
+    Returns None on any failure so the call always falls through to the
+    environment-configured gateway instead of making analysis worse.
+    """
+    try:
+        from app.services import provider_service
+
+        result = provider_service.generate_for_task(
+            db, "requirement_extraction", system, user, schema=schema, max_tokens=800,
+        )
+    except Exception:  # noqa: BLE001 - routing must never break analysis
+        return None
+    if not result.ok:
+        return None
+    if result.structured:
+        try:
+            parsed = schema.model_validate(result.structured)
+        except ValidationError:
+            return None
+    else:
+        parsed = _parse(result.text or "", schema)
+    if parsed is not None:
+        _LAST_CALL_META["provider"] = result.provider
+        _LAST_CALL_META["model"] = result.model
+        _LAST_CALL_META["routed"] = True
+    return parsed
+
+
+def call_llm(system: str, user: str, schema: type[BaseModel], db: Any = None) -> BaseModel | None:
     """Call the configured provider once, retry invalid JSON once, then fall back."""
     settings = get_settings()
     provider = settings.llm_provider.lower()
     started = time.monotonic()
     _reset_meta(settings)
+    if provider in {"none", "off", "disabled"}:
+        return None
+    if db is not None:
+        routed = _call_provider_router(db, system, user, schema)
+        if routed is not None:
+            return routed
     if provider == "ollama":
         if not settings.llm_base_url:
             return None
@@ -294,7 +330,7 @@ def call_llm(system: str, user: str, schema: type[BaseModel]) -> BaseModel | Non
     return None
 
 
-def extract(original_text: str) -> list[dict[str, Any]] | None:
+def extract(original_text: str, db: Any = None) -> list[dict[str, Any]] | None:
     """Return LLM-proposed requirements, or None to use the rule-based engine.
 
     Every proposed record is validated against the authoritative Pydantic
@@ -303,7 +339,7 @@ def extract(original_text: str) -> list[dict[str, Any]] | None:
     authoritative for scope.
     """
     user = "<client_message>\n" + original_text + "\n</client_message>"
-    result = call_llm(SYSTEM_PROMPT, user, LLMResponse)
+    result = call_llm(SYSTEM_PROMPT, user, LLMResponse, db=db)
     if result is None:
         return None
     accepted: list[dict[str, Any]] = []

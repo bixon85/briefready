@@ -60,6 +60,10 @@ class FileRestoreIn(BaseModel):
     version: int = Field(ge=1)
 
 
+class BuildChatIn(BaseModel):
+    instruction: str = Field(min_length=1, max_length=4000)
+
+
 class TestRunIn(BaseModel):
     build_id: str | None = None
 

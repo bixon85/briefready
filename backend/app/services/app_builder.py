@@ -29,6 +29,7 @@ from sqlalchemy.orm import Session
 from app import models
 from app.config import get_settings
 from app.database import SessionLocal
+from app.services import codegen
 from app.services import project_service as ps
 
 TERMINAL_STATES = {"READY", "FAILED", "CANCELLED"}
@@ -575,12 +576,8 @@ def _project_dir(project_id: str) -> Path:
 
 
 def _safe_rel_path(path: str) -> str:
-    pure = PurePosixPath(path.replace("\\", "/"))
-    if pure.is_absolute() or ".." in pure.parts or not pure.parts:
-        raise ValueError(f"Unsafe generated file path: {path}")
-    if any(part in {"", ".", ".."} for part in pure.parts):
-        raise ValueError(f"Unsafe generated file path: {path}")
-    return pure.as_posix()
+    """Single containment rule shared with the codegen engine."""
+    return codegen.safe_project_path(path)
 
 
 def _resolve_in(base: Path, rel_path: str) -> Path:
@@ -1008,7 +1005,7 @@ This is the first verified template. It implements a real API-backed working-ite
     }
 
 
-def _upsert_generated_files(db: Session, project_id: str, job_id: str, files: dict[str, str], write_disk: bool = True) -> list[dict[str, Any]]:
+def _upsert_generated_files(db: Session, project_id: str, job_id: str, files: dict[str, str], write_disk: bool = True, source: str = "generated") -> list[dict[str, Any]]:
     project_dir = _project_dir(project_id)
     written: list[dict[str, Any]] = []
     for raw_path, content in files.items():
@@ -1027,7 +1024,7 @@ def _upsert_generated_files(db: Session, project_id: str, job_id: str, files: di
             db.flush()
             db.add(models.FileVersion(
                 id=ps.uid(), file_id=row.id, project_id=project_id, version=1,
-                content=content, source="generated", created_at=_now(),
+                content=content, source=source, created_at=_now(),
             ))
         else:
             if existing.content != content:
@@ -1037,7 +1034,7 @@ def _upsert_generated_files(db: Session, project_id: str, job_id: str, files: di
                 existing.updated_at = _now()
                 db.add(models.FileVersion(
                     id=ps.uid(), file_id=existing.id, project_id=project_id, version=existing.version,
-                    content=content, source="generated", created_at=_now(),
+                    content=content, source=source, created_at=_now(),
                 ))
             row = existing
         if write_disk:
@@ -1075,10 +1072,21 @@ def _run_command(args: list[str], cwd: Path, timeout: int, extra_env: dict[str, 
 
 
 def _validate_generated_project(project_dir: Path) -> dict[str, Any]:
+    """Syntax-check every generated JS file and parse every JSON file."""
     checks = []
-    for filename in ("server.js", "lib/app.js", "public/app.js"):
-        checks.append({"name": f"node --check {filename}", **_run_command(["node", "--check", filename], project_dir, 30)})
-    return {"ok": all(c["ok"] for c in checks), "checks": checks}
+    for target in sorted(project_dir.rglob("*")):
+        if not target.is_file() or "node_modules" in target.parts:
+            continue
+        rel = target.relative_to(project_dir).as_posix()
+        if target.suffix in {".js", ".mjs", ".cjs"}:
+            checks.append({"name": f"node --check {rel}", **_run_command(["node", "--check", rel], project_dir, 30)})
+        elif target.suffix == ".json":
+            try:
+                json.loads(target.read_text(encoding="utf-8"))
+                checks.append({"name": f"json parse {rel}", "ok": True, "exit_code": 0, "stdout": "", "stderr": "", "command": "json"})
+            except ValueError as exc:
+                checks.append({"name": f"json parse {rel}", "ok": False, "exit_code": 1, "stdout": "", "stderr": str(exc), "command": "json"})
+    return {"ok": bool(checks) and all(c["ok"] for c in checks), "checks": checks}
 
 
 def _run_generated_tests(project_dir: Path) -> dict[str, Any]:
@@ -1093,6 +1101,46 @@ def _job_cancelled(job_id: str) -> bool:
         return job is None or job.status == "CANCELLED"
     finally:
         db.close()
+
+
+def _approved_prompt_groups(db: Session, job: models.BuildJob) -> list[models.PromptGroup]:
+    try:
+        ids = json.loads(job.prompt_group_ids_json or "[]")
+    except ValueError:
+        ids = []
+    query = db.query(models.PromptGroup).filter(models.PromptGroup.project_id == job.project_id)
+    if ids:
+        query = query.filter(models.PromptGroup.id.in_(ids))
+    return query.order_by(models.PromptGroup.group_number.asc()).all()
+
+
+def _db_files(db: Session, project_id: str) -> dict[str, str]:
+    rows = db.query(models.GeneratedFile).filter(models.GeneratedFile.project_id == project_id).all()
+    return {row.path: row.content for row in rows}
+
+
+def _attempt_repair(db: Session, job: models.BuildJob, project: models.Project, diagnostics: str, cycle: int, total: int) -> bool:
+    job.status = "REPAIRING"
+    job.phase = "REPAIRING"
+    job.updated_at = _now()
+    db.commit()
+    _append_event(
+        db, job, "REPAIRING",
+        f"Repair cycle {cycle}/{total}: requesting a bounded patch from the configured model.",
+        meta={"diagnostics_chars": len(diagnostics)},
+    )
+    patch = codegen.repair_once(db, _db_files(db, project.id), diagnostics)
+    if not patch or not patch.get("ok"):
+        reason = (patch or {}).get("error") or "repair is unavailable"
+        _append_event(db, job, "REPAIRING", f"Repair cycle {cycle} produced no patch: {reason}")
+        return False
+    written = _upsert_generated_files(db, project.id, job.id, patch["patches"], write_disk=True, source="autofix")
+    _append_event(
+        db, job, "REPAIRING",
+        f"Applied {len(written)} repaired file(s) from {patch.get('provider')}/{patch.get('model')}.",
+        meta={"files": written, "provider": patch.get("provider"), "model": patch.get("model")},
+    )
+    return True
 
 
 def run_build_job(build_id: str) -> None:
@@ -1111,10 +1159,41 @@ def run_build_job(build_id: str) -> None:
             plan = json.loads(job.plan_json or "{}")
         except ValueError:
             plan = {}
-        files = _build_files(project, baseline, srs, plan)
+
+        template_files = _build_files(project, baseline, srs, plan)
+        files: dict[str, str] | None = None
+        generation_meta: dict[str, Any] = {"generator": "deterministic-template"}
+        if codegen.llm_available(db):
+            _append_event(db, job, "GENERATING", "Requesting LLM scaffold generation from the approved SRS and prompt groups.")
+            prompt_groups = _approved_prompt_groups(db, job)
+            generated = codegen.generate_project_files(db, project, baseline, srs, plan, prompt_groups, template_files)
+            if generated and generated.get("ok"):
+                files = generated["files"]
+                job.provider = generated["provider"]
+                job.model = generated["model"]
+                generation_meta = {
+                    "generator": "llm",
+                    "provider": generated["provider"],
+                    "model": generated["model"],
+                    "generated_paths": generated.get("generated_paths", []),
+                    "raw_chars": generated.get("raw_chars", 0),
+                    "validation": generated.get("validation"),
+                }
+                _append_event(db, job, "GENERATING", f"LLM scaffold generated {len(files)} files with {job.provider}/{job.model}.", meta=generation_meta)
+            else:
+                reason = (generated or {}).get("error") or "provider unavailable"
+                _append_event(db, job, "GENERATING", f"LLM generation unavailable ({reason}); using the verified deterministic template.", meta={"error": reason})
+        if files is None:
+            files = template_files
+            job.provider = "deterministic"
+            job.model = "deterministic-v1"
+        job.status = "GENERATING"
+        job.updated_at = _now()
+        db.commit()
+
         if _job_cancelled(build_id):
             return
-        _append_event(db, job, "GENERATING", f"Generating {len(files)} project files from the approved plan.", meta={"file_count": len(files)})
+        _append_event(db, job, "GENERATING", f"Writing {len(files)} project files from the approved plan.", meta={"file_count": len(files), "generation": generation_meta})
         written = []
         for path, content in files.items():
             if _job_cancelled(build_id):
@@ -1128,30 +1207,53 @@ def run_build_job(build_id: str) -> None:
         job.phase = "VALIDATING"
         job.updated_at = _now()
         db.commit()
-        _append_event(db, job, "VALIDATING", "Running syntax validation on generated JavaScript files.")
+
+        max_cycles = max(0, int(get_settings().auto_fix_max_cycles))
+        repairs: list[dict[str, Any]] = []
+        _append_event(db, job, "VALIDATING", "Running syntax validation on generated JavaScript and JSON files.")
         validation = _validate_generated_project(_project_dir(project.id))
+        cycle = 0
+        while not validation["ok"] and cycle < max_cycles:
+            cycle += 1
+            if not _attempt_repair(db, job, project, codegen.build_diagnostics(validation=validation), cycle, max_cycles):
+                break
+            job.status = "VALIDATING"
+            job.phase = "VALIDATING"
+            db.commit()
+            validation = _validate_generated_project(_project_dir(project.id))
+            repairs.append({"cycle": cycle, "stage": "VALIDATING", "ok": validation["ok"]})
         if not validation["ok"]:
             job.status = "FAILED"
             job.phase = "VALIDATING"
-            job.error = "Generated project failed syntax validation"
+            job.error = "Generated project failed syntax validation" + (f" after {cycle} repair cycle(s)" if cycle else "")
             job.finished_at = _now()
-            _append_event(db, job, "VALIDATING", job.error, meta={"validation": validation})
             db.commit()
+            _append_event(db, job, "VALIDATING", job.error, meta={"validation": validation, "repairs": repairs})
             return
-        _append_event(db, job, "VALIDATING", "Syntax validation passed.", meta={"validation": validation})
+        _append_event(db, job, "VALIDATING", "Syntax validation passed.", meta={"validation": validation, "repairs": repairs})
         job.progress = 70
         job.phase = "TESTING"
         job.updated_at = _now()
         db.commit()
         _append_event(db, job, "TESTING", "Running generated project tests with Node's built-in test runner.")
         tests = _run_generated_tests(_project_dir(project.id))
+        cycle = 0
+        while not tests["ok"] and cycle < max_cycles:
+            cycle += 1
+            if not _attempt_repair(db, job, project, codegen.build_diagnostics(tests=tests), cycle, max_cycles):
+                break
+            job.status = "TESTING"
+            job.phase = "TESTING"
+            db.commit()
+            tests = _run_generated_tests(_project_dir(project.id))
+            repairs.append({"cycle": cycle, "stage": "TESTING", "ok": tests["ok"]})
         if not tests["ok"]:
             job.status = "FAILED"
             job.phase = "TESTING"
-            job.error = "Generated project tests failed"
+            job.error = "Generated project tests failed" + (f" after {cycle} repair cycle(s)" if cycle else "")
             job.finished_at = _now()
-            _append_event(db, job, "TESTING", job.error, meta={"tests": tests})
             db.commit()
+            _append_event(db, job, "TESTING", job.error, meta={"tests": tests, "repairs": repairs})
             return
         job.status = "READY"
         job.phase = "READY"
@@ -1160,7 +1262,8 @@ def run_build_job(build_id: str) -> None:
         job.finished_at = _now()
         job.updated_at = _now()
         _append_event(db, job, "READY", "Build passed syntax validation and generated tests.", meta={
-            "files": written, "tests": tests, "coverage_note": "Template tests cover health, metadata and item CRUD; SRS requirements outside that slice remain manual acceptance tests.",
+            "files": written, "tests": tests, "repairs": repairs, "generation": generation_meta,
+            "coverage_note": "Template tests cover health, metadata and item CRUD; SRS requirements outside that slice remain manual acceptance tests.",
         })
         db.commit()
     except Exception as exc:  # noqa: BLE001
@@ -1245,6 +1348,74 @@ def file_versions(db: Session, project_id: str, file_id: str) -> list[dict[str, 
          "size": len((v.content or "").encode("utf-8")), "created_at": v.created_at}
         for v in rows
     ]
+
+
+def get_file_version(db: Session, project_id: str, file_id: str, version: int) -> dict[str, Any]:
+    """Read one immutable version's content so it can be reviewed before restore."""
+    row = _get_file(db, project_id, file_id)
+    target = (
+        db.query(models.FileVersion)
+        .filter(models.FileVersion.file_id == row.id, models.FileVersion.version == version)
+        .first()
+    )
+    if target is None:
+        raise HTTPException(status_code=404, detail="File version not found")
+    return {
+        "file_id": row.id, "path": row.path, "version": target.version, "source": target.source,
+        "content": target.content or "", "created_at": target.created_at,
+        "current_version": row.version, "current_content": row.content or "",
+    }
+
+
+def chat_edit_build(db: Session, project_id: str, build_id: str, instruction: str) -> dict[str, Any]:
+    """Apply a chat instruction as new file versions, keeping the build's phase.
+
+    ASpark's Chat panel drives iterative code changes; this is the persisted
+    BriefReady equivalent. Every applied change becomes a normal file version
+    with source ``ai-edit`` and an auditable CHAT build event.
+    """
+    project = ps.ensure_project(db, project_id=project_id, create_if_missing=False)
+    job = _get_job(db, project.id, build_id)
+    instruction = (instruction or "").strip()
+    if not instruction:
+        raise HTTPException(status_code=422, detail="An instruction is required")
+    if job.status not in {"READY", "FAILED"}:
+        raise HTTPException(status_code=409, detail="Chat edits require a finished build (READY or FAILED)")
+    previous_phase = job.phase
+    _append_event(db, job, "CHAT", instruction, meta={"role": "user"})
+    files = _db_files(db, project.id)
+    patch = codegen.edit_files(db, files, instruction)
+    if patch is None:
+        message = "No AI provider is configured, so the edit was not attempted. Configure one in AI Providers."
+        _append_event(db, job, "CHAT", message, meta={"role": "system", "error": True})
+        job.phase = previous_phase
+        db.commit()
+        raise HTTPException(status_code=409, detail=message)
+    if not patch.get("ok"):
+        message = f"Edit failed: {patch.get('error') or 'no patches returned'}"
+        _append_event(db, job, "CHAT", message, meta={"role": "system", "error": True})
+        job.phase = previous_phase
+        db.commit()
+        return {"ok": False, "message": message, "files": [], "provider": patch.get("provider", ""), "model": patch.get("model", "")}
+    merged = dict(files)
+    merged.update(patch["patches"])
+    report = codegen.validate_files(merged, required=("package.json", "server.js"))
+    if not report.ok:
+        message = "The proposed edit was rejected by validation: " + "; ".join(report.errors[:3])
+        _append_event(db, job, "CHAT", message, meta={"role": "system", "error": True, "errors": report.errors[:10]})
+        job.phase = previous_phase
+        db.commit()
+        return {"ok": False, "message": message, "errors": report.errors, "files": [], "provider": patch.get("provider", ""), "model": patch.get("model", "")}
+    written = _upsert_generated_files(db, project.id, job.id, patch["patches"], write_disk=True, source="ai-edit")
+    message = f"Applied {len(written)} file(s) with {patch.get('provider')}/{patch.get('model')}."
+    _append_event(db, job, "CHAT", message, meta={"role": "assistant", "files": written})
+    job.phase = previous_phase
+    db.commit()
+    return {
+        "ok": True, "message": message, "files": written,
+        "provider": patch.get("provider", ""), "model": patch.get("model", ""),
+        "warnings": report.warnings,
+    }
 
 
 def restore_file_version(db: Session, project_id: str, file_id: str, version: int) -> dict[str, Any]:

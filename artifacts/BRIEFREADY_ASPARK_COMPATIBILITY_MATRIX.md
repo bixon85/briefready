@@ -1,5 +1,14 @@
 # BriefReady × ASpark — Compatibility Matrix (Phase 0, Agent ARCH-PLAN)
 
+> **CORRECTION (2026-12-23):** the audit below was performed on a supplied archive that contained
+> `a-lottes/aSPARK` (a Markdown-only Claude Code plugin), not the ASpark application. The real
+> ASpark monorepo was later provided and audited from source. See
+> [`BRIEFREADY_ASPARK_MERGE_REPORT.md`](BRIEFREADY_ASPARK_MERGE_REPORT.md) for the corrected
+> source-level audit, merge decisions and verification results. Rows below marked
+> "NOT IMPLEMENTED in archive" refer to the old archive and are superseded for: codegen parser,
+> file merger, validators, pre-fixes, multi-agent coordination, preview process manager,
+> Monaco IDE and Vercel deployment.
+
 ## Audit metadata
 
 | Field | Value |

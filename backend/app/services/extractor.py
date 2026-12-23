@@ -991,11 +991,11 @@ def extract_roles(
     return requirements, roles_meta
 
 
-def extract_with_llm(raw_text: str, segments: list[dict[str, Any]]) -> list[dict[str, Any]] | None:
+def extract_with_llm(raw_text: str, segments: list[dict[str, Any]], db: Any = None) -> list[dict[str, Any]] | None:
     """LLM proposals are accepted only when their quote is found in the source."""
     from app.services.llm_gateway import extract
 
-    proposals = extract(raw_text)
+    proposals = extract(raw_text, db=db)
     if not proposals:
         return None
     results: list[dict[str, Any]] = []

@@ -9,6 +9,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@monaco-editor/react": "^4.7.0",
     "@tiptap/extension-highlight": "^3.35.3",
     "@tiptap/extension-placeholder": "^3.35.3",
     "@tiptap/react": "^3.35.3",

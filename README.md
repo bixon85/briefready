@@ -10,10 +10,11 @@ character offsets, confirmed facts are separated from unclear and missing
 information, and a human reviews and approves the final brief. Nothing is
 invented to fill a gap.
 
-- Frontend: Next.js 15 + React 19 + TypeScript + Tailwind + Tiptap
+- Frontend: Next.js 15 + React 19 + TypeScript + Tailwind + Tiptap + Monaco
 - Backend: FastAPI + SQLAlchemy + Pydantic, SQLite by default (PostgreSQL via Docker)
 - AI: local Ollama (`qwen3.5:4b`) with a labelled deterministic fallback; provider-neutral adapters for Ollama, OpenAI, xAI/Grok and Gemini
 - Pipeline: 18 orchestrated stages, prompt-injection guard, quality gate, repair loop, audit trail
+- Codegen engine: XML/fence parser, path containment, deterministic validation, LLM scaffold generation and bounded repair (`backend/app/services/codegen/`)
 - Project Studio (`/studio`): approved plan → SRS PDF → seven master development prompts → approved build → generated app, live preview, requirement tests, ZIP export and gated deployment
 
 ---
@@ -446,8 +447,8 @@ The complete interactive list is at <http://127.0.0.1:8000/docs>.
 7. **Project Studio generated apps use one clean-room template** (zero-dependency Node.js working-item CRUD app with JSON-file storage). Requirements outside that slice are reported as `NOT_AUTOMATED` manual procedures, not passed.
 8. **Preview is a local subprocess** with a filtered environment, dedicated loopback port and health check — not a hardened container sandbox.
 9. **Deployment is blocked truthfully** because no deployment provider is configured; approval gating is enforced.
-10. **Bounded auto-fix** (`REPAIRING` state and `AUTO_FIX_MAX_CYCLES`) exists but was not exercised end-to-end with a failing build.
-11. **AI-authored code generation** was not used for builds; the deterministic template provider (`deterministic-v1`) is recorded on every build.
+10. **Bounded auto-fix** (`REPAIRING` state and `AUTO_FIX_MAX_CYCLES`) is implemented and integration-tested through the real build worker with a stubbed model boundary; it was not exercised against a live cloud model in this environment.
+11. **AI-authored code generation** is implemented (`backend/app/services/codegen/`) and used when a provider is configured; the deterministic template provider (`deterministic-v1`) remains the fallback and is recorded on every build. Live-model code generation was not verified in this environment.
 12. **Cloud providers** (OpenAI, xAI/Grok, Gemini) have adapters and settings UI, but were not tested live because no API keys were configured; Ollama `qwen3.5:4b` was verified for health, structured output and streaming.
 13. **The supplied `prompt to proj.zip` is not `ASparkCoding/ASpark`** — it is `a-lottes/aSPARK`, a Markdown-only Claude Code plugin, so no ASpark runtime code was reused (see the ASPark audit).
 

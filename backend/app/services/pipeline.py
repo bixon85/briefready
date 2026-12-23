@@ -152,7 +152,7 @@ def _finding_from_span(span: dict[str, Any], segment: dict[str, Any], raw_text: 
     }
 
 
-def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "") -> dict[str, Any]:
+def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "", db: Any = None) -> dict[str, Any]:
     """Run all 18 stages and return a validated, repair-checked analysis."""
     started = time.monotonic()
     extractor.reset_counters()
@@ -237,7 +237,7 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     categories = set(categories)
     engine = "deterministic"
     usage_tracking.set_stage("03b_llm_proposals")
-    llm_reqs = stage("03b_llm_proposals", lambda: extractor.extract_with_llm(raw_text, segments), "optional gateway") or []
+    llm_reqs = stage("03b_llm_proposals", lambda: extractor.extract_with_llm(raw_text, segments, db=db), "optional gateway") or []
     if llm_reqs:
         det_reqs = extractor.merge_requirements(det_reqs, llm_reqs)
         engine = f"{settings.llm_provider}/{settings.llm_model}+deterministic"

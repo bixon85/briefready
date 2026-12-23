@@ -2,9 +2,19 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { studioApi } from "@/lib/studio-api";
+import { CodeEditor } from "./CodeEditor";
+import { FileTree } from "./FileTree";
+import { VersionDiff } from "./VersionDiff";
 import { Badge, Button, Card, Empty, ErrorText, Notice, Spinner, statusTone } from "./ui";
 
 const ACTIVE = new Set(["QUEUED", "GENERATING", "VALIDATING", "BUILDING", "TESTING", "REPAIRING"]);
+
+const CHAT_SUGGESTIONS = [
+  "Add input validation to every write endpoint",
+  "Return clearer JSON error messages",
+  "Add a search endpoint with pagination",
+  "Add a test for the error path",
+];
 
 export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: string; refreshKey: number; onChanged: () => void }) {
   const [project, setProject] = useState<any | null>(null);
@@ -17,12 +27,14 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
   const [fileDetail, setFileDetail] = useState<any | null>(null);
   const [draft, setDraft] = useState("");
   const [versions, setVersions] = useState<any[]>([]);
+  const [compare, setCompare] = useState<any | null>(null);
   const [preview, setPreview] = useState<any | null>(null);
   const [tests, setTests] = useState<any[]>([]);
   const [deployments, setDeployments] = useState<any[]>([]);
   const [zipInfo, setZipInfo] = useState<any | null>(null);
   const [approvalText, setApprovalText] = useState("");
   const [deployApproved, setDeployApproved] = useState(false);
+  const [chatInput, setChatInput] = useState("");
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
@@ -37,6 +49,7 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
       setFileDetail(null);
       setDraft("");
       setVersions([]);
+      setCompare(null);
       return;
     }
     try {
@@ -197,6 +210,7 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
       const restored = await studioApi.restoreFile(projectId, fileDetail.id, version);
       setFileDetail(restored);
       setDraft(restored.content || "");
+      setCompare(null);
       const [list, versionList] = await Promise.all([studioApi.listFiles(projectId), studioApi.fileVersions(projectId, restored.id)]);
       setFiles(list);
       setVersions(versionList);
@@ -204,8 +218,30 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
     });
   };
 
-  const startPreview = () => selected && run("preview", async () => {
-    const started = await studioApi.startPreview(projectId, selected.id);
+  const openVersion = async (version: number) => {
+    if (!fileDetail) return;
+    await run("compare", async () => {
+      const detail = await studioApi.fileVersion(projectId, fileDetail.id, version);
+      setCompare(detail);
+      return null;
+    });
+  };
+
+  const sendChat = () => {
+    if (!selected || !chatInput.trim()) return;
+    const instruction = chatInput.trim();
+    void run("chat", async () => {
+      await studioApi.chatEdit(projectId, selected.id, instruction);
+      setChatInput("");
+      const latest = await studioApi.getBuild(projectId, selected.id);
+      setSelected(latest);
+      setBuilds((prev) => prev.map((build) => (build.id === latest.id ? latest : build)));
+      await loadFiles();
+      return null;
+    });
+  };
+
+  const startPreview = () => selected && run("preview", async () => {    const started = await studioApi.startPreview(projectId, selected.id);
     setPreview(started);
     return null;
   });
@@ -243,6 +279,7 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
   const plan = selected?.plan || {};
   const latestTest = tests[0] || null;
   const events = selected?.events || [];
+  const chatEvents = events.filter((event: any) => event.phase === "CHAT");
   const canPlan = Boolean(project?.baseline && approvedSrs);
   const terminal = selected && !ACTIVE.has(selected.status) && selected.status !== "WAITING_FOR_APPROVAL";
 
@@ -311,6 +348,51 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
           <div className="grid gap-4 2xl:grid-cols-[330px_minmax(0,1fr)_minmax(0,1.05fr)]">
             {/* Left: plan, controls, events, deploy */}
             <div className="space-y-4">
+              <Card title="Chat edits" subtitle="Ask for an incremental change. Every applied change becomes a new file version.">
+                <div className="max-h-52 space-y-1.5 overflow-y-auto">
+                  {chatEvents.length === 0 ? (
+                    <p className="text-xs text-slate-500">No chat edits yet. Pick a suggestion or describe a change.</p>
+                  ) : (
+                    chatEvents.map((event: any) => {
+                      const role = event.meta?.role || "assistant";
+                      const tone = role === "user"
+                        ? "ml-6 bg-indigo-50 text-indigo-900"
+                        : event.meta?.error
+                          ? "mr-6 bg-rose-50 text-rose-800"
+                          : "mr-6 bg-slate-50 text-slate-700";
+                      return (
+                        <div key={event.id} className={`rounded-lg px-2 py-1.5 text-[10px] leading-relaxed ${tone}`}>
+                          <span className="mb-0.5 block text-[9px] font-semibold uppercase tracking-wide opacity-60">{role}</span>
+                          <p className="break-words">{event.message}</p>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
+                <div className="mt-2 flex gap-1.5">
+                  <input
+                    value={chatInput}
+                    onChange={(event) => setChatInput(event.target.value)}
+                    onKeyDown={(event) => { if (event.key === "Enter") sendChat(); }}
+                    placeholder="e.g. Add validation for empty titles…"
+                    className="min-w-0 flex-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs outline-none focus:border-indigo-400"
+                  />
+                  <Button onClick={sendChat} disabled={!chatInput.trim() || busy === "chat"}>{busy === "chat" ? "Sending…" : "Send"}</Button>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {CHAT_SUGGESTIONS.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => setChatInput(suggestion)}
+                      className="rounded-full border border-slate-200 px-2 py-0.5 text-[10px] text-slate-600 hover:bg-slate-50"
+                    >
+                      {suggestion}
+                    </button>
+                  ))}
+                </div>
+              </Card>
+
               <Card title="Implementation plan" subtitle="Plan-before-code with requirement mapping and blockers.">
                 <div className="space-y-2 text-[11px] text-slate-600">
                   <div className="flex items-center justify-between"><span>Template</span><Badge tone="indigo">{plan.template || "—"}</Badge></div>
@@ -478,47 +560,48 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
               {files.length === 0 ? (
                 <Empty title="No generated files yet" detail={selected.status === "READY" ? "Build finished without persisted files." : "Files appear after an approved plan is built."} />
               ) : (
-                <div className="grid gap-3 md:grid-cols-[160px_minmax(0,1fr)]">
-                  <div className="max-h-[420px] space-y-0.5 overflow-y-auto rounded-xl border border-slate-200 bg-slate-50 p-1.5">
-                    {files.map((file) => (
-                      <button
-                        key={file.id}
-                        onClick={() => { setSelectedFileId(file.id); void loadFile(file.id); }}
-                        className={`block w-full truncate rounded-lg px-2 py-1 text-left font-mono text-[10px] transition ${selectedFileId === file.id ? "bg-indigo-600 text-white" : "text-slate-600 hover:bg-white"}`}
-                        title={file.path}
-                      >
-                        {file.path}
-                      </button>
-                    ))}
-                  </div>
+                <div className="grid gap-3 md:grid-cols-[190px_minmax(0,1fr)]">
+                  <FileTree
+                    items={files.map((file) => ({ id: file.id, path: file.path }))}
+                    selectedId={selectedFileId}
+                    onSelect={(id) => { setSelectedFileId(id); void loadFile(id); }}
+                  />
                   <div className="min-w-0">
                     {fileDetail ? (
                       <>
                         <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                           <span className="truncate font-mono text-[11px] font-semibold text-slate-700">{fileDetail.path}</span>
-                          <Badge tone="indigo">v{fileDetail.version}</Badge>
+                          <div className="flex items-center gap-1.5">
+                            <Badge tone="indigo">v{fileDetail.version}</Badge>
+                            {draft !== (fileDetail.content || "") && <Badge tone="amber">modified</Badge>}
+                          </div>
                         </div>
-                        <textarea
-                          value={draft}
-                          onChange={(event) => setDraft(event.target.value)}
-                          spellCheck={false}
-                          rows={18}
-                          className="thin-scroll w-full rounded-xl border border-slate-200 bg-slate-900 p-3 font-mono text-[11px] leading-relaxed text-slate-100 outline-none focus:border-indigo-400"
-                        />
+                        <CodeEditor path={fileDetail.path} value={draft} onChange={setDraft} />
                         <div className="mt-2">
                           <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Versions</p>
                           <div className="flex flex-wrap gap-1.5">
                             {versions.map((version) => (
                               <button
                                 key={version.id}
-                                onClick={() => restoreVersion(version.version)}
-                                className="rounded-full border border-slate-200 px-2 py-0.5 text-[10px] text-slate-600 hover:bg-slate-50"
-                                title={`Restore version ${version.version}`}
+                                onClick={() => void openVersion(version.version)}
+                                className={`rounded-full border px-2 py-0.5 text-[10px] hover:bg-slate-50 ${compare?.version === version.version ? "border-indigo-300 bg-indigo-50 text-indigo-700" : "border-slate-200 text-slate-600"}`}
+                                title={`Compare version ${version.version} with the current draft`}
                               >
                                 v{version.version} · {version.source}
                               </button>
                             ))}
                           </div>
+                          {compare && (
+                            <VersionDiff
+                              version={compare.version}
+                              source={compare.source}
+                              currentContent={draft}
+                              versionContent={compare.content || ""}
+                              busy={busy === "restore"}
+                              onRestore={() => void restoreVersion(compare.version)}
+                              onClose={() => setCompare(null)}
+                            />
+                          )}
                         </div>
                       </>
                     ) : (

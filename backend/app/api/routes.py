@@ -177,7 +177,7 @@ def dashboard_summary(db: Session = Depends(get_db)) -> dict[str, Any]:
 @router.post("/analyze", response_model=schemas.AnalysisOut)
 def analyze_text(payload: schemas.CreateRequest) -> dict[str, Any]:
     """Preview an analysis without persisting it."""
-    result = analyze(payload.text, payload.title, payload.client_name)
+    result = analyze(payload.text, payload.title, payload.client_name, db=db)
     return {"id": "preview", "request_id": "preview", "created_at": _now(), **result}
 
 
@@ -275,7 +275,7 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
     analysis_id = _uid()
     usage_tracking.set_context(request_id=request_id, analysis_id=analysis_id)
     try:
-        result = analyze(record.original_text, record.title, record.client_name)
+        result = analyze(record.original_text, record.title, record.client_name, db=db)
     except Exception as exc:
         record.analysis_state = "failed"
         db.commit()
