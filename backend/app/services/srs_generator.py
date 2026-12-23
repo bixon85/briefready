@@ -310,13 +310,13 @@ def build_srs_content(
             "title": statement,
             "status": status,
             "blocks": [
-                {"type": "table", "headers": ["Attribute", "Value"], "rows": [
+                {"type": "table", "caption": "Description and Priority", "headers": ["Attribute", "Value"], "rows": [
                     ["Description", statement],
                     ["Priority", fr["priority"]],
                     ["Status", status],
                     ["Source requirement", ", ".join(fr["source_requirement_ids"])],
                 ]},
-                {"type": "table", "headers": ["Stimulus / Response", "Value"], "rows": [
+                {"type": "table", "caption": "Stimulus/Response Sequences", "headers": ["Stimulus / Response", "Value"], "rows": [
                     ["Actor", actor_value],
                     ["Trigger", trigger_value],
                     ["Input", input_value],
@@ -324,7 +324,7 @@ def build_srs_content(
                     ["Preconditions", pre_value],
                     ["Postconditions", post_value],
                 ]},
-                {"type": "table", "headers": ["Functional requirement", "Specification"], "rows": [
+                {"type": "table", "caption": "Functional Requirements", "headers": ["Functional requirement", "Specification"], "rows": [
                     [fr_id, fr["expected_behavior"]],
                     ["Acceptance criteria", acceptance_value],
                     ["Approval state", fr["approval_state"]],
@@ -653,17 +653,27 @@ def _styles():
         "h1": ParagraphStyle("BRH1", parent=base["Heading1"], fontSize=15, leading=19, textColor=colors.HexColor("#312e81"), spaceBefore=12, spaceAfter=6),
         "h2": ParagraphStyle("BRH2", parent=base["Heading2"], fontSize=12, leading=15, textColor=colors.HexColor("#3730a3"), spaceBefore=9, spaceAfter=4),
         "h3": ParagraphStyle("BRH3", parent=base["Heading3"], fontSize=10, leading=13, textColor=colors.HexColor("#4338ca"), spaceBefore=7, spaceAfter=3),
-        "body": ParagraphStyle("BRBody", parent=base["BodyText"], fontSize=9, leading=12, spaceAfter=4),
+        "body": ParagraphStyle("BRBody", parent=base["BodyText"], fontName="Times-Roman", fontSize=9.5, leading=12.5, spaceAfter=4),
         "small": ParagraphStyle("BRSmall", parent=base["BodyText"], fontSize=7.5, leading=9.5),
-        "cell": ParagraphStyle("BRCell", parent=base["BodyText"], fontSize=7.5, leading=9.5),
-        "cellhead": ParagraphStyle("BRCellHead", parent=base["BodyText"], fontSize=7.5, leading=9.5, textColor=colors.white, fontName="Helvetica-Bold"),
-        "cover_title": ParagraphStyle("BRCoverTitle", parent=base["Title"], fontName="Helvetica-Bold", fontSize=24, leading=30, alignment=1, textColor=colors.black, spaceAfter=18),
-        "cover_for": ParagraphStyle("BRCoverFor", parent=base["BodyText"], fontSize=13, leading=18, alignment=1, spaceAfter=10),
-        "cover_project": ParagraphStyle("BRCoverProject", parent=base["BodyText"], fontName="Helvetica-Bold", fontSize=18, leading=24, alignment=1, spaceAfter=40),
-        "cover_line": ParagraphStyle("BRCoverLine", parent=base["BodyText"], fontSize=11, leading=26, alignment=1),
-        "toc0": ParagraphStyle("BRToc0", parent=base["BodyText"], fontName="Helvetica-Bold", fontSize=9.5, leading=14, spaceBefore=4),
-        "toc1": ParagraphStyle("BRToc1", parent=base["BodyText"], fontSize=9, leading=12.5, leftIndent=16),
+        "cell": ParagraphStyle("BRCell", parent=base["BodyText"], fontName="Times-Roman", fontSize=8, leading=10),
+        "cellhead": ParagraphStyle("BRCellHead", parent=base["BodyText"], fontName="Times-Bold", fontSize=8, leading=10, textColor=colors.white),
+        "cover_title_right": ParagraphStyle("BRCoverTitleRight", parent=base["Title"], fontName="Helvetica-Bold", fontSize=22, leading=28, alignment=2, textColor=colors.black, spaceAfter=6),
+        "cover_for_right": ParagraphStyle("BRCoverForRight", parent=base["BodyText"], fontName="Helvetica", fontSize=12, leading=16, alignment=2, spaceAfter=6),
+        "cover_project_right": ParagraphStyle("BRCoverProjectRight", parent=base["BodyText"], fontName="Helvetica-Bold", fontSize=22, leading=28, alignment=2),
+        "cover_meta_right": ParagraphStyle("BRCoverMetaRight", parent=base["BodyText"], fontName="Helvetica", fontSize=10, leading=26, alignment=2),
+        "toc0": ParagraphStyle("BRToc0", parent=base["BodyText"], fontName="Times-Bold", fontSize=9.5, leading=10.5),
+        "toc1": ParagraphStyle("BRToc1", parent=base["BodyText"], fontName="Times-Roman", fontSize=9, leading=10, leftIndent=16),
     }
+
+
+def _roman(number: int) -> str:
+    values = ((10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
+    result = ""
+    for value, symbol in values:
+        while number >= value:
+            result += symbol
+            number -= value
+    return result
 
 
 def render_srs_pdf(content: dict[str, Any]) -> bytes:
@@ -688,12 +698,28 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
     page_w, page_h = A4
 
     class SrsDoc(BaseDocTemplate):
-        """Doc template that feeds heading page numbers to the TOC."""
+        """Doc template that feeds displaced page numbers to the TOC."""
+
+        _body_start_guess: int | None = None
+
+        def beforeDocument(self):  # noqa: N802 - ReportLab API
+            # multiBuild re-lays out the document; the previous pass's front
+            # matter length drives this pass's running header, then the body
+            # start is recomputed.
+            self.body_start_page = self._body_start_guess
+            self._first_body_page = None
 
         def afterFlowable(self, flowable):  # noqa: N802 - ReportLab API
             entry = getattr(flowable, "_toc_entry", None)
-            if entry:
-                self.notify("TOCEntry", (entry[0], entry[1], self.page))
+            if not entry:
+                return
+            if self._first_body_page is None:
+                self._first_body_page = self.page
+                self._body_start_guess = self.page
+            base = self.body_start_page or self._first_body_page or self.page
+            # Front matter (TOC, revision history) uses roman numerals, so
+            # the body restarts at page 1 like the IEEE template.
+            self.notify("TOCEntry", (entry[0], entry[1], self.page - base + 1))
 
     doc = SrsDoc(
         buffer, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
@@ -703,14 +729,24 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
     )
     frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")
 
+    def display_page(page_no: int) -> str:
+        guess = doc._body_start_guess
+        if guess and page_no >= guess:
+            return str(page_no - guess + 1)
+        return _roman(page_no) if page_no > 1 else ""
+
     def on_page(canvas, doc):  # noqa: A002 - ReportLab API
-        if doc.page == 1:
-            return  # cover page has no running header
         canvas.saveState()
-        canvas.setFont("Helvetica-Oblique", 8)
-        canvas.setFillColor(colors.HexColor("#334155"))
-        canvas.drawString(doc.leftMargin, page_h - 13 * mm, f"Software Requirements Specification for {project_name}")
-        canvas.drawRightString(page_w - doc.rightMargin, page_h - 13 * mm, f"Page {doc.page}")
+        if doc.page == 1:
+            # Cover page: only the rule above the title, like the template.
+            canvas.setLineWidth(1.2)
+            canvas.setStrokeColor(colors.black)
+            canvas.line(doc.leftMargin, page_h - 28 * mm, page_w - doc.rightMargin, page_h - 28 * mm)
+        else:
+            canvas.setFont("Times-Italic", 8)
+            canvas.setFillColor(colors.HexColor("#334155"))
+            canvas.drawString(doc.leftMargin, page_h - 13 * mm, f"Software Requirements Specification for {project_name}")
+            canvas.drawRightString(page_w - doc.rightMargin, page_h - 13 * mm, f"Page {display_page(doc.page)}")
         canvas.restoreState()
 
     doc.addPageTemplates([PageTemplate(id="main", frames=[frame], onPage=on_page)])
@@ -775,28 +811,64 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
                     story.append(Spacer(1, 2.5 * mm))
             elif btype == "subsection":
                 number = str(block.get("number") or "")
-                depth = number.count(".")
-                style = "h3" if depth >= 2 else "h2"
-                story.append(Paragraph(escape(f"{number} {block.get('title', '')}".strip()), styles[style]))
-                render_blocks(block.get("blocks") or [])
+                story.append(Paragraph(escape(f"{number} {block.get('title', '')}".strip()), styles["h2"]))
+                sub = 0
+                for inner in block.get("blocks") or []:
+                    if inner.get("type") == "table" and inner.get("caption"):
+                        sub += 1
+                        story.append(Paragraph(escape(f"{number}.{sub} {inner['caption']}"), styles["h3"]))
+                    render_blocks([inner])
 
-    # ---- Cover page (IEEE template layout) --------------------------------
-    story.append(Spacer(1, 45 * mm))
-    heading("Software Requirements Specification", "cover_title")
-    heading("for", "cover_for")
-    heading(project_name, "cover_project")
-    heading("Version 1.0 approved", "cover_line")
-    heading(f"Prepared by {meta.get('approved_by') or 'project owner'}", "cover_line")
-    heading("Team Calfus", "cover_line")
-    heading(str(meta.get("date") or ""), "cover_line")
+    # ---- Cover page (IEEE template layout, right-aligned block) -----------
+    story.append(Spacer(1, 38 * mm))
+    heading("Software Requirements Specification", "cover_title_right")
+    heading("for", "cover_for_right")
+    heading(project_name, "cover_project_right")
+    story.append(Spacer(1, 22 * mm))
+    heading("Version 1.0 approved", "cover_meta_right")
+    heading(f"Prepared by {meta.get('approved_by') or 'project owner'}", "cover_meta_right")
+    heading("Team Calfus", "cover_meta_right")
+    heading(str(meta.get("date") or ""), "cover_meta_right")
     story.append(PageBreak())
 
-    # ---- Table of contents ------------------------------------------------
+    # ---- Table of contents + revision history (front matter, page ii) -----
+    def leader_row(title: str, page_label: str) -> Table:
+        from reportlab.pdfbase.pdfmetrics import stringWidth
+
+        font, size = "Times-Bold", 9.5
+        label_width = 28
+        column = doc.width - label_width
+        dot_width = stringWidth(". ", font, size) or 1
+        dots = max(0, int((column - stringWidth(title, font, size) - 4) / dot_width))
+        table = Table(
+            [[Paragraph(escape(title + " " + ". " * dots), styles["toc0"]), Paragraph(escape(page_label), styles["toc0"])]],
+            colWidths=[column, label_width],
+        )
+        table.setStyle(TableStyle([
+            ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+        ]))
+        return table
+
+    revision_section = next((s for s in content.get("sections") or [] if s.get("id") == "revision_history"), None)
+    heading("Table of Contents", "h1")
+    story.append(leader_row("Table of Contents", "ii"))
+    story.append(leader_row("Revision History", "ii"))
     toc = TableOfContents()
     toc.levelStyles = [styles["toc0"], styles["toc1"]]
     toc.dotsMinLevel = 0
-    heading("Table of Contents", "h1")
+    toc.tableStyle = TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ])
     story.append(toc)
+    story.append(Spacer(1, 6 * mm))
+    heading("Revision History", "h1")
+    if revision_section is not None:
+        render_blocks(revision_section.get("blocks") or [])
     story.append(PageBreak())
 
     # ---- Sections ---------------------------------------------------------
@@ -812,11 +884,7 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
     for section in content.get("sections") or []:
         sid = str(section.get("id") or "")
         title = str(section.get("title") or "")
-        if sid in {"cover", "toc"}:
-            continue
-        if sid == "revision_history":
-            heading("Revision History", "h1", 0)
-            render_blocks(section.get("blocks") or [])
+        if sid in {"cover", "toc", "revision_history"}:
             continue
         parent = sid.split(".")[0] if "." in sid and sid.split(".")[0].isdigit() else ""
         if parent and parent in parent_titles:
