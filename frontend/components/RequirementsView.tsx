@@ -1,9 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronRight, Quote, ShieldCheck } from "lucide-react";
+import { ChevronDown, ChevronRight, Info, Quote, ShieldCheck } from "lucide-react";
 import type { Dependency, Finding, Requirement } from "@/lib/types";
 import { ConflictBadge, EvidenceTag, StatusBadge } from "./StatusBadge";
+
+const STATUS_MEANING: Record<string, string> = {
+  confirmed: "The client stated this explicitly and the exact words were found in their message.",
+  unclear: "The client mentioned this, but it is vague or not measurable - it needs a clarifying decision.",
+  missing: "The client did not provide this decision. It is a question to ask, not an agreed feature.",
+};
 
 function typeLabel(type: string): string {
   const words = (type || "requirement").replace(/_/g, " ").toLowerCase();
@@ -101,28 +107,41 @@ export function RequirementsView({
                     Suggested idea — not client scope
                   </span>
                 )}
-                <span className="ml-auto text-[10px] text-slate-400">
-                  {typeLabel(req.type)}
-                  {req.category ? ` · ${req.category.replace(/_/g, " ")}` : ""}
-                  {req.priority ? ` · ${req.priority}` : ""}
+                <span className="ml-auto flex flex-wrap items-center gap-1">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600">{typeLabel(req.type)}</span>
+                  {req.category && (
+                    <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9.5px] font-medium text-slate-600">{req.category.replace(/_/g, " ")}</span>
+                  )}
+                  {req.priority && (
+                    <span className="rounded bg-indigo-50 px-1.5 py-0.5 text-[9.5px] font-medium text-indigo-600">priority: {req.priority}</span>
+                  )}
                 </span>
               </div>
-              <p className="mt-2 text-[13px] font-semibold leading-snug text-ink">{req.statement}</p>
+              <p className="mt-2 text-[13.5px] font-semibold leading-snug text-ink">{req.statement}</p>
+              <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-600">
+                <Info size={11} className="mt-0.5 shrink-0 text-indigo-400" />
+                {STATUS_MEANING[req.status] || "Review this item before it enters the brief."}
+              </p>
               {req.label && req.label !== req.statement && (
                 <p className="mt-0.5 text-[10px] text-slate-400">{req.label}</p>
               )}
               {req.quote ? (
-                <div className="mt-2 flex gap-2 rounded-lg bg-slate-50 px-3 py-2">
-                  <Quote size={12} className="mt-0.5 shrink-0 text-slate-400" />
-                  <p className="text-[11.5px] italic leading-relaxed text-slate-500">&ldquo;{req.quote}&rdquo;</p>
+                <div className="mt-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+                  <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Exact words from the client</p>
+                  <p className="mt-1 flex gap-2">
+                    <Quote size={12} className="mt-0.5 shrink-0 text-slate-400" />
+                    <span className="text-[12px] italic leading-relaxed text-slate-700">&ldquo;{req.quote}&rdquo;</span>
+                  </p>
                 </div>
               ) : (
-                <p className="mt-2 rounded-lg bg-rose-50/60 px-3 py-2 text-[11px] text-rose-700">
-                  No source quote — this is a missing decision, not a commitment.
-                </p>
+                <div className="mt-2 rounded-lg border border-rose-100 bg-rose-50/70 px-3 py-2">
+                  <p className="text-[11px] font-semibold text-rose-700">No source quote - this is a missing decision, not a commitment.</p>
+                  <p className="mt-0.5 text-[10.5px] text-rose-600">Ask the client before it can enter the brief.</p>
+                </div>
               )}
-              <p className="mt-2 text-[10.5px] leading-relaxed text-slate-400">
-                {req.reason} · Semantic support: {req.semantic_support}
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                <span className="font-semibold text-slate-600">Why:</span> {req.reason} ·{" "}
+                <span className="font-semibold text-slate-600">Semantic support:</span> {req.semantic_support}
               </p>
               {req.why_it_matters && (
                 <p className="mt-1.5 text-[10.5px] leading-relaxed text-indigo-600">Why it matters: {req.why_it_matters}</p>

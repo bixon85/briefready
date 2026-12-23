@@ -55,6 +55,14 @@ export function Studio() {
     void load(fromQuery);
   }, [load]);
 
+  // Deep link support: /studio?tab=srs&project=<id> opens that section directly.
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    if (requested && TABS.some((item) => item.key === requested)) {
+      setTab(requested as TabKey);
+    }
+  }, []);
+
   const refreshAll = useCallback(() => {
     setRefreshKey((key) => key + 1);
     void load(selectedId);

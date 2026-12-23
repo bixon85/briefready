@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   ArrowRight,
   CircleHelp,
@@ -9,6 +10,7 @@ import {
   FolderOpen,
   House,
   Loader2,
+  PanelsTopLeft,
   Play,
   Plus,
   Settings2,
@@ -29,6 +31,7 @@ import type {
   ScopeLedger,
 } from "@/lib/types";
 import { Dashboard } from "./Dashboard";
+import { GuidedHome } from "./GuidedHome";
 import { BriefEditor } from "./BriefEditor";
 import { ChecklistPanel } from "./ChecklistPanel";
 import { FindingsPanel, type FindingsTab } from "./FindingsPanel";
@@ -72,6 +75,7 @@ export function Workspace() {
   const [view, setView] = useState<View>("home");
   const [requests, setRequests] = useState<RequestRecord[]>([]);
   const [summary, setSummary] = useState<DashboardSummary | null>(null);
+  const [requestsView, setRequestsView] = useState<"overview" | "list">("overview");
   const [summaryLoading, setSummaryLoading] = useState(true);
   const [config, setConfig] = useState<RuntimeConfig | null>(null);
   const [filter, setFilter] = useState<RequestFilter>("all");
@@ -256,13 +260,17 @@ export function Workspace() {
   };
 
   const handleCreate = async () => {
+    await submitRequest(rawText);
+  };
+
+  const submitRequest = async (text: string) => {
     if (creatingRef.current) return;
-    if (!rawText.trim()) {
+    if (!text.trim()) {
       setError("Paste a client brief first.");
       return;
     }
-    if (rawText.length > MAX_INPUT_CHARS) {
-      setError(`Input is too long (${rawText.length}/${MAX_INPUT_CHARS} characters).`);
+    if (text.length > MAX_INPUT_CHARS) {
+      setError(`Input is too long (${text.length}/${MAX_INPUT_CHARS} characters).`);
       return;
     }
     creatingRef.current = true;
@@ -270,8 +278,8 @@ export function Workspace() {
     setError("");
     try {
       const created = await api.createRequest({
-        text: rawText,
-        title: title.trim() || "Untitled request",
+        text,
+        title: title.trim() || text.trim().split(/\s+/).slice(0, 6).join(" ") || "Untitled request",
         client_name: clientName.trim(),
       });
       // Show the workspace straight away so the analysis progress is visible
@@ -613,6 +621,15 @@ export function Workspace() {
             onExport={handleExport}
             onExportQuestions={handleExportQuestions}
             onDelete={() => selected && openDelete(selected)}
+            crumbs={
+              view === "home"
+                ? [{ label: "Home" }]
+                : view === "requests"
+                  ? [{ label: "Home", onClick: openHome }, { label: "Requests" }]
+                  : view === "new"
+                    ? [{ label: "Home", onClick: openHome }, { label: "New request" }]
+                    : [{ label: "Home", onClick: openHome }, { label: selected?.title || "Request" }]
+            }
           />
 
           <div className="flex items-center gap-1 border-b border-line bg-white px-3 py-2 md:hidden">
@@ -659,25 +676,58 @@ export function Workspace() {
           <div className="flex min-h-0 flex-1 gap-4 p-4">
             <main id="main-content" className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-white shadow-card">
               {view === "home" ? (
-                <Dashboard
-                  summary={summary}
-                  loading={summaryLoading}
+                <GuidedHome
+                  maxChars={config?.max_input_chars ?? MAX_INPUT_CHARS}
+                  loading={loading}
                   error={error}
-                  onNew={startNew}
-                  onOpen={loadRequest}
-                  onViewAll={openRequests}
+                  onSubmit={(text) => void submitRequest(text)}
+                  onVoice={startNew}
+                  projectId={requests[0]?.id}
+                  onUnderstand={() => {
+                    if (requests[0]) void loadRequest(requests[0].id);
+                    else openRequests();
+                  }}
                 />
               ) : view === "requests" ? (
-                <RequestList
-                  requests={requests}
-                  loading={loading}
-                  filter={filter}
-                  query={query}
-                  onFilter={setFilter}
-                  onQuery={setQuery}
-                  onOpen={loadRequest}
-                  onNew={startNew}
-                />
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <div className="flex items-center gap-1.5 px-4 pt-3">
+                    <button
+                      type="button"
+                      onClick={() => setRequestsView("overview")}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${requestsView === "overview" ? "bg-indigo-50 text-indigo-700" : "text-slate-500 hover:bg-slate-50"}`}
+                    >
+                      Overview
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRequestsView("list")}
+                      className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${requestsView === "list" ? "bg-indigo-50 text-indigo-700" : "text-slate-500 hover:bg-slate-50"}`}
+                    >
+                      All requests
+                    </button>
+                  </div>
+                  {requestsView === "overview" ? (
+                    <Dashboard
+                      summary={summary}
+                      loading={summaryLoading}
+                      error={error}
+                      onNew={startNew}
+                      onOpen={loadRequest}
+                      onViewAll={openRequests}
+                    />
+                  ) : (
+                    <RequestList
+                      requests={requests}
+                      loading={loading}
+                      filter={filter}
+                      query={query}
+                      onFilter={setFilter}
+                      onQuery={setQuery}
+                      onOpen={loadRequest}
+                      onNew={startNew}
+                    />
+                  )}
+                </div>
               ) : view === "new" || !selected ? (
                 <div className="thin-scroll flex-1 overflow-y-auto p-7">
                   <div className="mx-auto max-w-[760px]">
@@ -933,6 +983,13 @@ export function Workspace() {
                     >
                       <Sparkles size={12} /> View brief
                     </button>
+                    <Link
+                      href="/studio"
+                      className="flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line px-2.5 text-[11px] font-medium text-slate-600 transition hover:border-indigo-200 hover:text-indigo-600 sm:px-3"
+                      title="Open the Project Studio: plan, SRS, prompts, build, preview, tests"
+                    >
+                      <PanelsTopLeft size={12} /> Project Studio
+                    </Link>
                     <button
                       onClick={handleCopy}
                       disabled={!brief}

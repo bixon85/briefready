@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { HelpCircle, Loader2, Send } from "lucide-react";
 import { studioApi } from "@/lib/studio-api";
 import { Badge, Button, Card, Empty, ErrorText, Notice, Spinner, statusTone } from "./ui";
 
@@ -148,23 +149,51 @@ export function PlanPanel({ projectId, refreshKey, onChanged }: { projectId: str
 
               {(session.open_questions || []).length > 0 && (
                 <div className="space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wide text-slate-500">Open questions</h4>
-                  {session.open_questions.map((question: any) => {
+                  <div className="flex items-center justify-between">
+                    <h4 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-indigo-700">
+                      <HelpCircle size={13} /> Open questions
+                    </h4>
+                    <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                      {session.open_questions.length} to answer
+                    </span>
+                  </div>
+                  {session.open_questions.map((question: any, index: number) => {
                     const qid = question.question_id || question.id;
+                    const value = answers[qid] || "";
+                    const words = value.trim() ? value.trim().split(/\s+/).length : 0;
                     return (
-                      <div key={qid} className="rounded-xl border border-indigo-100 bg-indigo-50/40 p-3">
-                        <p className="text-xs font-medium text-slate-800">{question.text}</p>
+                      <div
+                        key={qid}
+                        className="overflow-hidden rounded-2xl border border-indigo-200 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-3.5 shadow-sm"
+                      >
+                        <div className="flex items-start gap-2.5">
+                          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[10px] font-bold text-white shadow-sm">
+                            {index + 1}
+                          </span>
+                          <p className="text-[12.5px] font-semibold leading-snug text-slate-800">{question.text}</p>
+                        </div>
                         <textarea
-                          value={answers[qid] || ""}
+                          value={value}
                           onChange={(event) => setAnswers((prev) => ({ ...prev, [qid]: event.target.value }))}
-                          rows={2}
-                          placeholder="Type the client's answer…"
-                          className="mt-2 w-full rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-700 outline-none focus:border-indigo-400"
+                          rows={3}
+                          aria-label={`Answer: ${question.text}`}
+                          placeholder="Type the client's answer here…"
+                          className="mt-3 w-full resize-y rounded-xl border border-indigo-100 bg-white/90 px-3 py-2.5 text-xs leading-relaxed text-slate-700 shadow-inner outline-none transition placeholder:text-slate-300 focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
                         />
-                        <div className="mt-2 flex justify-end">
-                          <Button onClick={() => submitAnswer(qid, question.text)} disabled={busy === "answer" || !(answers[qid] || "").trim()}>
-                            {busy === "answer" ? "Saving…" : "Save answer"}
-                          </Button>
+                        <div className="mt-2 flex items-center justify-between gap-2">
+                          <span className="text-[10px] text-slate-400">
+                            {words ? `${words} word${words === 1 ? "" : "s"} · stored with this session` : "Your answer is stored with this session"}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => submitAnswer(qid, question.text)}
+                            disabled={busy === "answer" || !value.trim()}
+                            className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-xl bg-gradient-to-r from-indigo-500 to-violet-600 px-3.5 py-2 text-[11px] font-semibold text-white shadow-md transition-all duration-300 hover:shadow-lg hover:shadow-indigo-200 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:shadow-md"
+                          >
+                            <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                            {busy === "answer" ? <Loader2 size={12} className="animate-spin" /> : <Send size={12} />}
+                            {busy === "answer" ? "Saving…" : "Submit answer"}
+                          </button>
                         </div>
                       </div>
                     );

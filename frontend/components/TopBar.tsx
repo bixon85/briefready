@@ -31,6 +31,7 @@ export function TopBar({
   onExport,
   onExportQuestions,
   onDelete,
+  crumbs,
 }: {
   title: string;
   hasRequest: boolean;
@@ -47,6 +48,7 @@ export function TopBar({
   onExport: () => void;
   onExportQuestions: () => void;
   onDelete: () => void;
+  crumbs?: { label: string; onClick?: () => void }[];
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -203,15 +205,18 @@ export function TopBar({
       </div>
 
       <div className="hidden min-w-0 shrink items-center gap-1.5 overflow-hidden whitespace-nowrap text-[11.5px] text-slate-400 md:flex">
-        <button onClick={onHome} className="shrink-0 hover:text-indigo-600">
-          Home
-        </button>
-        <ChevronRight size={12} className="shrink-0" />
-        <button onClick={onRequests} className="shrink-0 hover:text-indigo-600">
-          Requests
-        </button>
-        <ChevronRight size={12} className="shrink-0" />
-        <span className="min-w-0 truncate font-medium text-slate-600">{title}</span>
+        {(crumbs ?? [{ label: "Home", onClick: onHome }, { label: "Requests", onClick: onRequests }, { label: title }]).map((crumb, index, all) => (
+          <span key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
+            {index > 0 && <ChevronRight size={12} className="shrink-0" />}
+            {crumb.onClick ? (
+              <button onClick={crumb.onClick} className="shrink-0 hover:text-indigo-600">
+                {crumb.label}
+              </button>
+            ) : (
+              <span className={`min-w-0 truncate ${index === all.length - 1 ? "font-medium text-slate-600" : ""}`}>{crumb.label}</span>
+            )}
+          </span>
+        ))}
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">

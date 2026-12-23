@@ -17,11 +17,11 @@ const PRIORITY = {
   refinement: { label: "Refinement", cls: "bg-emerald-50 text-emerald-600", dot: "bg-emerald-400" },
 } as const;
 
-const RADAR_LABELS: { key: keyof Radar; label: string }[] = [
-  { key: "scope_confidence", label: "Scope confidence" },
-  { key: "evidence_coverage", label: "Evidence coverage" },
-  { key: "decision_readiness", label: "Decision readiness" },
-  { key: "requirement_stability", label: "Requirement stability" },
+const RADAR_LABELS: { key: keyof Radar; label: string; hint: string }[] = [
+  { key: "scope_confidence", label: "Scope confidence", hint: "How clearly the scope is stated. Drops for vague wording, unclear items and conflicts." },
+  { key: "evidence_coverage", label: "Evidence coverage", hint: "Share of requirements backed by an exact quote from the client's text." },
+  { key: "decision_readiness", label: "Decision readiness", hint: "How many needed decisions are already answered. Drops for missing decisions and unresolved dependencies." },
+  { key: "requirement_stability", label: "Requirement stability", hint: "How likely the scope is to change. Drops for conflicting statements and missing acceptance criteria." },
 ];
 
 const DIMENSION_LABELS: Record<string, string> = {
@@ -155,8 +155,8 @@ export function FindingsPanel({
         {tab === "radar" && (
           <div className="animate-in space-y-4">
             <div className="space-y-3">
-              {RADAR_LABELS.map(({ key, label }) => (
-                <div key={key}>
+              {RADAR_LABELS.map(({ key, label, hint }) => (
+                <div key={key} title={hint}>
                   <div className="mb-1 flex items-center justify-between text-[11px]">
                     <span className="text-slate-600">{label}</span>
                     <span className="font-semibold text-ink">{radar[key]}</span>

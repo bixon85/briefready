@@ -18,13 +18,13 @@ export function ProjectOverview({ analysis }: { analysis: Analysis }) {
 
   const status = overview?.status || analysis.status || "complete";
   const counts = [
-    ["Confirmed", summary?.confirmed_count ?? 0],
-    ["Unclear", summary?.unclear_count ?? 0],
-    ["Missing decisions", summary?.missing_count ?? 0],
-    ["Findings", summary?.finding_count ?? 0],
-    ["Questions", summary?.question_count ?? 0],
-    ["Dependencies", analysis.dependencies?.length ?? 0],
-  ] as const;
+    { label: "Confirmed", value: summary?.confirmed_count ?? 0, hint: "Stated and backed by an exact quote", tone: "text-emerald-600" },
+    { label: "Unclear", value: summary?.unclear_count ?? 0, hint: "Vague or not measurable yet", tone: "text-amber-600" },
+    { label: "Missing decisions", value: summary?.missing_count ?? 0, hint: "Not provided by the client", tone: "text-rose-600" },
+    { label: "Findings", value: summary?.finding_count ?? 0, hint: "Risks or gaps raised", tone: "text-indigo-600" },
+    { label: "Questions", value: summary?.question_count ?? 0, hint: "What to ask the client", tone: "text-violet-600" },
+    { label: "Dependencies", value: analysis.dependencies?.length ?? 0, hint: "Decisions to settle first", tone: "text-sky-600" },
+  ];
 
   return (
     <section
@@ -56,10 +56,11 @@ export function ProjectOverview({ analysis }: { analysis: Analysis }) {
       </div>
 
       <div className="grid grid-cols-3 gap-2 sm:grid-cols-6" data-testid="overview-counts">
-        {counts.map(([label, value]) => (
-          <div key={label} className="rounded-lg border border-line bg-white px-2.5 py-2">
-            <p className="text-[15px] font-bold leading-none text-ink">{value}</p>
-            <p className="mt-1 text-[9.5px] leading-tight text-slate-400">{label}</p>
+        {counts.map(({ label, value, hint, tone }) => (
+          <div key={label} className="rounded-lg border border-line bg-white px-2.5 py-2" title={hint}>
+            <p className={`text-[16px] font-bold leading-none ${tone}`}>{value}</p>
+            <p className="mt-1 text-[10px] font-semibold leading-tight text-slate-600">{label}</p>
+            <p className="mt-0.5 text-[9px] leading-tight text-slate-400">{hint}</p>
           </div>
         ))}
       </div>
@@ -76,22 +77,40 @@ export function ProjectOverview({ analysis }: { analysis: Analysis }) {
         </div>
       )}
 
-      <div className="flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-2 text-[10px] text-slate-500">
-        <span className="flex items-center gap-1">
-          <Cpu size={11} />
-          Engine: {analysis.engine}
-        </span>
-        {meta?.llm_model && (
-          <span>
-            LLM: {meta.llm_provider}/{meta.llm_model}
-            {meta.llm?.structured_output ? ` (${meta.llm.structured_output})` : ""}
-          </span>
-        )}
-        <span>Validation: {analysis.validation_mode || meta?.validation_mode || "deterministic_overlap"}</span>
-        {meta?.segmenter && <span>Segmenter: {meta.segmenter}</span>}
-        <span>Prompt: {analysis.prompt_version || meta?.prompt_version || "v1"}</span>
-        <span>Model: {analysis.model_name} {analysis.model_version}</span>
-      </div>
+      <details className="border-t border-line pt-2 text-[10.5px] text-slate-500">
+        <summary className="flex cursor-pointer items-center gap-1.5 font-medium text-slate-500">
+          <Cpu size={11} /> How this analysis was produced
+        </summary>
+        <dl className="mt-1.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
+          <div>
+            <dt className="font-semibold text-slate-600">Engine</dt>
+            <dd>{analysis.engine} - deterministic rules extract requirements and check every quote against the original text.</dd>
+          </div>
+          {meta?.llm_model && (
+            <div>
+              <dt className="font-semibold text-slate-600">AI model</dt>
+              <dd>
+                {meta.llm_provider}/{meta.llm_model}
+                {meta.llm?.structured_output ? ` (structured output: ${meta.llm.structured_output})` : " (no AI proposal was accepted for this result)"}
+              </dd>
+            </div>
+          )}
+          <div>
+            <dt className="font-semibold text-slate-600">Meaning check</dt>
+            <dd>{analysis.validation_mode || meta?.validation_mode || "deterministic_overlap"} - compares each quote with its requirement using word overlap (no NLI model installed).</dd>
+          </div>
+          {meta?.segmenter && (
+            <div>
+              <dt className="font-semibold text-slate-600">Sentence splitter</dt>
+              <dd>{meta.segmenter} - how the request was split into source segments.</dd>
+            </div>
+          )}
+          <div>
+            <dt className="font-semibold text-slate-600">Prompt / model version</dt>
+            <dd>{analysis.prompt_version || meta?.prompt_version || "v1"} · {analysis.model_name} {analysis.model_version}</dd>
+          </div>
+        </dl>
+      </details>
 
       {security?.detected && (
         <div
