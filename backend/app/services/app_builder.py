@@ -1094,6 +1094,52 @@ def _run_generated_tests(project_dir: Path) -> dict[str, Any]:
     return _run_command([npm, "test"], project_dir, get_settings().build_timeout_seconds)
 
 
+def _smoke_generated_project(project_dir: Path, timeout: float = 10.0) -> dict[str, Any]:
+    """Boot the generated server and require GET /health to answer.
+
+    Syntax checks and generated unit tests can pass while the application
+    crashes on startup (for example a missing export). This is the same
+    health check the preview performs, run before a build is declared READY
+    so the repair loop receives the real startup error.
+    """
+    port = _free_port()
+    log_dir = _backend_root() / ".preview_logs"
+    log_dir.mkdir(parents=True, exist_ok=True)
+    log_path = log_dir / f"smoke-{project_dir.name[:12]}-{port}.log"
+    log_handle = open(log_path, "w", encoding="utf-8")
+    env = _safe_env({
+        "PORT": str(port), "HOST": "127.0.0.1",
+        "DATA_FILE": str(project_dir / "data" / "db.json"), "NODE_ENV": "test",
+    })
+    proc = subprocess.Popen(
+        ["node", "server.js"], cwd=str(project_dir), stdout=log_handle,
+        stderr=subprocess.STDOUT, env=env, shell=False,
+    )
+    healthy = False
+    deadline = time.monotonic() + timeout
+    try:
+        while time.monotonic() < deadline:
+            if proc.poll() is not None:
+                break
+            try:
+                response = httpx.get(f"http://127.0.0.1:{port}/health", timeout=1.0)
+                if response.status_code == 200:
+                    healthy = True
+                    break
+            except Exception:  # noqa: BLE001 - not up yet
+                pass
+            time.sleep(0.4)
+    finally:
+        _kill_pid(proc.pid)
+        try:
+            proc.wait(timeout=5)
+        except Exception:  # noqa: BLE001
+            pass
+        log_handle.close()
+    logs = log_path.read_text(encoding="utf-8", errors="replace")[-4000:] if log_path.exists() else ""
+    return {"ok": healthy, "port": port, "exit_code": proc.returncode, "logs": logs, "command": "node server.js"}
+
+
 def _job_cancelled(job_id: str) -> bool:
     db = SessionLocal()
     try:
@@ -1261,14 +1307,40 @@ def run_build_job(build_id: str) -> None:
             db.commit()
             _append_event(db, job, "TESTING", job.error, meta={"tests": tests, "repairs": repairs})
             return
+        job.progress = 85
+        job.phase = "BUILDING"
+        job.updated_at = _now()
+        db.commit()
+        _append_event(db, job, "BUILDING", "Starting the generated application and checking GET /health.")
+        smoke = _smoke_generated_project(_project_dir(project.id))
+        cycle = 0
+        while not smoke["ok"] and cycle < max_cycles:
+            cycle += 1
+            if not _attempt_repair(db, job, project, codegen.build_diagnostics(smoke=smoke), cycle, max_cycles):
+                break
+            job.status = "BUILDING"
+            job.phase = "BUILDING"
+            db.commit()
+            smoke = _smoke_generated_project(_project_dir(project.id))
+            repairs.append({"cycle": cycle, "stage": "BUILDING", "ok": smoke["ok"]})
+        if not smoke["ok"]:
+            job.status = "FAILED"
+            job.phase = "BUILDING"
+            job.error = "Generated application failed to start" + (f" after {cycle} repair cycle(s)" if cycle else "")
+            job.finished_at = _now()
+            db.commit()
+            _append_event(db, job, "BUILDING", job.error, meta={"smoke": {k: smoke.get(k) for k in ("ok", "port", "exit_code", "command")}, "repairs": repairs})
+            return
+        _append_event(db, job, "BUILDING", "Generated application started and answered GET /health.", meta={"smoke": {k: smoke.get(k) for k in ("ok", "port", "exit_code", "command")}, "repairs": repairs})
         job.status = "READY"
         job.phase = "READY"
         job.progress = 100
         job.error = ""
         job.finished_at = _now()
         job.updated_at = _now()
-        _append_event(db, job, "READY", "Build passed syntax validation and generated tests.", meta={
+        _append_event(db, job, "READY", "Build passed syntax validation, generated tests and a startup health check.", meta={
             "files": written, "tests": tests, "repairs": repairs, "generation": generation_meta,
+            "smoke": {k: smoke.get(k) for k in ("ok", "port", "exit_code", "command")},
             "coverage_note": "Template tests cover health, metadata and item CRUD; SRS requirements outside that slice remain manual acceptance tests.",
         })
         db.commit()

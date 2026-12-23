@@ -497,23 +497,77 @@ def get_brief(request_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
 
 
 def _save_brief(request_id: str, payload: schemas.BriefUpdate, db: Session) -> dict[str, Any]:
-    brief = (
+    latest = (
         db.query(models.Brief)
         .filter(models.Brief.request_id == request_id)
         .order_by(models.Brief.version.desc())
         .first()
     )
-    if brief is None:
+    if latest is None:
         raise HTTPException(status_code=404, detail="No brief found. Run analysis first.")
-    brief.sections_json = json.dumps(payload.content)
-    brief.updated_at = _now()
-    if payload.approved is not None:
-        brief.approved = payload.approved
-    else:
-        brief.approved = False
-    _audit(db, request_id, "brief_edited", {"version": brief.version})
+    approved = bool(payload.approved) if payload.approved is not None else False
+    try:
+        unchanged = json.loads(latest.sections_json) == payload.content and bool(latest.approved) == approved
+    except ValueError:
+        unchanged = False
+    if unchanged:
+        return _brief_dict(latest)
+    # Briefs are append-only: a save creates a new immutable version so the
+    # Living Scope Ledger can diff any two versions side by side.
+    existing_versions = [
+        row.version
+        for row in db.query(models.Brief).filter(models.Brief.request_id == request_id).all()
+    ]
+    version = (max(existing_versions) if existing_versions else 0) + 1
+    brief = models.Brief(
+        id=_uid(), request_id=request_id, analysis_id=latest.analysis_id,
+        version=version, sections_json=json.dumps(payload.content),
+        approved=approved, updated_at=_now(),
+    )
+    db.add(brief)
+    _audit(db, request_id, "brief_edited", {"version": version})
     db.commit()
+    db.refresh(brief)
     return _brief_dict(brief)
+
+
+@router.get("/requests/{request_id}/brief/versions")
+def brief_versions(request_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+    """Every stored brief version, oldest first, for side-by-side comparison."""
+    _get_request(db, request_id)
+    rows = (
+        db.query(models.Brief)
+        .filter(models.Brief.request_id == request_id)
+        .order_by(models.Brief.version.asc())
+        .all()
+    )
+    versions = []
+    for row in rows:
+        try:
+            section_count = len(json.loads(row.sections_json or "{}"))
+        except ValueError:
+            section_count = 0
+        versions.append({
+            "version": row.version, "approved": row.approved,
+            "updated_at": row.updated_at, "sections": section_count,
+        })
+    return versions
+
+
+@router.get("/requests/{request_id}/brief/versions/{version}")
+def brief_version(request_id: str, version: int, db: Session = Depends(get_db)) -> dict[str, Any]:
+    _get_request(db, request_id)
+    row = (
+        db.query(models.Brief)
+        .filter(models.Brief.request_id == request_id, models.Brief.version == version)
+        .first()
+    )
+    if row is None:
+        raise HTTPException(status_code=404, detail="Brief version not found")
+    return {
+        "version": row.version, "approved": row.approved,
+        "updated_at": row.updated_at, "content": json.loads(row.sections_json or "{}"),
+    }
 
 
 @router.put("/requests/{request_id}/brief", response_model=schemas.BriefOut)

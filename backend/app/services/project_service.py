@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from fastapi import HTTPException
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app import models
@@ -86,7 +87,16 @@ def ensure_project(
         updated_at=now(),
     )
     db.add(project)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # Two parallel requests can lazily create the same 1:1 project; the
+        # loser of the race reads the winner's row instead of returning 500.
+        db.rollback()
+        project = db.query(models.Project).filter(models.Project.id == request.id).first()
+        if project is None:
+            raise
+        return project
     db.refresh(project)
     return project
 

@@ -41,6 +41,10 @@ export const api = {
       body: JSON.stringify({ note }),
     }),
   getBrief: (id: string) => request<Brief>(`/api/requests/${id}/brief`),
+  briefVersions: (id: string) =>
+    request<{ version: number; approved: boolean; updated_at: string; sections: number }[]>(`/api/requests/${id}/brief/versions`),
+  briefVersion: (id: string, version: number) =>
+    request<{ version: number; approved: boolean; updated_at: string; content: Record<string, string> }>(`/api/requests/${id}/brief/versions/${version}`),
   saveBrief: (id: string, content: Record<string, string>) =>
     request<Brief>(`/api/requests/${id}/brief`, { method: "PATCH", body: JSON.stringify({ content }) }),
   approve: (id: string) => request<Brief>(`/api/requests/${id}/approve`, { method: "POST" }),

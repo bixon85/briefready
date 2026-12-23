@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { BriefVersionCompare } from "./BriefVersionCompare";
 import {
   ChevronDown, ChevronRight, CircleAlert, Copy, Flag, MessageSquareText,
   Send, Sparkles, X,
@@ -447,6 +448,13 @@ export function FindingsPanel({
           <div className="animate-in space-y-3">
             <div className="rounded-xl border border-indigo-100 bg-indigo-50/60 p-2.5 text-[10px] leading-relaxed text-slate-600">
               Modification requests are stored as proposals. They never overwrite an approved brief.
+            </div>
+            <div className="rounded-xl border border-line p-2.5">
+              <p className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Compare brief versions
+                <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[9px] normal-case text-slate-500">side by side</span>
+              </p>
+              <BriefVersionCompare requestId={requestId} />
             </div>
             <div className="rounded-xl border border-line p-2.5">
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Record a change request</p>

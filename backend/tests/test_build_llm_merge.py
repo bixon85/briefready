@@ -62,6 +62,30 @@ def test_build_uses_llm_generator_when_available(monkeypatch):
         assert ready["meta"]["generation"]["generator"] == "llm"
 
 
+def test_smoke_check_accepts_a_server_that_answers_health(tmp_path):
+    from app.services.app_builder import _smoke_generated_project
+
+    (tmp_path / "server.js").write_text(
+        "require('node:http').createServer((req, res) => { if (req.url === '/health') { res.end('ok'); } else { res.statusCode = 404; res.end(); } }).listen(process.env.PORT);\n",
+        encoding="utf-8",
+    )
+    result = _smoke_generated_project(tmp_path, timeout=8)
+    assert result["ok"], result
+
+
+def test_smoke_check_reports_a_server_that_cannot_start(tmp_path):
+    from app.services.app_builder import _smoke_generated_project
+
+    # Same failure class found in the browser run: a missing export crashes on boot
+    # while syntax checks and unit tests still pass.
+    (tmp_path / "lib").mkdir()
+    (tmp_path / "lib" / "app.js").write_text("module.exports = { createApp: () => ({}) };\n", encoding="utf-8")
+    (tmp_path / "server.js").write_text("require('./lib/app').handleApi();\n", encoding="utf-8")
+    result = _smoke_generated_project(tmp_path, timeout=8)
+    assert not result["ok"]
+    assert "handleApi" in result["logs"] or "not a function" in result["logs"]
+
+
 def test_file_version_content_is_reviewable_before_restore(monkeypatch):
     with TestClient(app) as client:
         request_id = _create_project(client, title="Version review path")

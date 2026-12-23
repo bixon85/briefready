@@ -184,6 +184,23 @@ export function PlanPanel({ projectId, refreshKey, onChanged, autoStart = false 
                           </span>
                           <p className="text-[12.5px] font-semibold leading-snug text-slate-800">{question.text}</p>
                         </div>
+                        {(question.options || []).length > 0 && (
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {(question.options as string[]).map((option) => {
+                              const chosen = value === option;
+                              return (
+                                <button
+                                  key={option}
+                                  type="button"
+                                  onClick={() => setAnswers((prev) => ({ ...prev, [qid]: option }))}
+                                  className={`rounded-full border px-2.5 py-1 text-[10.5px] transition ${chosen ? "border-indigo-500 bg-indigo-600 text-white shadow-sm" : "border-indigo-100 bg-white text-slate-600 hover:bg-indigo-50"}`}
+                                >
+                                  {option}
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                         <textarea
                           value={value}
                           onChange={(event) => setAnswers((prev) => ({ ...prev, [qid]: event.target.value }))}

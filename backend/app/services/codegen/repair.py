@@ -30,7 +30,7 @@ RULES
 """
 
 
-def build_diagnostics(validation: dict[str, Any] | None = None, tests: dict[str, Any] | None = None) -> str:
+def build_diagnostics(validation: dict[str, Any] | None = None, tests: dict[str, Any] | None = None, smoke: dict[str, Any] | None = None) -> str:
     """Human-readable, size-capped diagnostics from validation/test output."""
     parts: list[str] = []
     if validation:
@@ -50,6 +50,10 @@ def build_diagnostics(validation: dict[str, Any] | None = None, tests: dict[str,
             parts.append(tests["stdout"][-4000:])
         if (tests.get("stderr") or "").strip():
             parts.append(tests["stderr"][-2000:])
+    if smoke and not smoke.get("ok"):
+        parts.append("[startup] node server.js did not answer GET /health")
+        if (smoke.get("logs") or "").strip():
+            parts.append(smoke["logs"][-4000:])
     return "\n".join(parts).strip()
 
 

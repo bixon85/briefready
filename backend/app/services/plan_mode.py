@@ -73,7 +73,7 @@ def _open_questions(db: Session, session: models.PlanningSession) -> list[dict[s
         if not text or qid in seen or qid in answered_ids or text.lower() in answered_texts:
             continue
         seen.add(qid)
-        result.append({"id": qid, "question_id": qid, "text": text, "priority": "planning", "category": "scope"})
+        result.append({"id": qid, "question_id": qid, "text": text, "priority": "planning", "category": "scope", "options": _options_for(text)})
     return result
 
 
@@ -121,7 +121,7 @@ def _initial_questions(payload: dict[str, Any]) -> list[dict[str, Any]]:
         if not text or qid in seen:
             continue
         seen.add(qid)
-        questions.append({"id": qid, "text": text, "priority": q.get("priority") or "planning", "category": q.get("category") or "scope"})
+        questions.append({"id": qid, "text": text, "priority": q.get("priority") or "planning", "category": q.get("category") or "scope", "options": _options_for(text)})
     if not questions:
         for f in payload.get("findings") or []:
             text = str(f.get("clarification_question") or "").strip()
@@ -140,6 +140,113 @@ def _initial_questions(payload: dict[str, Any]) -> list[dict[str, Any]]:
     order = {"must": 0, "high": 1, "planning": 2, "medium": 3, "low": 4}
     questions.sort(key=lambda q: order.get(str(q.get("priority")), 2))
     return questions[:5]
+
+
+_OPTION_RULES: list[tuple[tuple[str, ...], list[str]]] = [
+    (("payment provider", "payment methods", "currencies"), ["Razorpay", "Stripe", "PayPal", "Cash on delivery", "Decide later"]),
+    (("refund", "failed-payment"), ["Standard refund within 7 days", "No refunds", "Decide later"]),
+    (("pages", "include at launch"), ["Home, product listing, product detail, cart, checkout", "Add login/account pages", "Add an admin panel", "Decide later"]),
+    (("delivery", "shipping"), ["Flat-rate shipping", "Free shipping", "Weight/location based", "Decide later"]),
+    (("product names", "content"), ["Store owner/admin provides content", "Developer writes sample content", "Decide later"]),
+    (("user classes", "personas", "roles"), ["Customer only", "Customer + admin", "Customer, admin + staff", "Decide later"]),
+    (("browsers", "devices", "hosting"), ["Desktop web (Chrome/Edge/Firefox)", "Desktop + mobile responsive", "Decide later"]),
+    (("security", "access control"), ["Login + role-based access", "No login for MVP", "Decide later"]),
+    (("performance", "latency"), ["Fast demo scale (< 100 users)", "Production scale (specify)", "Decide later"]),
+    (("business rules", "approval policies"), ["Admin approves all changes", "No approval workflow", "Decide later"]),
+]
+
+
+def _options_for(text: str) -> list[str]:
+    """Suggested answers so users can click instead of writing long descriptions."""
+    lower = (text or "").lower()
+    for keywords, options in _OPTION_RULES:
+        if any(keyword in lower for keyword in keywords):
+            return options
+    return ["Yes", "No", "Decide later"]
+
+
+_FOLLOW_UP_RULES: list[dict[str, tuple[str, ...] | str]] = [
+    {
+        "topic": ("payment", "checkout", "razorpay", "stripe", "paypal", "upi", "refund"),
+        "positive": ("payment", "pay", "checkout", "razorpay", "stripe", "paypal", "upi"),
+        "negative": ("no payment", "no online payment", "not required", "cash on delivery", "offline"),
+        "question": "Which payment provider and payment methods should be used?",
+    },
+    {
+        "topic": ("login", "role", "account", "auth"),
+        "positive": ("login", "account", "auth", "sign up", "register", "roles"),
+        "negative": ("no login", "no auth", "not required"),
+        "question": "Which user roles need login, and what can each role access?",
+    },
+    {
+        "topic": ("admin",),
+        "positive": ("admin", "administrator", "back office"),
+        "negative": ("no admin",),
+        "question": "What should the admin be able to manage?",
+    },
+    {
+        "topic": ("shipping", "delivery"),
+        "positive": ("shipping", "delivery", "courier"),
+        "negative": ("no shipping", "digital only", "no delivery"),
+        "question": "How should shipping charges and delivery estimates be calculated?",
+    },
+    {
+        "topic": ("image", "upload", "photo"),
+        "positive": ("image", "photo", "upload", "file"),
+        "negative": ("no image", "no upload"),
+        "question": "Where should uploaded files or images be stored?",
+    },
+]
+
+
+def _apply_follow_ups(
+    db: Session, session: models.PlanningSession, answer_text: str, answered_id: str | None,
+) -> list[str]:
+    """Conditional follow-ups: open the next question for a topic, or retire it.
+
+    A positive answer (e.g. mentions admin) adds that topic's follow-up when it
+    has not been asked. A negative answer (e.g. "no online payment") closes the
+    remaining questions for that topic instead of asking about something the
+    client already declined. Retired questions are recorded as answers with
+    source ``follow_up_rule`` so nothing is silently dropped.
+    """
+    lower = answer_text.lower()
+    open_questions = _open_questions(db, session)
+    known_texts = [str(item.get("text") or "").lower() for item in open_questions]
+    known_texts += [str(row.get("question") or "").lower() for row in _answers(db, session.id)]
+    added: list[str] = []
+    for rule in _FOLLOW_UP_RULES:
+        topic = rule["topic"]
+        positive = rule["positive"]
+        if not isinstance(topic, tuple) or not isinstance(positive, tuple):
+            continue
+        if not any(word in lower for word in positive):
+            continue
+        negative = rule["negative"]
+        declined = isinstance(negative, tuple) and any(phrase in lower for phrase in negative)
+        remaining = [
+            item for item in open_questions
+            if any(word in str(item.get("text") or "").lower() for word in topic)
+            and str(item.get("question_id") or item.get("id")) != str(answered_id or "")
+        ]
+        if declined:
+            for item in remaining:
+                db.add(models.PlanAnswer(
+                    id=ps.uid(), session_id=session.id,
+                    question_id=str(item.get("question_id") or item.get("id")),
+                    question=str(item.get("text") or ""),
+                    answer=f"Not applicable - the client answered: {answer_text[:300]}",
+                    source="follow_up_rule", created_at=ps.now(),
+                ))
+            continue
+        if any(any(word in text for word in topic) for text in known_texts):
+            continue
+        db.add(models.PlanMessage(
+            id=ps.uid(), session_id=session.id, role="assistant", kind="question",
+            content=str(rule["question"]), question_id=ps.uid(), created_at=ps.now(),
+        ))
+        added.append(str(rule["question"]))
+    return added
 
 
 def create_session(db: Session, project_id: str, request_id: str | None = None) -> dict[str, Any]:
@@ -230,6 +337,7 @@ def add_answer(
             db_question.answer = answer
             db_question.resolved = True
     session.updated_at = ps.now()
+    _apply_follow_ups(db, session, answer, question_id)
     db.commit()
     db.refresh(row)
     return {"id": row.id, "question_id": row.question_id, "question": row.question, "answer": row.answer, "source": row.source, "created_at": row.created_at}
