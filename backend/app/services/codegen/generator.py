@@ -118,7 +118,11 @@ def build_generation_context(
     for group in sorted(prompt_groups, key=lambda g: g.group_number):
         if group.status != "approved":
             continue
-        body = group.prompt_text or group.content_json or ""
+        try:
+            group_content = json.loads(group.content_json or "{}")
+        except ValueError:
+            group_content = {}
+        body = str(group_content.get("prompt_text") or group.content_json or "")
         prompt_sections.append(f"### Approved prompt group {group.group_number}: {group.title}\n{compact_text(body, 3000)}")
 
     context = "\n\n".join(

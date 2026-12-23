@@ -1129,7 +1129,10 @@ def _attempt_repair(db: Session, job: models.BuildJob, project: models.Project, 
         f"Repair cycle {cycle}/{total}: requesting a bounded patch from the configured model.",
         meta={"diagnostics_chars": len(diagnostics)},
     )
-    patch = codegen.repair_once(db, _db_files(db, project.id), diagnostics)
+    try:
+        patch = codegen.repair_once(db, _db_files(db, project.id), diagnostics)
+    except Exception as exc:  # noqa: BLE001 - a repair failure must not crash the worker
+        patch = {"ok": False, "error": f"{type(exc).__name__}: {exc}", "patches": {}}
     if not patch or not patch.get("ok"):
         reason = (patch or {}).get("error") or "repair is unavailable"
         _append_event(db, job, "REPAIRING", f"Repair cycle {cycle} produced no patch: {reason}")
@@ -1166,7 +1169,10 @@ def run_build_job(build_id: str) -> None:
         if codegen.llm_available(db):
             _append_event(db, job, "GENERATING", "Requesting LLM scaffold generation from the approved SRS and prompt groups.")
             prompt_groups = _approved_prompt_groups(db, job)
-            generated = codegen.generate_project_files(db, project, baseline, srs, plan, prompt_groups, template_files)
+            try:
+                generated = codegen.generate_project_files(db, project, baseline, srs, plan, prompt_groups, template_files)
+            except Exception as exc:  # noqa: BLE001 - generation must never fail the whole build
+                generated = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
             if generated and generated.get("ok"):
                 files = generated["files"]
                 job.provider = generated["provider"]
@@ -1442,15 +1448,50 @@ def restore_file_version(db: Session, project_id: str, file_id: str, version: in
     return _file_dict(row, include_content=True)
 
 
-def _write_files_to_disk(db: Session, project_id: str) -> Path:
-    project_dir = _project_dir(project_id)
+def _files_for_build(db: Session, project_id: str, build: models.BuildJob) -> dict[str, str]:
+    """Reconstruct the workspace exactly as one build produced it.
+
+    ``generated_files`` stores only the current content per path, so a later
+    build overwrites an earlier one. ``file_versions`` is immutable and
+    timestamped, so the newest version created at or before the build's
+    completion is the content that build produced. Without this, tests,
+    preview and ZIP for an older READY build would silently run against a
+    newer build's files.
+    """
+    cutoff = build.finished_at or build.updated_at or _now()
     rows = db.query(models.GeneratedFile).filter(models.GeneratedFile.project_id == project_id).all()
-    if not rows:
-        raise HTTPException(status_code=409, detail="No generated files exist for this project")
+    snapshot: dict[str, str] = {}
     for row in rows:
-        target = _resolve_in(project_dir, row.path)
+        version = (
+            db.query(models.FileVersion)
+            .filter(models.FileVersion.file_id == row.id, models.FileVersion.created_at <= cutoff)
+            .order_by(models.FileVersion.created_at.desc())
+            .first()
+        )
+        if version is not None:
+            snapshot[row.path] = version.content or ""
+    return snapshot
+
+
+def _write_files_to_disk(db: Session, project_id: str, files: dict[str, str] | None = None) -> Path:
+    project_dir = _project_dir(project_id)
+    if files is None:
+        rows = db.query(models.GeneratedFile).filter(models.GeneratedFile.project_id == project_id).all()
+        files = {row.path: row.content for row in rows}
+    if not files:
+        raise HTTPException(status_code=409, detail="No generated files exist for this project")
+    for path, content in files.items():
+        target = _resolve_in(project_dir, path)
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(row.content, encoding="utf-8")
+        target.write_text(content, encoding="utf-8")
+    # Remove files outside this snapshot so stale files from another build
+    # cannot affect tests or the preview. Every delete stays inside the
+    # contained project directory.
+    for existing in project_dir.rglob("*"):
+        if existing.is_file():
+            rel = existing.relative_to(project_dir).as_posix()
+            if rel not in files:
+                existing.unlink()
     return project_dir
 
 
@@ -1539,7 +1580,7 @@ def start_preview(db: Session, project_id: str, build_id: str | None = None) -> 
         _kill_pid(existing.pid)
         existing.status = "stopped"
         existing.stopped_at = _now()
-    project_dir = _write_files_to_disk(db, project.id)
+    project_dir = _write_files_to_disk(db, project.id, _files_for_build(db, project.id, build))
     port = _free_port()
     log_dir = _backend_root() / ".preview_logs"
     log_dir.mkdir(parents=True, exist_ok=True)
@@ -1642,7 +1683,7 @@ def run_project_tests(db: Session, project_id: str, build_id: str | None = None)
         )
     if build is None or build.status != "READY":
         raise HTTPException(status_code=409, detail="A READY build is required before running tests")
-    project_dir = _write_files_to_disk(db, project.id)
+    project_dir = _write_files_to_disk(db, project.id, _files_for_build(db, project.id, build))
     srs = db.query(models.SrsDocument).filter(models.SrsDocument.id == build.srs_id).first() if build.srs_id else None
     srs_data = _srs_content(srs)
     frs = srs_data.get("functional_requirements") or []
@@ -1763,14 +1804,9 @@ def export_zip(db: Session, project_id: str, build_id: str | None = None) -> dic
         )
     if build is None or build.status != "READY":
         raise HTTPException(status_code=409, detail="A READY build is required before ZIP export")
-    rows = (
-        db.query(models.GeneratedFile)
-        .filter(models.GeneratedFile.project_id == project.id)
-        .order_by(models.GeneratedFile.path.asc())
-        .all()
-    )
-    if not rows:
-        raise HTTPException(status_code=409, detail="No generated files exist for this project")
+    snapshot = _files_for_build(db, project.id, build)
+    if not snapshot:
+        raise HTTPException(status_code=409, detail="No generated files exist for this build")
     exports = _exports_root()
     safe_slug = ps.slugify(project.name or "project")
     filename = f"{safe_slug}-{build.id[:8]}.zip"
@@ -1779,9 +1815,9 @@ def export_zip(db: Session, project_id: str, build_id: str | None = None) -> dic
         raise HTTPException(status_code=400, detail="Invalid export path")
     names: list[str] = []
     with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
-        for row in rows:
-            safe_path = _safe_rel_path(row.path)
-            archive.writestr(safe_path, row.content or "")
+        for path in sorted(snapshot):
+            safe_path = _safe_rel_path(path)
+            archive.writestr(safe_path, snapshot[path])
             names.append(safe_path)
     # Verify archive contents instead of trusting the write call.
     with zipfile.ZipFile(target, "r") as archive:

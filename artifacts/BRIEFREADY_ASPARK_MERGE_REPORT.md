@@ -90,3 +90,36 @@ LLM generation path, bounded repair path, version-content review path).
 - ASpark's Vite/React generated-app template and Supabase stack were not adopted; BriefReady's
   verified zero-dependency Node template remains the supported generated stack.
 - No deployment was performed.
+
+## 7. Browser end-to-end pass on the e-commerce project (2026-12-23, second round)
+
+Driven through the real UI at `http://127.0.0.1:3000/studio` in the in-app browser.
+
+| Component | Verified behaviour | Result |
+|---|---|---|
+| Plan Mode | Existing session resumed; 3 open questions answered and persisted; plan generated (`5 client-confirmed · 9 proposed · 12 TBD`); baseline v1 approved and frozen | PASS |
+| SRS Studio | SRS v1 generated, validated (9/9 checks), approved (immutable); PDF exported and text-verified; v2/v3 remain separate drafts | PASS |
+| SRS vs IEEE template | All 29 template sections present, 0 missing, 0 extra, after aligning 1.2-1.5 and 2.6-2.7 to the supplied `srs_template-ieee` | PASS (fixed) |
+| Prompt Studio | Exactly 7 groups generated with real FR IDs; group 1 approved (immutable v1) then regenerated to v2 draft | PASS |
+| App Builder | Plan → explicit approval → build; persisted events; generated files; Monaco editor and file tree render | PASS |
+| Preview | Start returns a healthy URL, stop terminates the process | PASS |
+| Requirement tests | READY build: 3/3 automated tests pass, FR traceability rows include NOT_AUTOMATED procedures | PASS (after fix) |
+| ZIP export | Verified archive, 12 files | PASS |
+| LLM scaffold generation | OpenAI call made for real → `429 Too Many Requests`; Gemini call made for real → code generated, syntax validation passed, tests failed, repair call hit `503`; build honestly FAILED | HONEST FAILURE (external limits) |
+
+### Bugs found in the browser pass and fixed
+
+1. `AttributeError: 'PromptGroup' object has no attribute 'prompt_text'` in the build generator
+   context builder. Fixed by reading `content_json["prompt_text"]`; regression-tested.
+2. An exception inside LLM generation failed the whole build. Now caught: the build records the
+   error and falls back to the deterministic template.
+3. Tests/preview/ZIP for an older READY build ran against a newer build's files because
+   `generated_files` is one workspace per project. Fixed with `_files_for_build()`: the exact
+   build snapshot is reconstructed from immutable, timestamped `file_versions`, and the preview
+   directory is synchronised to that snapshot. READY-build tests went from 0/3 to 3/3.
+
+### Test totals after the second round
+
+- Backend: **102 passed, 0 failed** (`pytest -q`).
+- Frontend: `tsc --noEmit` clean; `next build` succeeded.
+

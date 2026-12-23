@@ -112,6 +112,35 @@ def test_chat_edit_applies_a_new_file_version(monkeypatch):
         assert build["status"] == "READY" and build["phase"] == "READY"
 
 
+def test_build_snapshot_is_isolated_from_later_file_edits(monkeypatch):
+    with TestClient(app) as client:
+        request_id = _create_project(client, title="Snapshot isolation")
+        project_id = client.get(f"/api/projects?request_id={request_id}").json()[0]["id"]
+        _prepare_approved_srs(client, project_id)
+        build_id = _plan_and_start(client, project_id)
+        assert _wait_for_build(client, project_id, build_id)["status"] == "READY"
+        target = next(file for file in client.get(f"/api/projects/{project_id}/files").json() if file["path"] == "server.js")
+        original = client.get(f"/api/projects/{project_id}/files/{target['id']}").json()["content"]
+        updated = client.patch(f"/api/projects/{project_id}/files/{target['id']}", json={"content": original + "\n// later edit\n"})
+        assert updated.status_code == 200
+        assert updated.json()["version"] > target["version"]
+
+        from app import models
+        from app.database import SessionLocal
+
+        with SessionLocal() as db:
+            job = db.query(models.BuildJob).filter(models.BuildJob.id == build_id).first()
+            snapshot = app_builder._files_for_build(db, project_id, job)
+            current = {
+                row.path: row.content
+                for row in db.query(models.GeneratedFile).filter(models.GeneratedFile.project_id == project_id).all()
+            }
+            assert current["server.js"].endswith("// later edit\n")
+            assert snapshot["server.js"] == original, "build snapshot must not include later edits"
+            project_dir = app_builder._write_files_to_disk(db, project_id, snapshot)
+            assert (project_dir / "server.js").read_text(encoding="utf-8") == original
+
+
 def test_chat_edit_without_provider_is_rejected(monkeypatch):
     monkeypatch.setattr(app_builder.codegen, "edit_files", lambda *a, **k: None)
     with TestClient(app) as client:

@@ -23,17 +23,17 @@ REQUIRED_SECTIONS = [
     ("toc", "Table of Contents"),
     ("revision_history", "Revision History"),
     ("1.1", "1.1 Purpose"),
-    ("1.2", "1.2 Scope"),
-    ("1.3", "1.3 Definitions, Acronyms and Abbreviations"),
-    ("1.4", "1.4 References"),
-    ("1.5", "1.5 Overview"),
+    ("1.2", "1.2 Document Conventions"),
+    ("1.3", "1.3 Intended Audience and Reading Suggestions"),
+    ("1.4", "1.4 Product Scope"),
+    ("1.5", "1.5 References"),
     ("2.1", "2.1 Product Perspective"),
     ("2.2", "2.2 Product Functions"),
     ("2.3", "2.3 User Classes and Characteristics"),
     ("2.4", "2.4 Operating Environment"),
     ("2.5", "2.5 Design and Implementation Constraints"),
-    ("2.6", "2.6 Assumptions and Dependencies"),
-    ("2.7", "2.7 User Documentation"),
+    ("2.6", "2.6 User Documentation"),
+    ("2.7", "2.7 Assumptions and Dependencies"),
     ("3.1", "3.1 User Interfaces"),
     ("3.2", "3.2 Hardware Interfaces"),
     ("3.3", "3.3 Software Interfaces"),
@@ -157,8 +157,8 @@ def build_srs_content(
         {"type": "table", "headers": ["Section", "Title"], "rows": []},
     ])
     add_section("revision_history", "", "Revision History", "CONFIRMED", [
-        {"type": "table", "headers": ["Version", "Date", "Author", "Description"], "rows": [
-            [f"{version}.0", today, baseline.approved_by, f"Generated from approved baseline v{baseline.version}"],
+        {"type": "table", "headers": ["Name", "Date", "Reason For Changes", "Version"], "rows": [
+            [baseline.approved_by, today, f"Generated from approved baseline v{baseline.version}", f"{version}.0"],
         ]},
     ])
 
@@ -166,25 +166,20 @@ def build_srs_content(
     add_section("1.1", "1.1", "1.1 Purpose", "CONFIRMED", [
         {"type": "paragraph", "text": f"This document specifies the requirements for {project_name}. It is derived only from the approved project baseline v{baseline.version} and the original client request.", "status": "CONFIRMED"},
     ])
-    add_section("1.2", "1.2", "1.2 Scope", "CONFIRMED" if description else "TBD", [
-        {"type": "paragraph", "text": description or f"Scope description unavailable ({add_tbd('What is the project scope?', '1.2')}).", "status": "CONFIRMED" if description else "TBD"},
+    add_section("1.2", "1.2", "1.2 Document Conventions", "CONFIRMED", [
+        {"type": "paragraph", "text": "Requirement statements use 'shall' for mandatory behaviour. Every item carries a status: CLIENT_CONFIRMED (stated by the client), CONFIRMED (validated against an exact source quote), PROPOSED (team/AI recommendation awaiting approval), TBD (unresolved, tracked in Appendix C) or NOT_APPLICABLE. Functional requirements use stable IDs of the form FR-<CATEGORY>-<NNN>; TBD items use TBD-NNN and are cross-referenced from the section that needs them. Priorities are High, Medium or Low and are inherited by sub-items unless stated otherwise.", "status": "CONFIRMED"},
     ])
-    add_section("1.3", "1.3", "1.3 Definitions, Acronyms and Abbreviations", "CONFIRMED", [
-        {"type": "table", "headers": ["Term", "Definition"], "rows": [
-            ["SRS", "Software Requirements Specification"],
-            ["FR", "Functional Requirement"],
-            ["TBD", "To Be Determined — unresolved information that must not be treated as confirmed scope"],
-            ["Baseline", f"Approved project snapshot v{baseline.version}"],
-        ]},
+    add_section("1.3", "1.3", "1.3 Intended Audience and Reading Suggestions", "CONFIRMED", [
+        {"type": "paragraph", "text": "This SRS is written for project owners and business stakeholders (Sections 1 and 2), developers and architects (Sections 3 and 4), testers and QA engineers (Section 4 and Appendix B), and operations/security reviewers (Section 5). Readers new to the project should read Section 1, then Section 2, then the feature requirements in Section 4. Appendix C lists every unresolved item and should be checked before implementation planning.", "status": "CONFIRMED"},
     ])
-    add_section("1.4", "1.4", "1.4 References", "CONFIRMED", [
+    add_section("1.4", "1.4", "1.4 Product Scope", "CONFIRMED" if description else "TBD", [
+        {"type": "paragraph", "text": description or f"Scope description unavailable ({add_tbd('What is the project scope?', '1.4')}).", "status": "CONFIRMED" if description else "TBD"},
+    ])
+    add_section("1.5", "1.5", "1.5 References", "CONFIRMED", [
         {"type": "table", "headers": ["Reference", "Description"], "rows": [
             [f"Baseline v{baseline.version}", f"Approved project baseline ({baseline.id})"],
             ["Original request", f"Request {original.get('request_id') or project.request_id or 'n/a'} — immutable source text"],
         ]},
-    ])
-    add_section("1.5", "1.5", "1.5 Overview", "CONFIRMED", [
-        {"type": "paragraph", "text": "Section 2 describes the product context, users and constraints. Section 3 covers external interfaces. Section 4 contains system features and functional requirements. Section 5 covers nonfunctional requirements. Appendix C lists every unresolved TBD item.", "status": "CONFIRMED"},
     ])
 
     # 2 Overall description --------------------------------------------------
@@ -237,12 +232,12 @@ def build_srs_content(
         if a:
             assumption_items.append({"text": f"{q} -> {a}", "status": "CLIENT_CONFIRMED"})
     if not assumption_items:
-        assumption_items.append({"text": f"No assumptions or dependencies are confirmed ({add_tbd('What assumptions and external dependencies does the project rely on?', '2.6')}).", "status": "TBD"})
-    add_section("2.6", "2.6", "2.6 Assumptions and Dependencies", "CONFIRMED" if assumption_items and any(i["status"] != "TBD" for i in assumption_items) else "TBD", [
-        {"type": "list", "items": assumption_items},
+        assumption_items.append({"text": f"No assumptions or dependencies are confirmed ({add_tbd('What assumptions and external dependencies does the project rely on?', '2.7')}).", "status": "TBD"})
+    add_section("2.6", "2.6", "2.6 User Documentation", "TBD", [
+        {"type": "paragraph", "text": f"User documentation deliverables are not confirmed ({add_tbd('What user documentation and training materials are required?', '2.6')}).", "status": "TBD"},
     ])
-    add_section("2.7", "2.7", "2.7 User Documentation", "TBD", [
-        {"type": "paragraph", "text": f"User documentation deliverables are not confirmed ({add_tbd('What user documentation and training materials are required?', '2.7')}).", "status": "TBD"},
+    add_section("2.7", "2.7", "2.7 Assumptions and Dependencies", "CONFIRMED" if assumption_items and any(i["status"] != "TBD" for i in assumption_items) else "TBD", [
+        {"type": "list", "items": assumption_items},
     ])
 
     # 3 External interfaces --------------------------------------------------
@@ -376,6 +371,8 @@ def build_srs_content(
 
     # Appendices -------------------------------------------------------------
     glossary_terms = [
+        ["SRS", "Software Requirements Specification (this document)"],
+        ["FR", "Functional Requirement, identified as FR-<CATEGORY>-<NNN>"],
         ["Baseline", f"Immutable approved project snapshot v{baseline.version}"],
         ["Functional requirement", "A testable behaviour the system shall provide"],
         ["TBD", "Unresolved item tracked in Appendix C"],
@@ -655,41 +652,76 @@ def _styles():
         "title": ParagraphStyle("BRTitle", parent=base["Title"], fontSize=22, leading=27, textColor=colors.HexColor("#1e1b4b"), spaceAfter=10),
         "h1": ParagraphStyle("BRH1", parent=base["Heading1"], fontSize=15, leading=19, textColor=colors.HexColor("#312e81"), spaceBefore=12, spaceAfter=6),
         "h2": ParagraphStyle("BRH2", parent=base["Heading2"], fontSize=12, leading=15, textColor=colors.HexColor("#3730a3"), spaceBefore=9, spaceAfter=4),
+        "h3": ParagraphStyle("BRH3", parent=base["Heading3"], fontSize=10, leading=13, textColor=colors.HexColor("#4338ca"), spaceBefore=7, spaceAfter=3),
         "body": ParagraphStyle("BRBody", parent=base["BodyText"], fontSize=9, leading=12, spaceAfter=4),
         "small": ParagraphStyle("BRSmall", parent=base["BodyText"], fontSize=7.5, leading=9.5),
         "cell": ParagraphStyle("BRCell", parent=base["BodyText"], fontSize=7.5, leading=9.5),
         "cellhead": ParagraphStyle("BRCellHead", parent=base["BodyText"], fontSize=7.5, leading=9.5, textColor=colors.white, fontName="Helvetica-Bold"),
+        "cover_title": ParagraphStyle("BRCoverTitle", parent=base["Title"], fontName="Helvetica-Bold", fontSize=24, leading=30, alignment=1, textColor=colors.black, spaceAfter=18),
+        "cover_for": ParagraphStyle("BRCoverFor", parent=base["BodyText"], fontSize=13, leading=18, alignment=1, spaceAfter=10),
+        "cover_project": ParagraphStyle("BRCoverProject", parent=base["BodyText"], fontName="Helvetica-Bold", fontSize=18, leading=24, alignment=1, spaceAfter=40),
+        "cover_line": ParagraphStyle("BRCoverLine", parent=base["BodyText"], fontSize=11, leading=26, alignment=1),
+        "toc0": ParagraphStyle("BRToc0", parent=base["BodyText"], fontName="Helvetica-Bold", fontSize=9.5, leading=14, spaceBefore=4),
+        "toc1": ParagraphStyle("BRToc1", parent=base["BodyText"], fontSize=9, leading=12.5, leftIndent=16),
     }
 
 
 def render_srs_pdf(content: dict[str, Any]) -> bytes:
+    """Render the SRS as a PDF that follows the IEEE ``srs_template`` structure.
+
+    Cover page, table of contents with real page numbers, revision history,
+    hierarchical section headings and a running page header.
+    """
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import mm
-    from reportlab.platypus import PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+    from reportlab.platypus import (
+        BaseDocTemplate, Frame, PageTemplate, PageBreak, Paragraph, Spacer,
+        Table, TableStyle,
+    )
+    from reportlab.platypus.tableofcontents import TableOfContents
 
     styles = _styles()
+    meta = content.get("meta") or {}
+    project_name = str(meta.get("project_name") or "Project")
     buffer = io.BytesIO()
+    page_w, page_h = A4
 
-    def footer(canvas, doc):
-        canvas.saveState()
-        canvas.setFont("Helvetica", 7.5)
-        canvas.setFillColor(colors.HexColor("#64748b"))
-        canvas.drawString(18 * mm, 10 * mm, "BriefReady SRS — generated from an approved baseline")
-        canvas.drawRightString(A4[0] - 18 * mm, 10 * mm, f"Page {doc.page}")
-        canvas.restoreState()
+    class SrsDoc(BaseDocTemplate):
+        """Doc template that feeds heading page numbers to the TOC."""
 
-    doc = SimpleDocTemplate(
-        buffer, pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-        topMargin=18 * mm, bottomMargin=18 * mm,
-        title=str((content.get("meta") or {}).get("project_name") or "SRS"),
+        def afterFlowable(self, flowable):  # noqa: N802 - ReportLab API
+            entry = getattr(flowable, "_toc_entry", None)
+            if entry:
+                self.notify("TOCEntry", (entry[0], entry[1], self.page))
+
+    doc = SrsDoc(
+        buffer, pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm,
+        topMargin=24 * mm, bottomMargin=18 * mm,
+        title=f"Software Requirements Specification for {project_name}",
         author="BriefReady",
     )
+    frame = Frame(doc.leftMargin, doc.bottomMargin, doc.width, doc.height, id="body")
+
+    def on_page(canvas, doc):  # noqa: A002 - ReportLab API
+        if doc.page == 1:
+            return  # cover page has no running header
+        canvas.saveState()
+        canvas.setFont("Helvetica-Oblique", 8)
+        canvas.setFillColor(colors.HexColor("#334155"))
+        canvas.drawString(doc.leftMargin, page_h - 13 * mm, f"Software Requirements Specification for {project_name}")
+        canvas.drawRightString(page_w - doc.rightMargin, page_h - 13 * mm, f"Page {doc.page}")
+        canvas.restoreState()
+
+    doc.addPageTemplates([PageTemplate(id="main", frames=[frame], onPage=on_page)])
+
     story: list[Any] = []
-    meta = content.get("meta") or {}
-    story.append(Paragraph(escape(f"Software Requirements Specification — {meta.get('project_name', 'Project')}"), styles["title"]))
-    story.append(Paragraph(escape(f"Version {meta.get('version', 1)} · Baseline v{meta.get('baseline_version', 1)} · {meta.get('date', '')}"), styles["body"]))
-    story.append(Spacer(1, 4 * mm))
+
+    def heading(text: str, style: str, level: int | None = None) -> None:
+        paragraph = Paragraph(escape(text), styles[style])
+        if level is not None:
+            paragraph._toc_entry = (level, text)  # consumed by SrsDoc.afterFlowable
+        story.append(paragraph)
 
     def render_table(block: dict[str, Any]) -> Any:
         headers = [str(h) for h in block.get("headers") or []]
@@ -700,7 +732,7 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
         for row in rows:
             data.append([Paragraph(escape(cell), styles["cell"]) for cell in row])
         ncols = len(headers)
-        avail = A4[0] - 36 * mm
+        avail = A4[0] - 40 * mm
         if ncols == 2:
             widths = [avail * 0.32, avail * 0.68]
         elif ncols == 3:
@@ -742,27 +774,59 @@ def render_srs_pdf(content: dict[str, Any]) -> bytes:
                     story.append(table)
                     story.append(Spacer(1, 2.5 * mm))
             elif btype == "subsection":
-                story.append(Paragraph(escape(f"{block.get('number', '')} {block.get('title', '')}".strip()), styles["h2"]))
+                number = str(block.get("number") or "")
+                depth = number.count(".")
+                style = "h3" if depth >= 2 else "h2"
+                story.append(Paragraph(escape(f"{number} {block.get('title', '')}".strip()), styles[style]))
                 render_blocks(block.get("blocks") or [])
 
+    # ---- Cover page (IEEE template layout) --------------------------------
+    story.append(Spacer(1, 45 * mm))
+    heading("Software Requirements Specification", "cover_title")
+    heading("for", "cover_for")
+    heading(project_name, "cover_project")
+    heading("Version 1.0 approved", "cover_line")
+    heading(f"Prepared by {meta.get('approved_by') or 'project owner'}", "cover_line")
+    heading("Team Calfus", "cover_line")
+    heading(str(meta.get("date") or ""), "cover_line")
+    story.append(PageBreak())
+
+    # ---- Table of contents ------------------------------------------------
+    toc = TableOfContents()
+    toc.levelStyles = [styles["toc0"], styles["toc1"]]
+    toc.dotsMinLevel = 0
+    heading("Table of Contents", "h1")
+    story.append(toc)
+    story.append(PageBreak())
+
+    # ---- Sections ---------------------------------------------------------
+    parent_titles = {
+        "1": "1. Introduction",
+        "2": "2. Overall Description",
+        "3": "3. External Interface Requirements",
+        "4": "4. System Features",
+        "5": "5. Other Nonfunctional Requirements",
+        "6": "6. Other Requirements",
+    }
+    seen_parents: set[str] = set()
     for section in content.get("sections") or []:
         sid = str(section.get("id") or "")
         title = str(section.get("title") or "")
-        if sid == "cover":
-            story.append(Paragraph(escape(title), styles["h1"]))
-            render_blocks(section.get("blocks") or [])
-            story.append(PageBreak())
+        if sid in {"cover", "toc"}:
             continue
-        if sid == "toc":
-            story.append(Paragraph("Table of Contents", styles["h1"]))
+        if sid == "revision_history":
+            heading("Revision History", "h1", 0)
             render_blocks(section.get("blocks") or [])
-            story.append(PageBreak())
             continue
-        if sid in {"1.1", "2.1", "3.1", "4", "5.1", "6", "Appendix A"}:
-            story.append(Paragraph(escape(title), styles["h1"]))
+        parent = sid.split(".")[0] if "." in sid and sid.split(".")[0].isdigit() else ""
+        if parent and parent in parent_titles:
+            if parent not in seen_parents:
+                seen_parents.add(parent)
+                heading(parent_titles[parent], "h1", 0)
+            heading(title, "h2", 1)
         else:
-            story.append(Paragraph(escape(title), styles["h2"]))
+            heading(title, "h1", 0)
         render_blocks(section.get("blocks") or [])
 
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    doc.multiBuild(story)
     return buffer.getvalue()
