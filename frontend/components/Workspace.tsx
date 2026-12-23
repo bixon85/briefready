@@ -569,6 +569,9 @@ export function Workspace() {
 
   return (
     <div className="flex min-h-screen items-stretch p-4 lg:p-5">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-indigo-600 focus:px-3 focus:py-2 focus:text-xs focus:font-semibold focus:text-white">
+        Skip to main content
+      </a>
       <div className="flex h-[calc(100vh-40px)] min-h-[620px] w-full overflow-hidden rounded-[22px] border border-white/70 bg-white/85 shadow-shell backdrop-blur-sm">
         <IconRail
           active={view}
@@ -654,7 +657,7 @@ export function Workspace() {
           </div>
 
           <div className="flex min-h-0 flex-1 gap-4 p-4">
-            <main className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-white shadow-card">
+            <main id="main-content" className="flex min-w-0 flex-1 flex-col overflow-hidden rounded-card border border-line bg-white shadow-card">
               {view === "home" ? (
                 <Dashboard
                   summary={summary}

@@ -161,17 +161,14 @@ export function Studio() {
 
           {loading ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-4"><Spinner label="Loading projects…" /></div>
-          ) : projects.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-4">
-              <Empty title="No analysed projects yet" detail="Go back to Requirement Analysis, create a request and run analysis. The request will appear here as a project ready for Plan Mode." />
-              <div className="mt-3 flex justify-center"><Link href="/" className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">Open Requirement Analysis</Link></div>
-            </div>
           ) : (
             <>
-              <nav className="thin-scroll flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white/90 p-1.5 shadow-sm" aria-label="Studio sections">
+              <nav role="tablist" aria-label="Studio sections" className="thin-scroll flex gap-1.5 overflow-x-auto rounded-2xl border border-slate-200 bg-white/90 p-1.5 shadow-sm">
                 {TABS.map(({ key, label, icon: Icon, hint }) => (
                   <button
                     key={key}
+                    role="tab"
+                    aria-selected={tab === key}
                     onClick={() => setTab(key)}
                     title={hint}
                     className={`flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition ${tab === key ? "bg-indigo-600 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"}`}
@@ -182,12 +179,22 @@ export function Studio() {
                 ))}
               </nav>
 
-              {selectedId && tab === "plan" && <PlanPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
-              {selectedId && tab === "srs" && <SrsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
-              {selectedId && tab === "prompts" && <PromptsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
-              {selectedId && tab === "builder" && <BuilderPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
-              {tab === "providers" && <ProvidersPanel />}
-              {selectedId && tab === "tests" && <TestsPanel projectId={selectedId} refreshKey={refreshKey} />}
+              {tab === "providers" ? (
+                <ProvidersPanel />
+              ) : projects.length === 0 ? (
+                <div className="rounded-2xl border border-slate-200 bg-white p-4">
+                  <Empty title="No analysed projects yet" detail="Go back to Requirement Analysis, create a request and run analysis. The request will appear here as a project ready for Plan Mode." />
+                  <div className="mt-3 flex justify-center"><Link href="/" className="rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700">Open Requirement Analysis</Link></div>
+                </div>
+              ) : (
+                <>
+                  {selectedId && tab === "plan" && <PlanPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
+                  {selectedId && tab === "srs" && <SrsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
+                  {selectedId && tab === "prompts" && <PromptsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
+                  {selectedId && tab === "builder" && <BuilderPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
+                  {tab === "tests" && (selectedId ? <TestsPanel projectId={selectedId} refreshKey={refreshKey} /> : <Empty title="No project selected" detail="Select a project to view its test reports." />)}
+                </>
+              )}
             </>
           )}
         </main>

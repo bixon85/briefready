@@ -32,8 +32,17 @@ export function highlightSource(
       <mark
         key={`${range.start}-${range.end}`}
         data-req-id={range.id}
+        role="button"
+        tabIndex={0}
+        aria-label={`${range.label} · ${range.status}. Open requirement.`}
         title={`${range.label} · ${range.status} (click to open requirement)`}
         onClick={() => onHighlightClick?.(range.id)}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onHighlightClick?.(range.id);
+          }
+        }}
         className={`cursor-pointer rounded px-0.5 underline decoration-2 underline-offset-2 transition ${
           HIGHLIGHT[range.status] || HIGHLIGHT.unclear
         } ${activeId === range.id ? "ring-2 ring-indigo-400 ring-offset-1" : ""}`}

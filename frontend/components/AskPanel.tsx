@@ -107,6 +107,10 @@ export function AskPanel({
             <span className="text-[9px] text-slate-400">topic: {answer.topic}</span>
           </div>
           <p className="whitespace-pre-line text-[11px] leading-relaxed text-slate-700">{answer.answer}</p>
+          <AnswerGroup label="Facts" items={answer.facts} tone="bg-emerald-50 text-emerald-800" />
+          <AnswerGroup label="Inferences" items={answer.inferences} tone="bg-sky-50 text-sky-800" />
+          <AnswerGroup label="Recommendations (not client-approved)" items={answer.recommendations} tone="bg-amber-50 text-amber-800" />
+          <AnswerGroup label="Still unanswered" items={answer.unanswered} tone="bg-slate-100 text-slate-600" />
           {answer.sources.length > 0 && (
             <div>
               <p className="mb-1 flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-wide text-slate-400">
@@ -153,6 +157,20 @@ export function AskPanel({
           <Lightbulb size={12} className="mt-0.5 shrink-0" /> Recommendations above are labelled ideas, not client requirements.
         </p>
       )}
+    </div>
+  );
+}
+
+function AnswerGroup({ label, items, tone }: { label: string; items: string[]; tone: string }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <div>
+      <p className="mb-1 text-[9.5px] font-semibold uppercase tracking-wide text-slate-400">{label}</p>
+      <div className="space-y-1">
+        {items.map((item, index) => (
+          <p key={`${item}-${index}`} className={`rounded px-2 py-1 text-[10px] leading-relaxed ${tone}`}>{item}</p>
+        ))}
+      </div>
     </div>
   );
 }

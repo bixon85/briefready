@@ -71,9 +71,17 @@ export function RequirementsView({
           });
           const isOpen = expanded === req.id;
           return (
-            <button
+            <div
               key={req.id}
+              role="button"
+              tabIndex={0}
               onClick={() => onSelect?.(req.id)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  onSelect?.(req.id);
+                }
+              }}
               data-testid={`requirement-card-${req.status}`}
               className={`block w-full rounded-xl border bg-white p-3.5 text-left transition hover:border-indigo-200 hover:shadow-sm ${
                 activeId === req.id ? "border-indigo-300 ring-2 ring-indigo-50" : "border-line"
@@ -140,26 +148,19 @@ export function RequirementsView({
                     ))}
                 </div>
               )}
-              <span
-                role="button"
-                tabIndex={0}
+              <button
+                type="button"
                 data-testid={`requirement-details-${req.id}`}
                 onClick={(event) => {
                   event.stopPropagation();
                   setExpanded(isOpen ? null : req.id);
                 }}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    event.stopPropagation();
-                    setExpanded(isOpen ? null : req.id);
-                  }
-                }}
+                aria-expanded={isOpen}
                 className="mt-2 inline-flex items-center gap-1 text-[10px] font-medium text-indigo-600"
               >
                 {isOpen ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
                 {isOpen ? "Hide details" : "Details"}
-              </span>
+              </button>
               {isOpen && (
                 <div
                   data-testid="requirement-detail-body"
@@ -190,7 +191,7 @@ export function RequirementsView({
                   </p>
                 </div>
               )}
-            </button>
+            </div>
           );
         })}
       </div>

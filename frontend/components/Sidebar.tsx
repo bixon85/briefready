@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ChevronDown, FileText, MoreHorizontal, PanelsTopLeft, Plus, RefreshCw, Trash2 } from "lucide-react";
 import type { RequestRecord } from "@/lib/types";
 import type { RequestFilter } from "./RequestList";
@@ -81,14 +82,14 @@ export function Sidebar({
       </div>
 
       <div className="px-3">
-        <a
+        <Link
           href="/studio"
           className="flex w-full items-center gap-2 rounded-xl border border-indigo-100 bg-indigo-50/70 px-2.5 py-2 text-[12px] font-semibold text-indigo-700 transition hover:bg-indigo-100"
         >
           <PanelsTopLeft size={14} />
           Project Studio
           <span className="ml-auto text-[9px] font-medium uppercase tracking-wide text-indigo-400">SRS · Build</span>
-        </a>
+        </Link>
       </div>
 
       <div className="flex items-center justify-between px-4 pb-2 pt-1">

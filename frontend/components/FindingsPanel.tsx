@@ -126,7 +126,7 @@ export function FindingsPanel({
         </button>
       </div>
 
-      <div className="grid grid-cols-3 gap-1 border-b border-line px-3 py-2">
+      <div role="tablist" aria-label="Findings sections" className="grid grid-cols-3 gap-1 border-b border-line px-3 py-2">
         {(["radar", "conflicts", "firewall", "dependencies", "questions", "ask", "quality", "changes", "comments"] as FindingsTab[]).map((key) => {
           const label = key === "radar" ? "Risk Radar"
             : key === "firewall" ? "Firewall"
@@ -137,11 +137,12 @@ export function FindingsPanel({
           return (
             <button
               key={key}
+              role="tab"
+              aria-selected={tab === key}
               onClick={() => setTab(key)}
               aria-label={label}
-              aria-pressed={tab === key}
-              className={`rounded-lg px-1 py-1.5 text-center text-[10px] font-semibold capitalize leading-none transition ${
-                tab === key ? "bg-indigo-50 text-indigo-700" : "text-slate-400 hover:bg-slate-50"
+              className={`rounded-lg px-1 py-1.5 text-center text-[10.5px] font-semibold capitalize leading-none transition ${
+                tab === key ? "bg-indigo-50 text-indigo-700" : "text-slate-500 hover:bg-slate-50"
               }`}
             >
               {label}
