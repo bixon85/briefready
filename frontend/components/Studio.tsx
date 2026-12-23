@@ -56,11 +56,14 @@ export function Studio() {
   }, [load]);
 
   // Deep link support: /studio?tab=srs&project=<id> opens that section directly.
+  const [autoStartPlan, setAutoStartPlan] = useState(false);
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("tab");
+    const params = new URLSearchParams(window.location.search);
+    const requested = params.get("tab");
     if (requested && TABS.some((item) => item.key === requested)) {
       setTab(requested as TabKey);
     }
+    setAutoStartPlan(params.get("autostart") === "1");
   }, []);
 
   const refreshAll = useCallback(() => {
@@ -196,7 +199,7 @@ export function Studio() {
                 </div>
               ) : (
                 <>
-                  {selectedId && tab === "plan" && <PlanPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
+                  {selectedId && tab === "plan" && <PlanPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} autoStart={autoStartPlan} />}
                   {selectedId && tab === "srs" && <SrsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
                   {selectedId && tab === "prompts" && <PromptsPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}
                   {selectedId && tab === "builder" && <BuilderPanel projectId={selectedId} refreshKey={refreshKey} onChanged={refreshAll} />}

@@ -263,7 +263,7 @@ export function Workspace() {
     await submitRequest(rawText);
   };
 
-  const submitRequest = async (text: string) => {
+  const submitRequest = async (text: string, openStudio = false) => {
     if (creatingRef.current) return;
     if (!text.trim()) {
       setError("Paste a client brief first.");
@@ -296,6 +296,11 @@ export function Workspace() {
       await Promise.all([refreshRequests(), refreshSummary()]);
       if (result.intent?.intent === "modification") notify("Proposed change saved; approved brief unchanged");
       setTab("requirements");
+      if (openStudio) {
+        // From the guided home, continue straight into Plan Mode for this
+        // project and start the planning session automatically.
+        window.location.assign(`/studio?tab=plan&project=${created.id}&autostart=1`);
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create request");
     } finally {
@@ -680,7 +685,7 @@ export function Workspace() {
                   maxChars={config?.max_input_chars ?? MAX_INPUT_CHARS}
                   loading={loading}
                   error={error}
-                  onSubmit={(text) => void submitRequest(text)}
+                  onSubmit={(text) => void submitRequest(text, true)}
                   onVoice={startNew}
                   projectId={requests[0]?.id}
                   onUnderstand={() => {

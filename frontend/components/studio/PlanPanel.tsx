@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { HelpCircle, Loader2, Send } from "lucide-react";
 import { studioApi } from "@/lib/studio-api";
 import { Badge, Button, Card, Empty, ErrorText, Notice, Spinner, statusTone } from "./ui";
@@ -25,7 +25,7 @@ const GROUP_LABELS: Record<string, string> = {
   implementation_phases: "Recommended phases",
 };
 
-export function PlanPanel({ projectId, refreshKey, onChanged }: { projectId: string; refreshKey: number; onChanged: () => void }) {
+export function PlanPanel({ projectId, refreshKey, onChanged, autoStart = false }: { projectId: string; refreshKey: number; onChanged: () => void; autoStart?: boolean }) {
   const [sessions, setSessions] = useState<any[]>([]);
   const [session, setSession] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
@@ -33,6 +33,7 @@ export function PlanPanel({ projectId, refreshKey, onChanged }: { projectId: str
   const [error, setError] = useState("");
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [note, setNote] = useState("");
+  const autoStarted = useRef(false);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -78,6 +79,17 @@ export function PlanPanel({ projectId, refreshKey, onChanged }: { projectId: str
       setAnswers({});
       return created;
     });
+
+  // Deep link /studio?tab=plan&autostart=1: begin planning on arrival when
+  // there is no usable session yet. Runs at most once per mount.
+  useEffect(() => {
+    if (!autoStart || autoStarted.current || loading) return;
+    autoStarted.current = true;
+    if (!session || session.status === "approved") {
+      void startSession();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [autoStart, loading, session]);
 
   const submitAnswer = async (questionId: string, question: string) => {
     const answer = (answers[questionId] || "").trim();
