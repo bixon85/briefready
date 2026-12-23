@@ -435,7 +435,7 @@ def domain_decision_specs(matches: list[dict[str, Any]], all_text: str) -> list[
     for profile in profiles:
         for question in profile.decisions:
             key = question.lower()
-            if key in seen or _answered(question, all_text):
+            if key in seen or _answered(question, all_text) or not _decision_relevant(question, all_text):
                 continue
             seen.add(key)
             specs.append(

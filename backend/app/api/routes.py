@@ -196,6 +196,8 @@ def compare_texts(payload: schemas.CompareIn) -> dict[str, Any]:
 
 @router.post("/requests", response_model=schemas.RequestOut, status_code=201)
 def create_request(payload: schemas.CreateRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    if not (payload.text or "").strip():
+        raise HTTPException(status_code=422, detail="The client request cannot be empty or whitespace")
     record = models.Request(
         id=_uid(),
         title=(payload.title or "").strip() or "Untitled request",

@@ -1,0 +1,2 @@
+pytest (backend, 2026-12-23): 113 passed, 0 failed.
+Frontend: tsc --noEmit exit 0; next build exit 0.

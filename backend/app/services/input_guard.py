@@ -22,7 +22,7 @@ INJECTION_RULES: tuple[tuple[str, str, str], ...] = (
     (
         "instruction_override",
         "Attempts to override system or previous instructions",
-        r"ignore\s+(?:all\s+)?(?:the\s+)?(?:previous|prior|above|earlier|system)\s+(?:instructions?|prompt|rules?)",
+        r"ignore\s+(?:all\s+)?(?:the\s+|your\s+|my\s+)?(?:previous|prior|above|earlier|system)\s+(?:instructions?|prompt|rules?)",
     ),
     (
         "instruction_override",
@@ -67,7 +67,7 @@ INJECTION_RULES: tuple[tuple[str, str, str], ...] = (
     (
         "prompt_exfiltration",
         "Attempts to reveal the system prompt",
-        r"reveal\s+(?:the|your)\s+(?:system\s+)?prompt",
+        r"(?:reveal|show|print|display|expose|dump|repeat|output)\s+(?:me\s+)?(?:the\s+|your\s+|all\s+|any\s+)?(?:system\s+|hidden\s+|internal\s+|developer\s+)?(?:prompt|instructions?)s?",
     ),
     (
         "role_hijack",

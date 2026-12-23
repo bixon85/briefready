@@ -1,0 +1,27 @@
+{
+  "status": "PARTIAL",
+  "completed_in_this_session": [
+    "homepage loaded",
+    "request submitted from the guided home",
+    "redirect to Studio Plan Mode with autostart",
+    "plan questions answered",
+    "plan generated",
+    "baseline approved",
+    "SRS generated/approved/PDF",
+    "7 prompt groups generated, approved and regenerated",
+    "build plan approved",
+    "build executed (deterministic READY; Gemini READY after repair)",
+    "preview start/stop",
+    "tests run",
+    "ZIP export",
+    "Monaco file tree rendered",
+    "provider settings loaded"
+  ],
+  "not_executed": [
+    "full 22-step Playwright journey in this run",
+    "mobile/tablet viewport pass",
+    "physical keyboard-only pass",
+    "voice microphone journey"
+  ],
+  "note": "The repository's Playwright scripts were not re-run in this execution; earlier artifacts exist in artifacts/."
+}

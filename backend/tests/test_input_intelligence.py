@@ -78,10 +78,12 @@ def test_s1_online_shopping_scope_and_relevant_missing_decisions():
     missing = " ".join(statements(result, "missing")).lower()
     assert "payment provider" in missing
     assert "product" in missing and "content" in missing
-    assert "delivery" in missing and "shipping" in missing
+    # Shipping is only a decision when the request could involve a physical
+    # delivery; this request is a digital store with no shipping mentioned.
+    assert "delivery" not in missing and "shipping" not in missing
     assert "pages" not in missing
     assert "currencies" not in missing and "refund" not in missing
-    assert len(result["questions"]) == 3
+    assert len(result["questions"]) == 2
     assert not re.search(r"\b\d{1,2}\s+(?:january|february|march|april|may|june|july|august|september|october|november|december)\b", json.dumps(result["requirements"]).lower())
 
 

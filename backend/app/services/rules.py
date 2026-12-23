@@ -400,6 +400,10 @@ def missing_requirement_specs(segments: list[dict[str, Any]], categories: set[st
     for category in sorted(categories):
         for question in DECISION_CHECKS.get(category, []):
             lowered = question.lower()
+            # Shipping is only a decision when the request could involve a
+            # physical delivery; a digital product must not inherit it.
+            if "shipping" in lowered and not re.search(r"\b(?:ship|shipping|delivery|courier|physical|dispatch)\b", all_text):
+                continue
             # A brief that already names three or more concrete user flows has
             # answered the page-list question in substance.
             if "pages" in lowered and _concrete_flow_count(all_text) >= 3:
@@ -652,11 +656,13 @@ def _has_business_stub(all_text: str) -> bool:
     """True for a bare "app for my business" request with no stated capability."""
     if not re.search(r"\b(?:app|application|website|system|software)\s+for\s+my\s+business\b", all_text, re.I):
         return False
+    # "manage everything" is not a capability; remove it before the check.
+    scrubbed = re.sub(r"\bmanage\s+(?:everything|all|stuff|it\s+all|anything)\b", " ", all_text, flags=re.I)
     concrete = re.search(
         r"\b(?:login|register|payment|pay|order|booking|dashboard|notification|report|search|"
         r"upload|download|attendance|timetable|results?|inventory|invoice|customer|product|"
         r"staff|employee|schedule|manage|track|chat|message|map|delivery)\b",
-        all_text,
+        scrubbed,
         re.I,
     )
     return concrete is None
