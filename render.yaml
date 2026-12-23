@@ -1,0 +1,63 @@
+# Render Blueprint for BriefReady (https://render.com/docs/blueprint-spec)
+#
+# Two web services:
+#   briefready-api  - FastAPI backend (Python)
+#   briefready-web  - Next.js frontend (Node)
+#
+# Secrets are marked `sync: false`: Render asks for them when the
+# blueprint is created and stores them outside the repository.
+
+services:
+  - type: web
+    name: briefready-api
+    runtime: python
+    rootDir: backend
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      # PostgreSQL connection string (Supabase or Render Postgres).
+      - key: DATABASE_URL
+        sync: false
+      # Must include the deployed frontend origin, e.g.
+      # https://briefready-web.onrender.com
+      - key: CORS_ORIGINS
+        sync: false
+      # AI providers (at least one is needed for AI-authored features).
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      # Fernet key for encrypting provider credentials at rest. Generate with:
+      # python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
+      - key: BRIEFREADY_SECRET_KEY
+        sync: false
+      # Local LLM is not available on Render; keep the deterministic fallback.
+      - key: LLM_PROVIDER
+        value: none
+      # Where generated projects and ZIP exports are stored. Attach a Render
+      # disk at this path (paid plans) to survive restarts, or leave empty
+      # to accept ephemeral storage on the free plan.
+      - key: GENERATED_PROJECTS_DIR
+        value: /var/data/generated_projects
+      - key: EXPORTS_DIR
+        value: /var/data/exports
+
+  - type: web
+    name: briefready-web
+    runtime: node
+    rootDir: frontend
+    plan: starter
+    buildCommand: npm install && npm run build
+    startCommand: npx next start -p $PORT
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      # Baked into the build: the public URL of the backend service.
+      - key: NEXT_PUBLIC_API_URL
+        sync: false
