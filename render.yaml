@@ -12,7 +12,7 @@ services:
     name: briefready-api
     runtime: python
     rootDir: backend
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
@@ -40,19 +40,15 @@ services:
       # Local LLM is not available on Render; keep the deterministic fallback.
       - key: LLM_PROVIDER
         value: none
-      # Where generated projects and ZIP exports are stored. Attach a Render
-      # disk at this path (paid plans) to survive restarts, or leave empty
-      # to accept ephemeral storage on the free plan.
-      - key: GENERATED_PROJECTS_DIR
-        value: /var/data/generated_projects
-      - key: EXPORTS_DIR
-        value: /var/data/exports
+      # Generated files and exports use the default backend/ folders. The free
+      # plan has an ephemeral disk, so they are lost on redeploy/restart; attach
+      # a Render disk and point these variables at it if you upgrade.
 
   - type: web
     name: briefready-web
     runtime: node
     rootDir: frontend
-    plan: starter
+    plan: free
     buildCommand: npm install && npm run build
     startCommand: npx next start -p $PORT
     envVars:
