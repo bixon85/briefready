@@ -168,6 +168,17 @@ def _parse(content: str, schema: type[BaseModel]) -> BaseModel | None:
         return None
 
 
+def _routes_to_local(db: Any) -> bool:
+    """True when the DB routing would pick the local Ollama provider."""
+    try:
+        from app.services import provider_service
+
+        provider_name, _model, _meta = provider_service.resolve_provider_for_task(db, "requirement_extraction")
+        return provider_name == "ollama"
+    except Exception:  # noqa: BLE001 - routing must never break analysis
+        return True
+
+
 def _call_provider_router(db: Any, system: str, user: str, schema: type[BaseModel]) -> BaseModel | None:
     """Use the DB-configured provider routing when available.
 
@@ -204,12 +215,15 @@ def call_llm(system: str, user: str, schema: type[BaseModel], db: Any = None) ->
     provider = settings.llm_provider.lower()
     started = time.monotonic()
     _reset_meta(settings)
-    if provider in {"none", "off", "disabled"}:
-        return None
-    if db is not None:
+    # With no local model configured, the DB provider settings (e.g. Gemini
+    # with an API key) are still allowed to answer. A local Ollama route is
+    # skipped in that case because there is nothing local to call.
+    if db is not None and not (provider in {"none", "off", "disabled"} and _routes_to_local(db)):
         routed = _call_provider_router(db, system, user, schema)
         if routed is not None:
             return routed
+    if provider in {"none", "off", "disabled"}:
+        return None
     if provider == "ollama":
         if not settings.llm_base_url:
             return None
