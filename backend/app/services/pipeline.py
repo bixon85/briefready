@@ -335,6 +335,35 @@ def _finding_from_span(span: dict[str, Any], segment: dict[str, Any], raw_text: 
     }
 
 
+def _finding_from_spec(
+    spec: dict[str, Any], segment: dict[str, Any] | None, raw_text: str
+) -> dict[str, Any] | None:
+    """Convert a missing-decision spec into a ``missing_decision`` finding so it
+    becomes a clarification question via the question builder."""
+    if segment is None:
+        return None
+    evidence = make_evidence(raw_text, segment, segment["text"])
+    return {
+        "id": f"md_{uuid.uuid4().hex[:8]}",
+        "type": "missing_decision",
+        "dimension": "missing_decision",
+        "issue": spec.get("statement", ""),
+        "why_it_matters": spec.get(
+            "why_it_matters", "This decision affects scope, cost or delivery."
+        ),
+        "what_could_go_wrong": "An assumption is built into scope and may be rejected later.",
+        "clarification_question": spec.get("question", ""),
+        "title": spec.get("statement", ""),
+        "detail": spec.get("why_it_matters", ""),
+        "trigger_text": "",
+        "severity": "high",
+        "module": spec.get("source", "domain_profile"),
+        "evidence": [evidence],
+        "confidence": 0.8,
+        "source_kind": "missing_information",
+    }
+
+
 def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "", db: Any = None) -> dict[str, Any]:
     """Run all 18 stages and return a validated, repair-checked analysis."""
     started = time.monotonic()
@@ -508,6 +537,11 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         for spec in dom_specs + rule_specs
     ]
     requirements += [_missing_requirement(spec) for spec in combined_specs]
+    domain_findings = [
+        _finding_from_spec(spec, segments[0] if segments else None, raw_text)
+        for spec in combined_specs
+    ]
+    domain_findings = [f for f in domain_findings if f is not None]
     if re.search(r"\b(?:not|haven't|have not)\s+(?:yet\s+)?(?:selected|decided|chosen)\s+the\s+payment\s+provider\b", all_text, re.I):
         requirements.append(_missing_requirement({
             "key": "payment_provider_selection",
@@ -519,7 +553,7 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         }))
     requirements = _dedupe_missing(requirements)
 
-    findings = ambiguity_findings + legacy_findings
+    findings = ambiguity_findings + legacy_findings + domain_findings
 
     def workflow_dependencies() -> list[dict[str, Any]]:
         """Meaningful capability chains stated by the brief itself."""

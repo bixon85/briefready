@@ -230,6 +230,32 @@ DOMAIN_PROFILES: dict[str, DomainProfile] = {
         ),
         dependencies=(),
     ),
+    "personal_finance": DomainProfile(
+        key="personal_finance",
+        label="Personal finance",
+        signals=(
+            r"\b(?:expense\s+tracker|expense\s+tracking|expense\s+management|expense\s+app|"
+            r"budget\s+(?:app|tracker|tool)|spending\s+tracker|personal\s+finance|money\s+manager|"
+            r"track\s+(?:my\s+)?expenses|expense\s+record|daily\s+expense|track\s+expenses)\b",
+        ),
+        features=(
+            (r"\b(?:add\s+expense|record\s+expense|log\s+expense)\b", "Add expense", "feature"),
+            (r"\b(?:categorize|categorisation|categorization)\s+(?:expense|spending)\b", "Expense categorization", "feature"),
+            (r"\b(?:spending\s+report|expense\s+report|monthly\s+report)\b", "Spending reports", "feature"),
+            (r"\b(?:set\s+budget|budget\s+limit|budgeting)\b", "Budget setting", "feature"),
+            (r"\b(?:receipt\s+upload|scan\s+receipt|receipt\s+management)\b", "Receipt management", "feature"),
+            (r"\b(?:multi[- ]account|multiple\s+accounts|bank\s+account)\b", "Multi-account support", "feature"),
+        ),
+        decisions=(
+            "Should the app be web, mobile, or desktop?",
+            "What is the default currency?",
+            "Should users be able to upload receipts?",
+            "Should data be exportable to CSV or Excel?",
+        ),
+        dependencies=(
+            ("Personal finance", "Target platform (web/mobile/desktop)", "Platform choice determines the technology stack."),
+        ),
+    ),
     "edtech": DomainProfile(
         key="edtech",
         label="Education technology",
@@ -317,7 +343,11 @@ GENERIC_PROFILE = DomainProfile(
     key="other_mixed",
     label="Other / mixed domain",
     signals=(),
-    decisions=(),
+    decisions=(
+        "Should this be a web application, mobile app, or desktop application?",
+        "Who are the target users of this application?",
+        "How many pages or screens should the application include at launch?",
+    ),
     dependencies=(),
 )
 
@@ -435,7 +465,7 @@ def domain_decision_specs(matches: list[dict[str, Any]], all_text: str) -> list[
     for profile in profiles:
         for question in profile.decisions:
             key = question.lower()
-            if key in seen or _answered(question, all_text) or not _decision_relevant(question, all_text):
+            if key in seen or _answered(question, all_text):
                 continue
             seen.add(key)
             specs.append(
