@@ -21,6 +21,7 @@ import { api } from "@/lib/api";
 import type {
   Analysis,
   Brief,
+  ClientReply,
   Comment,
   DashboardSummary,
   Dependency,
@@ -87,6 +88,7 @@ export function Workspace() {
   const [comments, setComments] = useState<Comment[]>([]);
   const [proposedChanges, setProposedChanges] = useState<ProposedChange[]>([]);
   const [ledger, setLedger] = useState<ScopeLedger | null>(null);
+  const [clientReplies, setClientReplies] = useState<ClientReply[]>([]);
   const [tab, setTab] = useState<"source" | "requirements" | "brief">("source");
   const [showFindings, setShowFindings] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -193,13 +195,14 @@ export function Workspace() {
     try {
       const record = await api.getRequest(id);
       const ready = record.analysis_state === "done";
-      const [analysisResult, briefResult, commentResult, dependencyResult, changeResult, ledgerResult] = await Promise.all([
+      const [analysisResult, briefResult, commentResult, dependencyResult, changeResult, ledgerResult, repliesResult] = await Promise.all([
         ready ? api.getAnalysis(id).catch(() => null) : Promise.resolve(null),
         ready ? api.getBrief(id).catch(() => null) : Promise.resolve(null),
         api.getComments(id).catch(() => []),
         ready ? api.getDependencies(id).catch(() => []) : Promise.resolve([]),
         api.listProposedChanges(id).catch(() => []),
         api.getScopeLedger(id).catch(() => null),
+        api.listClientReplies(id).catch(() => []),
       ]);
       setAnalysis(analysisResult);
       setBrief(briefResult);
@@ -207,6 +210,7 @@ export function Workspace() {
       setDependencies(dependencyResult);
       setProposedChanges(changeResult);
       setLedger(ledgerResult);
+      setClientReplies(repliesResult);
       const checked = (briefResult?.content?.checklist_checked as unknown as string) || "";
       setCheckedIds(checked ? checked.split(",") : []);
       setDirty(false);
@@ -511,6 +515,18 @@ export function Workspace() {
       notify(`Change ${updated.status}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not review proposed change");
+    }
+  };
+
+  const handleAddClientReply = async (text: string) => {
+    if (!selected) return;
+    try {
+      const reply = await api.addClientReply(selected.id, text);
+      setClientReplies((current) => [...current, reply]);
+      await refreshLedger(selected.id);
+      notify("Client reply added and analyzed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not add client reply");
     }
   };
 
@@ -1033,6 +1049,8 @@ export function Workspace() {
               comments={comments}
               proposedChanges={proposedChanges}
               ledger={ledger}
+              clientReplies={clientReplies}
+              onAddClientReply={(text) => void handleAddClientReply(text)}
               onAnswer={handleAnswer}
               onAddComment={handleComment}
               onAddChange={(text) => void handleAddChange(text)}

@@ -9,7 +9,8 @@ from starlette.status import HTTP_429_TOO_MANY_REQUESTS
 from app.api.routes import router
 from app.api.studio_routes import router as studio_router
 from app.config import get_settings
-from app.database import init_db
+from app.database import SessionLocal, init_db
+from app.services.access_control import enforce_url_access
 
 
 @asynccontextmanager
@@ -47,6 +48,19 @@ async def rate_limit_analysis(request: Request, call_next):
         if len(window) >= 100:
             return Response(status_code=HTTP_429_TOO_MANY_REQUESTS, content="Analysis rate limit exceeded")
         window.append(now)
+    return await call_next(request)
+
+
+@app.middleware("http")
+async def tenant_isolation(request: Request, call_next):
+    """Enforces workspace-level tenant isolation on protected /api routes."""
+    if request.url.path.startswith("/api/"):
+        auth = request.headers.get("authorization")
+        db = SessionLocal()
+        try:
+            enforce_url_access(db, request.method, request.url.path, auth)
+        finally:
+            db.close()
     return await call_next(request)
 
 

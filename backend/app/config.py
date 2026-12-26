@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     preview_timeout_seconds: int = 20
     build_timeout_seconds: int = 120
     auto_fix_max_cycles: int = 3
+    # Improvement 3: collaborative workspaces.
+    # auth_required=false keeps the original single-user local MVP working;
+    # auth_required=true makes every protected /api route require a Bearer token.
+    auth_required: bool = False
+    session_ttl_hours: int = 24
+    invitation_ttl_days: int = 7
 
     model_config = SettingsConfigDict(
         env_file=".env",

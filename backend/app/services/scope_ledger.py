@@ -15,6 +15,7 @@ def build_ledger(
     analysis_payload: dict[str, Any] | None,
     briefs: list[Any],
     changes: list[Any],
+    scope_changes: list[Any],
     audits: list[Any],
 ) -> dict[str, Any]:
     entries: list[dict[str, Any]] = []
@@ -80,6 +81,30 @@ def build_ledger(
             }
         )
 
+    for scope_change in scope_changes:
+        status = getattr(scope_change, "status", "pending")
+        entries.append(
+            {
+                "kind": "scope_change",
+                "timestamp": getattr(scope_change, "reviewed_at", None) or getattr(scope_change, "created_at", ""),
+                "status": status,
+                "title": f"Scope {getattr(scope_change, 'change_type', 'change')}",
+                "summary": getattr(scope_change, "new_statement", "") or getattr(scope_change, "old_statement", ""),
+                "change_type": getattr(scope_change, "change_type", ""),
+                "old_statement": getattr(scope_change, "old_statement", ""),
+                "new_statement": getattr(scope_change, "new_statement", ""),
+                "old_quote": getattr(scope_change, "old_quote", None),
+                "new_quote": getattr(scope_change, "new_quote", None),
+                "explanation": getattr(scope_change, "explanation", ""),
+                "impact": getattr(scope_change, "impact", ""),
+                "change_id": getattr(scope_change, "id", ""),
+                "reviewed": bool(getattr(scope_change, "reviewed", False)),
+                "review_note": getattr(scope_change, "review_note", ""),
+                "applied_to_brief": status == "approved",
+                "requires_manual_brief_update": False,
+            }
+        )
+
     tracked_actions = {
         "brief_edited": "brief_edited",
         "brief_approved": "brief_approved",
@@ -107,6 +132,8 @@ def build_ledger(
     entries.sort(key=lambda item: str(item.get("timestamp", "")))
     accepted = [e for e in entries if e["kind"] == "proposed_change" and e["status"] == "accepted"]
     pending = [e for e in entries if e["kind"] == "proposed_change" and e["status"] == "proposed"]
+    scope_pending = [e for e in entries if e["kind"] == "scope_change" and e["status"] == "pending"]
+    scope_approved = [e for e in entries if e["kind"] == "scope_change" and e["status"] == "approved"]
     return {
         "request_id": request_id,
         "entries": entries,
@@ -116,6 +143,9 @@ def build_ledger(
             "proposed_changes": len([e for e in entries if e["kind"] == "proposed_change"]),
             "accepted_not_applied": len(accepted),
             "pending_review": len(pending),
-            "note": "Accepted proposed changes are recorded for human planning and are never auto-applied to an approved brief.",
+            "scope_changes": len([e for e in entries if e["kind"] == "scope_change"]),
+            "scope_pending": len(scope_pending),
+            "scope_approved": len(scope_approved),
+            "note": "Accepted scope changes create a new brief version; rejected changes remain in history. Previous approved versions remain accessible.",
         },
     }

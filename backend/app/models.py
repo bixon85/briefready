@@ -14,6 +14,9 @@ class Request(Base):
     __tablename__ = "requests"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("workspaces.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     title: Mapped[str] = mapped_column(String(300), default="Untitled request")
     client_name: Mapped[str] = mapped_column(String(120), default="")
     original_text: Mapped[str] = mapped_column(Text, default="")
@@ -35,6 +38,8 @@ class Request(Base):
     audits: Mapped[list["Audit"]] = relationship(back_populates="request", cascade="all, delete-orphan")
     feedback: Mapped[list["Feedback"]] = relationship(back_populates="request", cascade="all, delete-orphan")
     proposed_changes: Mapped[list["ProposedChange"]] = relationship(back_populates="request", cascade="all, delete-orphan")
+    client_replies: Mapped[list["ClientReply"]] = relationship(back_populates="request", cascade="all, delete-orphan")
+    scope_changes: Mapped[list["ScopeChange"]] = relationship(back_populates="request", cascade="all, delete-orphan")
     usage_records: Mapped[list["UsageRecord"]] = relationship(back_populates="request", cascade="all, delete-orphan")
 
 
@@ -208,6 +213,62 @@ class ProposedChange(Base):
     analysis: Mapped[Analysis | None] = relationship(back_populates="proposed_changes")
 
 
+class ClientReply(Base):
+    """A new message from the client to an existing project, preserved exactly."""
+
+    __tablename__ = "client_replies"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    request_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("requests.id", ondelete="CASCADE")
+    )
+    original_text: Mapped[str] = mapped_column(Text, default="")
+    analysis_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("analyses.id", ondelete="SET NULL"), nullable=True
+    )
+    compared_to_version: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    request: Mapped["Request"] = relationship(back_populates="client_replies")
+
+
+class ScopeChange(Base):
+    """One scope change detected when comparing a new client reply to the
+    previously approved brief. Never applied automatically; requires human
+    review (approve / reject)."""
+
+    __tablename__ = "scope_changes"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    request_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("requests.id", ondelete="CASCADE")
+    )
+    client_reply_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("client_replies.id", ondelete="SET NULL"), nullable=True
+    )
+    change_type: Mapped[str] = mapped_column(
+        String(20), default=""
+    )  # added | removed | modified | unchanged | decision_resolved | decision_unresolved | conflict
+    requirement_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    old_statement: Mapped[str] = mapped_column(Text, default="")
+    new_statement: Mapped[str] = mapped_column(Text, default="")
+    old_quote: Mapped[str | None] = mapped_column(Text, nullable=True)
+    new_quote: Mapped[str | None] = mapped_column(Text, nullable=True)
+    old_start_char: Mapped[int] = mapped_column(Integer, default=-1)
+    old_end_char: Mapped[int] = mapped_column(Integer, default=-1)
+    new_start_char: Mapped[int] = mapped_column(Integer, default=-1)
+    new_end_char: Mapped[int] = mapped_column(Integer, default=-1)
+    explanation: Mapped[str] = mapped_column(Text, default="")
+    impact: Mapped[str] = mapped_column(Text, default="")
+    status: Mapped[str] = mapped_column(String(20), default="pending")
+    reviewed_by: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    review_note: Mapped[str] = mapped_column(Text, default="")
+    reviewed_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    request: Mapped["Request"] = relationship(back_populates="scope_changes")
+
+
 class UsageRecord(Base):
     """One actual LLM call attempt. Never stores client text or secrets."""
 
@@ -262,6 +323,9 @@ class Project(Base):
     __tablename__ = "projects"
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("workspaces.id", ondelete="SET NULL"), nullable=True, index=True
+    )
     request_id: Mapped[str | None] = mapped_column(
         String(36), ForeignKey("requests.id", ondelete="CASCADE"), nullable=True, unique=True
     )
@@ -272,6 +336,8 @@ class Project(Base):
     lifecycle_status: Mapped[str] = mapped_column(String(40), default="requirements")
     created_at: Mapped[str] = mapped_column(String(40), default=_now)
     updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    workspace: Mapped["Workspace | None"] = relationship()
 
 
 class PlanningSession(Base):
@@ -485,3 +551,152 @@ class PreviewSession(Base):
     started_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
     stopped_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
     last_health: Mapped[str] = mapped_column(String(40), default="")
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Secure Collaborative Project Workspaces
+# ---------------------------------------------------------------------------
+# User authentication, workspace membership, role-based access control,
+# invitations and multi-tenant data isolation.
+
+
+class User(Base):
+    """Application user account. Passwords are hashed with bcrypt."""
+
+    __tablename__ = "users"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    email: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    name: Mapped[str] = mapped_column(String(200), default="")
+    password_hash: Mapped[str] = mapped_column(Text, default="")
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+    email_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+    last_login_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class Workspace(Base):
+    """A team workspace that owns projects and members."""
+
+    __tablename__ = "workspaces"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    name: Mapped[str] = mapped_column(String(200), default="Untitled workspace")
+    slug: Mapped[str] = mapped_column(String(160), unique=True, index=True)
+    owner_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    description: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    owner: Mapped["User"] = relationship(foreign_keys=[owner_id])
+
+
+class WorkspaceMembership(Base):
+    """Links a user to a workspace with a role."""
+
+    __tablename__ = "workspace_memberships"
+    __table_args__ = (
+        UniqueConstraint("user_id", "workspace_id", name="uq_membership_user_workspace"),
+    )
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False
+    )
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    role: Mapped[str] = mapped_column(String(30), default="viewer")  # owner, admin, editor, reviewer, viewer
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    workspace: Mapped["Workspace"] = relationship()
+    user: Mapped["User"] = relationship()
+
+
+class Invitation(Base):
+    """Workspace invitation with secure single-use token."""
+
+    __tablename__ = "invitations"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("workspaces.id", ondelete="CASCADE"), nullable=False
+    )
+    email: Mapped[str] = mapped_column(String(255), nullable=False)
+    role: Mapped[str] = mapped_column(String(30), default="viewer")
+    token: Mapped[str] = mapped_column(String(255), unique=True, index=True)
+    invited_by: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    accepted: Mapped[bool] = mapped_column(Boolean, default=False)
+    revoked: Mapped[bool] = mapped_column(Boolean, default=False)
+    expires_at: Mapped[str] = mapped_column(String(40), default="")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    accepted_at: Mapped[str | None] = mapped_column(String(40), nullable=True)
+
+
+class UserSession(Base):
+    """User session record for tracking and revocation."""
+
+    __tablename__ = "user_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    token_hash: Mapped[str] = mapped_column(String(255), index=True)
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    expires_at: Mapped[str] = mapped_column(String(40), default="")
+    last_active_at: Mapped[str] = mapped_column(String(40), default=_now)
+    revoked: Mapped[bool] = mapped_column(Boolean, default=False)
+
+
+# Add workspace_id to existing Project for multi-tenant isolation
+# (done via column addition below)
+
+
+class ProjectAccess(Base):
+    """Explicit project-level access grant (beyond workspace membership)."""
+
+    __tablename__ = "project_access"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    project_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("projects.id", ondelete="CASCADE"), nullable=False
+    )
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    role: Mapped[str] = mapped_column(String(30), default="viewer")
+    granted_by: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+    __table_args__ = (
+        UniqueConstraint("project_id", "user_id", name="uq_project_access_project_user"),
+    )
+
+
+# Workspace activity log
+class ActivityLog(Base):
+    """Immutable audit trail of workspace and project actions."""
+
+    __tablename__ = "activity_logs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    workspace_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("workspaces.id", ondelete="SET NULL"), nullable=True
+    )
+    project_id: Mapped[str | None] = mapped_column(
+        String(36), ForeignKey("projects.id", ondelete="SET NULL"), nullable=True
+    )
+    user_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    action: Mapped[str] = mapped_column(String(60), nullable=False)
+    detail_json: Mapped[str] = mapped_column(Text, default="{}")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)

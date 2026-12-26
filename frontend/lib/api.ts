@@ -1,6 +1,6 @@
 import type {
-  Analysis, AskAnswer, Brief, Comment, DashboardSummary, Dependency, Feedback, ProposedChange, Question, RequestRecord,
-  Requirement, RuntimeConfig, ScopeLedger, UsageSummary,
+  Analysis, AskAnswer, Brief, ClientReply, Comment, DashboardSummary, Dependency, Feedback, ProposedChange, Question, RequestRecord,
+  Requirement, RuntimeConfig, ScopeChange, ScopeComparison, ScopeLedger, UsageSummary,
 } from "./types";
 
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -75,6 +75,23 @@ export const api = {
       body: JSON.stringify({ decision, note }),
     }),
   getScopeLedger: (id: string) => request<ScopeLedger>(`/api/requests/${id}/scope-ledger`),
+  addClientReply: (id: string, text: string) =>
+    request<ClientReply>(`/api/requests/${id}/client-replies`, {
+      method: "POST",
+      body: JSON.stringify({ text }),
+    }),
+  listClientReplies: (id: string) => request<ClientReply[]>(`/api/requests/${id}/client-replies`),
+  createScopeComparison: (id: string, payload: { new_analysis_id: string; baseline_brief_version: number }) =>
+    request<ScopeComparison>(`/api/requests/${id}/scope-comparison`, {
+      method: "POST",
+      body: JSON.stringify({ request_id: id, ...payload }),
+    }),
+  listScopeChanges: (id: string) => request<ScopeChange[]>(`/api/requests/${id}/scope-changes`),
+  reviewScopeChange: (changeId: string, decision: string, note: string) =>
+    request<ScopeChange>(`/api/scope-changes/${changeId}/review`, {
+      method: "POST",
+      body: JSON.stringify({ decision, note }),
+    }),
   getComments: (id: string) => request<Comment[]>(`/api/requests/${id}/comments`),
   addComment: (id: string, author: string, body: string) =>
     request<Comment>(`/api/requests/${id}/comments`, {

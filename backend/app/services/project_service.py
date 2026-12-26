@@ -78,6 +78,7 @@ def ensure_project(
     project = models.Project(
         id=request.id,
         request_id=request.id,
+        workspace_id=getattr(request, "workspace_id", None),
         name=request.title or "Untitled project",
         slug=slugify(request.title or request.id),
         description=str(overview.get("summary") or request.original_text or "")[:4000],
@@ -110,6 +111,7 @@ def project_dict(project: models.Project) -> dict[str, Any]:
         "id": project.id,
         "project_id": project.id,
         "request_id": project.request_id,
+        "workspace_id": getattr(project, "workspace_id", None),
         "name": project.name,
         "slug": project.slug,
         "description": project.description,

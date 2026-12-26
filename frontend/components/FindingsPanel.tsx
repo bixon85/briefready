@@ -6,7 +6,7 @@ import {
   ChevronDown, ChevronRight, CircleAlert, Copy, Flag, MessageSquareText,
   Send, Sparkles, X,
 } from "lucide-react";
-import type { Comment, Dependency, Finding, ProposedChange, QualityReport, Question, Radar, Requirement, ScopeLedger } from "@/lib/types";
+import type { Comment, ClientReply, Dependency, Finding, ProposedChange, QualityReport, Question, Radar, Requirement, ScopeLedger } from "@/lib/types";
 import { AskPanel } from "./AskPanel";
 import { Avatar } from "./Avatar";
 import { ConflictView } from "./ConflictView";
@@ -51,6 +51,8 @@ export function FindingsPanel({
   comments,
   proposedChanges,
   ledger,
+  clientReplies = [],
+  onAddClientReply,
   onAnswer,
   onAddComment,
   onAddChange,
@@ -75,6 +77,8 @@ export function FindingsPanel({
   comments: Comment[];
   proposedChanges: ProposedChange[];
   ledger: ScopeLedger | null;
+  clientReplies?: ClientReply[];
+  onAddClientReply?: (text: string) => void;
   onAnswer: (questionId: string, answer: string) => void;
   onAddComment: (body: string) => void;
   onAddChange: (text: string) => void;
@@ -94,6 +98,7 @@ export function FindingsPanel({
   const [feedbackSent, setFeedbackSent] = useState(false);
   const [changeDraft, setChangeDraft] = useState("");
   const [changeNotes, setChangeNotes] = useState<Record<string, string>>({});
+  const [replyDraft, setReplyDraft] = useState("");
 
   useEffect(() => {
     if (focus) setTab(focus.tab);
@@ -457,6 +462,44 @@ export function FindingsPanel({
               <BriefVersionCompare requestId={requestId} />
             </div>
             <div className="rounded-xl border border-line p-2.5">
+              <p className="mb-1.5 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                Add client reply
+              </p>
+              <textarea
+                value={replyDraft}
+                onChange={(event) => setReplyDraft(event.target.value)}
+                rows={2}
+                placeholder="Paste the client's new message here..."
+                aria-label="Client reply text"
+                className="w-full rounded-lg border border-line px-2 py-1.5 text-[10.5px] outline-none"
+              />
+              <button
+                onClick={() => {
+                  if (!replyDraft.trim() || !onAddClientReply) return;
+                  onAddClientReply(replyDraft.trim());
+                  setReplyDraft("");
+                }}
+                disabled={!onAddClientReply}
+                className="mt-1.5 h-7 rounded-lg bg-emerald-50 px-2.5 text-[10px] font-medium text-emerald-700 hover:bg-emerald-100"
+              >
+                Add client reply
+              </button>
+              {clientReplies.length > 0 && (
+                <div className="mt-2 space-y-1.5">
+                  <p className="text-[9px] font-semibold uppercase tracking-wide text-slate-400">Client replies</p>
+                  {clientReplies.map((reply) => (
+                    <div key={reply.id} className="rounded-lg border border-line bg-slate-50/70 p-2">
+                      <p className="text-[10px] leading-relaxed text-slate-700">{reply.original_text}</p>
+                      <p className="mt-1 text-[8.5px] text-slate-400">
+                        {new Date(reply.created_at).toLocaleString()} · analyzed
+                        {reply.analysis_id !== null ? "" : " (not yet analyzed)"}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="rounded-xl border border-line p-2.5">
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Record a change request</p>
               <textarea
                 value={changeDraft}
@@ -530,27 +573,60 @@ export function FindingsPanel({
               </div>
               {ledger?.entries.length ? (
                 <div className="space-y-1.5">
-                  {ledger.entries.map((entry, index) => (
-                    <div key={`${entry.kind}-${index}`} className="rounded-lg border border-line bg-slate-50/70 p-2">
-                      <div className="flex items-start justify-between gap-2">
-                        <p className="text-[10.5px] font-semibold text-slate-700">{entry.title}</p>
-                        <span className={`shrink-0 rounded px-1.5 py-0.5 text-[8.5px] font-semibold ${
-                          entry.status === "approved" || entry.status === "accepted"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : entry.status === "rejected" ? "bg-rose-50 text-rose-600"
-                            : "bg-slate-100 text-slate-500"
-                        }`}>
-                          {entry.status}
-                        </span>
+                  {ledger.entries.map((entry, index) => {
+                    const isScopeChange = entry.kind === "scope_change";
+                    return (
+                      <div
+                        key={`${entry.kind}-${index}`}
+                        className={`rounded-lg border p-2 ${
+                          isScopeChange ? "border-indigo-100 bg-indigo-5" : "border-line bg-slate-50/70"
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <div className="flex items-center gap-1.5">
+                            {isScopeChange && (
+                              <span className="shrink-0 rounded px-1 py-0.5 text-[8.5px] font-semibold bg-indigo-100 text-indigo-700">
+                                Scope change
+                              </span>
+                            )}
+                            <p className="text-[10.5px] font-semibold text-slate-700">{entry.title}</p>
+                          </div>
+                          <span className={`shrink-0 rounded px-1.5 py-0.5 text-[8.5px] font-semibold ${
+                            entry.status === "approved" || entry.status === "accepted"
+                              ? "bg-emerald-50 text-emerald-700"
+                                : entry.status === "rejected" ? "bg-rose-50 text-rose-600"
+                                : entry.status === "pending" ? "bg-amber-50 text-amber-700"
+                                : "bg-slate-100 text-slate-500"
+                          }`}>
+                            {entry.status}
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-[9.5px] leading-relaxed text-slate-500">{entry.summary}</p>
+                        {isScopeChange && entry.change_type && (
+                          <div className="mt-1 space-y-1">
+                            <p className="text-[9px] font-semibold text-slate-600">
+                              {entry.change_type.charAt(0).toUpperCase() + entry.change_type.slice(1)}
+                            </p>
+                            {entry.old_statement && (
+                              <p className="text-[9px] text-slate-400 line-through">
+                                Before: “{entry.old_statement}”
+                              </p>
+                            )}
+                            {entry.new_statement && (
+                              <p className="text-[9px] text-slate-700">
+                                After: “{entry.new_statement}”
+                              </p>
+                            )}
+                          </div>
+                        )}
+                        <p className="mt-1 text-[8.5px] text-slate-400">
+                          {new Date(entry.timestamp).toLocaleString()} · {entry.kind.replace(/_/g, " ")}
+                          {entry.applied_to_brief === false ? " · not applied to brief" : ""}
+                          {entry.requires_manual_brief_update ? " · manual update required" : ""}
+                        </p>
                       </div>
-                      <p className="mt-0.5 text-[9.5px] leading-relaxed text-slate-500">{entry.summary}</p>
-                      <p className="mt-1 text-[8.5px] text-slate-400">
-                        {new Date(entry.timestamp).toLocaleString()} · {entry.kind.replace(/_/g, " ")}
-                        {entry.applied_to_brief === false ? " · not applied to brief" : ""}
-                        {entry.requires_manual_brief_update ? " · manual update required" : ""}
-                      </p>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               ) : (
                 <p className="py-3 text-center text-[10px] text-slate-400">No scope ledger entries yet.</p>

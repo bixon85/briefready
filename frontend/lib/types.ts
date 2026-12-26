@@ -353,6 +353,16 @@ export interface ScopeLedgerEntry {
   items?: { statement: string; status: string; quote?: string | null }[];
   applied_to_brief: boolean | null;
   requires_manual_brief_update?: boolean;
+  change_type?: string;
+  old_statement?: string;
+  new_statement?: string;
+  old_quote?: string | null;
+  new_quote?: string | null;
+  explanation?: string;
+  impact?: string;
+  change_id?: string;
+  reviewed?: boolean;
+  review_note?: string;
 }
 
 export interface ScopeLedger {
@@ -364,6 +374,74 @@ export interface ScopeLedger {
     proposed_changes: number;
     accepted_not_applied: number;
     pending_review: number;
+    scope_changes: number;
+    scope_pending: number;
+    scope_approved: number;
     note: string;
   };
+}
+
+export interface ClientReply {
+  id: string;
+  request_id: string;
+  original_text: string;
+  analysis_id: string | null;
+  compared_to_version: number;
+  created_at: string;
+}
+
+export interface ScopeChange {
+  id: string;
+  request_id: string;
+  client_reply_id: string | null;
+  change_type: string;
+  requirement_id: string | null;
+  old_statement: string;
+  new_statement: string;
+  old_quote: string | null;
+  new_quote: string | null;
+  old_start_char: number;
+  old_end_char: number;
+  new_start_char: number;
+  new_end_char: number;
+  explanation: string;
+  impact: string;
+  status: string;
+  reviewed_by: string | null;
+  review_note: string;
+  reviewed_at: string | null;
+  created_at: string;
+}
+
+export interface ScopeComparison {
+  comparison_id: string;
+  request_id: string;
+  baseline_version: number;
+  new_version: number;
+  equivalent: boolean;
+  score: number;
+  precision: number;
+  recall: number;
+  unchanged: ScopeChangeItem[];
+  added: ScopeChangeItem[];
+  removed: ScopeChangeItem[];
+  modified: ScopeChangeItem[];
+  decision_changes: Record<string, any>;
+  conflicts: any[];
+  summary: Record<string, any>;
+}
+
+export interface ScopeChangeItem {
+  change_type: string;
+  requirement_id: string | null;
+  old_statement: string;
+  new_statement: string;
+  old_quote: string | null;
+  new_quote: string | null;
+  old_start_char: number;
+  old_end_char: number;
+  new_start_char: number;
+  new_end_char: number;
+  explanation: string;
+  impact: string;
 }

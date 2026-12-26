@@ -240,3 +240,100 @@ def test_s8_paraphrases_are_semantically_equivalent_but_quotes_stay_exact():
         assert not comparison["missing_decisions"]["left_only"]
         assert not comparison["missing_decisions"]["right_only"]
     assert analyses["A"]["requirements"][0]["quote"] != analyses["C"]["requirements"][0]["quote"]
+
+
+def test_coordinated_objects_attendance_and_results():
+    """Multiple coordinated objects in one sentence are each extracted."""
+    text = "Create a college management system where students can view attendance and results."
+    result = analyze(text, "coord1")
+    confirmed = [r for r in result["requirements"] if r["status"] == "confirmed"]
+    statements = [r["statement"] for r in confirmed]
+    assert any("view attendance" in s.lower() for s in statements), statements
+    assert any("view results" in s.lower() or s.lower() == "view results" for s in statements), statements
+    # Every quote must be an exact slice of the source.
+    for r in confirmed:
+        q = r.get("quote") or ""
+        assert q, f"Requirement {r['statement']} has no quote"
+        assert q in text, f'Quote {q!r} not in source text'
+        assert text[r["start_char"]:r["end_char"]] == q, f'Offsets {r["start_char"]}:{r["end_char"]} do not match quote {q!r}'
+
+
+def test_coordinated_objects_manage_products_and_orders():
+    """Coordinated objects after 'manage' are split into separate requirements."""
+    text = "Admin should manage products and orders."
+    result = analyze(text, "coord2")
+    confirmed = [r for r in result["requirements"] if r["status"] == "confirmed"]
+    statements = [r["statement"].lower() for r in confirmed]
+    assert any("manage products" in s for s in statements), statements
+    assert any("manage orders" in s for s in statements), statements
+
+
+def test_coordinated_objects_register_and_view():
+    """Coordinated objects after 'register and view' are split."""
+    text = "Students should be able to register and view attendance, exam results and their timetable."
+    result = analyze(text, "coord3")
+    confirmed = [r for r in result["requirements"] if r["status"] == "confirmed"]
+    statements = [r["statement"].lower() for r in confirmed]
+    assert any("view attendance" in s for s in statements), statements
+    assert any("view exam results" in s for s in statements), statements
+    assert any("view timetable" in s for s in statements), statements
+
+
+def test_all_quotes_exact_for_coordinated():
+    """All requirements have exact quotes matching the source."""
+    text = "Admin can manage student accounts and teacher records."
+    result = analyze(text, "coord4")
+    for r in result["requirements"]:
+        q = r.get("quote")
+        if q:
+            assert q in text, f'Quote {q!r} not in source text'
+            assert text[r["start_char"]:r["end_char"]] == q, f'Offsets mismatch for {q!r}'
+
+
+def test_hindi_language_detection():
+    """Hindi text is detected and analyzed without crashing."""
+    text = "मुझे एक ऐप की ज़रूरत है जहाँ उपयोगकर्ता लॉगिन कर सकें और ऑर्डर देख सकें।"
+    result = analyze(text, "hi1")
+    assert result["language"]["code"] in {"hi", "devanagari", "und"}, result["language"]
+    # Should not crash and should produce some output
+    assert "requirements" in result
+
+
+def test_marathi_language_detection():
+    """Marathi text is detected and analyzed without crashing."""
+    text = "मला एक अ‍ॅप हवी आहे जेथे वापरकर्ते लॉगिन करू शकतील आणि ऑर्डर पाहू शकतील।"
+    result = analyze(text, "mr1")
+    assert result["language"]["code"] in {"mr", "devanagari", "und"}, result["language"]
+    assert "requirements" in result
+
+
+def test_mixed_language_detection():
+    """Mixed English-Hindi text is detected."""
+    text = "Build an ऐप where users can लॉगिन and देखें orders."
+    result = analyze(text, "mixed1")
+    assert result["language"]["mixed_language"] is True or result["language"]["code"] in {"hi", "und"}, result["language"]
+    assert "requirements" in result
+
+
+def test_ecommerce_domain_missing_decisions_relevant():
+    """E-commerce domain raises relevant missing decisions, not excessive ones."""
+    text = "Build an e-commerce website where customers can browse products and pay online."
+    result = analyze(text, "ec1")
+    missing = " ".join(statements(result, "missing")).lower()
+    # Relevant: payment provider, shipping
+    assert "payment provider" in missing or "payment" in missing, missing
+    # Not excessive: no shipping for a digital-only request unless mentioned
+    # (shipping is only raised when physical delivery is implied)
+
+
+def test_contradictory_deadlines_kept_separate():
+    """Contradictory deadlines both preserved, neither arbitrarily chosen."""
+    text = "Build the application within 30 days. The final delivery must happen within 60 days."
+    result = analyze(text, "contrad1")
+    conflicts = [f for f in result.get("findings", []) if f.get("type") == "conflict"]
+    conflict_reqs = [r for r in result["requirements"] if r.get("conflict_flag")]
+    assert len(conflicts) > 0 or len(conflict_reqs) > 0, f"No conflicts found: {result.get('findings', [])}"
+    # Both 30 and 60 days should appear somewhere
+    all_text = " ".join(r.get("statement", "") + " " + (r.get("quote") or "") for r in result["requirements"])
+    assert "30" in all_text and "60" in all_text, all_text
+

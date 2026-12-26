@@ -20,6 +20,7 @@ from app.services.brief import compose_brief
 from app.services.dependencies import build as build_legacy_dependencies
 from app.services.questions import build_questions
 from app.services.evidence import make_evidence, verified
+from app.services.extractor import _requirement
 from app.services.quality import evaluate as evaluate_quality
 from app.services.repair import repair as repair_output
 from app.services.risk import score_radar
@@ -103,6 +104,188 @@ def _merge_project_types(requirements: list[dict[str, Any]]) -> list[dict[str, A
             req = {**req, "statement": "Real estate website", "text": "Real estate website", "label": "Real estate website"}
         kept.append(req)
     return kept
+
+
+# ---------------------------------------------------------------------------
+# Coordinated object extraction
+# ---------------------------------------------------------------------------
+# Splits compound capability objects ("view attendance and results", "manage
+# products and orders") into atomic requirements so each object is independently
+# extracted and evidence-backed. Quotes are exact slices of the source text.
+_COORDINATED_VERBS = (
+    "view", "see", "check", "browse", "manage", "update", "create",
+    "edit", "delete", "track", "monitor", "approve", "reject",
+)
+
+
+def _split_coordinated_objects(
+    requirements: list[dict[str, Any]],
+    raw_text: str,
+    segments: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    """Split requirements whose statement covers multiple coordinated objects.
+
+    Only splits when the source quote itself contains " X and Y " (or ", X and
+    Y ") so we never invent objects the client did not state. Each split object
+    gets its own exact quote and offsets pinned to the source.
+    """
+    import re as _re
+
+    split_items = _re.compile(r"\s*,\s*|\s+and\s+", _re.I)
+    kept: list[dict[str, Any]] = []
+
+    for req in requirements:
+        quote = req.get("quote") or ""
+        statement = req.get("statement") or ""
+        if not quote:
+            kept.append(req)
+            continue
+
+        # Only split statements that look like a verb + coordinated objects.
+        first_word = statement.split()[0].lower() if statement.split() else ""
+        if first_word not in _COORDINATED_VERBS:
+            kept.append(req)
+            continue
+
+        # Look for coordinated objects in the quote.
+        objects = [o.strip(" .;:") for o in split_items.split(quote) if o.strip(" .;:")]
+        if len(objects) <= 1:
+            kept.append(req)
+            continue
+
+        # Verify each object appears in the source text at a distinct offset.
+        object_spans: list[tuple[str, int, int]] = []
+        all_found = True
+        for obj in objects:
+            found = False
+            for m in _re.finditer(_re.escape(obj), raw_text, _re.I):
+                span = (m.start(), m.end())
+                if any(s <= span[0] and span[1] <= e for _, s, e in object_spans):
+                    continue
+                object_spans.append((obj, span[0], span[1]))
+                found = True
+                break
+            if not found:
+                all_found = False
+                break
+
+        if not all_found:
+            # Can't pin all objects to the source; keep the original.
+            kept.append(req)
+            continue
+
+        # Emit one requirement per object.
+        category = req.get("category", "feature")
+        req_type = req.get("type", "feature")
+        priority = req.get("priority", "should")
+        confidence = req.get("confidence", 0.95)
+        verb = statement.split()[0] if statement.split() else ""
+
+        for obj, start, end in object_spans:
+            segment = _find_segment_for_offset(segments, start)
+            evidence = make_evidence(raw_text, segment, obj) if segment else {
+                "segment_id": "", "quote": obj, "start": start, "end": end,
+                "source": "client_brief",
+            }
+            kept.append(
+                _requirement(
+                    category,
+                    f"{verb.title()} {obj}",
+                    req_type,
+                    obj,
+                    evidence,
+                    priority=priority,
+                    confidence=confidence,
+                )
+            )
+
+    return kept
+
+
+def _find_segment_for_offset(segments: list[dict[str, Any]], offset: int) -> dict[str, Any] | None:
+    for seg in segments:
+        if seg["start"] <= offset < seg["end"]:
+            return seg
+    return segments[0] if segments else None
+
+
+# ---------------------------------------------------------------------------
+# Coordinated object extraction (segment-level)
+# ---------------------------------------------------------------------------
+# Scans each segment for capability verbs followed by coordinated objects
+# ("view attendance and results", "manage products and orders") and emits one
+# atomic requirement per object, each with its own exact quote and offsets.
+_CAPABILITY_VERBS = (
+    "view", "see", "check", "browse", "manage", "update",
+    "edit", "delete", "track", "monitor", "approve", "reject",
+    "add", "remove", "upload", "download",
+)
+
+
+def _extract_coordinated_from_segments(
+    raw_text: str, segments: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Find coordinated capability objects in segments and emit atomic requirements."""
+    import re as _re
+
+    split_items = _re.compile(r"\s*,\s*|\s+and\s+", _re.I)
+    results: list[dict[str, Any]] = []
+    seen_spans: set[tuple[int, int]] = set()
+
+    for segment in segments:
+        text = segment["text"]
+        # Match: [subject] verb object1 and object2 (and object3...)
+        pattern = _re.compile(
+            r"\b(?P<verb>" + "|".join(_CAPABILITY_VERBS) + r")\s+"
+            r"(?P<objects>[^.!?\n]+?)(?:\s+and\s+|,\s*)(?P<last>[^.!?\n]+)",
+            _re.I,
+        )
+        for match in pattern.finditer(text):
+            verb = match.group("objects").strip()  # placeholder, not used
+            objects_part = match.group("objects")
+            last_obj = match.group("last")
+            all_objects = [o.strip(" .;:") for o in split_items.split(objects_part + " and " + last_obj) if o.strip(" .;:")]
+            if len(all_objects) < 2:
+                continue
+
+            # Check this span isn't already covered
+            span = (segment["start"] + match.start(), segment["start"] + match.end())
+            if any(s <= span[0] and span[1] <= e for s, e in seen_spans):
+                continue
+            seen_spans.add(span)
+
+            verb_word = match.group(1) if match.lastindex >= 1 else "view"
+            for obj in all_objects:
+                # Find the object's exact position in raw text
+                obj_found = False
+                for m in _re.finditer(_re.escape(obj), raw_text, _re.I):
+                    obj_span = (m.start(), m.end())
+                    if any(s <= obj_span[0] and obj_span[1] <= e for s, e in seen_spans if (s, e) != span):
+                        continue
+                    seen_spans.add(obj_span)
+                    obj_found = True
+                    break
+                if not obj_found:
+                    continue
+                segment_for_obj = _find_segment_for_offset(segments, obj_span[0])
+                evidence = make_evidence(raw_text, segment_for_obj, obj) if segment_for_obj else {
+                    "segment_id": "", "quote": obj, "start": obj_span[0], "end": obj_span[1],
+                    "source": "client_brief",
+                }
+                results.append(
+                    _requirement(
+                        "feature",
+                        f"{verb_word.title()} {obj}",
+                        "feature",
+                        obj,
+                        evidence,
+                        priority="should",
+                        confidence=0.95,
+                    )
+                )
+
+    return results
+
 
 
 def _dedupe_missing(requirements: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -260,15 +443,18 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
     if re.search(r"\b(?:purchase|purchases|purchasing|buy|buying|checkout|order placement)\b", raw_text, re.I):
         categories.add("payments")
 
-    # 04 Atomic normalization + 05/06 evidence + 07 semantic support
-    requirements = stage("04_atomic_normalization", lambda: _dedupe_requirements(requirements), "quote-key dedup") or requirements
+    # 04 Atomic normalization + coordinated objects + 05/06 evidence + 07 semantic support
     role_requirements, roles_meta = stage(
         "04b_role_extraction",
         lambda: extractor.extract_roles(raw_text, segments),
         "named user roles",
     ) or ([], [])
     requirements = requirements + list(role_requirements)
+    coordinated = stage("04b_coordinated_from_segments", lambda: _extract_coordinated_from_segments(raw_text, segments), "coordinated object extraction") or []
+    requirements = requirements + coordinated
     requirements = _merge_project_types(requirements)
+    requirements = stage("04c_coordinated_objects", lambda: _split_coordinated_objects(requirements, raw_text, segments), "coordinated object splitting") or requirements
+    requirements = stage("04d_atomic_normalization", lambda: _dedupe_requirements(requirements), "quote-key dedup") or requirements
     requirements = stage("05_evidence_mapping", lambda: requirements, "offsets already mapped") or requirements
     requirements = stage("06_exact_quote_validation", lambda: requirements, "assumption firewall") or requirements
     from app.services.semantic_support import model_health

@@ -1,0 +1,392 @@
+"""Living Scope Comparison: compare a new client reply analysis against the
+previously approved brief and identify added, removed, modified and unchanged
+requirements, plus changes to decisions, deadlines, deliverables,
+responsibilities and constraints.
+
+Builds on the existing ``compare_analyses`` canonical-concept alignment and the
+stored brief versions / analyses. Never mutates an approved brief; produces
+scope change records that require human review (approve / reject).
+"""
+
+from __future__ import annotations
+
+import json
+import uuid
+from typing import Any
+
+from app.services.equivalence import compare_analyses, canonical_requirements, concept_for as eq_concept_for
+
+
+def _uid() -> str:
+    return uuid.uuid4().hex
+
+
+def _section_text(sections: dict[str, str], key: str) -> str:
+    return (sections or {}).get(key, "")
+
+
+def _extract_change_items(
+    matched: list[dict[str, Any]],
+    left_only: list[dict[str, Any]],
+    right_only: list[dict[str, Any]],
+    left_analysis: dict[str, Any],
+    right_analysis: dict[str, Any],
+) -> dict[str, list[dict[str, Any]]]:
+    """Build added / removed / modified / unchanged change items from the
+    canonical comparison output."""
+
+    # Index right analysis requirements by concept for quote/offset lookup.
+    right_by_concept: dict[str, dict[str, Any]] = {}
+    for req in right_analysis.get("requirements", []):
+        concept = req.get("_concept")
+        if concept:
+            right_by_concept.setdefault(concept, req)
+
+    left_by_concept: dict[str, dict[str, Any]] = {}
+    for req in left_analysis.get("requirements", []):
+        concept = req.get("_concept")
+        if concept:
+            left_by_concept.setdefault(concept, req)
+
+    unchanged: list[dict[str, Any]] = []
+    for item in matched:
+        concept = item["concept"]
+        left_req = left_by_concept.get(concept, {})
+        right_req = right_by_concept.get(concept, {})
+        same_quote = item.get("same_quote", False)
+        statement_changed = item.get("left_statement") != item.get("right_statement")
+
+        if statement_changed or not same_quote:
+            unchanged.append(
+                {
+                    "change_type": "modified",
+                    "requirement_id": right_req.get("id", ""),
+                    "old_statement": item.get("left_statement", ""),
+                    "new_statement": item.get("right_statement", ""),
+                    "old_quote": item.get("left_quote"),
+                    "new_quote": item.get("right_quote"),
+                    "old_start_char": left_req.get("start_char", -1),
+                    "old_end_char": left_req.get("end_char", -1),
+                    "new_start_char": right_req.get("start_char", -1),
+                    "new_end_char": right_req.get("end_char", -1),
+                    "explanation": (
+                        "Requirement meaning is aligned (same concept) but the "
+                        "statement or source quote changed."
+                    ),
+                    "impact": "Scope detail changed; review impact on deliverables and acceptance criteria.",
+                }
+            )
+        else:
+            unchanged.append(
+                {
+                    "change_type": "unchanged",
+                    "requirement_id": right_req.get("id", ""),
+                    "old_statement": item.get("left_statement", ""),
+                    "new_statement": item.get("right_statement", ""),
+                    "old_quote": item.get("left_quote"),
+                    "new_quote": item.get("right_quote"),
+                    "old_start_char": left_req.get("start_char", -1),
+                    "old_end_char": left_req.get("end_char", -1),
+                    "new_start_char": right_req.get("start_char", -1),
+                    "new_end_char": right_req.get("end_char", -1),
+                    "explanation": "Requirement is unchanged between versions.",
+                    "impact": "No action required.",
+                }
+            )
+
+    added: list[dict[str, Any]] = []
+    for item in right_only:
+        concept = item["concept"]
+        req = right_by_concept.get(concept, {})
+        added.append(
+            {
+                "change_type": "added",
+                "requirement_id": req.get("id", ""),
+                "old_statement": "",
+                "new_statement": item.get("right_statement", item.get("statement", "")),
+                "old_quote": None,
+                "new_quote": item.get("right_quote"),
+                "old_start_char": -1,
+                "old_end_char": -1,
+                "new_start_char": req.get("start_char", -1),
+                "new_end_char": req.get("end_char", -1),
+                "explanation": "New requirement introduced by the client reply.",
+                "impact": "May expand scope, deliverables or effort.",
+            }
+        )
+
+    removed: list[dict[str, Any]] = []
+    for item in left_only:
+        concept = item["concept"]
+        req = left_by_concept.get(concept, {})
+        removed.append(
+            {
+                "change_type": "removed",
+                "requirement_id": req.get("id", ""),
+                "old_statement": item.get("left_statement", item.get("statement", "")),
+                "new_statement": "",
+                "old_quote": item.get("left_quote"),
+                "new_quote": None,
+                "old_start_char": req.get("start_char", -1),
+                "old_end_char": req.get("end_char", -1),
+                "new_start_char": -1,
+                "new_end_char": -1,
+                "explanation": "Previously approved requirement is no longer present.",
+                "impact": "May reduce scope or remove a deliverable.",
+            }
+        )
+
+    return {"unchanged": unchanged, "added": added, "removed": removed, "modified": [i for i in unchanged if i["change_type"] == "modified"]}
+
+
+def _decision_changes(
+    left_analysis: dict[str, Any], right_analysis: dict[str, Any]
+) -> dict[str, Any]:
+    """Compare missing decisions between two analyses."""
+
+    def decisions(analysis: dict[str, Any]) -> list[dict[str, Any]]:
+        return analysis.get("missing_decisions", []) or analysis.get("questions", [])
+
+    left_decisions = {d.get("question", d.get("statement", "")): d for d in decisions(left_analysis)}
+    right_decisions = {d.get("question", d.get("statement", "")): d for d in decisions(right_analysis)}
+
+    left_keys = set(left_decisions)
+    right_keys = set(right_decisions)
+
+    newly_resolved = sorted(left_keys - right_keys)
+    still_unresolved = sorted(left_keys & right_keys)
+    newly_raised = sorted(right_keys - left_keys)
+
+    return {
+        "newly_resolved": [
+            {"question": k, "explanation": "Decision was present before and is now resolved."}
+            for k in newly_resolved
+        ],
+        "still_unresolved": [
+            {"question": k, "explanation": "Decision remains open across both versions."}
+            for k in still_unresolved
+        ],
+        "newly_raised": [
+            {"question": k, "explanation": "New decision raised by the client reply."}
+            for k in newly_raised
+        ],
+    }
+
+
+def _conflicts(analysis: dict[str, Any]) -> list[dict[str, Any]]:
+    """Extract conflicting requirements from an analysis."""
+    conflicts = []
+    for req in analysis.get("requirements", []):
+        if req.get("conflict_flag"):
+            conflicts.append(
+                {
+                    "statement": req.get("statement", ""),
+                    "quote": req.get("quote"),
+                    "start_char": req.get("start_char", -1),
+                    "end_char": req.get("end_char", -1),
+                    "reason": req.get("reason", ""),
+                }
+            )
+    return conflicts
+
+
+def compare_scope(
+    request_id: str,
+    left_analysis: dict[str, Any],
+    right_analysis: dict[str, Any],
+    baseline_version: int,
+    new_version: int,
+) -> dict[str, Any]:
+    """Compare two analyses and return scope change items."""
+
+    # Tag requirements with canonical concepts for item building.
+    for req in left_analysis.get("requirements", []):
+        req["_concept"] = eq_concept_for(req)
+    for req in right_analysis.get("requirements", []):
+        req["_concept"] = eq_concept_for(req)
+
+    comparison = compare_analyses(left_analysis, right_analysis)
+    items = _extract_change_items(
+        comparison.get("matched", []),
+        comparison.get("left_only", []),
+        comparison.get("right_only", []),
+        left_analysis,
+        right_analysis,
+    )
+
+    decision_changes = _decision_changes(left_analysis, right_analysis)
+    new_conflicts = _conflicts(right_analysis)
+    old_conflicts = _conflicts(left_analysis)
+
+    # Conflicts that are new (present in new analysis but not in baseline).
+    old_conflict_statements = {c["statement"] for c in old_conflicts}
+    new_conflict_items = [c for c in new_conflicts if c["statement"] not in old_conflict_statements]
+
+    all_changes = (
+        items["added"] + items["removed"] + items["modified"] + items["unchanged"]
+    )
+
+    summary = {
+        "total_changes": len(all_changes),
+        "added": len(items["added"]),
+        "removed": len(items["removed"]),
+        "modified": len(items["modified"]),
+        "unchanged": len(items["unchanged"]),
+        "newly_resolved_decisions": len(decision_changes["newly_resolved"]),
+        "still_unresolved_decisions": len(decision_changes["still_unresolved"]),
+        "newly_raised_decisions": len(decision_changes["newly_raised"]),
+        "new_conflicts": len(new_conflict_items),
+        "equivalent": comparison.get("equivalent", False),
+        "score": comparison.get("score", 0.0),
+    }
+
+    return {
+        "comparison_id": _uid(),
+        "request_id": request_id,
+        "baseline_version": baseline_version,
+        "new_version": new_version,
+        "equivalent": comparison.get("equivalent", False),
+        "score": comparison.get("score", 0.0),
+        "precision": comparison.get("precision", 0.0),
+        "recall": comparison.get("recall", 0.0),
+        "unchanged": items["unchanged"],
+        "added": items["added"],
+        "removed": items["removed"],
+        "modified": items["modified"],
+        "decision_changes": decision_changes,
+        "conflicts": new_conflict_items,
+        "summary": summary,
+    }
+
+
+def build_scope_changes_from_comparison(
+    comparison: dict[str, Any],
+    client_reply_id: str | None = None,
+) -> list[dict[str, Any]]:
+    """Convert a scope comparison into storable scope change records."""
+
+    changes: list[dict[str, Any]] = []
+
+    for item in comparison.get("added", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "added",
+                "requirement_id": item.get("requirement_id", ""),
+                "old_statement": "",
+                "new_statement": item.get("new_statement", ""),
+                "old_quote": None,
+                "new_quote": item.get("new_quote"),
+                "old_start_char": -1,
+                "old_end_char": -1,
+                "new_start_char": item.get("new_start_char", -1),
+                "new_end_char": item.get("new_end_char", -1),
+                "explanation": item.get("explanation", ""),
+                "impact": item.get("impact", ""),
+                "status": "pending",
+            }
+        )
+
+    for item in comparison.get("removed", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "removed",
+                "requirement_id": item.get("requirement_id", ""),
+                "old_statement": item.get("old_statement", ""),
+                "new_statement": "",
+                "old_quote": item.get("old_quote"),
+                "new_quote": None,
+                "old_start_char": item.get("old_start_char", -1),
+                "old_end_char": item.get("old_end_char", -1),
+                "new_start_char": -1,
+                "new_end_char": -1,
+                "explanation": item.get("explanation", ""),
+                "impact": item.get("impact", ""),
+                "status": "pending",
+            }
+        )
+
+    for item in comparison.get("modified", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "modified",
+                "requirement_id": item.get("requirement_id", ""),
+                "old_statement": item.get("old_statement", ""),
+                "new_statement": item.get("new_statement", ""),
+                "old_quote": item.get("old_quote"),
+                "new_quote": item.get("new_quote"),
+                "old_start_char": item.get("old_start_char", -1),
+                "old_end_char": item.get("old_end_char", -1),
+                "new_start_char": item.get("new_start_char", -1),
+                "new_end_char": item.get("new_end_char", -1),
+                "explanation": item.get("explanation", ""),
+                "impact": item.get("impact", ""),
+                "status": "pending",
+            }
+        )
+
+    # Decision changes
+    for decision in comparison.get("decision_changes", {}).get("newly_resolved", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "decision_resolved",
+                "requirement_id": "",
+                "old_statement": decision.get("question", ""),
+                "new_statement": "Resolved",
+                "old_quote": None,
+                "new_quote": None,
+                "old_start_char": -1,
+                "old_end_char": -1,
+                "new_start_char": -1,
+                "new_end_char": -1,
+                "explanation": decision.get("explanation", ""),
+                "impact": "An open decision has been resolved.",
+                "status": "pending",
+            }
+        )
+
+    for decision in comparison.get("decision_changes", {}).get("newly_raised", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "decision_unresolved",
+                "requirement_id": "",
+                "old_statement": "",
+                "new_statement": decision.get("question", ""),
+                "old_quote": None,
+                "new_quote": None,
+                "old_start_char": -1,
+                "old_end_char": -1,
+                "new_start_char": -1,
+                "new_end_char": -1,
+                "explanation": decision.get("explanation", ""),
+                "impact": "A new open decision requires client input.",
+                "status": "pending",
+            }
+        )
+
+    # New conflicts
+    for conflict in comparison.get("conflicts", []):
+        changes.append(
+            {
+                "client_reply_id": client_reply_id,
+                "change_type": "conflict",
+                "requirement_id": "",
+                "old_statement": "",
+                "new_statement": conflict.get("statement", ""),
+                "old_quote": None,
+                "new_quote": conflict.get("quote"),
+                "old_start_char": -1,
+                "old_end_char": -1,
+                "new_start_char": conflict.get("start_char", -1),
+                "new_end_char": conflict.get("end_char", -1),
+                "explanation": conflict.get("reason", ""),
+                "impact": "Contradictory requirements require client clarification.",
+                "status": "pending",
+            }
+        )
+
+    return changes

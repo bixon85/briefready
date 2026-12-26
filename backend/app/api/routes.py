@@ -1,20 +1,26 @@
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, Header
 from sqlalchemy.orm import Session
 
 from app import models, schemas
 from app.config import get_settings
 from app.database import get_db
 from app.services.ask import answer as answer_about_request
+from app.services.auth import (
+    add_workspace_member, accept_invitation, authenticate_user, check_workspace_access,
+    create_invitation, create_session, create_user, create_workspace, get_user_from_session,
+    get_user_role_in_workspace, get_user_workspaces, log_activity, revoke_all_user_sessions,
+    revoke_session,
+)
 from app.services.brief import brief_to_markdown
 from app.services.intent import proposed_change_from_text
 from app.services.equivalence import compare_analyses
 from app.services.pipeline import analyze
-from app.services import scope_ledger, usage_tracking
+from app.services import scope_ledger, scope_comparison, usage_tracking
 
 router = APIRouter(prefix="/api")
 settings = get_settings()
@@ -41,6 +47,47 @@ def _get_request(db: Session, request_id: str) -> models.Request:
     if record is None:
         raise HTTPException(status_code=404, detail="Request not found")
     return record
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Authentication dependencies
+# ---------------------------------------------------------------------------
+
+def get_current_user(
+    authorization: str | None = Header(default=None, alias="Authorization"),
+    db: Session = Depends(get_db),
+) -> models.User | None:
+    """Get the current user from a Bearer token. Returns None if not authenticated."""
+    if authorization is None or not authorization.startswith("Bearer "):
+        return None
+    token = authorization[len("Bearer "):]
+    return get_user_from_session(db, token)
+
+
+def require_user(
+    authorization: str | None = Header(default=None, alias="Authorization"),
+    db: Session = Depends(get_db),
+) -> models.User:
+    """Require authentication. Raises 401 if not authenticated."""
+    user = get_current_user(authorization, db)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    return user
+
+
+def require_workspace_role(
+    workspace_id: str, required_roles: set[str],
+    authorization: str | None = Header(default=None, alias="Authorization"),
+    db: Session = Depends(get_db),
+) -> models.User:
+    """Require workspace membership with a specific role. Raises 403 if unauthorized."""
+    current_user = get_current_user(authorization, db)
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    allowed, role = check_workspace_access(db, current_user, workspace_id, required_roles)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Insufficient workspace permissions")
+    return current_user
 
 
 def _latest_analysis(db: Session, request_id: str) -> models.Analysis:
@@ -865,7 +912,323 @@ def get_scope_ledger(request_id: str, db: Session = Depends(get_db)) -> dict[str
         .order_by(models.Audit.created_at.asc())
         .all()
     )
-    return scope_ledger.build_ledger(request_id, payload, briefs, changes, audits)
+    scope_changes = (
+        db.query(models.ScopeChange)
+        .filter(models.ScopeChange.request_id == request_id)
+        .order_by(models.ScopeChange.created_at.asc())
+        .all()
+    )
+    return scope_ledger.build_ledger(request_id, payload, briefs, changes, scope_changes, audits)
+
+
+@router.post("/requests/{request_id}/client-replies", response_model=schemas.ClientReplyOut, status_code=201)
+def add_client_reply(
+    request_id: str, payload: schemas.ClientReplyIn, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Add a new client message to an existing project. The original text is
+    preserved exactly and linked to the request. The reply is analyzed
+    immediately so it can be compared against the approved baseline without
+    overwriting it."""
+    record = _get_request(db, request_id)
+    reply = models.ClientReply(
+        id=_uid(), request_id=request_id, original_text=payload.text, compared_to_version=0,
+    )
+    db.add(reply)
+    db.flush()
+
+    # Analyze the client reply text and persist results linked to this request.
+    analysis_id = _uid()
+    usage_tracking.set_context(request_id=request_id, analysis_id=analysis_id)
+    try:
+        result = analyze(payload.text, f"Client reply ({reply.id[:8]})", record.client_name, db=db)
+    except Exception as exc:
+        usage_tracking.clear_context()
+        raise HTTPException(status_code=500, detail=f"Analysis failed: {exc}") from exc
+
+    for index, segment in enumerate(result["segments"]):
+        db.add(
+            models.Segment(
+                id=_uid(), request_id=request_id, index=index, text=segment["text"],
+                start_char=segment["start"], end_char=segment["end"],
+            )
+        )
+
+    analysis = models.Analysis(
+        id=analysis_id, request_id=request_id, engine=result["engine"],
+        status=result.get("status", "complete"), result_json=json.dumps(result),
+    )
+    db.add(analysis)
+    db.flush()
+
+    for req in result["requirements"]:
+        evidence = req.get("evidence") or []
+        db.add(
+            models.Requirement(
+                id=req["id"], request_id=request_id,
+                segment_id=evidence[0]["segment_id"] if evidence else "",
+                statement=req["statement"], type=req["type"], quote=req.get("quote"),
+                start_char=req.get("start_char", -1), end_char=req.get("end_char", -1),
+                quote_found=req.get("quote_found", False), semantic_support=req.get("semantic_support", "supported"),
+                status=req["status"], conflict_flag=req.get("conflict_flag", False),
+                evidence_status=req.get("evidence_status", "needs_confirmation"),
+                reason=req.get("reason", ""), llm_confidence=req.get("confidence", 0.0),
+            )
+        )
+
+    for finding in result["findings"]:
+        evidence = finding.get("evidence") or []
+        db.add(
+            models.Finding(
+                id=finding["id"], request_id=request_id, analysis_id=analysis.id, type=finding["type"],
+                dimension=finding["dimension"], issue=finding["issue"],
+                why_it_matters=finding["why_it_matters"], what_could_go_wrong=finding["what_could_go_wrong"],
+                clarification_question=finding["clarification_question"], trigger_text=finding["trigger_text"],
+                start_char=evidence[0]["start"] if evidence else -1,
+                end_char=evidence[0]["end"] if evidence else -1,
+                severity=finding["severity"], evidence_json=json.dumps(evidence),
+            )
+        )
+
+    for question in result["questions"]:
+        evidence = question.get("evidence") or []
+        db.add(
+            models.Question(
+                id=question["id"], analysis_id=analysis.id,
+                finding_id=question.get("finding_id", ""), text=question["text"],
+                priority=question.get("priority", "planning"), resolved=False,
+                answer="", evidence_json=json.dumps(evidence),
+            )
+        )
+
+    for dep in result.get("dependencies", []):
+        db.add(
+            models.Dependency(
+                id=_uid(), request_id=request_id,
+                from_requirement=dep.get("from_requirement", ""), to_decision=dep.get("to_decision", ""),
+                explanation=dep.get("explanation", ""),
+            )
+        )
+
+    reply.analysis_id = analysis_id
+    _audit(db, request_id, "client_reply_added", {"reply_id": reply.id, "analysis_id": analysis_id, "chars": len(payload.text)})
+    usage_tracking.clear_context()
+    db.commit()
+    db.refresh(reply)
+    return {
+        "id": reply.id,
+        "request_id": reply.request_id,
+        "original_text": reply.original_text,
+        "analysis_id": reply.analysis_id,
+        "compared_to_version": reply.compared_to_version,
+        "created_at": reply.created_at,
+    }
+
+
+@router.get("/requests/{request_id}/client-replies", response_model=list[schemas.ClientReplyOut])
+def list_client_replies(request_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+    _get_request(db, request_id)
+    rows = (
+        db.query(models.ClientReply)
+        .filter(models.ClientReply.request_id == request_id)
+        .order_by(models.ClientReply.created_at.asc())
+        .all()
+    )
+    return [
+        {
+            "id": r.id,
+            "request_id": r.request_id,
+            "original_text": r.original_text,
+            "analysis_id": r.analysis_id,
+            "compared_to_version": r.compared_to_version,
+            "created_at": r.created_at,
+        }
+        for r in rows
+    ]
+
+
+@router.post("/requests/{request_id}/scope-comparison", response_model=schemas.ScopeComparisonOut, status_code=201)
+def create_scope_comparison(
+    request_id: str, payload: schemas.ScopeComparisonIn, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Compare a new client reply analysis against the previous approved brief
+    version and produce scope change records (added / removed / modified /
+    unchanged requirements, decision changes, conflicts)."""
+    _get_request(db, request_id)
+
+    # Load the new analysis.
+    new_analysis = (
+        db.query(models.Analysis)
+        .filter(models.Analysis.id == payload.new_analysis_id, models.Analysis.request_id == request_id)
+        .first()
+    )
+    if new_analysis is None:
+        raise HTTPException(status_code=404, detail="New analysis not found")
+    right = _payload(new_analysis)
+    right.setdefault("created_at", new_analysis.created_at)
+
+    # Load the baseline brief version.
+    baseline = (
+        db.query(models.Brief)
+        .filter(models.Brief.request_id == request_id, models.Brief.version == payload.baseline_brief_version)
+        .first()
+    )
+    if baseline is None:
+        raise HTTPException(status_code=404, detail="Baseline brief version not found")
+    baseline_content = json.loads(baseline.sections_json or "{}")
+
+    # Load the baseline analysis for the left side (the approved scope).
+    left_analysis = None
+    if baseline.analysis_id:
+        left_analysis = (
+            db.query(models.Analysis)
+            .filter(models.Analysis.id == baseline.analysis_id)
+            .first()
+        )
+    if left_analysis is None:
+        raise HTTPException(status_code=404, detail="No baseline analysis found")
+    left = _payload(left_analysis)
+    left.setdefault("created_at", left_analysis.created_at)
+
+    result = scope_comparison.compare_scope(
+        request_id=request_id,
+        left_analysis=left,
+        right_analysis=right,
+        baseline_version=payload.baseline_brief_version,
+        new_version=(baseline.version + 1),
+    )
+
+    # Persist scope change records.
+    client_reply = (
+        db.query(models.ClientReply)
+        .filter(models.ClientReply.request_id == request_id)
+        .order_by(models.ClientReply.created_at.desc())
+        .first()
+    )
+    change_records = scope_comparison.build_scope_changes_from_comparison(
+        result, client_reply_id=client_reply.id if client_reply else None
+    )
+    for cr in change_records:
+        row = models.ScopeChange(
+            id=_uid(),
+            request_id=request_id,
+            client_reply_id=cr.get("client_reply_id"),
+            change_type=cr["change_type"],
+            requirement_id=cr.get("requirement_id", ""),
+            old_statement=cr.get("old_statement", ""),
+            new_statement=cr.get("new_statement", ""),
+            old_quote=cr.get("old_quote"),
+            new_quote=cr.get("new_quote"),
+            old_start_char=cr.get("old_start_char", -1),
+            old_end_char=cr.get("old_end_char", -1),
+            new_start_char=cr.get("new_start_char", -1),
+            new_end_char=cr.get("new_end_char", -1),
+            explanation=cr.get("explanation", ""),
+            impact=cr.get("impact", ""),
+            status=cr.get("status", "pending"),
+        )
+        db.add(row)
+    _audit(
+        db,
+        request_id,
+        "scope_comparison_created",
+        {
+            "comparison_id": result["comparison_id"],
+            "baseline_version": payload.baseline_brief_version,
+            "added": result["summary"]["added"],
+            "removed": result["summary"]["removed"],
+            "modified": result["summary"]["modified"],
+        },
+    )
+    db.commit()
+    return result
+
+
+@router.get("/requests/{request_id}/scope-changes", response_model=list[schemas.ScopeChangeOut])
+def list_scope_changes(request_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+    _get_request(db, request_id)
+    rows = (
+        db.query(models.ScopeChange)
+        .filter(models.ScopeChange.request_id == request_id)
+        .order_by(models.ScopeChange.created_at.asc())
+        .all()
+    )
+    return [_scope_change_dict(r) for r in rows]
+
+
+@router.post("/scope-changes/{change_id}/review", response_model=schemas.ScopeChangeOut)
+def review_scope_change(
+    change_id: str, payload: schemas.ScopeChangeReview, db: Session = Depends(get_db)
+) -> dict[str, Any]:
+    """Approve or reject a proposed scope change. Approval creates a new brief
+    version; rejection keeps the change in history as rejected."""
+    if payload.decision not in {"approved", "rejected"}:
+        raise HTTPException(status_code=422, detail="Decision must be approved or rejected")
+    row = db.query(models.ScopeChange).filter(models.ScopeChange.id == change_id).first()
+    if row is None:
+        raise HTTPException(status_code=404, detail="Scope change not found")
+    row.status = payload.decision
+    row.reviewed = True
+    row.review_note = payload.note
+    row.reviewed_at = _now()
+    row.reviewed_by = "current_user"  # Placeholder until auth is wired (Improvement 3)
+    _audit(db, row.request_id, "scope_change_reviewed", {"change_id": change_id, "decision": payload.decision})
+
+    # If approved and this is a requirement change, create a new brief version.
+    if payload.decision == "approved" and row.change_type in {"added", "removed", "modified"}:
+        latest_brief = (
+            db.query(models.Brief)
+            .filter(models.Brief.request_id == row.request_id)
+            .order_by(models.Brief.version.desc())
+            .first()
+        )
+        if latest_brief is not None:
+            new_version = latest_brief.version + 1
+            content = json.loads(latest_brief.sections_json or "{}")
+            # Apply the change to the brief content (append a scope-change note).
+            scope_notes_key = "Scope Changes"
+            note = f"[{_now()}] {row.change_type}: {row.new_statement or row.old_statement}"
+            existing = content.get(scope_notes_key, "")
+            content[scope_notes_key] = (existing + "\n" + note).strip() if existing else note
+            new_brief = models.Brief(
+                id=_uid(),
+                request_id=row.request_id,
+                analysis_id=latest_brief.analysis_id,
+                version=new_version,
+                sections_json=json.dumps(content),
+                approved=False,
+                updated_at=_now(),
+            )
+            db.add(new_brief)
+            _audit(db, row.request_id, "brief_version_created", {"version": new_version, "trigger": "scope_change_approved"})
+
+    db.commit()
+    db.refresh(row)
+    return _scope_change_dict(row)
+
+
+def _scope_change_dict(record: models.ScopeChange) -> dict[str, Any]:
+    return {
+        "id": record.id,
+        "request_id": record.request_id,
+        "client_reply_id": record.client_reply_id,
+        "change_type": record.change_type,
+        "requirement_id": record.requirement_id,
+        "old_statement": record.old_statement,
+        "new_statement": record.new_statement,
+        "old_quote": record.old_quote,
+        "new_quote": record.new_quote,
+        "old_start_char": record.old_start_char,
+        "old_end_char": record.old_end_char,
+        "new_start_char": record.new_start_char,
+        "new_end_char": record.new_end_char,
+        "explanation": record.explanation,
+        "impact": record.impact,
+        "status": record.status,
+        "reviewed_by": record.reviewed_by,
+        "review_note": record.review_note,
+        "reviewed_at": record.reviewed_at,
+        "created_at": record.created_at,
+    }
 
 
 @router.get("/requests/{request_id}/comments", response_model=list[schemas.CommentOut])
@@ -891,3 +1254,261 @@ def add_comment(request_id: str, payload: schemas.CommentIn, db: Session = Depen
     db.commit()
     db.refresh(comment)
     return {"id": comment.id, "author": comment.author, "body": comment.body, "created_at": comment.created_at}
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Authentication routes
+# ---------------------------------------------------------------------------
+
+@router.post("/auth/register", response_model=schemas.UserRegisterOut, status_code=201)
+def register_user(payload: schemas.UserRegisterIn, db: Session = Depends(get_db)):
+    try:
+        user = create_user(db, payload.email, payload.password, payload.name)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    log_activity(db, user.id, "user_registered", detail={"email": user.email})
+    return {
+        "id": user.id, "email": user.email, "name": user.name, "created_at": user.created_at,
+    }
+
+
+@router.post("/auth/login", response_model=schemas.UserLoginOut)
+def login_user(payload: schemas.UserLoginIn, db: Session = Depends(get_db)):
+    user = authenticate_user(db, payload.email, payload.password)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    token, _ = create_session(db, user.id)
+    log_activity(db, user.id, "user_logged_in", detail={"email": user.email})
+    return {
+        "id": user.id, "email": user.email, "name": user.name,
+        "token": token,
+        "expires_at": (datetime.now(timezone.utc) + timedelta(hours=24)).isoformat(),
+    }
+
+
+@router.post("/auth/logout")
+def logout_user(
+    authorization: str | None = None, db: Session = Depends(get_db)
+) -> dict[str, str]:
+    if authorization and authorization.startswith("Bearer "):
+        token = authorization[len("Bearer "):]
+        revoke_session(db, token)
+    return {"status": "logged out"}
+
+
+@router.get("/auth/me", response_model=schemas.UserOut)
+def get_current_user_info(
+    current_user: models.User | None = Depends(get_current_user)
+):
+    if current_user is None:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    return {
+        "id": current_user.id, "email": current_user.email, "name": current_user.name,
+        "is_active": current_user.is_active, "created_at": current_user.created_at,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Workspace routes
+# ---------------------------------------------------------------------------
+
+@router.post("/workspaces", response_model=schemas.WorkspaceOut, status_code=201)
+def create_workspace_api(
+    payload: schemas.WorkspaceCreateIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    workspace = create_workspace(
+        db, current_user, payload.name, payload.slug, payload.description
+    )
+    log_activity(
+        db, current_user.id, "workspace_created",
+        workspace_id=workspace.id, detail={"name": workspace.name},
+    )
+    return {
+        "id": workspace.id, "name": workspace.name, "slug": workspace.slug,
+        "owner_id": workspace.owner_id, "description": workspace.description,
+        "created_at": workspace.created_at, "updated_at": workspace.updated_at,
+    }
+
+
+@router.get("/workspaces", response_model=list[schemas.WorkspaceOut])
+def list_workspaces_api(
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    workspaces = get_user_workspaces(db, current_user)
+    return workspaces
+
+
+@router.get("/workspaces/{workspace_id}/members", response_model=list[schemas.WorkspaceMembershipOut])
+def list_workspace_members_api(
+    workspace_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    allowed, _ = check_workspace_access(db, current_user, workspace_id)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Workspace access denied")
+    memberships = (
+        db.query(models.WorkspaceMembership)
+        .filter(models.WorkspaceMembership.workspace_id == workspace_id)
+        .all()
+    )
+    return memberships
+
+
+@router.post("/workspaces/{workspace_id}/members", response_model=schemas.WorkspaceMembershipOut, status_code=201)
+def add_workspace_member_api(
+    workspace_id: str,
+    payload: schemas.UserOut,  # reuse: expects id/email/name
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    allowed, role = check_workspace_access(
+        db, current_user, workspace_id, {"owner", "admin"}
+    )
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Only workspace owners/admins can add members")
+    user = db.query(models.User).filter(models.User.id == payload.id).first()
+    if user is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    workspace = db.query(models.Workspace).filter(models.Workspace.id == workspace_id).first()
+    if workspace is None:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    membership = add_workspace_member(db, workspace, user, payload.name or "viewer")
+    log_activity(
+        db, current_user.id, "workspace_member_added",
+        workspace_id=workspace_id,
+        detail={"user_id": user.id, "role": membership.role},
+    )
+    return membership
+
+
+@router.post("/workspaces/{workspace_id}/invitations", response_model=schemas.InvitationOut, status_code=201)
+def create_workspace_invitation_api(
+    workspace_id: str,
+    payload: schemas.InvitationCreateIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    allowed, role = check_workspace_access(
+        db, current_user, workspace_id, {"owner", "admin"}
+    )
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Only workspace owners/admins can invite")
+    workspace = db.query(models.Workspace).filter(models.Workspace.id == workspace_id).first()
+    if workspace is None:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    invitation = create_invitation(db, workspace, current_user, payload.email, payload.role)
+    log_activity(
+        db, current_user.id, "invitation_created",
+        workspace_id=workspace_id,
+        detail={"email": invitation.email, "role": invitation.role},
+    )
+    return {
+        "id": invitation.id, "workspace_id": invitation.workspace_id, "email": invitation.email,
+        "role": invitation.role, "accepted": invitation.accepted, "revoked": invitation.revoked,
+        "expires_at": invitation.expires_at, "created_at": invitation.created_at,
+        "token": invitation.token,
+    }
+
+
+@router.post("/invitations/accept", response_model=schemas.WorkspaceMembershipOut)
+def accept_workspace_invitation_api(
+    payload: schemas.InvitationAcceptIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    membership = accept_invitation(db, payload.token, current_user)
+    if membership is None:
+        raise HTTPException(status_code=404, detail="Invalid or expired invitation")
+    return membership
+
+
+@router.get("/workspaces/{workspace_id}/activity", response_model=list[schemas.ActivityLogOut])
+def list_workspace_activity_api(
+    workspace_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    allowed, _ = check_workspace_access(db, current_user, workspace_id)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Workspace access denied")
+    logs = (
+        db.query(models.ActivityLog)
+        .filter(models.ActivityLog.workspace_id == workspace_id)
+        .order_by(models.ActivityLog.created_at.desc())
+        .limit(100)
+        .all()
+    )
+    return logs
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Project access control (workspace-scoped)
+# ---------------------------------------------------------------------------
+
+@router.get("/workspaces/{workspace_id}/projects", response_model=list[schemas.ProjectWithAccess])
+def list_workspace_projects_api(
+    workspace_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """List projects belonging to one workspace. Requires workspace membership."""
+    allowed, role = check_workspace_access(db, current_user, workspace_id)
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Workspace access denied")
+    workspace = db.query(models.Workspace).filter(models.Workspace.id == workspace_id).first()
+    if workspace is None:
+        raise HTTPException(status_code=404, detail="Workspace not found")
+    projects = (
+        db.query(models.Project)
+        .filter(models.Project.workspace_id == workspace_id)
+        .order_by(models.Project.updated_at.desc())
+        .all()
+    )
+    return [
+        {
+            "id": p.id,
+            "workspace_id": p.workspace_id,
+            "request_id": p.request_id,
+            "name": p.name,
+            "slug": p.slug,
+            "description": p.description,
+            "project_type": p.project_type,
+            "lifecycle_status": p.lifecycle_status,
+            "created_at": p.created_at,
+            "updated_at": p.updated_at,
+            "workspace_name": workspace.name,
+            "user_role": role or "viewer",
+        }
+        for p in projects
+    ]
+
+
+@router.post("/workspaces/{workspace_id}/projects/{project_id}")
+def assign_project_to_workspace_api(
+    workspace_id: str,
+    project_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Attach an existing project to a workspace (requires editor+ role)."""
+    allowed, role = check_workspace_access(db, current_user, workspace_id, {"owner", "admin", "editor"})
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Only editors or above can assign projects")
+    project = db.query(models.Project).filter(models.Project.id == project_id).first()
+    if project is None:
+        raise HTTPException(status_code=404, detail="Project not found")
+    if project.workspace_id and project.workspace_id != workspace_id:
+        raise HTTPException(status_code=409, detail="Project already belongs to another workspace")
+    project.workspace_id = workspace_id
+    project.updated_at = _now()
+    log_activity(
+        db, current_user.id, "project_assigned_to_workspace",
+        workspace_id=workspace_id, project_id=project_id,
+    )
+    db.commit()
+    return {"status": "assigned", "project_id": project_id, "workspace_id": workspace_id}
+

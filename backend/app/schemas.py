@@ -359,9 +359,214 @@ class ProposedChangeReview(BaseModel):
     note: str = ""
 
 
+class ClientReplyIn(BaseModel):
+    text: str = Field(min_length=1, max_length=8000)
+
+
+class ClientReplyOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    request_id: str
+    original_text: str
+    analysis_id: str | None = None
+    compared_to_version: int
+    created_at: str
+
+
+class ScopeChangeOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    request_id: str
+    client_reply_id: str | None = None
+    change_type: str = ""
+    requirement_id: str | None = None
+    old_statement: str = ""
+    new_statement: str = ""
+    old_quote: str | None = None
+    new_quote: str | None = None
+    old_start_char: int = -1
+    old_end_char: int = -1
+    new_start_char: int = -1
+    new_end_char: int = -1
+    explanation: str = ""
+    impact: str = ""
+    status: str = "pending"
+    reviewed_by: str | None = None
+    review_note: str = ""
+    reviewed_at: str | None = None
+    created_at: str
+
+
+class ScopeChangeReview(BaseModel):
+    decision: str = "approved"
+    note: str = ""
+
+
+class ScopeComparisonIn(BaseModel):
+    request_id: str
+    new_analysis_id: str
+    baseline_brief_version: int
+
+
+class ScopeChangeItem(BaseModel):
+    change_type: str
+    requirement_id: str | None = None
+    old_statement: str = ""
+    new_statement: str = ""
+    old_quote: str | None = None
+    new_quote: str | None = None
+    old_start_char: int = -1
+    old_end_char: int = -1
+    new_start_char: int = -1
+    new_end_char: int = -1
+    explanation: str = ""
+    impact: str = ""
+
+
+class ScopeComparisonOut(BaseModel):
+    comparison_id: str
+    request_id: str
+    baseline_version: int
+    new_version: int
+    equivalent: bool
+    score: float
+    precision: float
+    recall: float
+    unchanged: list[ScopeChangeItem] = Field(default_factory=list)
+    added: list[ScopeChangeItem] = Field(default_factory=list)
+    removed: list[ScopeChangeItem] = Field(default_factory=list)
+    modified: list[ScopeChangeItem] = Field(default_factory=list)
+    decision_changes: dict[str, Any] = Field(default_factory=dict)
+    conflicts: list[dict[str, Any]] = Field(default_factory=list)
+    summary: dict[str, Any] = Field(default_factory=dict)
+
+
 class AuditOut(BaseModel):
     id: str
     action: str
     actor: str
     detail: dict[str, Any]
     created_at: str
+
+
+# ---------------------------------------------------------------------------
+# Improvement 3: Authentication & Workspace schemas
+# ---------------------------------------------------------------------------
+
+
+class UserRegisterIn(BaseModel):
+    email: str = Field(min_length=3, max_length=255)
+    password: str = Field(min_length=8, max_length=128)
+    name: str = Field(default="", max_length=200)
+
+
+class UserRegisterOut(BaseModel):
+    id: str
+    email: str
+    name: str
+    created_at: str
+
+
+class UserLoginIn(BaseModel):
+    email: str
+    password: str
+
+
+class UserLoginOut(BaseModel):
+    id: str
+    email: str
+    name: str
+    token: str
+    expires_at: str
+
+
+class UserOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    email: str
+    name: str
+    is_active: bool
+    created_at: str
+
+
+class WorkspaceCreateIn(BaseModel):
+    name: str = Field(min_length=1, max_length=200)
+    slug: str | None = Field(default=None, max_length=160)
+    description: str = Field(default="", max_length=1000)
+
+
+class WorkspaceOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    name: str
+    slug: str
+    owner_id: str
+    description: str
+    created_at: str
+    updated_at: str
+
+
+class WorkspaceMembershipOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    workspace_id: str
+    user_id: str
+    role: str
+    created_at: str
+
+
+class InvitationCreateIn(BaseModel):
+    email: str = Field(min_length=3, max_length=255)
+    role: str = Field(default="viewer", max_length=30)
+
+
+class InvitationOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    workspace_id: str
+    email: str
+    role: str
+    accepted: bool
+    revoked: bool
+    expires_at: str
+    created_at: str
+    token: str | None = None  # Returned once at creation for the link workflow
+
+
+class InvitationAcceptIn(BaseModel):
+    token: str
+
+
+class ActivityLogOut(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    workspace_id: str | None
+    project_id: str | None
+    user_id: str
+    action: str
+    detail: dict[str, Any]
+    created_at: str
+
+
+class ProjectWithAccess(BaseModel):
+    model_config = {"from_attributes": True}
+
+    id: str
+    workspace_id: str | None
+    request_id: str | None
+    name: str
+    slug: str
+    description: str
+    project_type: str
+    lifecycle_status: str
+    created_at: str
+    updated_at: str
+    workspace_name: str | None = None
+    user_role: str = "viewer"
