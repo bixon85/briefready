@@ -216,6 +216,7 @@ class AnalysisOut(BaseModel):
     quality_report: QualityReportOut = Field(default_factory=QualityReportOut)
     repair_report: RepairReportOut | None = None
     total_ms: float = 0.0
+    question_loop: dict[str, Any] = Field(default_factory=dict)
 
 
 class CommentIn(BaseModel):
@@ -570,3 +571,76 @@ class ProjectWithAccess(BaseModel):
     updated_at: str
     workspace_name: str | None = None
     user_role: str = "viewer"
+
+
+# ---------------------------------------------------------------------------
+# Question Loop schemas
+# ---------------------------------------------------------------------------
+
+
+class QuestionLoopStartIn(BaseModel):
+    analysis_id: str | None = None
+
+
+class QuestionLoopStartOut(BaseModel):
+    session_id: str
+    status: str
+    round: int
+    questions: list[dict[str, Any]]
+    total_asked: int
+    categories_covered: list[str]
+    missing_categories: list[str]
+    srs_ready: bool
+
+
+class QuestionLoopNextOut(BaseModel):
+    questions: list[dict[str, Any]]
+    stopped: bool
+    reason: str | None = None
+    round: int | None = None
+    total_asked: int | None = None
+
+
+class QuestionLoopAnswerIn(BaseModel):
+    question_id: str
+    answer: str
+
+
+class QuestionLoopAnswerOut(BaseModel):
+    question_id: str
+    answer: str
+    category: str
+    stopped: bool
+    reason: str | None = None
+    total_asked: int
+    round: int
+
+
+class QuestionLoopStatusOut(BaseModel):
+    session_id: str
+    status: str
+    round: int
+    total_asked: int
+    max_questions: int
+    max_rounds: int
+    answered_count: int
+    unanswered_count: int
+    categories_covered: list[str]
+    missing_categories: list[str]
+    srs_ready: bool
+    stop_reason: str | None = None
+    stopped: bool
+
+
+class QuestionLoopSRSOut(BaseModel):
+    session_id: str
+    request_id: str
+    analysis_id: str | None
+    status: str
+    stop_reason: str | None
+    total_questions: int
+    answered_count: int
+    categories_covered: list[str]
+    missing_categories: list[str]
+    srs_ready: bool
+    questions_and_answers: list[dict[str, Any]]

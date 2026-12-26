@@ -21,6 +21,7 @@ from app.services.intent import proposed_change_from_text
 from app.services.equivalence import compare_analyses
 from app.services.pipeline import analyze
 from app.services import scope_ledger, scope_comparison, usage_tracking
+from app.services.question_loop import QuestionLoopService
 
 router = APIRouter(prefix="/api")
 settings = get_settings()
@@ -436,14 +437,95 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
     )
     db.commit()
     usage_tracking.clear_context()
-    return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **result}
+
+    # Start adaptive question loop for SRS preparation (optional)
+    question_loop_info = None
+    try:
+        from app.services.question_loop import QuestionLoopService
+
+        loop_result = QuestionLoopService.start_session(
+            db=db,
+            request_id=request_id,
+            analysis_id=analysis.id,
+            raw_text=record.original_text,
+            extracted_requirements=result["requirements"],
+            existing_questions=result.get("questions", []),
+        )
+        question_loop_info = loop_result
+    except Exception:
+        question_loop_info = {
+            "session_id": "",
+            "status": "skipped",
+            "round": 0,
+            "questions": [],
+            "total_asked": 0,
+            "categories_covered": [],
+            "missing_categories": [],
+            "srs_ready": False,
+            "error": "question_loop_unavailable",
+        }
+
+    return {
+        "id": analysis.id, "request_id": request_id, "created_at": analysis.created_at,
+        **result, "question_loop": question_loop_info,
+    }
 
 
 @router.get("/requests/{request_id}/analysis", response_model=schemas.AnalysisOut)
 def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
     _get_request(db, request_id)
     analysis = _latest_analysis(db, request_id)
-    return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **_payload(analysis)}
+    result = _payload(analysis)
+
+    # Include question loop info if a session exists
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session:
+        # Get unanswered questions for this session
+        unanswered_qs = (
+            db.query(models.Question)
+            .filter(
+                models.Question.analysis_id == session.analysis_id,
+                models.Question.answer == "",
+                models.Question.resolved.is_(False),
+            )
+            .order_by(models.Question.created_at.asc())
+            .all()
+        )
+        questions_list = [
+            {
+                "id": q.id,
+                "text": q.text,
+                "category": q.category or "general",
+                "priority": q.priority or "planning",
+                "source": "contextual",
+                "evidence": json.loads(q.evidence_json or "[]"),
+                "status": "open",
+                "resolved": False,
+                "answer": "",
+            }
+            for q in unanswered_qs
+        ]
+        covered = set(json.loads(session.categories_covered_json or "[]"))
+        result["question_loop"] = {
+            "session_id": session.id,
+            "status": session.status,
+            "round": session.current_round,
+            "questions": questions_list,
+            "total_asked": session.total_questions_asked,
+            "categories_covered": sorted(covered),
+            "missing_categories": sorted(
+                set(["platform", "users", "functionality", "constraints", "acceptance"])
+                - covered
+            ),
+            "srs_ready": session.status == "completed",
+        }
+
+    return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **result}
 
 
 @router.get("/requests/{request_id}/findings", response_model=list[schemas.FindingOut])
@@ -1511,4 +1593,151 @@ def assign_project_to_workspace_api(
     )
     db.commit()
     return {"status": "assigned", "project_id": project_id, "workspace_id": workspace_id}
+
+
+# ---------------------------------------------------------------------------
+# Question Loop API: adaptive question-asking with stopping criteria
+# ---------------------------------------------------------------------------
+
+@router.post("/requests/{request_id}/question-loop/start", response_model=schemas.QuestionLoopStartOut, status_code=201)
+def start_question_loop(
+    request_id: str,
+    payload: schemas.QuestionLoopStartIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Start a question-asking loop for an analysed request.
+
+    Generates contextual questions from the extracted requirements and
+    returns the first batch. The loop will auto-stop based on:
+    - user requesting SRS generation
+    - max total questions (default 10)
+    - max rounds (default 3)
+    - SRS-readiness gate (core categories covered)
+    """
+    _get_request(db, request_id)
+
+    # Load the latest analysis and its requirements
+    analysis = (
+        db.query(models.Analysis)
+        .filter(models.Analysis.request_id == request_id)
+        .order_by(models.Analysis.created_at.desc())
+        .first()
+    )
+    if analysis is None:
+        raise HTTPException(status_code=404, detail="No analysis found. Run analysis first.")
+
+    payload_data = json.loads(analysis.result_json)
+    requirements = payload_data.get("requirements", [])
+    existing_questions = payload_data.get("questions", [])
+
+    result = QuestionLoopService.start_session(
+        db=db,
+        request_id=request_id,
+        analysis_id=analysis.id,
+        raw_text=payload_data.get("raw_text", ""),
+        extracted_requirements=requirements,
+        existing_questions=existing_questions,
+    )
+    return result
+
+
+@router.get("/requests/{request_id}/question-loop/next", response_model=schemas.QuestionLoopNextOut)
+def get_next_loop_questions(
+    request_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Get the next batch of questions for the active question loop."""
+    _get_request(db, request_id)
+
+    analysis = (
+        db.query(models.Analysis)
+        .filter(models.Analysis.request_id == request_id)
+        .order_by(models.Analysis.created_at.desc())
+        .first()
+    )
+    if analysis is None:
+        raise HTTPException(status_code=404, detail="No analysis found")
+
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session is None:
+        raise HTTPException(status_code=404, detail="No question loop session found. Start one first.")
+
+    return QuestionLoopService.get_next_questions(db, session.id)
+
+
+@router.post("/requests/{request_id}/question-loop/answer", response_model=schemas.QuestionLoopAnswerOut)
+def submit_loop_answer(
+    request_id: str,
+    payload: schemas.QuestionLoopAnswerIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Submit an answer to a question in the active loop."""
+    _get_request(db, request_id)
+
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session is None:
+        raise HTTPException(status_code=404, detail="No question loop session found")
+
+    return QuestionLoopService.submit_answer(
+        db=db, session_id=session.id, question_id=payload.question_id, answer=payload.answer
+    )
+
+
+@router.get("/requests/{request_id}/question-loop/status", response_model=schemas.QuestionLoopStatusOut)
+def get_loop_status(
+    request_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Check the current loop status and SRS readiness."""
+    _get_request(db, request_id)
+
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session is None:
+        raise HTTPException(status_code=404, detail="No question loop session found")
+
+    return QuestionLoopService.get_status(db, session.id)
+
+
+@router.get("/requests/{request_id}/question-loop/srs-data", response_model=schemas.QuestionLoopSRSOut)
+def get_loop_srs_data(
+    request_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Get all collected Q&A formatted for SRS generation.
+
+    Unanswered items are marked "TBD — not specified". Use this output
+    to feed the SRS generator.
+    """
+    _get_request(db, request_id)
+
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session is None:
+        raise HTTPException(status_code=404, detail="No question loop session found")
+
+    return QuestionLoopService.get_qa_for_srs(db, session.id)
 

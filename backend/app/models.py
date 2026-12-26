@@ -125,9 +125,11 @@ class Question(Base):
     finding_id: Mapped[str] = mapped_column(String(36), default="")
     text: Mapped[str] = mapped_column(Text)
     priority: Mapped[str] = mapped_column(String(20), default="planning")
+    category: Mapped[str] = mapped_column(String(40), default="general")
     resolved: Mapped[bool] = mapped_column(Boolean, default=False)
     answer: Mapped[str] = mapped_column(Text, default="")
     evidence_json: Mapped[str] = mapped_column(Text, default="[]")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
 
     analysis: Mapped[Analysis] = relationship(back_populates="questions")
 
@@ -700,3 +702,34 @@ class ActivityLog(Base):
     action: Mapped[str] = mapped_column(String(60), nullable=False)
     detail_json: Mapped[str] = mapped_column(Text, default="{}")
     created_at: Mapped[str] = mapped_column(String(40), default=_now)
+
+
+# ---------------------------------------------------------------------------
+# Question Loop: tracks adaptive question-asking sessions per request
+# ---------------------------------------------------------------------------
+
+
+class QuestionSession(Base):
+    """One question-asking loop session for a request/analysis.
+
+    Tracks which round we're on, how many questions have been asked,
+    which SRS categories have been covered, and when/why the loop stopped.
+    """
+
+    __tablename__ = "question_sessions"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    request_id: Mapped[str] = mapped_column(
+        String(36), ForeignKey("requests.id", ondelete="CASCADE")
+    )
+    analysis_id: Mapped[str] = mapped_column(String(36), nullable=True)
+    current_round: Mapped[int] = mapped_column(Integer, default=0)
+    total_questions_asked: Mapped[int] = mapped_column(Integer, default=0)
+    status: Mapped[str] = mapped_column(String(30), default="active")
+    categories_covered_json: Mapped[str] = mapped_column(Text, default="[]")
+    created_at: Mapped[str] = mapped_column(String(40), default=_now)
+    updated_at: Mapped[str] = mapped_column(String(40), default=_now)
+    stopped_reason: Mapped[str | None] = mapped_column(String(200), nullable=True)
+
+    request: Mapped["Request"] = relationship()
+
