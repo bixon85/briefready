@@ -591,6 +591,7 @@ class QuestionLoopStartOut(BaseModel):
     categories_covered: list[str]
     missing_categories: list[str]
     srs_ready: bool
+    can_generate_srs: bool = False
 
 
 class QuestionLoopNextOut(BaseModel):
@@ -628,8 +629,13 @@ class QuestionLoopStatusOut(BaseModel):
     categories_covered: list[str]
     missing_categories: list[str]
     srs_ready: bool
+    can_generate_srs: bool = False
     stop_reason: str | None = None
     stopped: bool
+
+
+class QuestionLoopStopIn(BaseModel):
+    reason: str = "Stopped by user"
 
 
 class QuestionLoopSRSOut(BaseModel):
@@ -643,4 +649,5 @@ class QuestionLoopSRSOut(BaseModel):
     categories_covered: list[str]
     missing_categories: list[str]
     srs_ready: bool
+    can_generate_srs: bool = False
     questions_and_answers: list[dict[str, Any]]

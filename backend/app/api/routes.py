@@ -22,6 +22,7 @@ from app.services.equivalence import compare_analyses
 from app.services.pipeline import analyze
 from app.services import scope_ledger, scope_comparison, usage_tracking
 from app.services.question_loop import QuestionLoopService
+from app.services.questions import categorize_question
 
 router = APIRouter(prefix="/api")
 settings = get_settings()
@@ -500,7 +501,11 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
             {
                 "id": q.id,
                 "text": q.text,
-                "category": q.category or "general",
+                "category": (
+                    q.category
+                    if q.category and q.category != "general"
+                    else (categorize_question(q.text) or "general")
+                ),
                 "priority": q.priority or "planning",
                 "source": "contextual",
                 "evidence": json.loads(q.evidence_json or "[]"),
@@ -511,6 +516,7 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
             for q in unanswered_qs
         ]
         covered = set(json.loads(session.categories_covered_json or "[]"))
+        missing = set(["platform", "users", "functionality", "constraints", "acceptance"]) - covered
         result["question_loop"] = {
             "session_id": session.id,
             "status": session.status,
@@ -518,11 +524,9 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
             "questions": questions_list,
             "total_asked": session.total_questions_asked,
             "categories_covered": sorted(covered),
-            "missing_categories": sorted(
-                set(["platform", "users", "functionality", "constraints", "acceptance"])
-                - covered
-            ),
-            "srs_ready": session.status == "completed",
+            "missing_categories": sorted(missing),
+            "srs_ready": len(missing) == 0,
+            "can_generate_srs": len(missing) == 0 or session.status == "completed",
         }
 
     return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **result}
@@ -1740,4 +1744,33 @@ def get_loop_srs_data(
         raise HTTPException(status_code=404, detail="No question loop session found")
 
     return QuestionLoopService.get_qa_for_srs(db, session.id)
+
+
+@router.post("/requests/{request_id}/question-loop/stop", response_model=schemas.QuestionLoopStatusOut)
+def stop_question_loop(
+    request_id: str,
+    payload: schemas.QuestionLoopStopIn,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    """Stop the loop on the user's request ("Generate SRS now").
+
+    Unanswered questions remain unresolved and are exported as
+    "TBD — not specified" by the srs-data endpoint.
+    """
+    _get_request(db, request_id)
+
+    session = (
+        db.query(models.QuestionSession)
+        .filter(models.QuestionSession.request_id == request_id)
+        .order_by(models.QuestionSession.created_at.desc())
+        .first()
+    )
+    if session is None:
+        raise HTTPException(status_code=404, detail="No question loop session found")
+
+    result = QuestionLoopService.stop_session(db, session.id, payload.reason or "Stopped by user")
+    if "error" in result:
+        raise HTTPException(status_code=404, detail=result["error"])
+    return result
 

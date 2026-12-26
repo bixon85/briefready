@@ -255,3 +255,90 @@ def test_questions_generated_are_relevant(client: TestClient):
     relevant_keywords = ["platform", "streaming", "movie", "video", "user", "web", "mobile"]
     found = [kw for kw in relevant_keywords if kw in all_q_text]
     assert len(found) >= 2, f"Expected relevant keywords in questions, found: {found}. Questions: {all_q_text[:200]}"
+
+
+def test_question_loop_user_stop_and_tbd(client: TestClient):
+    """A user can stop early ('Generate SRS now'); unanswered questions become TBD."""
+    token = _login(client, "tester@example.com")
+    request_id = _create_and_analyze(
+        client, token, "I want to build a simple video player app",
+    )
+
+    # Do not answer anything; stop the loop immediately.
+    stop = client.post(
+        f"/api/requests/{request_id}/question-loop/stop",
+        json={"reason": "Generate SRS now"},
+        headers=_headers(token),
+    )
+    assert stop.status_code == 200, stop.text
+    stop_data = stop.json()
+    assert stop_data["status"] == "completed"
+    assert stop_data["stopped"] is True
+    assert stop_data["stop_reason"] == "Generate SRS now"
+
+    # Next returns no questions and a stopped reason.
+    nxt = client.get(
+        f"/api/requests/{request_id}/question-loop/next", headers=_headers(token)
+    )
+    assert nxt.status_code == 200, nxt.text
+    assert nxt.json()["stopped"] is True
+
+    # SRS export marks unanswered questions as TBD.
+    srs = client.get(
+        f"/api/requests/{request_id}/question-loop/srs-data", headers=_headers(token)
+    )
+    assert srs.status_code == 200, srs.text
+    qa = srs.json()["questions_and_answers"]
+    assert len(qa) > 0
+    assert all(item["answer"] == "TBD — not specified" for item in qa)
+    assert all(item["answered"] is False for item in qa)
+
+
+def test_question_loop_rounds_and_no_duplicates(client: TestClient):
+    """Follow-up answers open a new round and questions never repeat."""
+    token = _login(client, "tester@example.com")
+    request_id = _create_and_analyze(
+        client, token, "I want to build a simple video player app",
+    )
+
+    seen_ids: set[str] = set()
+    rounds_seen: set[int] = set()
+    answer_text = (
+        "Mobile and web app for video streaming. Users login with email. "
+        "We need payment subscription and admin roles. Support offline download."
+    )
+
+    for _ in range(12):
+        nxt = client.get(
+            f"/api/requests/{request_id}/question-loop/next", headers=_headers(token)
+        )
+        assert nxt.status_code == 200, nxt.text
+        data = nxt.json()
+        if data["stopped"]:
+            break
+        if data.get("round"):
+            rounds_seen.add(data["round"])
+        questions = data["questions"]
+        assert questions, "active loop should return questions"
+        for q in questions:
+            assert q["id"] not in seen_ids, f"question repeated: {q['text']}"
+            seen_ids.add(q["id"])
+            ans = client.post(
+                f"/api/requests/{request_id}/question-loop/answer",
+                json={"question_id": q["id"], "answer": answer_text},
+                headers=_headers(token),
+            )
+            assert ans.status_code == 200, ans.text
+
+    # The scripted answers trigger at least one follow-up round.
+    assert 2 in rounds_seen, f"expected a follow-up round, saw rounds {rounds_seen}"
+
+    # All questions in the SRS export have unique text.
+    srs = client.get(
+        f"/api/requests/{request_id}/question-loop/srs-data", headers=_headers(token)
+    )
+    assert srs.status_code == 200, srs.text
+    srs_data = srs.json()
+    texts = [item["question"].strip().lower() for item in srs_data["questions_and_answers"]]
+    assert len(texts) == len(set(texts)), "duplicate question text found in SRS export"
+    assert srs_data["total_questions"] <= 10

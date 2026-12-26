@@ -184,8 +184,16 @@ def generate_contextual_questions(
     questions: list[dict[str, Any]] = []
     seen: set[str] = set()
 
-    # Skip questions that duplicate existing ones
-    existing_texts = {q.get("text", "").lower() for q in (existing_questions or [])}
+    # Skip questions that duplicate existing ones: exact text duplicates, and
+    # questions asking the same topic category as an existing question (for
+    # example don't ask "which platforms..." when the analysis already asks
+    # "web, mobile or desktop?").
+    existing_questions = existing_questions or []
+    existing_texts = {q.get("text", "").strip().lower() for q in existing_questions}
+    existing_categories = {
+        categorize_question(q.get("text", "")) for q in existing_questions
+    }
+    seen_categories: set[str] = set()
 
     for req in extracted_requirements:
         req_type = req.get("type", "feature")
@@ -195,17 +203,21 @@ def generate_contextual_questions(
         templates = QUESTION_TEMPLATES.get(req_type, QUESTION_TEMPLATES["feature"])
         for template in templates:
             q_text = template.format(req=statement)
-            key = q_text.lower()
+            key = q_text.strip().lower()
             if key in seen or key in existing_texts:
+                continue
+            cat = categorize_question(q_text)
+            if cat != "general" and (cat in existing_categories or cat in seen_categories):
                 continue
             score = _relevance_score(q_text, user_keywords)
             if score < 0.15:
                 continue
             seen.add(key)
+            seen_categories.add(cat)
             questions.append({
                 "id": f"ctx_{_uuid.uuid4().hex[:8]}",
                 "text": q_text,
-                "category": req_type,
+                "category": cat,
                 "priority": "planning",
                 "priority_num": 2,
                 "source": "contextual",
@@ -281,8 +293,6 @@ def categorize_question(question_text: str) -> str:
         return "timeline"
     if any(w in q_lower for w in ["hard requirement", "nice-to-have", "constraint", "must-have", "cannot be met"]):
         return "constraints"
-    if any(w in q_lower for w in ["measure", "accept", "target", "criterion", "success", "acceptable"]):
-        return "acceptance"
     if any(w in q_lower for w in ["payment", "pay", "subscription", "money", "price", "gateway", "stripe", "paypal", "razorpay"]):
         return "payments"
     if any(w in q_lower for w in ["quality", "resolution", "4k", "1080", "720p", "bitrate"]):
@@ -293,6 +303,8 @@ def categorize_question(question_text: str) -> str:
         return "authentication"
     if any(w in q_lower for w in ["user", "role", "admin", "customer", "who", "responsible", "persona", "audience"]):
         return "users"
+    if any(w in q_lower for w in ["measure", "accept", "target", "criterion", "success", "acceptable"]):
+        return "acceptance"
     if any(w in q_lower for w in ["feature", "function", "module", "workflow", "flow", "screen", "page", "capability", "should", "do for the user"]):
         return "functionality"
     return "general"

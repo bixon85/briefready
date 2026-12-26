@@ -720,7 +720,7 @@ class QuestionSession(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
     request_id: Mapped[str] = mapped_column(
-        String(36), ForeignKey("requests.id", ondelete="CASCADE")
+        String(36), ForeignKey("requests.id", ondelete="CASCADE"), index=True
     )
     analysis_id: Mapped[str] = mapped_column(String(36), nullable=True)
     current_round: Mapped[int] = mapped_column(Integer, default=0)
