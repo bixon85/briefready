@@ -266,26 +266,33 @@ def generate_follow_up_question(
 
 
 def categorize_question(question_text: str) -> str:
-    """Categorize a question into an SRS category for readiness checking."""
-    q_lower = question_text.lower()
+    """Categorize a question into an SRS category for readiness checking.
+
+    Order matters: more specific topics are checked before broad ones (for
+    example "concurrent users" is a performance question, not a generic users
+    question, and "video quality" is a quality question).
+    """
+    q_lower = (question_text or "").lower()
     if any(w in q_lower for w in ["platform", "web", "mobile", "ios", "android", "desktop", "browser"]):
         return "platform"
-    if any(w in q_lower for w in ["user", "role", "role", "admin", "customer", "who", "responsible"]):
-        return "users"
-    if any(w in q_lower for w in ["concurrent", "launch", "user", "load", "scale", "performance"]):
+    if any(w in q_lower for w in ["concurrent", "load", "scale", "performance", "capacity"]):
         return "performance"
     if any(w in q_lower for w in ["date", "milestone", "deadline", "timeline", "when"]):
         return "timeline"
-    if any(w in q_lower for w in ["hard", "nice-to-have", "requirement", "constraint", "must"]):
+    if any(w in q_lower for w in ["hard requirement", "nice-to-have", "constraint", "must-have", "cannot be met"]):
         return "constraints"
-    if any(w in q_lower for w in ["measure", "accept", "target", "number", "criterion", "success"]):
+    if any(w in q_lower for w in ["measure", "accept", "target", "criterion", "success", "acceptable"]):
         return "acceptance"
-    if any(w in q_lower for w in ["payment", "pay", "subscription", "money", "cost", "price"]):
+    if any(w in q_lower for w in ["payment", "pay", "subscription", "money", "price", "gateway", "stripe", "paypal", "razorpay"]):
         return "payments"
-    if any(w in q_lower for w in ["quality", "resolution", "4k", "1080", "720p", "video"]):
+    if any(w in q_lower for w in ["quality", "resolution", "4k", "1080", "720p", "bitrate"]):
         return "quality"
     if any(w in q_lower for w in ["offline", "download", "save", "local"]):
         return "offline"
-    if any(w in q_lower for w in ["auth", "login", "sign", "register", "password"]):
+    if any(w in q_lower for w in ["auth", "login", "sign in", "sign up", "register", "password"]):
         return "authentication"
+    if any(w in q_lower for w in ["user", "role", "admin", "customer", "who", "responsible", "persona", "audience"]):
+        return "users"
+    if any(w in q_lower for w in ["feature", "function", "module", "workflow", "flow", "screen", "page", "capability", "should", "do for the user"]):
+        return "functionality"
     return "general"
