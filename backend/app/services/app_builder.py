@@ -1862,6 +1862,15 @@ def proxy_preview_request(
         "cache-control": "no-store",
     }
     prefix = f"/api/projects/{project_id}/preview/app/"
+    # Safety net for legacy pre-fix builds where an LLM styles.css was merged
+    # over the deterministic template index.html (causing unstyled/broken layouts).
+    if clean_path == "styles.css" and "text/css" in resp_ctype.lower() and ".shell" not in upstream.text:
+        try:
+            idx_resp = httpx.get(f"http://127.0.0.1:{row.port}/", timeout=2.0)
+            if idx_resp.status_code == 200 and 'class="shell"' in idx_resp.text and 'id="item-form"' in idx_resp.text:
+                return STYLES_CSS.encode("utf-8"), 200, out_headers
+        except Exception:
+            pass
     if any(kind in resp_ctype.lower() for kind in ("text/html", "javascript", "text/css")):
         rewritten = _rewrite_preview_paths(upstream.text, resp_ctype, prefix)
         return rewritten.encode("utf-8"), upstream.status_code, out_headers
