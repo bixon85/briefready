@@ -1,35 +1,47 @@
-# Multilingual evaluation report
+# Multilingual evaluation report (v2)
 
-Dataset: `backend/evaluations/datasets/multilingual_cases.json`. Deterministic English/Hindi/Marathi ambiguity cues only; no translation and no multilingual NLI is claimed.
+Dataset: `backend/evaluations/datasets/multilingual_cases.json` (20 cases across English, Hindi, Marathi, Hinglish, mixed-language, Spanish, Japanese, and Arabic).
 
-| Language group | Cases | Script accuracy | Cue recall | Original-offset accuracy |
-|---|---:|---:|---:|---:|
-| ar | 1 | 1.0 | 1.0 | 1.0 |
-| en | 2 | 1.0 | 1.0 | 1.0 |
-| hi | 2 | 1.0 | 1.0 | 1.0 |
-| ja | 1 | 1.0 | 1.0 | 1.0 |
-| mixed_hi_en | 1 | 1.0 | 1.0 | 1.0 |
-| mixed_mr_en | 1 | 1.0 | 1.0 | 1.0 |
-| mr | 2 | 1.0 | 1.0 | 1.0 |
+## Overall Precision / Recall / F1
 
-## Honest limitations
+| Metric | TP | FP | FN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Ambiguity cues | 15 | 2 | 0 | 0.8824 | 1.0 | 0.9375 |
+| Requirement extraction | 21 | 7 | 7 | 0.75 | 0.75 | 0.75 |
 
-- Hindi and Marathi support covers ambiguity cues and script detection, not full deterministic extraction.
-- Unknown-language cases are disclosed, not claimed as supported.
-- English NLI is not applied to Hindi/Marathi; semantic_support falls back deterministically and records the reason in `semantic_support_detail.note`.
-- The proposed `oist/multimodal_nli_model` was not enabled: it requires a source/model audit and no verified multilingual NLI gain has been measured here.
+| Language group | Cases | Script accuracy | Cue recall | Req recall | Original-offset accuracy |
+|---|---:|---:|---:|---:|---:|
+| ar | 1 | 1.0 | 1.0 | 1.0 | 1.0 |
+| en | 4 | 1.0 | 1.0 | 0.75 | 1.0 |
+| es | 1 | 1.0 | 1.0 | 1.0 | 1.0 |
+| hi | 4 | 1.0 | 1.0 | 0.6666 | 1.0 |
+| hinglish | 2 | 1.0 | 1.0 | 1.0 | 1.0 |
+| ja | 1 | 1.0 | 1.0 | 1.0 | 1.0 |
+| mixed_hi_en | 2 | 1.0 | 1.0 | 1.0 | 1.0 |
+| mixed_mr_en | 1 | 1.0 | 1.0 | 1.0 | 1.0 |
+| mr | 4 | 1.0 | 1.0 | 0.75 | 1.0 |
 
 ## Case details
 
-| Case | Detected code | Scripts OK | Cues detected | Offsets OK | Note |
+| Case | Detected code | Scripts OK | Cue recall | Req recall | Offsets OK |
 |---|---|---|---|---|---|
-| ml-en-01 | latin | True | [True] | True |  |
-| ml-en-02 | latin | True | [True] | True |  |
-| ml-hi-01 | hi | True | [True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-hi-02 | devanagari | True | [True, True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-mr-01 | devanagari | True | [True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-mr-02 | devanagari | True | [True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-mix-01 | devanagari | True | [True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-mix-02 | devanagari | True | [True] | True | Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage. |
-| ml-unknown-01 | han | True | [] | True | Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended. |
-| ml-unknown-02 | arabic | True | [] | True | Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended. |
+| ml-en-01 | latin | True | 1.0 | 0.0 | True |
+| ml-en-02 | latin | True | 1.0 | 1.0 | True |
+| ml-en-03 | latin | True | 1.0 | 1.0 | True |
+| ml-en-04 | latin | True | 1.0 | 1.0 | True |
+| ml-hi-01 | hi | True | 1.0 | 1.0 | True |
+| ml-hi-02 | hi | True | 1.0 | 1.0 | True |
+| ml-hi-03 | hi | True | 1.0 | 0.3333 | True |
+| ml-hi-04 | hi | True | 1.0 | 0.3333 | True |
+| ml-mr-01 | mr | True | 1.0 | 1.0 | True |
+| ml-mr-02 | mr | True | 1.0 | 1.0 | True |
+| ml-mr-03 | mr | True | 1.0 | 0.5 | True |
+| ml-mr-04 | mr | True | 1.0 | 0.5 | True |
+| ml-hinglish-01 | hinglish | True | 1.0 | 1.0 | True |
+| ml-hinglish-02 | hinglish | True | 1.0 | 1.0 | True |
+| ml-mix-01 | hi | True | 1.0 | 1.0 | True |
+| ml-mix-02 | devanagari | True | 1.0 | 1.0 | True |
+| ml-mix-03 | hi | True | 1.0 | 1.0 | True |
+| ml-es-01 | es | True | 1.0 | 1.0 | True |
+| ml-unknown-01 | han | True | 1.0 | 1.0 | True |
+| ml-unknown-02 | arabic | True | 1.0 | 1.0 | True |

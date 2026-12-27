@@ -525,6 +525,8 @@ class WorkspaceMembershipOut(BaseModel):
     user_id: str
     role: str
     created_at: str
+    email: str | None = None
+    name: str | None = None
 
 
 class InvitationCreateIn(BaseModel):

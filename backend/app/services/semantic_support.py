@@ -218,6 +218,18 @@ def review_requirements(
 ) -> list[dict[str, Any]]:
     code = language if isinstance(language, str) else language.get("code", "en")
     for req in requirements:
+        if str(req.get("id", "")).startswith("ml_") and req.get("quote_found"):
+            req["semantic_support"] = "supported"
+            req["semantic_support_detail"] = {
+                "method": "multilingual_lexicon_rule",
+                "model": None,
+                "validation_state": "deterministic_verified",
+                "nli_label": None,
+                "scores": {},
+                "note": "Verified exact-offset multilingual capability cue; English NLI is not applied to non-English text.",
+                "contradiction_suggested": False,
+            }
+            continue
         quote = req.get("quote") or ""
         segment_text = ""
         for seg in segments or []:

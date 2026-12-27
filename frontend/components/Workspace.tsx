@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { api } from "@/lib/api";
+import { getActiveWorkspaceId, getStoredUser, type AuthUser } from "@/lib/auth";
 import type {
   Analysis,
   Brief,
@@ -29,12 +30,14 @@ import type {
   ProposedChange,
   RequestRecord,
   RuntimeConfig,
+  ScopeChange,
   ScopeLedger,
 } from "@/lib/types";
 import { Dashboard } from "./Dashboard";
 import { GuidedHome } from "./GuidedHome";
 import { BriefEditor } from "./BriefEditor";
 import { ChecklistPanel } from "./ChecklistPanel";
+import { CollaborationModal } from "./CollaborationModal";
 import { FindingsPanel, type FindingsTab } from "./FindingsPanel";
 import { IconRail } from "./IconRail";
 import { RequestList, type RequestFilter } from "./RequestList";
@@ -89,6 +92,7 @@ export function Workspace() {
   const [proposedChanges, setProposedChanges] = useState<ProposedChange[]>([]);
   const [ledger, setLedger] = useState<ScopeLedger | null>(null);
   const [clientReplies, setClientReplies] = useState<ClientReply[]>([]);
+  const [scopeChanges, setScopeChanges] = useState<ScopeChange[]>([]);
   const [tab, setTab] = useState<"source" | "requirements" | "brief">("source");
   const [showFindings, setShowFindings] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -99,6 +103,10 @@ export function Workspace() {
   const [copied, setCopied] = useState(false);
   const [toast, setToast] = useState("");
   const [modal, setModal] = useState<"help" | "settings" | "rename" | "delete" | null>(null);
+  const [collabOpen, setCollabOpen] = useState(false);
+  const [authUser, setAuthUser] = useState<AuthUser | null>(null);
+  const [activeWorkspaceId, setActiveWorkspaceId] = useState("");
+  const [activeWorkspaceName, setActiveWorkspaceName] = useState("");
   const [renameTarget, setRenameTarget] = useState<RequestRecord | null>(null);
   const [renameTitle, setRenameTitle] = useState("");
   const [deleteTarget, setDeleteTarget] = useState<RequestRecord | null>(null);
@@ -146,6 +154,8 @@ export function Workspace() {
     void refreshRequests();
     void refreshSummary();
     api.getConfig().then(setConfig).catch(() => setConfig(null));
+    setAuthUser(getStoredUser());
+    setActiveWorkspaceId(getActiveWorkspaceId());
   }, [refreshRequests, refreshSummary]);
 
   useEffect(() => {
@@ -195,7 +205,7 @@ export function Workspace() {
     try {
       const record = await api.getRequest(id);
       const ready = record.analysis_state === "done";
-      const [analysisResult, briefResult, commentResult, dependencyResult, changeResult, ledgerResult, repliesResult] = await Promise.all([
+      const [analysisResult, briefResult, commentResult, dependencyResult, changeResult, ledgerResult, repliesResult, scopeChangesResult] = await Promise.all([
         ready ? api.getAnalysis(id).catch(() => null) : Promise.resolve(null),
         ready ? api.getBrief(id).catch(() => null) : Promise.resolve(null),
         api.getComments(id).catch(() => []),
@@ -203,6 +213,7 @@ export function Workspace() {
         api.listProposedChanges(id).catch(() => []),
         api.getScopeLedger(id).catch(() => null),
         api.listClientReplies(id).catch(() => []),
+        api.listScopeChanges(id).catch(() => []),
       ]);
       setAnalysis(analysisResult);
       setBrief(briefResult);
@@ -211,6 +222,7 @@ export function Workspace() {
       setProposedChanges(changeResult);
       setLedger(ledgerResult);
       setClientReplies(repliesResult);
+      setScopeChanges(scopeChangesResult);
       const checked = (briefResult?.content?.checklist_checked as unknown as string) || "";
       setCheckedIds(checked ? checked.split(",") : []);
       setDirty(false);
@@ -534,10 +546,48 @@ export function Workspace() {
     try {
       const reply = await api.addClientReply(selected.id, text);
       setClientReplies((current) => [...current, reply]);
+      if (reply.analysis_id && brief) {
+        await api.createScopeComparison(selected.id, {
+          new_analysis_id: reply.analysis_id,
+          baseline_brief_version: brief.version || 1,
+        });
+        setScopeChanges(await api.listScopeChanges(selected.id));
+      }
       await refreshLedger(selected.id);
-      notify("Client reply added and analyzed");
+      notify("Client reply compared against baseline brief");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not add client reply");
+    }
+  };
+
+  const handleCompareReply = async (analysisId: string) => {
+    if (!selected) return;
+    try {
+      const version = brief?.version || 1;
+      await api.createScopeComparison(selected.id, {
+        new_analysis_id: analysisId,
+        baseline_brief_version: version,
+      });
+      setScopeChanges(await api.listScopeChanges(selected.id));
+      await refreshLedger(selected.id);
+      notify(`Compared against brief v${version}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not compare client reply");
+    }
+  };
+
+  const handleReviewScopeChange = async (changeId: string, decision: "approved" | "rejected", note: string) => {
+    if (!selected) return;
+    try {
+      const updated = await api.reviewScopeChange(changeId, decision, note);
+      setScopeChanges((current) => current.map((item) => (item.id === updated.id ? updated : item)));
+      if (decision === "approved") {
+        setBrief(await api.getBrief(selected.id));
+      }
+      await refreshLedger(selected.id);
+      notify(`Scope change ${updated.status}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not review scope change");
     }
   };
 
@@ -653,6 +703,14 @@ export function Workspace() {
             onExport={handleExport}
             onExportQuestions={handleExportQuestions}
             onDelete={() => selected && openDelete(selected)}
+            onOpenTeam={() => setCollabOpen(true)}
+            teamLabel={
+              authUser
+                ? activeWorkspaceName
+                  ? `${authUser.name || authUser.email} · ${activeWorkspaceName}`
+                  : authUser.name || authUser.email
+                : "Team / Sign in"
+            }
             crumbs={
               view === "home"
                 ? [{ label: "Home" }]
@@ -1063,6 +1121,9 @@ export function Workspace() {
               ledger={ledger}
               clientReplies={clientReplies}
               onAddClientReply={(text) => void handleAddClientReply(text)}
+              scopeChanges={scopeChanges}
+              onCompareReply={(analysisId) => void handleCompareReply(analysisId)}
+              onReviewScopeChange={(changeId, decision, note) => void handleReviewScopeChange(changeId, decision, note)}
               onAnswer={handleAnswer}
               onAddComment={handleComment}
               onAddChange={(text) => void handleAddChange(text)}
@@ -1084,6 +1145,21 @@ export function Workspace() {
           {toast}
         </div>
       )}
+
+      <CollaborationModal
+        open={collabOpen}
+        onClose={() => setCollabOpen(false)}
+        user={authUser}
+        onUserChange={setAuthUser}
+        activeWorkspaceId={activeWorkspaceId}
+        onWorkspaceChange={(id, wsName) => {
+          setActiveWorkspaceId(id);
+          setActiveWorkspaceName(wsName);
+        }}
+        currentProjectId={selected?.id || null}
+        currentProjectTitle={selected?.title}
+        onNotify={notify}
+      />
 
       {modal && (
         <div

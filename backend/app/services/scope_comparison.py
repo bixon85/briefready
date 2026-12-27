@@ -49,6 +49,7 @@ def _extract_change_items(
             left_by_concept.setdefault(concept, req)
 
     unchanged: list[dict[str, Any]] = []
+    modified: list[dict[str, Any]] = []
     for item in matched:
         concept = item["concept"]
         left_req = left_by_concept.get(concept, {})
@@ -57,7 +58,7 @@ def _extract_change_items(
         statement_changed = item.get("left_statement") != item.get("right_statement")
 
         if statement_changed or not same_quote:
-            unchanged.append(
+            modified.append(
                 {
                     "change_type": "modified",
                     "requirement_id": right_req.get("id", ""),
@@ -136,7 +137,7 @@ def _extract_change_items(
             }
         )
 
-    return {"unchanged": unchanged, "added": added, "removed": removed, "modified": [i for i in unchanged if i["change_type"] == "modified"]}
+    return {"unchanged": unchanged, "added": added, "removed": removed, "modified": modified}
 
 
 def _decision_changes(

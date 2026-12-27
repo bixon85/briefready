@@ -1,15 +1,25 @@
 {
-  "dataset_version": "multilingual-v1",
+  "dataset_version": "multilingual-v2",
   "cases": [
-    {"id":"ml-en-01","language":"en","text":"Build a fast website with customer login.","expected_languages":["latin"],"expected_cues":["fast"],"expected_ambiguous":true},
-    {"id":"ml-en-02","language":"en","text":"Create a secure payments API.","expected_languages":["latin"],"expected_cues":["secure"],"expected_ambiguous":true},
-    {"id":"ml-hi-01","language":"hi","text":"एक तेज़ वेबसाइट बनाएं जिसमें उपयोगकर्ता लॉगिन हो।","expected_languages":["devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true},
-    {"id":"ml-hi-02","language":"hi","text":"ऐप सुरक्षित हो और जल्दी काम करे।","expected_languages":["devanagari"],"expected_cues":["सुरक्षित","जल्दी"],"expected_ambiguous":true},
-    {"id":"ml-mr-01","language":"mr","text":"एक सोपे वेबसाइट बनवा.","expected_languages":["devanagari"],"expected_cues":["सोपे"],"expected_ambiguous":true},
-    {"id":"ml-mr-02","language":"mr","text":"अॅप विश्वासार्ह असावे.","expected_languages":["devanagari"],"expected_cues":["विश्वासार्ह"],"expected_ambiguous":true},
-    {"id":"ml-mix-01","language":"mixed_hi_en","text":"Build a तेज़ website with login.","expected_languages":["latin","devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true},
-    {"id":"ml-mix-02","language":"mixed_mr_en","text":"Create a सुरक्षित app for users.","expected_languages":["latin","devanagari"],"expected_cues":["सुरक्षित"],"expected_ambiguous":true},
-    {"id":"ml-unknown-01","language":"ja","text":"高速なウェブサイトを構築してください。","expected_languages":["hiragana"],"expected_cues":[],"expected_ambiguous":false},
-    {"id":"ml-unknown-02","language":"ar","text":"ابنِ موقعًا سريعًا.","expected_languages":["arabic"],"expected_cues":[],"expected_ambiguous":false}
+    {"id":"ml-en-01","language":"en","text":"Build a fast website with customer login.","expected_languages":["latin"],"expected_cues":["fast"],"expected_ambiguous":true,"expected_requirements":["User login"]},
+    {"id":"ml-en-02","language":"en","text":"Create a secure payments API.","expected_languages":["latin"],"expected_cues":["secure"],"expected_ambiguous":true,"expected_requirements":["Online payments"]},
+    {"id":"ml-en-03","language":"en","text":"Build a college management system where students can view attendance and results.","expected_languages":["latin"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":["View attendance","View results"]},
+    {"id":"ml-en-04","language":"en","text":"Admin should manage products and orders, and client will provide images.","expected_languages":["latin"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":["Manage products","Manage orders"]},
+    {"id":"ml-hi-01","language":"hi","text":"एक तेज़ वेबसाइट बनाएं जिसमें उपयोगकर्ता लॉगिन हो।","expected_languages":["devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true,"expected_requirements":["User login"]},
+    {"id":"ml-hi-02","language":"hi","text":"ऐप सुरक्षित हो और जल्दी काम करे।","expected_languages":["devanagari"],"expected_cues":["सुरक्षित","जल्दी"],"expected_ambiguous":true,"expected_requirements":[]},
+    {"id":"ml-hi-03","language":"hi","text":"मुझे एक ई-कॉमर्स वेबसाइट चाहिए जिसमें लॉगिन, भुगतान और ऑर्डर ट्रैकिंग हो।","expected_languages":["devanagari"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":["User login","Online payments","Order management"]},
+    {"id":"ml-hi-04","language":"hi","text":"छात्रों की उपस्थिति और रिपोर्ट देखने के लिए आसान डैशबोर्ड बनाएं।","expected_languages":["devanagari"],"expected_cues":["आसान"],"expected_ambiguous":true,"expected_requirements":["Attendance tracking","Reports and analytics","Dashboard"]},
+    {"id":"ml-mr-01","language":"mr","text":"एक सोपे वेबसाइट बनवा.","expected_languages":["devanagari"],"expected_cues":["सोपे"],"expected_ambiguous":true,"expected_requirements":[]},
+    {"id":"ml-mr-02","language":"mr","text":"अॅप विश्वासार्ह असावे.","expected_languages":["devanagari"],"expected_cues":["विश्वासार्ह"],"expected_ambiguous":true,"expected_requirements":[]},
+    {"id":"ml-mr-03","language":"mr","text":"मला एक अॅप हवे आहे जेथे वापरकर्ते लॉगिन करू शकतील आणि ऑर्डर पाहू शकतील.","expected_languages":["devanagari"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":["User login","Order management"]},
+    {"id":"ml-mr-04","language":"mr","text":"वापरकर्त्यांसाठी जलद डॅशबोर्ड आणि अहवाल हवे आहेत.","expected_languages":["devanagari"],"expected_cues":["जलद"],"expected_ambiguous":true,"expected_requirements":["Dashboard","Reports and analytics"]},
+    {"id":"ml-hinglish-01","language":"hinglish","text":"Mujhe ek aasan website chahiye jisme login aur payment dono ho.","expected_languages":["latin"],"expected_cues":["aasan"],"expected_ambiguous":true,"expected_requirements":["User login","Online payments"]},
+    {"id":"ml-hinglish-02","language":"hinglish","text":"App jaldi aur surakshit banana hai with order booking aur notifications.","expected_languages":["latin"],"expected_cues":["jaldi","surakshit"],"expected_ambiguous":true,"expected_requirements":["Order management","Booking and appointments","Notifications"]},
+    {"id":"ml-mix-01","language":"mixed_hi_en","text":"Build a तेज़ website with login and भुगतान.","expected_languages":["latin","devanagari"],"expected_cues":["तेज़"],"expected_ambiguous":true,"expected_requirements":["User login","Online payments"]},
+    {"id":"ml-mix-02","language":"mixed_mr_en","text":"Create a सुरक्षित app for users with ऑर्डर tracking.","expected_languages":["latin","devanagari"],"expected_cues":["सुरक्षित"],"expected_ambiguous":true,"expected_requirements":["Order management"]},
+    {"id":"ml-mix-03","language":"mixed_hi_en","text":"एक आधुनिक dashboard बनाएं jisme search aur chat support हो।","expected_languages":["latin","devanagari"],"expected_cues":["आधुनिक"],"expected_ambiguous":true,"expected_requirements":["Dashboard","Search","Chat and messaging"]},
+    {"id":"ml-es-01","language":"es","text":"Necesito una aplicación web para los usuarios con login y pagos.","expected_languages":["latin"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":[]},
+    {"id":"ml-unknown-01","language":"ja","text":"高速なウェブサイトを構築してください。","expected_languages":["hiragana"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":[]},
+    {"id":"ml-unknown-02","language":"ar","text":"ابنِ موقعًا سريعًا.","expected_languages":["arabic"],"expected_cues":[],"expected_ambiguous":false,"expected_requirements":[]}
   ]
 }

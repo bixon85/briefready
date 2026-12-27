@@ -458,11 +458,24 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
         lambda: domain_engine.extract_domain_requirements(raw_text, segments, domain_matches),
         "configurable profiles",
     ) or ([], set())
+    ml_reqs: list[dict[str, Any]] = []
+    if lang.get("code") in {"hi", "mr", "hinglish", "devanagari"} or lang.get("mixed_language"):
+        ml_reqs = stage(
+            "03e_multilingual_extraction",
+            lambda: multilingual_rules.extract_capabilities(raw_text, segments, lang.get("code", "hi")),
+            "hindi/marathi/hinglish rules",
+        ) or []
     requirements = stage(
         "03d_source_grounding",
-        lambda: extractor.ground_and_canonicalise(det_reqs + list(dom_reqs), raw_text, segments),
+        lambda: extractor.ground_and_canonicalise(list(ml_reqs) + det_reqs + list(dom_reqs), raw_text, segments),
         "canonical labels + complete action-object phrases",
-    ) or (det_reqs + list(dom_reqs))
+    ) or (list(ml_reqs) + det_reqs + list(dom_reqs))
+    # Do not let a catch-all generic project_type sentence swallow atomic multilingual cues.
+    if ml_reqs:
+        requirements = [
+            r for r in requirements
+            if not (r.get("category") == "other_mixed" and r.get("type") == "project_type")
+        ]
     requirements = _dedupe_requirements(requirements)
     categories |= set(dom_categories)
     for match in domain_matches:
@@ -518,7 +531,7 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
                 if cue == "it" and named_artefact:
                     continue  # pronoun clearly refers to the named project artefact
                 found.append(_finding_from_span(span, seg, raw_text))
-            if lang.get("code") in {"hi", "mr", "devanagari"} or lang.get("mixed_language"):
+            if lang.get("code") in {"hi", "mr", "hinglish", "devanagari"} or lang.get("mixed_language"):
                 for span in multilingual_rules.analyse(seg["text"], seg["start"], lang.get("code", "en")):
                     finding = _finding_from_span(span, seg, raw_text)
                     finding["module"] = "multilingual_rules"

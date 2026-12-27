@@ -11,6 +11,7 @@ import {
   Plus,
   Search,
   Trash2,
+  Users,
   X,
 } from "lucide-react";
 import type { RequestRecord } from "@/lib/types";
@@ -31,6 +32,8 @@ export function TopBar({
   onExport,
   onExportQuestions,
   onDelete,
+  onOpenTeam,
+  teamLabel,
   crumbs,
 }: {
   title: string;
@@ -48,6 +51,8 @@ export function TopBar({
   onExport: () => void;
   onExportQuestions: () => void;
   onDelete: () => void;
+  onOpenTeam?: () => void;
+  teamLabel?: string;
   crumbs?: { label: string; onClick?: () => void }[];
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -220,6 +225,17 @@ export function TopBar({
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
+        {onOpenTeam && (
+          <button
+            type="button"
+            onClick={onOpenTeam}
+            title="Account & collaborative workspaces"
+            className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 text-[11px] font-semibold text-slate-600 hover:border-indigo-200 hover:text-indigo-700"
+          >
+            <Users size={13} />
+            <span className="hidden max-w-[130px] truncate sm:inline">{teamLabel || "Sign in"}</span>
+          </button>
+        )}
         <button
           onClick={onNew}
           className="flex h-8 items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-3 text-[11px] font-semibold text-white shadow-sm transition hover:brightness-105"

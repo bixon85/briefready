@@ -1,13 +1,14 @@
-"""Language-specific ambiguity cues with original-source offsets.
+"""Language-specific ambiguity cues and core capability extraction with exact offsets.
 
 No translation is performed before offsets are calculated. Mixed-language
-input is scanned with every supported cue list, so English/Hindi and
-English/Marathi sentences can be handled without moving character positions.
+input is scanned with every supported cue list, so English/Hindi,
+English/Marathi, and Romanized Hinglish sentences keep original character offsets.
 """
 
 from __future__ import annotations
 
 import re
+import uuid
 from typing import Any
 
 VAGUE_CUES: dict[str, tuple[str, ...]] = {
@@ -16,22 +17,51 @@ VAGUE_CUES: dict[str, tuple[str, ...]] = {
         "efficient", "easy", "professional", "affordable", "polished", "engaging", "safe",
         "low cost", "high quality", "user friendly",
     ),
-    "hi": ("तेज़", "जल्दी", "आसान", "सुरक्षित", "भरोसेमंद", "आधुनिक", "अच्छा", "कम लागत", "उपयोगकर्ता के अनुकूल"),
-    "mr": ("जलद", "लवकर", "सोपे", "सुरक्षित", "विश्वासार्ह", "आधुनिक", "चांगले", "कम खर्च", "वापरकर्ता अनुकूल"),
+    "hi": (
+        "तेज़", "तेज", "जल्दी", "आसान", "सुरक्षित", "भरोसेमंद", "आधुनिक", "अच्छा",
+        "कम लागत", "उपयोगकर्ता के अनुकूल", "बढ़िया",
+    ),
+    "mr": (
+        "जलद", "लवकर", "सोपे", "सुरक्षित", "विश्वासार्ह", "आधुनिक", "चांगले",
+        "कम खर्च", "वापरकर्ता अनुकूल",
+    ),
+    "hinglish": (
+        "jaldi", "aasan", "surakshit", "accha", "badhiya", "tez", "sasta",
+        "bharosemand", "lavkar", "sope",
+    ),
 }
 
 REMEDIATION = {
     "en": "Define a measurable bound or acceptance test for this wording.",
     "hi": "इस शब्द के लिए मापने योग्य सीमा या स्वीकृति मानदंड निर्धारित करें।",
     "mr": "या शब्दासाठी मोजण्यायोग्य मर्यादा किंवा स्वीकृती निकष ठरवा.",
+    "hinglish": "Define a measurable target or acceptance criterion for this wording.",
 }
+
+# Multilingual capability rules: (canonical statement, type, category, tuple of exact surface cues)
+CAPABILITY_CUES: tuple[tuple[str, str, str, tuple[str, ...]], ...] = (
+    ("User login", "feature", "user_auth", ("लॉगिन", "साइन इन", "लॉग इन", "login", "sign in")),
+    ("User registration", "feature", "user_auth", ("रजिस्ट्रेशन", "पंजीकरण", "नोंदणी", "register", "signup")),
+    ("Online payments", "feature", "payments", ("भुगतान", "पेमेंट", "ऑनलाइन पेमेंट", "पैसे", "payment", "pay online")),
+    ("Order management", "feature", "orders", ("ऑर्डर", "ऑर्डरिंग", "order", "orders")),
+    ("Product catalog", "feature", "catalog", ("उत्पाद", "प्रोडक्ट्स", "प्रोडक्ट", "उत्पादन", "products")),
+    ("Notifications", "feature", "notifications", ("सूचना", "नोटिफिकेशन", "अलर्ट", "सूचनाएं", "notification")),
+    ("Search", "feature", "search", ("खोज", "सर्च", "शोध", "search")),
+    ("Dashboard", "feature", "feature", ("डैशबोर्ड", "डॅशबोर्ड", "dashboard")),
+    ("Reports and analytics", "feature", "feature", ("रिपोर्ट", "विश्लेषण", "अहवाल", "reports", "analytics")),
+    ("Chat and messaging", "feature", "feature", ("चैट", "मैसेज", "संदेश", "chat", "messaging")),
+    ("Booking and appointments", "feature", "feature", ("बुकिंग", "अपॉइंटमेंट", "आरक्षण", "booking")),
+    ("Attendance tracking", "feature", "education", ("उपस्थिति", "अटेंडेंस", "हजेरी", "attendance")),
+    ("File uploads", "feature", "feature", ("अपलोड", "फाइल अपलोड", "upload")),
+    ("Admin panel", "feature", "feature", ("एडमिन", "प्रशासक", "व्यवस्थापक", "admin")),
+)
 
 
 def analyse(text: str, offset: int = 0, language: str = "en") -> list[dict[str, Any]]:
     languages = (
-        ["en", "hi", "mr"]
-        if language in {"und", "mixed", "devanagari", ""}
-        else ["en"] if language == "latin"
+        ["en", "hi", "mr", "hinglish"]
+        if language in {"und", "mixed", "devanagari", "hinglish", ""}
+        else ["en", "hinglish"] if language == "latin"
         else [language]
     )
     found: list[dict[str, Any]] = []
@@ -41,7 +71,7 @@ def analyse(text: str, offset: int = 0, language: str = "en") -> list[dict[str, 
             pattern = re.escape(cue)
             if cue.isascii() and " " not in cue:
                 pattern = rf"\b{pattern}\b"
-            for match in re.finditer(pattern, text, re.I if lang == "en" else 0):
+            for match in re.finditer(pattern, text, re.I if cue.isascii() else 0):
                 start = offset + match.start()
                 end = offset + match.end()
                 if (start, end) in seen:
@@ -50,9 +80,69 @@ def analyse(text: str, offset: int = 0, language: str = "en") -> list[dict[str, 
                 found.append({
                     "cue": match.group(0),
                     "category": "vague",
-                    "remediation": REMEDIATION[lang],
+                    "remediation": REMEDIATION.get(lang, REMEDIATION["en"]),
                     "language": lang,
                     "start": start,
                     "end": end,
                 })
     return sorted(found, key=lambda item: item["start"])
+
+
+def extract_capabilities(
+    raw_text: str,
+    segments: list[dict[str, Any]],
+    language_code: str = "hi",
+) -> list[dict[str, Any]]:
+    """Extract evidence-backed core requirements from Hindi, Marathi, or Hinglish text."""
+    results: list[dict[str, Any]] = []
+    seen_statements: set[str] = set()
+    for segment in segments:
+        seg_text = segment.get("text", "")
+        seg_start = int(segment.get("start", 0))
+        seg_id = segment.get("id", "")
+        for statement, req_type, category, cues in CAPABILITY_CUES:
+            if statement.lower() in seen_statements:
+                continue
+            for cue in cues:
+                # Avoid duplicating plain English rules; only emit ASCII cues in Hinglish/mixed mode.
+                if cue.isascii() and language_code not in {"hinglish", "hi", "mr", "devanagari"}:
+                    continue
+                pattern = rf"\b{re.escape(cue)}\b" if cue.isascii() else re.escape(cue)
+                match = re.search(pattern, seg_text, re.I if cue.isascii() else 0)
+                if not match:
+                    continue
+                exact_quote = seg_text[match.start():match.end()]
+                abs_start = seg_start + match.start()
+                abs_end = seg_start + match.end()
+                if raw_text[abs_start:abs_end] != exact_quote:
+                    continue
+                seen_statements.add(statement.lower())
+                results.append({
+                    "id": f"ml_{uuid.uuid4().hex[:8]}",
+                    "statement": statement,
+                    "text": statement,
+                    "type": req_type,
+                    "category": category,
+                    "status": "confirmed",
+                    "conflict_flag": False,
+                    "evidence_status": "evidence_backed",
+                    "quote": exact_quote,
+                    "start_char": abs_start,
+                    "end_char": abs_end,
+                    "quote_found": True,
+                    "semantic_support": "supported",
+                    "reason": f"Explicitly stated in {language_code} source text.",
+                    "confidence": 0.9,
+                    "finding_ids": [],
+                    "evidence": [{
+                        "segment_id": seg_id,
+                        "quote": exact_quote,
+                        "start": abs_start,
+                        "end": abs_end,
+                        "source": "client_brief",
+                    }],
+                    "label": statement,
+                    "priority": "should",
+                })
+                break
+    return results

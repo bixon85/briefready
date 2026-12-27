@@ -1307,7 +1307,10 @@ def list_scope_changes(request_id: str, db: Session = Depends(get_db)) -> list[d
 
 @router.post("/scope-changes/{change_id}/review", response_model=schemas.ScopeChangeOut)
 def review_scope_change(
-    change_id: str, payload: schemas.ScopeChangeReview, db: Session = Depends(get_db)
+    change_id: str,
+    payload: schemas.ScopeChangeReview,
+    current_user: models.User | None = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ) -> dict[str, Any]:
     """Approve or reject a proposed scope change. Approval creates a new brief
     version; rejection keeps the change in history as rejected."""
@@ -1316,12 +1319,22 @@ def review_scope_change(
     row = db.query(models.ScopeChange).filter(models.ScopeChange.id == change_id).first()
     if row is None:
         raise HTTPException(status_code=404, detail="Scope change not found")
+    actor = current_user.email if current_user else "project owner"
     row.status = payload.decision
     row.reviewed = True
     row.review_note = payload.note
     row.reviewed_at = _now()
-    row.reviewed_by = "current_user"  # Placeholder until auth is wired (Improvement 3)
-    _audit(db, row.request_id, "scope_change_reviewed", {"change_id": change_id, "decision": payload.decision})
+    row.reviewed_by = actor
+    _audit(db, row.request_id, "scope_change_reviewed", {"change_id": change_id, "decision": payload.decision, "actor": actor})
+    if current_user:
+        req_row = db.query(models.Request).filter(models.Request.id == row.request_id).first()
+        ws_id = getattr(req_row, "workspace_id", None) if req_row else None
+        if ws_id:
+            log_activity(
+                db, current_user.id, "scope_change_reviewed",
+                workspace_id=ws_id, project_id=row.request_id,
+                detail={"change_id": change_id, "decision": payload.decision, "change_type": row.change_type},
+            )
 
     # If approved and this is a requirement change, create a new brief version.
     if payload.decision == "approved" and row.change_type in {"added", "removed", "modified"}:
@@ -1438,10 +1451,11 @@ def login_user(payload: schemas.UserLoginIn, db: Session = Depends(get_db)):
 
 @router.post("/auth/logout")
 def logout_user(
-    authorization: str | None = None, db: Session = Depends(get_db)
+    authorization: str | None = Header(default=None, alias="Authorization"),
+    db: Session = Depends(get_db),
 ) -> dict[str, str]:
     if authorization and authorization.startswith("Bearer "):
-        token = authorization[len("Bearer "):]
+        token = authorization[len("Bearer "):].strip()
         revoke_session(db, token)
     return {"status": "logged out"}
 
@@ -1505,7 +1519,19 @@ def list_workspace_members_api(
         .filter(models.WorkspaceMembership.workspace_id == workspace_id)
         .all()
     )
-    return memberships
+    enriched = []
+    for m in memberships:
+        user = db.query(models.User).filter(models.User.id == m.user_id).first()
+        enriched.append({
+            "id": m.id,
+            "workspace_id": m.workspace_id,
+            "user_id": m.user_id,
+            "role": m.role,
+            "created_at": m.created_at,
+            "email": user.email if user else None,
+            "name": user.name if user else None,
+        })
+    return enriched
 
 
 @router.post("/workspaces/{workspace_id}/members", response_model=schemas.WorkspaceMembershipOut, status_code=201)
@@ -1576,6 +1602,31 @@ def accept_workspace_invitation_api(
     return membership
 
 
+@router.get("/workspaces/{workspace_id}/invitations", response_model=list[schemas.InvitationOut])
+def list_workspace_invitations_api(
+    workspace_id: str,
+    current_user: models.User = Depends(require_user),
+    db: Session = Depends(get_db),
+):
+    allowed, _ = check_workspace_access(db, current_user, workspace_id, {"owner", "admin"})
+    if not allowed:
+        raise HTTPException(status_code=403, detail="Only workspace owners/admins can view invitations")
+    rows = (
+        db.query(models.Invitation)
+        .filter(models.Invitation.workspace_id == workspace_id)
+        .order_by(models.Invitation.created_at.desc())
+        .all()
+    )
+    return [
+        {
+            "id": r.id, "workspace_id": r.workspace_id, "email": r.email,
+            "role": r.role, "accepted": r.accepted, "revoked": r.revoked,
+            "expires_at": r.expires_at, "created_at": r.created_at, "token": None,
+        }
+        for r in rows
+    ]
+
+
 @router.get("/workspaces/{workspace_id}/activity", response_model=list[schemas.ActivityLogOut])
 def list_workspace_activity_api(
     workspace_id: str,
@@ -1592,7 +1643,24 @@ def list_workspace_activity_api(
         .limit(100)
         .all()
     )
-    return logs
+    result = []
+    for entry in logs:
+        try:
+            detail = json.loads(entry.detail_json or "{}")
+            if not isinstance(detail, dict):
+                detail = {"value": detail}
+        except ValueError:
+            detail = {}
+        result.append({
+            "id": entry.id,
+            "workspace_id": entry.workspace_id,
+            "project_id": entry.project_id,
+            "user_id": entry.user_id,
+            "action": entry.action,
+            "detail": detail,
+            "created_at": entry.created_at,
+        })
+    return result
 
 
 # ---------------------------------------------------------------------------

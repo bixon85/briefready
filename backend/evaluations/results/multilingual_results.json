@@ -1,4 +1,24 @@
 {
+  "dataset_version": "multilingual-v2",
+  "overall": {
+    "cases": 20,
+    "ambiguity_cues": {
+      "tp": 15,
+      "fp": 2,
+      "fn": 0,
+      "precision": 0.8824,
+      "recall": 1.0,
+      "f1": 0.9375
+    },
+    "requirements": {
+      "tp": 21,
+      "fp": 7,
+      "fn": 7,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1": 0.75
+    }
+  },
   "rows": [
     {
       "id": "ml-en-01",
@@ -14,10 +34,14 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [
+        "User login"
+      ],
+      "req_matched": 0,
+      "req_recall": 0.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
       "disclosure_note": ""
     },
     {
@@ -34,10 +58,56 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [
+        "Online payments"
+      ],
+      "req_matched": 1,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
+      "disclosure_note": ""
+    },
+    {
+      "id": "ml-en-03",
+      "language": "en",
+      "detected_code": "latin",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "expected_requirements": [
+        "View attendance",
+        "View results"
+      ],
+      "req_matched": 2,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": ""
+    },
+    {
+      "id": "ml-en-04",
+      "language": "en",
+      "detected_code": "latin",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "expected_requirements": [
+        "Manage products",
+        "Manage orders"
+      ],
+      "req_matched": 2,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
       "disclosure_note": ""
     },
     {
@@ -54,16 +124,20 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [
+        "User login"
+      ],
+      "req_matched": 1,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
     },
     {
       "id": "ml-hi-02",
       "language": "hi",
-      "detected_code": "devanagari",
+      "detected_code": "hi",
       "detected_scripts": [
         "Hindi/Devanagari"
       ],
@@ -76,16 +150,66 @@
         true,
         true
       ],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-hi-03",
+      "language": "hi",
+      "detected_code": "hi",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "expected_requirements": [
+        "User login",
+        "Online payments",
+        "Order management"
+      ],
+      "req_matched": 1,
+      "req_recall": 0.3333,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-hi-04",
+      "language": "hi",
+      "detected_code": "hi",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "आसान"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "expected_requirements": [
+        "Attendance tracking",
+        "Reports and analytics",
+        "Dashboard"
+      ],
+      "req_matched": 1,
+      "req_recall": 0.3333,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
     },
     {
       "id": "ml-mr-01",
       "language": "mr",
-      "detected_code": "devanagari",
+      "detected_code": "mr",
       "detected_scripts": [
         "Hindi/Devanagari"
       ],
@@ -96,16 +220,18 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
     },
     {
       "id": "ml-mr-02",
       "language": "mr",
-      "detected_code": "devanagari",
+      "detected_code": "mr",
       "detected_scripts": [
         "Hindi/Devanagari"
       ],
@@ -116,16 +242,117 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-mr-03",
+      "language": "mr",
+      "detected_code": "mr",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "expected_requirements": [
+        "User login",
+        "Order management"
+      ],
+      "req_matched": 1,
+      "req_recall": 0.5,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-mr-04",
+      "language": "mr",
+      "detected_code": "mr",
+      "detected_scripts": [
+        "Hindi/Devanagari"
+      ],
+      "mixed_language": false,
+      "expected_cues": [
+        "जलद"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "expected_requirements": [
+        "Dashboard",
+        "Reports and analytics"
+      ],
+      "req_matched": 1,
+      "req_recall": 0.5,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-hinglish-01",
+      "language": "hinglish",
+      "detected_code": "hinglish",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": true,
+      "expected_cues": [
+        "aasan"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "expected_requirements": [
+        "User login",
+        "Online payments"
+      ],
+      "req_matched": 2,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-hinglish-02",
+      "language": "hinglish",
+      "detected_code": "hinglish",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": true,
+      "expected_cues": [
+        "jaldi",
+        "surakshit"
+      ],
+      "detected_cues": [
+        true,
+        true
+      ],
+      "expected_requirements": [
+        "Order management",
+        "Booking and appointments",
+        "Notifications"
+      ],
+      "req_matched": 3,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
     },
     {
       "id": "ml-mix-01",
       "language": "mixed_hi_en",
-      "detected_code": "devanagari",
+      "detected_code": "hi",
       "detected_scripts": [
         "Hindi/Devanagari",
         "Latin script"
@@ -137,11 +364,16 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [
+        "User login",
+        "Online payments"
+      ],
+      "req_matched": 2,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
     },
     {
       "id": "ml-mix-02",
@@ -158,11 +390,60 @@
       "detected_cues": [
         true
       ],
+      "expected_requirements": [
+        "Order management"
+      ],
+      "req_matched": 1,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
-      "disclosure_note": "Hindi/Marathi ambiguity cues are supported deterministically; extraction still relies on the configured model for full coverage."
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-mix-03",
+      "language": "mixed_hi_en",
+      "detected_code": "hi",
+      "detected_scripts": [
+        "Hindi/Devanagari",
+        "Latin script"
+      ],
+      "mixed_language": true,
+      "expected_cues": [
+        "आधुनिक"
+      ],
+      "detected_cues": [
+        true
+      ],
+      "expected_requirements": [
+        "Dashboard",
+        "Search",
+        "Chat and messaging"
+      ],
+      "req_matched": 3,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Hindi/Marathi/Hinglish ambiguity cues and core requirement terms are supported deterministically; an LLM is recommended for full semantic coverage."
+    },
+    {
+      "id": "ml-es-01",
+      "language": "es",
+      "detected_code": "es",
+      "detected_scripts": [
+        "Latin script"
+      ],
+      "mixed_language": false,
+      "expected_cues": [],
+      "detected_cues": [],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
+      "scripts_ok": true,
+      "cue_recall": 1.0,
+      "offsets_ok": true,
+      "disclosure_note": "Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended."
     },
     {
       "id": "ml-unknown-01",
@@ -175,10 +456,12 @@
       "mixed_language": false,
       "expected_cues": [],
       "detected_cues": [],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
       "disclosure_note": "Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended."
     },
     {
@@ -191,10 +474,12 @@
       "mixed_language": false,
       "expected_cues": [],
       "detected_cues": [],
+      "expected_requirements": [],
+      "req_matched": 0,
+      "req_recall": 1.0,
       "scripts_ok": true,
       "cue_recall": 1.0,
       "offsets_ok": true,
-      "ambiguity_presence_ok": true,
       "disclosure_note": "Deterministic extraction rules do not cover this language. The request will be analysed with the generic path; an LLM with multilingual capability is recommended."
     }
   ],
@@ -203,42 +488,63 @@
       "cases": 1,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "en": {
-      "cases": 2,
+      "cases": 4,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 0.75,
+      "offset_accuracy": 1.0
+    },
+    "es": {
+      "cases": 1,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "hi": {
+      "cases": 4,
+      "script_accuracy": 1.0,
+      "cue_recall": 1.0,
+      "req_recall": 0.6666,
+      "offset_accuracy": 1.0
+    },
+    "hinglish": {
       "cases": 2,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "ja": {
       "cases": 1,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "mixed_hi_en": {
-      "cases": 1,
+      "cases": 2,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "mixed_mr_en": {
       "cases": 1,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 1.0,
       "offset_accuracy": 1.0
     },
     "mr": {
-      "cases": 2,
+      "cases": 4,
       "script_accuracy": 1.0,
       "cue_recall": 1.0,
+      "req_recall": 0.75,
       "offset_accuracy": 1.0
     }
   }

@@ -1,3 +1,5 @@
+import { authHeaders } from "./auth";
+
 const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export type AnyRecord = Record<string, any>;
@@ -17,7 +19,7 @@ async function errorMessage(response: Response): Promise<string> {
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE}${path}`, {
     ...options,
-    headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
+    headers: { "Content-Type": "application/json", ...authHeaders(), ...(options?.headers || {}) },
     cache: "no-store",
   });
   if (!response.ok) throw new Error(await errorMessage(response));

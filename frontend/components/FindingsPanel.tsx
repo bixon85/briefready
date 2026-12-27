@@ -54,6 +54,9 @@ export function FindingsPanel({
   ledger,
   clientReplies = [],
   onAddClientReply,
+  scopeChanges = [],
+  onCompareReply,
+  onReviewScopeChange,
   onAnswer,
   onAddComment,
   onAddChange,
@@ -81,6 +84,9 @@ export function FindingsPanel({
   ledger: ScopeLedger | null;
   clientReplies?: ClientReply[];
   onAddClientReply?: (text: string) => void;
+  scopeChanges?: import("@/lib/types").ScopeChange[];
+  onCompareReply?: (analysisId: string) => void;
+  onReviewScopeChange?: (changeId: string, decision: "approved" | "rejected", note: string) => void;
   onAnswer: (questionId: string, answer: string) => void;
   onAddComment: (body: string) => void;
   onAddChange: (text: string) => void;
@@ -100,6 +106,7 @@ export function FindingsPanel({
   const [feedbackSent, setFeedbackSent] = useState(false);
   const [changeDraft, setChangeDraft] = useState("");
   const [changeNotes, setChangeNotes] = useState<Record<string, string>>({});
+  const [scopeChangeNotes, setScopeChangeNotes] = useState<Record<string, string>>({});
   const [replyDraft, setReplyDraft] = useState("");
   const [questionBatch, setQuestionBatch] = useState<number>(1);
   const [showAllQuestions, setShowAllQuestions] = useState(false);
@@ -612,15 +619,110 @@ export function FindingsPanel({
                   {clientReplies.map((reply) => (
                     <div key={reply.id} className="rounded-lg border border-line bg-slate-50/70 p-2">
                       <p className="text-[10px] leading-relaxed text-slate-700">{reply.original_text}</p>
-                      <p className="mt-1 text-[8.5px] text-slate-400">
-                        {new Date(reply.created_at).toLocaleString()} · analyzed
-                        {reply.analysis_id !== null ? "" : " (not yet analyzed)"}
-                      </p>
+                      <div className="mt-1.5 flex items-center justify-between gap-2">
+                        <p className="text-[8.5px] text-slate-400">
+                          {new Date(reply.created_at).toLocaleString()} · analyzed
+                          {reply.analysis_id !== null ? "" : " (not yet analyzed)"}
+                        </p>
+                        {reply.analysis_id && onCompareReply && (
+                          <button
+                            type="button"
+                            onClick={() => onCompareReply(reply.analysis_id!)}
+                            className="shrink-0 rounded bg-indigo-50 px-2 py-0.5 text-[9px] font-semibold text-indigo-700 hover:bg-indigo-100"
+                          >
+                            Compare with brief
+                          </button>
+                        )}
+                      </div>
                     </div>
                   ))}
                 </div>
               )}
             </div>
+            {scopeChanges.length > 0 && (
+              <div className="rounded-xl border border-indigo-100 bg-white p-2.5 space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-indigo-700">
+                    Scope changes · {scopeChanges.length}
+                  </p>
+                  <div className="flex flex-wrap gap-1 text-[8.5px] font-semibold">
+                    <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-emerald-700">
+                      +{scopeChanges.filter((c) => c.change_type === "added").length} added
+                    </span>
+                    <span className="rounded bg-rose-50 px-1.5 py-0.5 text-rose-700">
+                      −{scopeChanges.filter((c) => c.change_type === "removed").length} removed
+                    </span>
+                    <span className="rounded bg-amber-50 px-1.5 py-0.5 text-amber-700">
+                      ~{scopeChanges.filter((c) => c.change_type === "modified").length} modified
+                    </span>
+                  </div>
+                </div>
+                {scopeChanges.map((sc) => (
+                  <div key={sc.id} className="rounded-lg border border-line bg-slate-50/40 p-2 space-y-1.5">
+                    <div className="flex items-center justify-between gap-1.5">
+                      <span className={`rounded px-1.5 py-0.5 text-[8.5px] font-bold uppercase ${
+                        sc.change_type === "added" ? "bg-emerald-100 text-emerald-800"
+                          : sc.change_type === "removed" ? "bg-rose-100 text-rose-800"
+                          : sc.change_type === "modified" ? "bg-amber-100 text-amber-800"
+                          : sc.change_type === "conflict" ? "bg-rose-100 text-rose-700"
+                          : "bg-slate-200 text-slate-700"
+                      }`}>
+                        {sc.change_type.replace(/_/g, " ")}
+                      </span>
+                      <span className={`rounded px-1.5 py-0.5 text-[8.5px] font-semibold ${
+                        sc.status === "approved" ? "bg-emerald-50 text-emerald-700"
+                          : sc.status === "rejected" ? "bg-rose-50 text-rose-600"
+                          : "bg-amber-50 text-amber-700"
+                      }`}>
+                        {sc.status}
+                      </span>
+                    </div>
+                    <div className="grid gap-1.5 sm:grid-cols-2">
+                      <div className="rounded bg-rose-50/60 p-1.5">
+                        <p className="text-[8px] font-semibold uppercase text-rose-500">Before</p>
+                        <p className="text-[9.5px] text-slate-700">{sc.old_statement || "—"}</p>
+                        {sc.old_quote && <p className="mt-0.5 text-[8.5px] italic text-slate-500">“{sc.old_quote}”</p>}
+                      </div>
+                      <div className="rounded bg-emerald-50/60 p-1.5">
+                        <p className="text-[8px] font-semibold uppercase text-emerald-600">After</p>
+                        <p className="text-[9.5px] text-slate-700">{sc.new_statement || "—"}</p>
+                        {sc.new_quote && <p className="mt-0.5 text-[8.5px] italic text-slate-500">“{sc.new_quote}”</p>}
+                      </div>
+                    </div>
+                    {sc.explanation && <p className="text-[9px] text-slate-500">{sc.explanation}</p>}
+                    {sc.status === "pending" && onReviewScopeChange && (
+                      <div className="flex items-center gap-1 pt-0.5">
+                        <input
+                          value={scopeChangeNotes[sc.id] ?? ""}
+                          onChange={(e) => setScopeChangeNotes({ ...scopeChangeNotes, [sc.id]: e.target.value })}
+                          placeholder="Review note..."
+                          className="h-6 min-w-0 flex-1 rounded border border-line bg-white px-1.5 text-[9.5px] outline-none"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => onReviewScopeChange(sc.id, "approved", scopeChangeNotes[sc.id] ?? "")}
+                          className="rounded bg-emerald-600 px-2 py-1 text-[9px] font-semibold text-white hover:bg-emerald-700"
+                        >
+                          Approve
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => onReviewScopeChange(sc.id, "rejected", scopeChangeNotes[sc.id] ?? "")}
+                          className="rounded bg-rose-50 px-2 py-1 text-[9px] font-semibold text-rose-700 hover:bg-rose-100"
+                        >
+                          Reject
+                        </button>
+                      </div>
+                    )}
+                    {sc.reviewed_by && (
+                      <p className="text-[8.5px] text-slate-400">
+                        Reviewed by {sc.reviewed_by}{sc.review_note ? ` · ${sc.review_note}` : ""}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="rounded-xl border border-line p-2.5">
               <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">Record a change request</p>
               <textarea

@@ -1,3 +1,4 @@
+import { authHeaders } from "./auth";
 import type {
   Analysis, AskAnswer, Brief, ClientReply, Comment, DashboardSummary, Dependency, Feedback, ProposedChange, Question, RequestRecord,
   Requirement, RuntimeConfig, ScopeChange, ScopeComparison, ScopeLedger, UsageSummary,
@@ -8,7 +9,7 @@ const BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${BASE}${path}`, {
     ...options,
-    headers: { "Content-Type": "application/json", ...(options?.headers || {}) },
+    headers: { "Content-Type": "application/json", ...authHeaders(), ...(options?.headers || {}) },
     cache: "no-store",
   });
   if (!response.ok) {
@@ -100,4 +101,42 @@ export const api = {
     }),
   exportUrl: (id: string, format: "md" | "txt" = "md", scope: "brief" | "questions" = "brief") =>
     `${BASE}/api/requests/${id}/export?format=${format}&scope=${scope}`,
+
+  // Improvement 3: Auth & Collaborative Workspaces
+  register: (payload: { email: string; password: string; name: string }) =>
+    request<{ id: string; email: string; name: string; created_at: string }>("/api/auth/register", {
+      method: "POST", body: JSON.stringify(payload),
+    }),
+  login: (payload: { email: string; password: string }) =>
+    request<{ id: string; email: string; name: string; token: string; expires_at: string }>("/api/auth/login", {
+      method: "POST", body: JSON.stringify(payload),
+    }),
+  logout: () => request<{ status: string }>("/api/auth/logout", { method: "POST" }),
+  me: () => request<{ id: string; email: string; name: string; is_active: boolean; created_at: string }>("/api/auth/me"),
+  listWorkspaces: () =>
+    request<{ id: string; name: string; slug: string; owner_id: string; description: string; created_at: string; updated_at: string }[]>("/api/workspaces"),
+  createWorkspace: (payload: { name: string; description?: string }) =>
+    request<{ id: string; name: string; slug: string; owner_id: string; description: string; created_at: string; updated_at: string }>("/api/workspaces", {
+      method: "POST", body: JSON.stringify(payload),
+    }),
+  listWorkspaceMembers: (workspaceId: string) =>
+    request<{ id: string; workspace_id: string; user_id: string; role: string; created_at: string; email?: string | null; name?: string | null }[]>(`/api/workspaces/${workspaceId}/members`),
+  listWorkspaceInvitations: (workspaceId: string) =>
+    request<{ id: string; workspace_id: string; email: string; role: string; accepted: boolean; revoked: boolean; expires_at: string; created_at: string }[]>(`/api/workspaces/${workspaceId}/invitations`),
+  createInvitation: (workspaceId: string, payload: { email: string; role: string }) =>
+    request<{ id: string; workspace_id: string; email: string; role: string; token?: string; expires_at: string }>(`/api/workspaces/${workspaceId}/invitations`, {
+      method: "POST", body: JSON.stringify(payload),
+    }),
+  acceptInvitation: (token: string) =>
+    request<{ id: string; workspace_id: string; user_id: string; role: string }>("/api/invitations/accept", {
+      method: "POST", body: JSON.stringify({ token }),
+    }),
+  listWorkspaceProjects: (workspaceId: string) =>
+    request<{ id: string; name: string; slug: string; project_type: string; lifecycle_status: string; user_role: string }[]>(`/api/workspaces/${workspaceId}/projects`),
+  assignProjectToWorkspace: (workspaceId: string, projectId: string) =>
+    request<{ status: string; project_id: string; workspace_id: string }>(`/api/workspaces/${workspaceId}/projects/${projectId}`, {
+      method: "POST",
+    }),
+  listWorkspaceActivity: (workspaceId: string) =>
+    request<{ id: string; workspace_id: string | null; project_id: string | null; user_id: string; action: string; detail: Record<string, any>; created_at: string }[]>(`/api/workspaces/${workspaceId}/activity`),
 };
