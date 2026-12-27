@@ -168,18 +168,26 @@ def _parse(content: str, schema: type[BaseModel]) -> BaseModel | None:
         return None
 
 
-def _routes_to_local(db: Any) -> bool:
+def _routes_to_local(db: Any, task: str = "requirement_extraction") -> bool:
     """True when the DB routing would pick the local Ollama provider."""
     try:
         from app.services import provider_service
 
-        provider_name, _model, _meta = provider_service.resolve_provider_for_task(db, "requirement_extraction")
+        provider_name, _model, _meta = provider_service.resolve_provider_for_task(db, task)
         return provider_name == "ollama"
     except Exception:  # noqa: BLE001 - routing must never break analysis
         return True
 
 
-def _call_provider_router(db: Any, system: str, user: str, schema: type[BaseModel]) -> BaseModel | None:
+def _call_provider_router(
+    db: Any,
+    system: str,
+    user: str,
+    schema: type[BaseModel],
+    task: str = "requirement_extraction",
+    max_tokens: int = 800,
+    temperature: float = 0.0,
+) -> BaseModel | None:
     """Use the DB-configured provider routing when available.
 
     Returns None on any failure so the call always falls through to the
@@ -189,7 +197,8 @@ def _call_provider_router(db: Any, system: str, user: str, schema: type[BaseMode
         from app.services import provider_service
 
         result = provider_service.generate_for_task(
-            db, "requirement_extraction", system, user, schema=schema, max_tokens=800,
+            db, task, system, user, schema=schema, max_tokens=max_tokens,
+            temperature=temperature, thinking_budget=0,
         )
     except Exception:  # noqa: BLE001 - routing must never break analysis
         return None
@@ -206,10 +215,21 @@ def _call_provider_router(db: Any, system: str, user: str, schema: type[BaseMode
         _LAST_CALL_META["provider"] = result.provider
         _LAST_CALL_META["model"] = result.model
         _LAST_CALL_META["routed"] = True
+        _LAST_CALL_META["structured_output"] = result.capability_used or "json_schema"
+        _LAST_CALL_META["input_tokens"] += int(result.input_tokens or 0)
+        _LAST_CALL_META["output_tokens"] += int(result.output_tokens or 0)
     return parsed
 
 
-def call_llm(system: str, user: str, schema: type[BaseModel], db: Any = None) -> BaseModel | None:
+def call_llm(
+    system: str,
+    user: str,
+    schema: type[BaseModel],
+    db: Any = None,
+    task: str = "requirement_extraction",
+    max_tokens: int = 800,
+    temperature: float = 0.0,
+) -> BaseModel | None:
     """Call the configured provider once, retry invalid JSON once, then fall back."""
     settings = get_settings()
     provider = settings.llm_provider.lower()
@@ -218,12 +238,67 @@ def call_llm(system: str, user: str, schema: type[BaseModel], db: Any = None) ->
     # With no local model configured, the DB provider settings (e.g. Gemini
     # with an API key) are still allowed to answer. A local Ollama route is
     # skipped in that case because there is nothing local to call.
-    if db is not None and not (provider in {"none", "off", "disabled"} and _routes_to_local(db)):
-        routed = _call_provider_router(db, system, user, schema)
+    if db is not None and not (provider in {"none", "off", "disabled"} and _routes_to_local(db, task)):
+        routed = _call_provider_router(db, system, user, schema, task=task, max_tokens=max_tokens, temperature=temperature)
         if routed is not None:
             return routed
     if provider in {"none", "off", "disabled"}:
         return None
+    if provider == "gemini":
+        api_key = settings.gemini_api_key or settings.llm_api_key
+        base_url = settings.gemini_base_url or settings.llm_base_url or "https://generativelanguage.googleapis.com/v1beta"
+        model = settings.llm_model or "gemini-2.5-flash"
+        if model.startswith("gemini-1.5-"):
+            model = "gemini-2.5-flash"
+        if not api_key:
+            return None
+        from app.services.provider_adapters import GeminiProvider
+
+        attempt_started = time.monotonic()
+        _LAST_CALL_META["attempts"] = 1
+        _LAST_CALL_META["provider"] = "gemini"
+        _LAST_CALL_META["model"] = model
+        try:
+            gemini = GeminiProvider(api_key=api_key, base_url=base_url, model=model, timeout=60.0)
+            result = gemini.generate_structured(
+                task, system, user, schema,
+                max_tokens=max(max_tokens, 2048),
+                temperature=temperature,
+                thinking_budget=0,
+            )
+            _LAST_CALL_META["input_tokens"] += int(result.input_tokens or 0)
+            _LAST_CALL_META["output_tokens"] += int(result.output_tokens or 0)
+            if not result.ok:
+                _log_metadata(settings, 0, result.input_tokens + result.output_tokens, time.monotonic() - started, f"error:{result.error[:80]}")
+                usage_tracking.record_call(
+                    provider="gemini", model=model, model_version=settings.model_version,
+                    input_tokens=result.input_tokens, output_tokens=result.output_tokens,
+                    duration_ms=(time.monotonic() - attempt_started) * 1000, retry_count=0,
+                    status="error", error_type="provider_error", stage=task,
+                )
+                return None
+            parsed = schema.model_validate(result.structured) if result.structured else _parse(result.text or "", schema)
+            if parsed is None:
+                return None
+            _LAST_CALL_META["structured_output"] = result.capability_used or "json_schema"
+            _LAST_CALL_META["model"] = result.model or model
+            _log_metadata(settings, 0, result.input_tokens + result.output_tokens, time.monotonic() - started, "ok")
+            usage_tracking.record_call(
+                provider="gemini", model=result.model or model, model_version=settings.model_version,
+                input_tokens=result.input_tokens, output_tokens=result.output_tokens,
+                duration_ms=(time.monotonic() - attempt_started) * 1000, retry_count=0,
+                status="ok", stage=task,
+            )
+            return parsed
+        except Exception as exc:
+            _log_metadata(settings, 0, 0, time.monotonic() - started, f"error:{type(exc).__name__}")
+            usage_tracking.record_call(
+                provider="gemini", model=model, model_version=settings.model_version,
+                input_tokens=0, output_tokens=0,
+                duration_ms=(time.monotonic() - attempt_started) * 1000, retry_count=0,
+                status="error", error_type=type(exc).__name__, stage=task,
+            )
+            return None
     if provider == "ollama":
         if not settings.llm_base_url:
             return None

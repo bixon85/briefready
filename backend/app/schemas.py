@@ -126,6 +126,12 @@ class QuestionOut(BaseModel):
     status: str = "open"
     resolved: bool = False
     answer: str = ""
+    source: str = "rule"
+    rationale: str = ""
+    options: list[str] = Field(default_factory=list)
+    batch: int | None = None
+    position: int | None = None
+    required: bool = False
 
 
 class RiskRadarOut(BaseModel):

@@ -60,6 +60,52 @@ def _schema_dict(schema: type[BaseModel] | dict[str, Any]) -> dict[str, Any]:
     return schema.model_json_schema()
 
 
+def _sanitize_gemini_schema(raw: dict[str, Any]) -> dict[str, Any]:
+    """Convert Pydantic JSON Schema into a subset accepted by Gemini responseSchema."""
+    defs = raw.get("$defs") or raw.get("definitions") or {}
+
+    def _clean(node: Any, depth: int = 0) -> Any:
+        if depth > 12:
+            return {}
+        if isinstance(node, list):
+            return [_clean(item, depth + 1) for item in node]
+        if not isinstance(node, dict):
+            return node
+        if "$ref" in node:
+            ref_name = str(node["$ref"]).split("/")[-1]
+            target = defs.get(ref_name)
+            if isinstance(target, dict):
+                return _clean(target, depth + 1)
+        # Gemini does not accept anyOf with null in many cases; unwrap first non-null type.
+        if "anyOf" in node and isinstance(node["anyOf"], list):
+            non_null = [item for item in node["anyOf"] if isinstance(item, dict) and item.get("type") != "null"]
+            if non_null:
+                cleaned = _clean(non_null[0], depth + 1)
+                if "description" in node and "description" not in cleaned:
+                    cleaned["description"] = node["description"]
+                return cleaned
+        allowed = {
+            "type", "description", "enum", "properties", "required", "items",
+            "nullable", "format",
+        }
+        result: dict[str, Any] = {}
+        for key, value in node.items():
+            if key not in allowed:
+                continue
+            if key == "properties" and isinstance(value, dict):
+                result[key] = {k: _clean(v, depth + 1) for k, v in value.items()}
+            elif key == "items":
+                result[key] = _clean(value, depth + 1)
+            else:
+                result[key] = value
+        # Ensure required only references properties that actually exist.
+        if "required" in result and "properties" in result and isinstance(result["required"], list):
+            result["required"] = [r for r in result["required"] if r in result["properties"]]
+        return result
+
+    return _clean(raw)
+
+
 def _parse_json(text: str) -> dict[str, Any] | None:
     try:
         start, end = text.find("{"), text.rfind("}")
@@ -484,10 +530,13 @@ class GeminiProvider(LLMProvider):
             "temperature": kwargs.get("temperature", 0.0),
             "maxOutputTokens": kwargs.get("max_tokens", 1200),
         }
+        thinking_budget = kwargs.get("thinking_budget")
+        if thinking_budget is not None:
+            config["thinkingConfig"] = {"thinkingBudget": int(thinking_budget)}
         if structured:
             config["responseMimeType"] = "application/json"
             if schema is not None:
-                config["responseSchema"] = _schema_dict(schema)
+                config["responseSchema"] = _sanitize_gemini_schema(_schema_dict(schema))
         return {
             "systemInstruction": {"parts": [{"text": system}]},
             "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -542,6 +591,23 @@ class GeminiProvider(LLMProvider):
                     headers=self._headers(),
                     json=self._payload(system, prompt, True, schema, **kwargs),
                 )
+                # Single-hop fallback when the configured Gemini model is overloaded
+                # (503/429) or retired (404). Never loops repeatedly.
+                if response.status_code in {404, 429, 503} and kwargs.get("allow_model_fallback", True):
+                    fallback_candidates = [
+                        m for m in ("gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest")
+                        if m != self.model
+                    ]
+                    if fallback_candidates:
+                        fb_model = fallback_candidates[0]
+                        fb_kwargs = {k: v for k, v in kwargs.items() if k != "thinking_budget"}
+                        fb_response = client.post(
+                            f"{self.base_url}/models/{fb_model}:generateContent",
+                            headers=self._headers(),
+                            json=self._payload(system, prompt, True, schema, **fb_kwargs),
+                        )
+                        if fb_response.is_success:
+                            response = fb_response
                 response.raise_for_status()
                 data = response.json()
             text = self._text_from(data)

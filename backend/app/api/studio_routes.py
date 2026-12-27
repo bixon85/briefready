@@ -215,6 +215,11 @@ def generate_plan(project_id: str, session_id: str, db: Session = Depends(get_db
     return plan_mode.generate_plan(db, project_id, session_id)
 
 
+@router.post("/projects/{project_id}/planning-sessions/{session_id}/stop")
+def stop_planning_session(project_id: str, session_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    return plan_mode.stop_session(db, project_id, session_id)
+
+
 @router.post("/projects/{project_id}/planning-sessions/{session_id}/approve")
 def approve_plan(project_id: str, session_id: str, payload: studio_schemas.PlanApproveIn | None = None, db: Session = Depends(get_db)) -> dict[str, Any]:
     return plan_mode.approve_session(db, project_id, session_id, approved_by=(payload.approved_by if payload else "project owner"))

@@ -58,6 +58,8 @@ export const studioApi = {
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/answers`, post(payload)),
   generatePlan: (projectId: string, sessionId: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/plan`, post({})),
+  stopSession: (projectId: string, sessionId: string) =>
+    request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/stop`, post({})),
   approvePlan: (projectId: string, sessionId: string, approvedBy: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/approve`, post({ approved_by: approvedBy })),
 

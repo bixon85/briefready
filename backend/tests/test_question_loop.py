@@ -129,15 +129,15 @@ def test_question_loop_submit_answer(client: TestClient):
     assert ans_data["question_id"] == platform_q["id"]
     assert ans_data["answer"] == "Mobile and web"
 
-    # Check status - platform category should be covered
+    # Check status - answered question's category should be covered
     st = client.get(
         f"/api/requests/{request_id}/question-loop/status", headers=_headers(token)
     )
     assert st.status_code == 200, st.text
     st_data = st.json()
     covered = st_data["categories_covered"]
-    assert "platform" in covered or "users" in covered, (
-        f"Expected platform or users category covered, got {covered}"
+    assert ans_data["category"] in covered, (
+        f"Expected {ans_data['category']} category covered, got {covered}"
     )
 
 
@@ -258,13 +258,36 @@ def test_questions_generated_are_relevant(client: TestClient):
 
 
 def test_question_loop_user_stop_and_tbd(client: TestClient):
-    """A user can stop early ('Generate SRS now'); unanswered questions become TBD."""
+    """Stopping requires answering the first 5 questions; remaining become TBD."""
     token = _login(client, "tester@example.com")
     request_id = _create_and_analyze(
         client, token, "I want to build a simple video player app",
     )
 
-    # Do not answer anything; stop the loop immediately.
+    # Attempting to stop with 0 answers is rejected (first 5 must be answered).
+    blocked_stop = client.post(
+        f"/api/requests/{request_id}/question-loop/stop",
+        json={"reason": "Generate SRS now"},
+        headers=_headers(token),
+    )
+    assert blocked_stop.status_code == 400, blocked_stop.text
+
+    # Answer the first 5 questions.
+    nxt = client.get(
+        f"/api/requests/{request_id}/question-loop/next", headers=_headers(token)
+    )
+    assert nxt.status_code == 200, nxt.text
+    first_batch = nxt.json()["questions"]
+    assert len(first_batch) == 5, f"expected batch size 5, got {len(first_batch)}"
+    for q in first_batch:
+        ans = client.post(
+            f"/api/requests/{request_id}/question-loop/answer",
+            json={"question_id": q["id"], "answer": "Confirmed choice"},
+            headers=_headers(token),
+        )
+        assert ans.status_code == 200, ans.text
+
+    # Now stopping succeeds.
     stop = client.post(
         f"/api/requests/{request_id}/question-loop/stop",
         json={"reason": "Generate SRS now"},
@@ -277,38 +300,35 @@ def test_question_loop_user_stop_and_tbd(client: TestClient):
     assert stop_data["stop_reason"] == "Generate SRS now"
 
     # Next returns no questions and a stopped reason.
-    nxt = client.get(
+    nxt_after = client.get(
         f"/api/requests/{request_id}/question-loop/next", headers=_headers(token)
     )
-    assert nxt.status_code == 200, nxt.text
-    assert nxt.json()["stopped"] is True
+    assert nxt_after.status_code == 200, nxt_after.text
+    assert nxt_after.json()["stopped"] is True
 
-    # SRS export marks unanswered questions as TBD.
+    # SRS export keeps answered items and marks unanswered remaining ones as TBD.
     srs = client.get(
         f"/api/requests/{request_id}/question-loop/srs-data", headers=_headers(token)
     )
     assert srs.status_code == 200, srs.text
     qa = srs.json()["questions_and_answers"]
-    assert len(qa) > 0
-    assert all(item["answer"] == "TBD — not specified" for item in qa)
-    assert all(item["answered"] is False for item in qa)
+    assert len(qa) >= 5
+    assert sum(1 for item in qa if item["answered"]) == 5
+    assert any(item["answer"] == "TBD — not specified" for item in qa if not item["answered"])
 
 
 def test_question_loop_rounds_and_no_duplicates(client: TestClient):
-    """Follow-up answers open a new round and questions never repeat."""
+    """Single-shot 15 questions served in batches of 5 with no LLM looping or duplicates."""
     token = _login(client, "tester@example.com")
     request_id = _create_and_analyze(
         client, token, "I want to build a simple video player app",
     )
 
     seen_ids: set[str] = set()
-    rounds_seen: set[int] = set()
-    answer_text = (
-        "Mobile and web app for video streaming. Users login with email. "
-        "We need payment subscription and admin roles. Support offline download."
-    )
+    batches_seen: set[int] = set()
+    answer_text = "Mobile and web app for video streaming."
 
-    for _ in range(12):
+    for _ in range(5):
         nxt = client.get(
             f"/api/requests/{request_id}/question-loop/next", headers=_headers(token)
         )
@@ -317,9 +337,10 @@ def test_question_loop_rounds_and_no_duplicates(client: TestClient):
         if data["stopped"]:
             break
         if data.get("round"):
-            rounds_seen.add(data["round"])
+            batches_seen.add(data["round"])
         questions = data["questions"]
-        assert questions, "active loop should return questions"
+        assert questions, "active session should return questions"
+        assert len(questions) <= 5, "should serve at most 5 questions per batch"
         for q in questions:
             assert q["id"] not in seen_ids, f"question repeated: {q['text']}"
             seen_ids.add(q["id"])
@@ -330,10 +351,11 @@ def test_question_loop_rounds_and_no_duplicates(client: TestClient):
             )
             assert ans.status_code == 200, ans.text
 
-    # The scripted answers trigger at least one follow-up round.
-    assert 2 in rounds_seen, f"expected a follow-up round, saw rounds {rounds_seen}"
+    # 15 questions served across 3 batches of 5.
+    assert len(seen_ids) == 15, f"expected 15 unique questions, got {len(seen_ids)}"
+    assert batches_seen == {1, 2, 3}, f"expected batches {{1, 2, 3}}, saw {batches_seen}"
 
-    # All questions in the SRS export have unique text.
+    # All questions in the SRS export have unique text and cap at 15.
     srs = client.get(
         f"/api/requests/{request_id}/question-loop/srs-data", headers=_headers(token)
     )
@@ -341,4 +363,4 @@ def test_question_loop_rounds_and_no_duplicates(client: TestClient):
     srs_data = srs.json()
     texts = [item["question"].strip().lower() for item in srs_data["questions_and_answers"]]
     assert len(texts) == len(set(texts)), "duplicate question text found in SRS export"
-    assert srs_data["total_questions"] <= 10
+    assert srs_data["total_questions"] == 15

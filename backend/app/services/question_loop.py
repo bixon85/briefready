@@ -1,15 +1,12 @@
-"""Question Loop Service: manages the adaptive question-asking loop.
+"""Single-shot 15-question session service (5-per-batch, NO LLM looping).
 
-The loop asks questions based on extracted requirements,
-processes user answers, generates follow-ups, and decides when to stop
-based on:
-  1. User explicitly requesting SRS generation
-  2. Maximum total questions reached (default 10)
-  3. Maximum rounds reached (default 3)
-  4. SRS-readiness gate (all core categories covered)
-
-When the loop stops, the collected Q&A is returned in a format ready for
-SRS generation, with unanswered items marked as TBD.
+To respect API rate limits and deliver fast, consistent discovery:
+  - Generates up to 15 deeply relevant questions in ONE single LLM call.
+  - Serves them in batches of 5 (Batch 1: Q1–Q5 required, Batch 2: Q6–Q10,
+    Batch 3: Q11–Q15).
+  - Never calls the LLM in a follow-up loop.
+  - First 5 questions must be answered; after that the user can stop at any
+    point and generate the plan/SRS with remaining items marked TBD.
 """
 
 from __future__ import annotations
@@ -20,13 +17,13 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app import models
-from app.database import SessionLocal
 from app.services.questions import (
+    BATCH_SIZE,
+    MIN_REQUIRED_ANSWERS,
+    TOTAL_TARGET_QUESTIONS,
     categorize_question,
-    generate_contextual_questions,
-    generate_follow_up_question,
+    generate_llm_questions,
 )
-from app.services.questions import generate_llm_questions
 
 
 def _now() -> str:
@@ -41,40 +38,51 @@ def _question_category(question) -> str:
     """Return the stored SRS category, classifying legacy 'general' rows."""
     if question.category and question.category != "general":
         return question.category
-    q_lower = (question.text or "").lower()
-    if any(w in q_lower for w in ["platform", "web", "mobile", "ios", "android", "desktop", "browser"]):
-        return "platform"
-    if any(w in q_lower for w in ["concurrent", "load", "scale", "performance", "capacity"]):
-        return "performance"
-    if any(w in q_lower for w in ["date", "milestone", "deadline", "timeline", "when"]):
-        return "timeline"
-    if any(w in q_lower for w in ["hard requirement", "nice-to-have", "constraint", "must-have", "cannot be met"]):
-        return "constraints"
-    if any(w in q_lower for w in ["payment", "pay", "subscription", "money", "price", "gateway", "stripe", "paypal", "razorpay"]):
-        return "payments"
-    if any(w in q_lower for w in ["quality", "resolution", "4k", "1080", "720p", "bitrate"]):
-        return "quality"
-    if any(w in q_lower for w in ["offline", "download", "save", "local"]):
-        return "offline"
-    if any(w in q_lower for w in ["auth", "login", "sign in", "sign up", "register", "password"]):
-        return "authentication"
-    if any(w in q_lower for w in ["user", "role", "admin", "customer", "who", "responsible", "persona", "audience"]):
-        return "users"
-    if any(w in q_lower for w in ["measure", "accept", "target", "criterion", "success", "acceptable"]):
-        return "acceptance"
-    if any(w in q_lower for w in ["feature", "function", "module", "workflow", "flow", "screen", "page", "capability", "should", "do for the user"]):
-        return "functionality"
-    return "general"
+    return categorize_question(question.text or "")
 
 
-# ---------------------------------------------------------------------------
-# Stopping criteria constants
-# ---------------------------------------------------------------------------
+def _session_questions(db, session: models.QuestionSession) -> list[models.Question]:
+    """Return ONLY the ordered questions belonging to this session (max 15)."""
+    if not session.analysis_id:
+        return []
+    all_rows = (
+        db.query(models.Question)
+        .filter(models.Question.analysis_id == session.analysis_id)
+        .order_by(models.Question.created_at.asc())
+        .all()
+    )
+    # Prefer the exact ordered IDs saved in analysis.result_json["question_loop"].
+    analysis = (
+        db.query(models.Analysis)
+        .filter(models.Analysis.id == session.analysis_id)
+        .first()
+    )
+    if analysis and analysis.result_json:
+        try:
+            payload = json.loads(analysis.result_json)
+            ql = payload.get("question_loop") if isinstance(payload, dict) else None
+            saved_ids = [
+                str(q.get("id"))
+                for q in ((ql or {}).get("questions") or [])
+                if isinstance(q, dict) and q.get("id")
+            ]
+            if saved_ids:
+                by_id = {r.id: r for r in all_rows}
+                ordered = [by_id[qid] for qid in saved_ids if qid in by_id]
+                if ordered:
+                    return ordered[:MAX_TOTAL_QUESTIONS]
+        except (TypeError, ValueError):
+            pass
+    # Fallback: prefer generated llm_ questions over rule-only finding rows
+    llm_rows = [r for r in all_rows if str(r.id).startswith("llm_")]
+    if llm_rows:
+        return llm_rows[:MAX_TOTAL_QUESTIONS]
+    return all_rows[:MAX_TOTAL_QUESTIONS]
 
-MAX_TOTAL_QUESTIONS = 10
-MAX_ROUNDS = 3
 
-# Categories that must be covered before the system considers the SRS ready
+MAX_TOTAL_QUESTIONS = TOTAL_TARGET_QUESTIONS
+MAX_ROUNDS = 1  # No repeated LLM looping!
+
 SRS_READY_CATEGORIES = {
     "platform",
     "users",
@@ -85,11 +93,7 @@ SRS_READY_CATEGORIES = {
 
 
 class QuestionLoopService:
-    """Manages the full question-asking loop for one analysis."""
-
-    # ------------------------------------------------------------------
-    # Session lifecycle
-    # ------------------------------------------------------------------
+    """Manages the single-shot 15-question discovery session (5 per batch)."""
 
     @staticmethod
     def start_session(
@@ -99,8 +103,9 @@ class QuestionLoopService:
         raw_text: str,
         extracted_requirements: list[dict[str, Any]],
         existing_questions: list[dict[str, Any]] | None = None,
+        pregenerated_questions: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
-        """Create a new question loop session and return the first batch."""
+        """Create a question session with all 15 questions prepared in ONE call."""
         session = models.QuestionSession(
             id=_uid(),
             request_id=request_id,
@@ -116,105 +121,83 @@ class QuestionLoopService:
         db.commit()
         db.refresh(session)
 
-        # Generate initial questions: 80% LLM-generated (project-specific),
-        # 20% contextual (fallback without LLM key).
-        # This ensures important structure/summary questions via LLM when key is available,
-        # while always having contextual questions as baseline.
-        num_llm = MAX_TOTAL_QUESTIONS * 80 // 100  # 80% of max questions
-        num_ctx = MAX_TOTAL_QUESTIONS - num_llm     # 20% contextual questions
+        # Reuse pre-generated 15 questions from pipeline analysis if available
+        # so we NEVER make a duplicate LLM API call for the same request.
+        generated: list[dict[str, Any]] = []
+        if pregenerated_questions:
+            generated = [
+                q for q in pregenerated_questions
+                if str(q.get("text") or "").strip()
+            ][:MAX_TOTAL_QUESTIONS]
 
-        llm_questions = None
-        try:
-            llm_questions = generate_llm_questions(
+        if not generated:
+            generated = generate_llm_questions(
                 user_text=raw_text,
                 extracted_requirements=extracted_requirements,
-                already_asked=existing_questions,
-                max_questions=num_llm,
+                already_asked=None,
+                max_questions=MAX_TOTAL_QUESTIONS,
+                db=db,
             )
-        except Exception as e:
-            print(f"LLM question generation failed: {e}")
-            llm_questions = None
 
-        if llm_questions is None or len(llm_questions) == 0:
-            # No LLM questions; use all contextual
-            contextual = generate_contextual_questions(
-                user_text=raw_text,
-                extracted_requirements=extracted_requirements,
-                existing_questions=existing_questions,
-                max_questions=num_ctx,
-            )
-        else:
-            # Mix LLM and contextual questions
-            try:
-                contextual = generate_contextual_questions(
-                    user_text=raw_text,
-                    extracted_requirements=extracted_requirements,
-                    existing_questions=existing_questions,
-                    max_questions=num_ctx,
-                )
-            except Exception:
-                contextual = []
-            # Prepend LLM questions, then contextual
-            combined = llm_questions + contextual
-            # Trim to exactly MAX_TOTAL_QUESTIONS
-            contextual = combined[:MAX_TOTAL_QUESTIONS]
-
-        # Persist questions as Question rows so they can be
-        # answered and tracked through the loop. Only persist when we have a
-        # real analysis to attach them to (the FK requires it).
         persisted: list[dict[str, Any]] = []
+        existing_ids: set[str] = set()
         if analysis_id:
-            for q in contextual:
-                category = q.get("category") or categorize_question(q["text"])
-                if category == "general":
-                    category = "general"
-                row = models.Question(
-                    id=q["id"],
-                    analysis_id=analysis_id,
-                    finding_id=q.get("finding_id", ""),
-                    text=q["text"],
-                    priority=q.get("priority", "planning"),
-                    category=category,
-                    resolved=False,
-                    answer="",
-                    evidence_json=json.dumps(q.get("evidence", [])),
-                    created_at=_now(),
-                )
-                db.add(row)
-                persisted.append({**q, "category": category})
+            existing_rows = (
+                db.query(models.Question)
+                .filter(models.Question.analysis_id == analysis_id)
+                .all()
+            )
+            existing_ids = {r.id for r in existing_rows}
 
-        # Mark round 1 as started. Count every question attached to this
-        # analysis (including the analysis pipeline's own questions), not just
-        # the LLM-generated ones added above.
+        if analysis_id:
+            for idx, q in enumerate(generated):
+                qid = str(q.get("id") or f"llm_{uuid.uuid4().hex[:8]}")
+                category = q.get("category") or categorize_question(q.get("text", ""))
+                if qid not in existing_ids:
+                    row = models.Question(
+                        id=qid,
+                        analysis_id=analysis_id,
+                        finding_id=q.get("finding_id", ""),
+                        text=q["text"],
+                        priority=q.get("priority", "planning"),
+                        category=category,
+                        resolved=False,
+                        answer="",
+                        evidence_json=json.dumps(q.get("evidence", [])),
+                        created_at=_now(),
+                    )
+                    db.add(row)
+                    existing_ids.add(qid)
+                persisted.append(
+                    {
+                        **q,
+                        "id": qid,
+                        "category": category,
+                        "batch": (idx // BATCH_SIZE) + 1,
+                        "position": idx + 1,
+                        "required": idx < MIN_REQUIRED_ANSWERS,
+                    }
+                )
+        else:
+            persisted = generated
+
         db.flush()
-        total_for_analysis = (
-            db.query(models.Question)
-            .filter(models.Question.analysis_id == analysis_id)
-            .count()
-            if analysis_id
-            else len(persisted)
-        )
         session.current_round = 1
-        session.total_questions_asked = max(len(persisted), total_for_analysis)
+        session.total_questions_asked = len(persisted)
         session.updated_at = _now()
         db.commit()
 
-        return QuestionLoopService._session_summary(db, session, contextual)
-
-    # ------------------------------------------------------------------
-    # Get next batch of questions (follow-ups from previous answers)
-    # ------------------------------------------------------------------
+        return QuestionLoopService._session_summary(db, session, persisted)
 
     @staticmethod
     def get_next_questions(
         db,
         session_id: str,
-        limit: int = 4,
+        limit: int = BATCH_SIZE,
     ) -> dict[str, Any]:
-        """Return the next batch of questions for the session.
+        """Return the next batch of up to 5 unanswered pre-generated questions.
 
-        If the session is complete/stopped, returns an empty list with
-        the stop reason.
+        Never triggers additional LLM calls / follow-up loops.
         """
         session = (
             db.query(models.QuestionSession)
@@ -231,159 +214,41 @@ class QuestionLoopService:
                 "reason": session.stopped_reason or f"Session {session.status}",
             }
 
-        # Check hard stops before generating more
-        should_stop, reason = QuestionLoopService._check_stops(db, session)
-        if should_stop:
+        session_qs = _session_questions(db, session)
+        unanswered = [q for q in session_qs if not q.answer and not q.resolved][:limit]
+
+        if not unanswered:
+            reason = f"All {len(session_qs) or session.total_questions_asked} questions answered"
             session.status = "completed"
             session.stopped_reason = reason
             session.updated_at = _now()
             db.commit()
             return {"questions": [], "stopped": True, "reason": reason}
 
-        # Find unanswered questions from this session
-        unanswered = (
-            db.query(models.Question)
-            .filter(
-                models.Question.analysis_id == session.analysis_id,
-                models.Question.answer == "",
-                models.Question.resolved.is_(False),
-            )
-            .order_by(models.Question.created_at.asc())
-            .limit(limit)
-            .all()
-        )
+        answered_count = sum(1 for q in session_qs if q.answer and q.resolved)
+        current_batch = (answered_count // BATCH_SIZE) + 1
 
-        if not unanswered:
-            # No unanswered questions; try to generate follow-ups from recent
-            # answers. This opens a new round, bounded by MAX_ROUNDS and the
-            # remaining question budget.
-            if session.current_round >= MAX_ROUNDS:
-                reason = f"Maximum {MAX_ROUNDS} rounds reached"
-                session.status = "completed"
-                session.stopped_reason = reason
-                session.updated_at = _now()
-                db.commit()
-                return {"questions": [], "stopped": True, "reason": reason}
-
-            remaining = MAX_TOTAL_QUESTIONS - session.total_questions_asked
-            if remaining <= 0:
-                reason = f"Maximum {MAX_TOTAL_QUESTIONS} questions reached"
-                session.status = "completed"
-                session.stopped_reason = reason
-                session.updated_at = _now()
-                db.commit()
-                return {"questions": [], "stopped": True, "reason": reason}
-
-            recent = (
-                db.query(models.Question)
-                .filter(
-                    models.Question.analysis_id == session.analysis_id,
-                    models.Question.answer != "",
-                )
-                .order_by(models.Question.created_at.desc())
-                .limit(3)
-                .all()
-            )
-
-            followups: list[dict[str, Any]] = []
-            raw_text = session.request.original_text if session.request else ""
-            for q in recent:
-                if len(followups) >= remaining:
-                    break
-                fu = generate_follow_up_question(
-                    previous_answer=q.answer,
-                    previous_question=q.text,
-                    user_text=raw_text,
-                )
-                if not fu:
-                    continue
-                if fu.strip().lower() in {
-                    (text or "").strip().lower()
-                    for (text,) in db.query(models.Question.text)
-                    .filter(models.Question.analysis_id == session.analysis_id)
-                    .all()
-                }:
-                    continue
-                followups.append(
-                    {
-                        "id": f"fu_{uuid.uuid4().hex[:8]}",
-                        "text": fu,
-                        "category": categorize_question(fu),
-                        "priority": "planning",
-                        "priority_num": 2,
-                        "source": "followup",
-                        "evidence": [],
-                        "status": "open",
-                        "resolved": False,
-                        "answer": "",
-                    }
-                )
-
-            if followups:
-                # Persist follow-up questions
-                for fq in followups:
-                    row = models.Question(
-                        id=fq["id"],
-                        analysis_id=session.analysis_id or "",
-                        finding_id="",
-                        text=fq["text"],
-                        priority=fq.get("priority", "planning"),
-                        category=fq.get("category", "general"),
-                        resolved=False,
-                        answer="",
-                        evidence_json=json.dumps(fq.get("evidence", [])),
-                        created_at=_now(),
-                    )
-                    db.add(row)
-                session.current_round += 1
-                session.total_questions_asked += len(followups)
-                session.updated_at = _now()
-                db.commit()
-                return {
-                    "questions": followups,
-                    "stopped": False,
-                    "round": session.current_round,
-                    "total_asked": session.total_questions_asked,
-                }
-
-            # No follow-ups either; check readiness and stop
-            should_stop, reason = QuestionLoopService._check_stops(db, session)
-            final_reason = (
-                reason
-                if should_stop and reason
-                else "No more questions to ask — generate the SRS with unanswered items as TBD"
-            )
-            session.status = "completed"
-            session.stopped_reason = final_reason
-            session.updated_at = _now()
-            db.commit()
-            return {"questions": [], "stopped": True, "reason": final_reason}
-
-        # Return the unanswered questions
         q_list = [
             {
                 "id": q.id,
                 "text": q.text,
                 "category": _question_category(q),
                 "priority": q.priority or "planning",
-                "source": "contextual",
+                "source": "llm" if str(q.id).startswith("llm_") else "contextual",
                 "evidence": json.loads(q.evidence_json or "[]"),
                 "status": "open",
                 "resolved": False,
                 "answer": "",
+                "batch": current_batch,
             }
             for q in unanswered
         ]
         return {
             "questions": q_list,
             "stopped": False,
-            "round": session.current_round,
+            "round": current_batch,
             "total_asked": session.total_questions_asked,
         }
-
-    # ------------------------------------------------------------------
-    # Submit an answer
-    # ------------------------------------------------------------------
 
     @staticmethod
     def submit_answer(
@@ -413,9 +278,6 @@ class QuestionLoopService:
         question.answer = answer_text
         question.resolved = bool(answer_text)
 
-        # Track which SRS categories this answer covers. Prefer the stored
-        # category (assigned when the question was generated) and fall back
-        # to classifying the question text.
         cat = question.category if question.category and question.category != "general" else _question_category(question)
         question.category = cat
         covered = json.loads(session.categories_covered_json or "[]")
@@ -423,25 +285,19 @@ class QuestionLoopService:
             covered.append(cat)
             session.categories_covered_json = json.dumps(covered)
 
-        answered_count = (
-            db.query(models.Question)
-            .filter(
-                models.Question.analysis_id == session.analysis_id,
-                models.Question.answer != "",
-            )
-            .count()
-        )
-        # Never let the "asked" counter go backwards: it drives the
-        # max-questions stopping criterion.
-        session.total_questions_asked = max(session.total_questions_asked, answered_count)
+        session_qs = _session_questions(db, session)
+        answered_count = sum(1 for q in session_qs if q.answer and q.resolved)
+        total_count = len(session_qs)
+        session.total_questions_asked = total_count
+        session.current_round = min(3, (answered_count // BATCH_SIZE) + 1)
         session.updated_at = _now()
         db.commit()
 
-        # Check if we should stop now
-        should_stop, reason = QuestionLoopService._check_stops(db, session)
         stopped = False
-        if should_stop:
+        reason = ""
+        if total_count > 0 and answered_count >= total_count:
             session.status = "completed"
+            reason = f"All {total_count} questions answered"
             session.stopped_reason = reason
             session.updated_at = _now()
             db.commit()
@@ -452,18 +308,19 @@ class QuestionLoopService:
             "answer": question.answer,
             "category": cat,
             "stopped": stopped,
-            "reason": reason if stopped else "",
+            "reason": reason,
             "total_asked": session.total_questions_asked,
             "round": session.current_round,
         }
 
-    # ------------------------------------------------------------------
-    # Explicit user stop ("Generate SRS now")
-    # ------------------------------------------------------------------
-
     @staticmethod
-    def stop_session(db, session_id: str, reason: str = "Stopped by user") -> dict[str, Any]:
-        """Stop the loop on the user's request (e.g. 'Generate SRS now')."""
+    def stop_session(
+        db,
+        session_id: str,
+        reason: str = "Stopped by user",
+        require_minimum: bool = True,
+    ) -> dict[str, Any]:
+        """Stop after answering at least the first 5 questions."""
         session = (
             db.query(models.QuestionSession)
             .filter(models.QuestionSession.id == session_id)
@@ -471,6 +328,19 @@ class QuestionLoopService:
         )
         if session is None:
             return {"error": "Session not found"}
+
+        if require_minimum and session.status == "active":
+            questions = _session_questions(db, session)
+            answered_count = sum(1 for q in questions if q.answer and q.resolved)
+            required = min(MIN_REQUIRED_ANSWERS, len(questions)) if questions else 0
+            if answered_count < required:
+                return {
+                    "error": f"Please answer the first {required} questions before stopping ({answered_count}/{required} answered).",
+                    "requires_minimum": True,
+                    "answered_count": answered_count,
+                    "required_count": required,
+                }
+
         if session.status == "active":
             session.status = "completed"
             session.stopped_reason = reason
@@ -478,13 +348,8 @@ class QuestionLoopService:
             db.commit()
         return QuestionLoopService.get_status(db, session_id)
 
-    # ------------------------------------------------------------------
-    # Status / readiness check
-    # ------------------------------------------------------------------
-
     @staticmethod
     def get_status(db, session_id: str) -> dict[str, Any]:
-        """Return the current loop status and SRS readiness."""
         session = (
             db.query(models.QuestionSession)
             .filter(models.QuestionSession.id == session_id)
@@ -493,47 +358,35 @@ class QuestionLoopService:
         if session is None:
             return {"error": "Session not found"}
 
-        questions = (
-            db.query(models.Question)
-            .filter(models.Question.analysis_id == session.analysis_id)
-            .all()
-        )
+        questions = _session_questions(db, session)
         answered = [q for q in questions if q.answer and q.resolved]
         unanswered = [q for q in questions if not q.answer and not q.resolved]
+        required = min(MIN_REQUIRED_ANSWERS, len(questions)) if questions else 0
+        can_stop = len(answered) >= required or session.status != "active"
 
         covered = set(json.loads(session.categories_covered_json or "[]"))
         missing_categories = SRS_READY_CATEGORIES - covered
-
-        should_stop, reason = QuestionLoopService._check_stops(db, session)
+        stopped = session.status != "active"
 
         return {
             "session_id": session_id,
             "status": session.status,
             "round": session.current_round,
-            "total_asked": session.total_questions_asked,
+            "total_asked": len(questions),
             "max_questions": MAX_TOTAL_QUESTIONS,
-            "max_rounds": MAX_ROUNDS,
+            "max_rounds": 3,  # 3 batches of 5 questions
             "answered_count": len(answered),
             "unanswered_count": len(unanswered),
             "categories_covered": sorted(covered),
             "missing_categories": sorted(missing_categories),
-            # srs_ready means every core category has an answer. The SRS can
-            # still be generated once the loop is stopped (can_generate_srs)
-            # with any unanswered gaps marked as TBD.
-            "srs_ready": len(missing_categories) == 0,
-            "can_generate_srs": len(missing_categories) == 0 or session.status == "completed",
-            "stop_reason": reason if should_stop else "",
-            "stopped": should_stop,
+            "srs_ready": len(answered) >= required,
+            "can_generate_srs": can_stop,
+            "stop_reason": session.stopped_reason if stopped else "",
+            "stopped": stopped,
         }
-
-    # ------------------------------------------------------------------
-    # Collect all Q&A for SRS generation
-    # ------------------------------------------------------------------
 
     @staticmethod
     def get_qa_for_srs(db, session_id: str) -> dict[str, Any]:
-        """Return all questions and answers collected in this session,
-        formatted for SRS generation. Unanswered items are marked TBD."""
         session = (
             db.query(models.QuestionSession)
             .filter(models.QuestionSession.id == session_id)
@@ -542,12 +395,7 @@ class QuestionLoopService:
         if session is None:
             return {"error": "Session not found"}
 
-        questions = (
-            db.query(models.Question)
-            .filter(models.Question.analysis_id == session.analysis_id)
-            .order_by(models.Question.created_at.asc())
-            .all()
-        )
+        questions = _session_questions(db, session)
 
         qa_list = []
         for q in questions:
@@ -562,6 +410,8 @@ class QuestionLoopService:
 
         covered = set(json.loads(session.categories_covered_json or "[]"))
         missing = SRS_READY_CATEGORIES - covered
+        answered_count = sum(1 for q in qa_list if q["answered"])
+        required = min(MIN_REQUIRED_ANSWERS, len(qa_list)) if qa_list else 0
 
         return {
             "session_id": session_id,
@@ -570,56 +420,31 @@ class QuestionLoopService:
             "status": session.status,
             "stop_reason": session.stopped_reason,
             "total_questions": len(qa_list),
-            "answered_count": sum(1 for q in qa_list if q["answered"]),
+            "answered_count": answered_count,
             "categories_covered": sorted(covered),
             "missing_categories": sorted(missing),
             "questions_and_answers": qa_list,
-            "srs_ready": len(missing) == 0,
-            "can_generate_srs": len(missing) == 0 or session.status == "completed",
+            "srs_ready": answered_count >= required,
+            "can_generate_srs": answered_count >= required or session.status == "completed",
         }
-
-    # ------------------------------------------------------------------
-    # Internal: stopping criteria
-    # ------------------------------------------------------------------
-
-    @staticmethod
-    def _check_stops(db, session: models.QuestionSession) -> tuple[bool, str]:
-        """Return (should_stop, reason). Checks all stopping criteria."""
-        # User already stopped
-        if session.status != "active":
-            return True, session.stopped_reason or f"Session {session.status}"
-
-        # Max total questions
-        if session.total_questions_asked >= MAX_TOTAL_QUESTIONS:
-            return True, f"Maximum {MAX_TOTAL_QUESTIONS} questions reached"
-
-        # Max rounds
-        if session.current_round >= MAX_ROUNDS:
-            return True, f"Maximum {MAX_ROUNDS} rounds reached"
-
-        # SRS readiness: all core categories covered
-        covered = set(json.loads(session.categories_covered_json or "[]"))
-        missing = SRS_READY_CATEGORIES - covered
-        if not missing:
-            return True, "Core SRS categories covered — ready to generate"
-
-        return False, ""
 
     @staticmethod
     def _session_summary(
         db, session: models.QuestionSession, questions: list[dict[str, Any]]
     ) -> dict[str, Any]:
-        """Build the initial session response."""
         covered = set(json.loads(session.categories_covered_json or "[]"))
         missing = SRS_READY_CATEGORIES - covered
         return {
             "session_id": session.id,
             "status": session.status,
             "round": session.current_round,
+            "batch_size": BATCH_SIZE,
+            "required_count": min(MIN_REQUIRED_ANSWERS, len(questions)),
             "questions": questions,
-            "total_asked": session.total_questions_asked,
+            "total_asked": len(questions),
+            "max_questions": MAX_TOTAL_QUESTIONS,
             "categories_covered": sorted(covered),
             "missing_categories": sorted(missing),
-            "srs_ready": len(missing) == 0,
-            "can_generate_srs": len(missing) == 0 or session.status == "completed",
+            "srs_ready": False,
+            "can_generate_srs": False,
         }

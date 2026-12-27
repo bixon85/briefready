@@ -224,7 +224,7 @@ def dashboard_summary(db: Session = Depends(get_db)) -> dict[str, Any]:
 
 
 @router.post("/analyze", response_model=schemas.AnalysisOut)
-def analyze_text(payload: schemas.CreateRequest) -> dict[str, Any]:
+def analyze_text(payload: schemas.CreateRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
     """Preview an analysis without persisting it."""
     result = analyze(payload.text, payload.title, payload.client_name, db=db)
     return {"id": "preview", "request_id": "preview", "created_at": _now(), **result}
@@ -439,7 +439,7 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
     db.commit()
     usage_tracking.clear_context()
 
-    # Start adaptive question loop for SRS preparation (optional)
+    # Generate 15 topic-specific questions in ONE single LLM call (no looping!).
     question_loop_info = None
     try:
         from app.services.question_loop import QuestionLoopService
@@ -453,20 +453,31 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
             existing_questions=result.get("questions", []),
         )
         question_loop_info = loop_result
-    except Exception:
-        # Loop could not start - set default state with round 1 (not 0)
-        # so the frontend doesn't assume the loop wasn't attempted
+        # Persist enriched question metadata (options, rationale, batch, source)
+        # in analysis.result_json so Plan Mode and GET /analysis reuse it with
+        # ZERO extra LLM calls.
+        try:
+            persisted_payload = json.loads(analysis.result_json)
+            persisted_payload["question_loop"] = question_loop_info
+            analysis.result_json = json.dumps(persisted_payload)
+            db.commit()
+        except Exception:
+            pass
+    except Exception as exc:
         question_loop_info = {
             "session_id": "",
             "status": "skipped",
             "round": 1,
+            "batch_size": 5,
+            "required_count": 5,
             "questions": [],
             "total_asked": 0,
+            "max_questions": 15,
             "categories_covered": [],
             "missing_categories": [],
             "srs_ready": False,
             "can_generate_srs": False,
-            "error": "question_loop_unavailable",
+            "error": str(exc)[:200] or "question_loop_unavailable",
         }
 
     return {
@@ -480,8 +491,14 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
     _get_request(db, request_id)
     analysis = _latest_analysis(db, request_id)
     result = _payload(analysis)
+    saved_loop = result.get("question_loop") if isinstance(result.get("question_loop"), dict) else {}
+    saved_meta_by_id = {
+        str(q.get("id")): q
+        for q in (saved_loop.get("questions") or [])
+        if isinstance(q, dict) and q.get("id")
+    }
 
-    # Include question loop info if a session exists
+    # Include question session info if a session exists
     session = (
         db.query(models.QuestionSession)
         .filter(models.QuestionSession.request_id == request_id)
@@ -489,47 +506,63 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
         .first()
     )
     if session:
-        # Get unanswered questions for this session
-        unanswered_qs = (
+        all_qs = (
             db.query(models.Question)
-            .filter(
-                models.Question.analysis_id == session.analysis_id,
-                models.Question.answer == "",
-                models.Question.resolved.is_(False),
-            )
+            .filter(models.Question.analysis_id == session.analysis_id)
             .order_by(models.Question.created_at.asc())
             .all()
         )
-        questions_list = [
-            {
-                "id": q.id,
-                "text": q.text,
-                "category": (
-                    q.category
-                    if q.category and q.category != "general"
-                    else ("general")  # categorization handled by question loop
-                ),
-                "priority": q.priority or "planning",
-                "source": "contextual",
-                "evidence": json.loads(q.evidence_json or "[]"),
-                "status": "open",
-                "resolved": False,
-                "answer": "",
-            }
-            for q in unanswered_qs
-        ]
+        # Prefer the 15 ordered generated questions when stored in saved_loop.
+        saved_order = [str(q.get("id")) for q in (saved_loop.get("questions") or []) if isinstance(q, dict) and q.get("id")]
+        by_id = {q.id: q for q in all_qs}
+        if saved_order:
+            ordered_rows = [by_id[qid] for qid in saved_order if qid in by_id]
+        else:
+            ordered_rows = all_qs
+
+        questions_list = []
+        answered_count = 0
+        for idx, q in enumerate(ordered_rows):
+            meta = saved_meta_by_id.get(q.id, {})
+            is_answered = bool(q.answer and q.resolved)
+            if is_answered:
+                answered_count += 1
+            questions_list.append(
+                {
+                    "id": q.id,
+                    "text": q.text,
+                    "category": meta.get("category") or q.category or "general",
+                    "priority": meta.get("priority") or q.priority or "planning",
+                    "priority_num": meta.get("priority_num", 1 if idx < 5 else (2 if idx < 10 else 3)),
+                    "source": meta.get("source") or ("llm" if str(q.id).startswith("llm_") else "contextual"),
+                    "rationale": meta.get("rationale", ""),
+                    "options": meta.get("options", []),
+                    "batch": meta.get("batch", (idx // 5) + 1),
+                    "position": meta.get("position", idx + 1),
+                    "required": meta.get("required", idx < 5),
+                    "evidence": json.loads(q.evidence_json or "[]"),
+                    "status": "answered" if is_answered else "open",
+                    "resolved": is_answered,
+                    "answer": q.answer or "",
+                }
+            )
         covered = set(json.loads(session.categories_covered_json or "[]"))
         missing = set(["platform", "users", "functionality", "constraints", "acceptance"]) - covered
+        required_count = min(5, len(questions_list)) if questions_list else 0
         result["question_loop"] = {
             "session_id": session.id,
             "status": session.status,
             "round": session.current_round,
+            "batch_size": 5,
+            "required_count": required_count,
+            "answered_count": answered_count,
             "questions": questions_list,
-            "total_asked": session.total_questions_asked,
+            "total_asked": len(questions_list),
+            "max_questions": 15,
             "categories_covered": sorted(covered),
             "missing_categories": sorted(missing),
-            "srs_ready": len(missing) == 0,
-            "can_generate_srs": len(missing) == 0 or session.status == "completed",
+            "srs_ready": answered_count >= required_count,
+            "can_generate_srs": answered_count >= required_count or session.status == "completed",
         }
 
     return {"id": analysis.id, "request_id": request_id, "created_at": analysis.created_at, **result}
@@ -571,14 +604,42 @@ def answer_question(
     _get_request(db, request_id)
     analysis = _latest_analysis(db, request_id)
     result = _payload(analysis)
+    answer_text = payload.get("answer", "")
     updated = None
     for question in result["questions"]:
         if question["id"] == question_id:
-            question["answer"] = payload.get("answer", "")
-            question["status"] = "answered" if question["answer"] else "open"
-            question["resolved"] = bool(question["answer"])
+            question["answer"] = answer_text
+            question["status"] = "answered" if answer_text else "open"
+            question["resolved"] = bool(answer_text)
             updated = question
             break
+    ql = result.get("question_loop") if isinstance(result.get("question_loop"), dict) else None
+    if ql and isinstance(ql.get("questions"), list):
+        for question in ql["questions"]:
+            if str(question.get("id")) == question_id:
+                question["answer"] = answer_text
+                question["status"] = "answered" if answer_text else "open"
+                question["resolved"] = bool(answer_text)
+                if updated is None:
+                    updated = question
+                break
+    db_q = db.query(models.Question).filter(models.Question.id == question_id).first()
+    if db_q is not None:
+        db_q.answer = answer_text
+        db_q.resolved = bool(answer_text)
+        if updated is None:
+            updated = {
+                "id": db_q.id,
+                "text": db_q.text,
+                "priority": db_q.priority or "planning",
+                "priority_num": 2,
+                "category": db_q.category or "scope",
+                "finding_id": db_q.finding_id or "",
+                "evidence": json.loads(db_q.evidence_json or "[]"),
+                "status": "answered" if answer_text else "open",
+                "resolved": bool(answer_text),
+                "answer": answer_text,
+            }
     if updated is None:
         raise HTTPException(status_code=404, detail="Question not found")
     analysis.result_json = json.dumps(result)
@@ -1638,14 +1699,21 @@ def start_question_loop(
     requirements = payload_data.get("requirements", [])
     existing_questions = payload_data.get("questions", [])
 
+    record = _get_request(db, request_id)
     result = QuestionLoopService.start_session(
         db=db,
         request_id=request_id,
         analysis_id=analysis.id,
-        raw_text=payload_data.get("raw_text", ""),
+        raw_text=record.original_text or payload_data.get("raw_text", ""),
         extracted_requirements=requirements,
         existing_questions=existing_questions,
     )
+    try:
+        payload_data["question_loop"] = result
+        analysis.result_json = json.dumps(payload_data)
+        db.commit()
+    except Exception:
+        pass
     return result
 
 
@@ -1773,6 +1841,8 @@ def stop_question_loop(
         raise HTTPException(status_code=404, detail="No question loop session found")
 
     result = QuestionLoopService.stop_session(db, session.id, payload.reason or "Stopped by user")
+    if result.get("requires_minimum"):
+        raise HTTPException(status_code=400, detail=result["error"])
     if "error" in result:
         raise HTTPException(status_code=404, detail=result["error"])
     return result

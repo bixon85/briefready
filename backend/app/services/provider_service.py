@@ -366,6 +366,8 @@ def generate_for_task(
     schema: type[BaseModel] | None = None,
     max_tokens: int = 1200,
     allow_fallback: bool = True,
+    temperature: float = 0.0,
+    thinking_budget: int | None = None,
 ) -> ProviderResult:
     ai_settings = get_ai_settings(db)
     provider_name, model, meta = resolve_provider_for_task(db, task)
@@ -375,10 +377,13 @@ def generate_for_task(
             error=f"Provider {provider_name} is not configured", meta=meta,
         )
     instance = build_provider(db, provider_name, model=model)
+    extra_kwargs: dict[str, Any] = {"max_tokens": max_tokens, "temperature": temperature}
+    if thinking_budget is not None and provider_name == "gemini":
+        extra_kwargs["thinking_budget"] = thinking_budget
     if schema is not None:
-        result = instance.generate_structured(task, system, prompt, schema, max_tokens=max_tokens)
+        result = instance.generate_structured(task, system, prompt, schema, **extra_kwargs)
     else:
-        result = instance.generate(task, system, prompt, max_tokens=max_tokens)
+        result = instance.generate(task, system, prompt, **extra_kwargs)
     result.meta.update(meta)
     usage_tracking.record_call(
         provider=result.provider, model=result.model, model_version="provider-adapter",

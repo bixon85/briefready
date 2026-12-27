@@ -46,6 +46,7 @@ export function FindingsPanel({
   onFeedback,
   findings,
   questions,
+  loopQuestions = [],
   dependencies,
   radar,
   comments,
@@ -72,6 +73,7 @@ export function FindingsPanel({
   onFeedback: (category: string, targetId: string, note: string) => void;
   findings: Finding[];
   questions: Question[];
+  loopQuestions?: Question[];
   dependencies: Dependency[];
   radar: Radar;
   comments: Comment[];
@@ -99,6 +101,8 @@ export function FindingsPanel({
   const [changeDraft, setChangeDraft] = useState("");
   const [changeNotes, setChangeNotes] = useState<Record<string, string>>({});
   const [replyDraft, setReplyDraft] = useState("");
+  const [questionBatch, setQuestionBatch] = useState<number>(1);
+  const [showAllQuestions, setShowAllQuestions] = useState(false);
 
   useEffect(() => {
     if (focus) setTab(focus.tab);
@@ -112,9 +116,12 @@ export function FindingsPanel({
     return acc;
   }, {});
 
+  const activeQuestions = loopQuestions.length > 0 ? loopQuestions : questions;
+  const totalQBatches = Math.max(1, Math.ceil(activeQuestions.length / 5));
+
   const copyQuestions = () => {
-    const text = questions
-      .map((q, index) => `${index + 1}. [${q.priority.toUpperCase()}] ${q.text}`)
+    const text = activeQuestions
+      .map((q, index) => `${index + 1}. [${(q.priority || "planning").toUpperCase()}] ${q.text}`)
       .join("\n");
     navigator.clipboard?.writeText(text);
   };
@@ -313,8 +320,12 @@ export function FindingsPanel({
 
         {tab === "questions" && (
           <div className="animate-in space-y-3">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] text-slate-400">Grouped by priority</p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-[10px] text-slate-400">
+                {loopQuestions.length > 0
+                  ? `${loopQuestions.length} tailored questions · 5 per batch`
+                  : "Grouped by priority"}
+              </p>
               <button
                 onClick={copyQuestions}
                 className="flex h-7 items-center gap-1.5 rounded-lg border border-line px-2.5 text-[10px] font-medium text-slate-600 hover:border-indigo-200 hover:text-indigo-600"
@@ -322,30 +333,91 @@ export function FindingsPanel({
                 <Copy size={11} /> Copy all questions
               </button>
             </div>
-            {(["blocking", "planning", "refinement"] as const).map((priority) => {
-              const items = questions.filter((q) => q.priority === priority);
-              if (items.length === 0) return null;
-              return (
-                <div key={priority}>
-                  <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                    {PRIORITY[priority].label} · {items.length}
-                  </p>
-                  <div className="space-y-2.5">
-                    {items.map((question) => (
+            {loopQuestions.length > 0 ? (
+              <>
+                <div className="flex flex-wrap items-center gap-1">
+                  {Array.from({ length: totalQBatches }, (_, i) => i + 1).map((b) => {
+                    const start = (b - 1) * 5 + 1;
+                    const end = Math.min(activeQuestions.length, b * 5);
+                    return (
+                      <button
+                        key={b}
+                        type="button"
+                        onClick={() => {
+                          setShowAllQuestions(false);
+                          setQuestionBatch(b);
+                        }}
+                        className={`rounded-md px-2 py-1 text-[9.5px] font-semibold transition ${
+                          !showAllQuestions && questionBatch === b
+                            ? "bg-indigo-600 text-white"
+                            : "bg-slate-100 text-slate-600 hover:bg-indigo-50"
+                        }`}
+                      >
+                        Q{start}–{end}{b === 1 ? " *" : ""}
+                      </button>
+                    );
+                  })}
+                  <button
+                    type="button"
+                    onClick={() => setShowAllQuestions((v) => !v)}
+                    className={`rounded-md px-2 py-1 text-[9.5px] font-semibold transition ${
+                      showAllQuestions ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-600 hover:bg-indigo-50"
+                    }`}
+                  >
+                    All ({activeQuestions.length})
+                  </button>
+                </div>
+                <div className="space-y-2.5">
+                  {(showAllQuestions
+                    ? activeQuestions
+                    : activeQuestions.slice((questionBatch - 1) * 5, questionBatch * 5)
+                  ).map((question, idx) => {
+                    const pos = question.position || (showAllQuestions ? idx + 1 : (questionBatch - 1) * 5 + idx + 1);
+                    const prio = PRIORITY[question.priority as keyof typeof PRIORITY] || PRIORITY.planning;
+                    return (
                       <div key={question.id} className="rounded-xl border border-line p-3">
                         <div className="flex items-start gap-2">
-                          <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${PRIORITY[priority].dot}`} />
+                          <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[9px] font-bold text-white ${prio.dot}`}>
+                            {pos}
+                          </span>
                           <div className="min-w-0 flex-1">
+                            <div className="mb-1 flex flex-wrap items-center gap-1">
+                              <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[8.5px] font-semibold uppercase tracking-wide text-slate-500">
+                                {(question.category || "scope").replace(/_/g, " ")}
+                              </span>
+                              {question.source === "llm" && (
+                                <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[8.5px] font-semibold text-emerald-700">
+                                  Gemini AI
+                                </span>
+                              )}
+                              {question.required && (
+                                <span className="rounded bg-rose-50 px-1.5 py-0.5 text-[8.5px] font-semibold text-rose-600">
+                                  Required
+                                </span>
+                              )}
+                            </div>
                             <p className="text-[12px] font-semibold leading-snug text-slate-700">{question.text}</p>
+                            {question.rationale && (
+                              <p className="mt-1 text-[10px] leading-relaxed text-slate-500">{question.rationale}</p>
+                            )}
+                            {question.options && question.options.length > 0 && (
+                              <div className="mt-1.5 flex flex-wrap gap-1">
+                                {question.options.map((opt) => (
+                                  <button
+                                    key={opt}
+                                    type="button"
+                                    onClick={() => setAnswers({ ...answers, [question.id]: opt })}
+                                    className="rounded-full border border-indigo-100 bg-indigo-50/50 px-2 py-0.5 text-[9.5px] text-indigo-700 hover:bg-indigo-100"
+                                  >
+                                    {opt}
+                                  </button>
+                                ))}
+                              </div>
+                            )}
                             {question.resolved && (
                               <span className="mt-1 inline-block rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
                                 ✓ Resolved
                               </span>
-                            )}
-                            {question.evidence[0] && (
-                              <p className="mt-2 rounded-md bg-slate-50 px-2 py-1.5 text-[10px] italic leading-relaxed text-slate-400">
-                                “{question.evidence[0].quote}”
-                              </p>
                             )}
                             <div className="mt-2 flex items-center gap-1.5">
                               <input
@@ -366,12 +438,62 @@ export function FindingsPanel({
                           </div>
                         </div>
                       </div>
-                    ))}
-                  </div>
+                    );
+                  })}
                 </div>
-              );
-            })}
-            {questions.length === 0 && <p className="py-6 text-center text-[11px] text-slate-400">No questions yet.</p>}
+              </>
+            ) : (
+              (["blocking", "planning", "refinement"] as const).map((priority) => {
+                const items = questions.filter((q) => q.priority === priority);
+                if (items.length === 0) return null;
+                return (
+                  <div key={priority}>
+                    <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-400">
+                      {PRIORITY[priority].label} · {items.length}
+                    </p>
+                    <div className="space-y-2.5">
+                      {items.map((question) => (
+                        <div key={question.id} className="rounded-xl border border-line p-3">
+                          <div className="flex items-start gap-2">
+                            <span className={`mt-1 h-2 w-2 shrink-0 rounded-full ${PRIORITY[priority].dot}`} />
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[12px] font-semibold leading-snug text-slate-700">{question.text}</p>
+                              {question.resolved && (
+                                <span className="mt-1 inline-block rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] text-emerald-700">
+                                  ✓ Resolved
+                                </span>
+                              )}
+                              {question.evidence[0] && (
+                                <p className="mt-2 rounded-md bg-slate-50 px-2 py-1.5 text-[10px] italic leading-relaxed text-slate-400">
+                                  “{question.evidence[0].quote}”
+                                </p>
+                              )}
+                              <div className="mt-2 flex items-center gap-1.5">
+                                <input
+                                  value={answers[question.id] ?? question.answer ?? ""}
+                                  onChange={(e) => setAnswers({ ...answers, [question.id]: e.target.value })}
+                                  placeholder="Type an answer..."
+                                  className="h-7 min-w-0 flex-1 rounded-md border border-line px-2 text-[10.5px] outline-none focus:border-indigo-300"
+                                />
+                                <button
+                                  onClick={() => onAnswer(question.id, answers[question.id] ?? "")}
+                                  className="rounded-md bg-indigo-50 p-1.5 text-indigo-600 hover:bg-indigo-100"
+                                  title="Save answer"
+                                  aria-label="Save answer"
+                                >
+                                  <Send size={12} />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                );
+              })
+            )}
+            {activeQuestions.length === 0 && <p className="py-6 text-center text-[11px] text-slate-400">No questions yet.</p>}
           </div>
         )}
 

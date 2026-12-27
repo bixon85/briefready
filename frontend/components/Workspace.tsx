@@ -455,7 +455,18 @@ export function Workspace() {
       const updated = await api.answerQuestion(selected.id, questionId, answer);
       setAnalysis((current) =>
         current
-          ? { ...current, questions: current.questions.map((q) => (q.id === updated.id ? updated : q)) }
+          ? {
+              ...current,
+              questions: current.questions.map((q) => (q.id === updated.id ? updated : q)),
+              question_loop: current.question_loop
+                ? {
+                    ...current.question_loop,
+                    questions: (current.question_loop.questions || []).map((q) =>
+                      q.id === updated.id ? { ...q, ...updated } : q
+                    ),
+                  }
+                : current.question_loop,
+            }
           : current
       );
     } catch (err) {
@@ -1037,6 +1048,7 @@ export function Workspace() {
               onFeedback={(category, targetId, note) => void handleFeedback(category, targetId, note)}
               findings={analysis?.findings || []}
               questions={analysis?.questions || []}
+              loopQuestions={analysis?.question_loop?.questions || []}
               dependencies={dependencies}
               radar={
                 analysis?.radar || {
