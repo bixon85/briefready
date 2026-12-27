@@ -235,7 +235,7 @@ def generate_llm_questions(
             try:
                 questions_data = json.loads(result.text)
             except Exception:
-                questions_data = []
+                questions_data = _parse_llm_text(result.text)
         elif isinstance(result, str):
             questions_data = _parse_llm_text(result)
         else:
@@ -245,7 +245,7 @@ def generate_llm_questions(
         if not isinstance(questions_data, list):
             questions_data = []
 
-        # Ensure we have exactly 15 questions
+        # Ensure we have exactly max_questions
         if len(questions_data) >= max_questions:
             selected = questions_data[:max_questions]
         else:
@@ -300,7 +300,8 @@ def generate_llm_questions(
         return final[:max_questions]
 
     except Exception as e:
-        # If LLM fails, fall back to contextual questions (do not raise)
+        # If LLM fails at any point, fall back to contextual questions silently
+        # Do NOT re-raise - this must never break the question loop
         print(f"LLM question generation failed: {e}")
         return _fallback_questions(user_text, extracted_requirements, asked_set, max_questions)
 
@@ -559,4 +560,3 @@ QUESTION_TEMPLATES: dict[str, list[str]] = {
         "Who should make the decision about {req}?",
     ],
 }
-

@@ -116,30 +116,48 @@ class QuestionLoopService:
         db.commit()
         db.refresh(session)
 
-        # Generate initial questions: try LLM first, fall back to contextual.
-        # This ensures project-specific questions when Gemini is configured,
-        # and graceful fallback when it's not.
+        # Generate initial questions: 80% LLM-generated (project-specific),
+        # 20% contextual (fallback without LLM key).
+        # This ensures important structure/summary questions via LLM when key is available,
+        # while always having contextual questions as baseline.
+        num_llm = MAX_TOTAL_QUESTIONS * 80 // 100  # 80% of max questions
+        num_ctx = MAX_TOTAL_QUESTIONS - num_llm     # 20% contextual questions
+
         llm_questions = None
         try:
             llm_questions = generate_llm_questions(
                 user_text=raw_text,
                 extracted_requirements=extracted_requirements,
                 already_asked=existing_questions,
-                max_questions=MAX_TOTAL_QUESTIONS,
+                max_questions=num_llm,
             )
         except Exception as e:
             print(f"LLM question generation failed: {e}")
+            llm_questions = None
 
         if llm_questions is None or len(llm_questions) == 0:
-            # Fallback to contextual generation (works without LLM key)
+            # No LLM questions; use all contextual
             contextual = generate_contextual_questions(
                 user_text=raw_text,
                 extracted_requirements=extracted_requirements,
                 existing_questions=existing_questions,
-                max_questions=MAX_TOTAL_QUESTIONS,
+                max_questions=num_ctx,
             )
         else:
-            contextual = llm_questions
+            # Mix LLM and contextual questions
+            try:
+                contextual = generate_contextual_questions(
+                    user_text=raw_text,
+                    extracted_requirements=extracted_requirements,
+                    existing_questions=existing_questions,
+                    max_questions=num_ctx,
+                )
+            except Exception:
+                contextual = []
+            # Prepend LLM questions, then contextual
+            combined = llm_questions + contextual
+            # Trim to exactly MAX_TOTAL_QUESTIONS
+            contextual = combined[:MAX_TOTAL_QUESTIONS]
 
         # Persist questions as Question rows so they can be
         # answered and tracked through the loop. Only persist when we have a

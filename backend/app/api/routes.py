@@ -454,15 +454,18 @@ def analyze_request(request_id: str, db: Session = Depends(get_db)) -> dict[str,
         )
         question_loop_info = loop_result
     except Exception:
+        # Loop could not start - set default state with round 1 (not 0)
+        # so the frontend doesn't assume the loop wasn't attempted
         question_loop_info = {
             "session_id": "",
             "status": "skipped",
-            "round": 0,
+            "round": 1,
             "questions": [],
             "total_asked": 0,
             "categories_covered": [],
             "missing_categories": [],
             "srs_ready": False,
+            "can_generate_srs": False,
             "error": "question_loop_unavailable",
         }
 
