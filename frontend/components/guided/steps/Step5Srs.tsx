@@ -749,10 +749,11 @@ export function Step5Srs({
     }
   };
 
-  const approve = async () => {
+  const approve = async (autoContinue = false) => {
     if (!selected) return;
     setBusy("approve");
     setConfirmError("");
+    setError("");
     try {
       const updated = await studioApi.approveSrs(projectId, selected.id);
       setDocs((current) => current.map((doc) => (doc.id === updated.id ? updated : doc)));
@@ -760,8 +761,11 @@ export function Step5Srs({
       setNotice(`SRS v${updated.version} approved and frozen. You can now prepare the development plan.`);
       notify?.(`SRS v${updated.version} approved.`);
       await onProjectChanged?.();
+      if (autoContinue) onContinue();
     } catch (err) {
-      setConfirmError(err instanceof Error ? err.message : "Could not approve the SRS");
+      const message = err instanceof Error ? err.message : "Could not approve the SRS";
+      setConfirmError(message);
+      if (autoContinue) setError(message);
     } finally {
       setBusy("");
     }
@@ -955,28 +959,39 @@ export function Step5Srs({
       intro="BriefReady has prepared a structured SRS from the approved project scope. Review it section by section, edit drafts, validate and approve."
       onExit={onExit}
       width="wide"
+      stickyFooter
       headerAside={<span className="text-xs font-semibold text-slate-500">Baseline v{selected.content?.meta?.baseline_version ?? baseline.version} approved</span>}
-      footer={
-        <GuidedFooter
-          onBack={onBack}
-          backLabel="Back to scope"
-          onNext={onContinue}
-          nextLabel="Continue to development plan"
-          nextDisabled={!latestApproved}
-          nextReason={
-            !latestApproved
-              ? "Approve your SRS document first. Only an approved SRS can be turned into the development plan."
-              : selected.status !== "approved"
-                ? `Continuing will use the approved SRS v${latestApproved.version}. Your selected draft v${selected.version} stays saved.`
-                : undefined
-          }
-          status={
-            latestApproved
-              ? `Approved SRS v${latestApproved.version} is ready for Step 6.`
-              : "Approve this SRS to unlock the development plan."
-          }
-        />
-      }
+      footer={(() => {
+        const canQuickApprove = !latestApproved && selected.status !== "approved" && Boolean(validation?.passed) && canApprove;
+        return (
+          <GuidedFooter
+            onBack={onBack}
+            backLabel="Back to scope"
+            onNext={canQuickApprove ? () => void approve(true) : onContinue}
+            nextLabel={canQuickApprove ? "Approve SRS & continue" : "Continue to development plan"}
+            busy={busy === "approve"}
+            nextDisabled={!latestApproved && !canQuickApprove}
+            nextReason={
+              !latestApproved && !canQuickApprove
+                ? !validation?.passed
+                  ? "All SRS validation checks must pass before approving."
+                  : !canApprove
+                    ? "Your role cannot approve SRS documents. Ask a workspace owner or admin."
+                    : "Approve your SRS document first."
+                : selected.status !== "approved" && latestApproved
+                  ? `Continuing will use the approved SRS v${latestApproved.version}. Your selected draft v${selected.version} stays saved.`
+                  : undefined
+            }
+            status={
+              latestApproved
+                ? `Approved SRS v${latestApproved.version} is ready for Step 6.`
+                : canQuickApprove
+                  ? "One click approves & freezes this SRS and moves straight to Step 6."
+                  : "Approve this SRS to unlock the development plan."
+            }
+          />
+        );
+      })()}
     >
       {notice && (
         <Notice tone="green" title="Saved">

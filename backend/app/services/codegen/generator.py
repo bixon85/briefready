@@ -58,6 +58,13 @@ FIDELITY RULES
 - Implement the confirmed functional requirements below as real endpoints and UI.
 - Do not invent client commitments that are not in the specification.
 - Keep the app small but complete; prefer working CRUD over many unfinished pages.
+
+DESIGN & AESTHETICS (mandatory — Apple-grade clarity)
+- Use a calm, high-contrast light neutral canvas (#f5f5f7) with pure-white (#ffffff) rounded cards (border-radius: 20px–24px), hairline borders (rgba(0,0,0,0.08)), and soft layered shadows unless the user explicitly requested dark mode.
+- Add a sleek frosted-glass sticky top header (backdrop-filter: blur(18px)) with the app name and concise navigation/badge.
+- Use refined system typography (-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif), tight display headings, generous padding/whitespace, and crisp pill-shaped buttons (#0071e3 primary, soft gray secondary).
+- Ensure responsive desktop and mobile grids with zero overlapping elements, balanced alignment, and clean empty/loading/error states.
+- `public/index.html`, `public/styles.css`, and `public/app.js` MUST be emitted together with 100% matching CSS class names and DOM IDs.
 """
 
 

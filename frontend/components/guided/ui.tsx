@@ -221,6 +221,7 @@ export function StepScaffold({
   onExit,
   headerAside,
   width = "guided",
+  stickyFooter = false,
 }: {
   step: number;
   projectName?: string;
@@ -231,6 +232,7 @@ export function StepScaffold({
   onExit?: () => void;
   headerAside?: ReactNode;
   width?: "guided" | "wide";
+  stickyFooter?: boolean;
 }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -278,7 +280,14 @@ export function StepScaffold({
       <div className="space-y-4 sm:space-y-5">{children}</div>
 
       {footer && (
-        <div className="mt-6 rounded-2xl border border-slate-200 bg-white/95 px-4 py-3 shadow-sm sm:px-5">
+        <div
+          className={cn(
+            "mt-6 rounded-2xl bg-white/95 px-4 py-3 sm:px-5",
+            stickyFooter
+              ? "sticky bottom-2 z-30 border border-violet-200/80 shadow-[0_10px_32px_rgba(76,66,140,0.14)] backdrop-blur"
+              : "border border-slate-200 shadow-sm",
+          )}
+        >
           {footer}
         </div>
       )}

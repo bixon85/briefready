@@ -686,17 +686,22 @@ export function Step6Plan({
     }
   };
 
-  const approveDevelopmentPlan = async () => {
+  const approveDevelopmentPlan = async (autoContinue = false) => {
     if (!promptsFromCurrentSrs) {
-      setConfirmError("Generate the seven developer instructions from the currently approved SRS before approving the plan.");
+      const msg = "Generate the seven developer instructions from the currently approved SRS before approving the plan.";
+      setConfirmError(msg);
+      if (autoContinue) setError(msg);
       return;
     }
     if (!canApprove) {
-      setConfirmError("Your role cannot approve developer instructions. Ask a workspace owner or admin for approval access.");
+      const msg = "Your role cannot approve developer instructions. Ask a workspace owner or admin for approval access.";
+      setConfirmError(msg);
+      if (autoContinue) setError(msg);
       return;
     }
     setApprovingPlan(true);
     setConfirmError("");
+    setError("");
     try {
       const targets = latestPrompts.filter((group) => group.status !== "approved");
       for (let index = 0; index < targets.length; index += 1) {
@@ -710,8 +715,11 @@ export function Step6Plan({
       flash("Development plan approved. All seven developer instructions are frozen at their approved versions.");
       notify?.("Development plan approved — all 7 developer instructions frozen.");
       await onProjectChanged?.();
+      if (autoContinue) onContinue();
     } catch (err) {
-      setConfirmError(`${err instanceof Error ? err.message : "Approval failed"}. Groups approved so far remain approved; retry to finish the rest.`);
+      const msg = `${err instanceof Error ? err.message : "Approval failed"}. Groups approved so far remain approved; retry to finish the rest.`;
+      setConfirmError(msg);
+      if (autoContinue) setError(msg);
       await loadPrompts().catch(() => null);
     } finally {
       setApprovingPlan(false);
@@ -803,32 +811,55 @@ export function Step6Plan({
       intro="BriefReady has organized the work needed to build the application from your approved SRS, with seven developer instructions underneath."
       onExit={onExit}
       width="wide"
+      stickyFooter
       headerAside={<span className="text-xs font-semibold text-slate-500">Approved SRS v{approvedSrs.version} · Baseline v{baselineVersion}</span>}
-      footer={
-        <GuidedFooter
-          onBack={onBack}
-          backLabel="Back to SRS"
-          onNext={onContinue}
-          nextLabel="Continue to build application"
-          nextDisabled={!allGroupsApproved || !planApproved || planStale}
-          nextReason={
-            planStale
-              ? "Your answers or baseline changed after this plan was generated. Review and approve the updated scope in Step 4 first."
-              : !planApproved
-                ? "Freeze the updated plan by approving the updated project scope in Step 4."
-                : !promptsFromCurrentSrs
-                  ? "Generate the seven developer instructions from the approved SRS."
-                  : !allGroupsApproved
-                    ? `Approve the development plan to freeze the remaining ${pendingGroups.length} developer instruction group${pendingGroups.length === 1 ? "" : "s"}.`
+      footer={(() => {
+        const needsGenerate = planApproved && !planStale && !promptsFromCurrentSrs;
+        const canQuickApprove = planApproved && !planStale && promptsFromCurrentSrs && !allGroupsApproved && canApprove;
+        const isReady = allGroupsApproved && planApproved && !planStale;
+        const label = needsGenerate
+          ? "Generate 7 instructions"
+          : canQuickApprove
+            ? "Approve plan & continue"
+            : "Continue to build application";
+        const action = needsGenerate
+          ? () => void generatePrompts()
+          : canQuickApprove
+            ? () => void approveDevelopmentPlan(true)
+            : onContinue;
+        return (
+          <GuidedFooter
+            onBack={onBack}
+            backLabel="Back to SRS"
+            onNext={action}
+            nextLabel={label}
+            busy={busy === "generate" || approvingPlan}
+            nextDisabled={!isReady && !needsGenerate && !canQuickApprove}
+            nextReason={
+              planStale
+                ? "Your answers or baseline changed after this plan was generated. Review and approve the updated scope in Step 4 first."
+                : !planApproved
+                  ? "Freeze the updated plan by approving the updated project scope in Step 4."
+                  : !allGroupsApproved && !canApprove
+                    ? "Your role cannot approve developer instructions. Ask a workspace owner or admin."
                     : undefined
-          }
-          status={
-            allGroupsApproved && planApproved && !planStale
-              ? `Development plan ready · plan v${plan?.version ?? session?.plan_version ?? 1} · SRS v${approvedSrs.version} · all 7 instructions approved.`
-              : "Per-group versions and approvals are preserved — approving the plan freezes each remaining draft group through the existing approval API."
-          }
-        />
-      }
+            }
+            status={
+              approvingPlan
+                ? approveProgress || "Approving remaining developer instructions…"
+                : busy === "generate"
+                  ? "Generating 7 developer instruction groups from the approved SRS…"
+                  : isReady
+                    ? `Development plan ready · plan v${plan?.version ?? session?.plan_version ?? 1} · SRS v${approvedSrs.version} · all 7 instructions approved.`
+                    : needsGenerate
+                      ? "Click Generate 7 instructions to prepare the plan without scrolling."
+                      : canQuickApprove
+                        ? `One click approves all ${pendingGroups.length} remaining group${pendingGroups.length === 1 ? "" : "s"} and moves straight to Step 7.`
+                        : "Approve the plan to unlock Step 7."
+            }
+          />
+        );
+      })()}
     >
       {notice && (
         <Notice tone="green" title="Saved">
@@ -993,16 +1024,23 @@ export function Step6Plan({
         </SectionCard>
       )}
 
-      {/* Plan checklist */}
-      <SectionCard
-        title={
-          <span className="flex items-center gap-2">
-            <Layers size={17} className="text-violet-600" aria-hidden="true" /> Implementation plan checklist
+      {/* Plan checklist (collapsed by default so users can proceed in 1 click without scrolling) */}
+      <details className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+        <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900">
+              <Layers size={17} className="text-violet-600" aria-hidden="true" /> Detailed implementation checklist ({PLAN_SECTIONS.length} sections)
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500">
+              Optional technical breakdown generated from baseline v{baselineVersion} and SRS v{approvedSrs.version}. Click to inspect or skip straight to Build.
+            </p>
+          </div>
+          <span className="rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 transition group-open:bg-violet-50 group-open:text-violet-700">
+            <span className="group-open:hidden">Show checklist</span>
+            <span className="hidden group-open:inline">Hide checklist</span>
           </span>
-        }
-        subtitle={`Generated from baseline v${baselineVersion} and approved SRS v${approvedSrs.version}${plan?.generated_at ? ` on ${formatDateTime(plan.generated_at)}` : ""}.`}
-      >
-        <ol className="space-y-3">
+        </summary>
+        <ol className="mt-4 space-y-3">
           {PLAN_SECTIONS.map((section, sectionIndex) => {
             const list = arr(section.key);
             const extended = expandedSections[section.key];
@@ -1058,7 +1096,7 @@ export function Step6Plan({
             );
           })}
         </ol>
-      </SectionCard>
+      </details>
 
       {/* Developer instructions */}
       <SectionCard

@@ -376,27 +376,38 @@ INDEX_HTML = """<!DOCTYPE html>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-mark"><span class="brand-dot"></span><span>__PROJECT_NAME__</span></div>
+      <span class="pill-badge">Approved Blueprint</span>
+    </div>
+  </div>
   <main class="shell">
     <header class="hero">
-      <p class="eyebrow">Generated from an approved BriefReady baseline</p>
+      <p class="eyebrow">BriefReady Studio</p>
       <h1 id="project-title">__PROJECT_NAME__</h1>
-      <p id="project-description" class="muted">__PROJECT_DESCRIPTION__</p>
+      <p id="project-description" class="subtitle">__PROJECT_DESCRIPTION__</p>
     </header>
     <section class="grid">
       <article class="card">
-        <h2>Confirmed scope</h2>
+        <div class="card-head">
+          <h2>Confirmed scope</h2>
+          <p class="muted">Everything agreed for this release.</p>
+        </div>
         <ul id="feature-list" class="feature-list"></ul>
       </article>
       <article class="card">
-        <h2>Working items</h2>
-        <p class="muted">A real API-backed CRUD slice generated for this project.</p>
+        <div class="card-head">
+          <h2>Working items</h2>
+          <p class="muted">Live API-backed workspace with instant persistence.</p>
+        </div>
         <form id="item-form" class="item-form">
           <label class="sr-only" for="item-input">Item title</label>
-          <input id="item-input" name="title" placeholder="Add a working item" autocomplete="off" />
+          <input id="item-input" name="title" placeholder="Add a new item…" autocomplete="off" />
           <button type="submit">Add</button>
         </form>
         <p id="error" class="error" role="alert" hidden></p>
-        <p id="empty-state" class="empty">No items yet. Add the first one above.</p>
+        <p id="empty-state" class="empty">No items yet. Add your first item above.</p>
         <ul id="item-list" class="item-list"></ul>
       </article>
     </section>
@@ -406,33 +417,156 @@ INDEX_HTML = """<!DOCTYPE html>
 </html>
 """
 
-STYLES_CSS = """:root { color-scheme: light; --ink: #172033; --muted: #667085; --line: #e4e7ec; --brand: #4338ca; --bg: #f6f7fb; }
+STYLES_CSS = """:root {
+  color-scheme: light;
+  --bg: #f5f5f7;
+  --surface: #ffffff;
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --line: rgba(0, 0, 0, 0.08);
+  --accent: #0071e3;
+  --accent-hover: #0077ed;
+  --soft-bg: #f2f2f7;
+  --danger: #d92d20;
+  --danger-bg: #fef3f2;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.04);
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-.shell { max-width: 980px; margin: 0 auto; padding: 48px 20px; }
-.hero { margin-bottom: 28px; }
-.eyebrow { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); }
-h1 { margin: 0 0 10px; font-size: clamp(30px, 5vw, 46px); letter-spacing: -.03em; }
-h2 { margin: 0 0 12px; font-size: 18px; }
-.muted { color: var(--muted); line-height: 1.6; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-.card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 22px; box-shadow: 0 8px 24px rgba(16, 24, 40, .05); }
-.feature-list { margin: 0; padding-left: 20px; line-height: 1.8; }
-.item-form { display: flex; gap: 8px; margin: 16px 0 10px; }
-.item-form input { flex: 1; min-width: 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; }
-button { border: 0; border-radius: 10px; padding: 10px 14px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-button:hover { filter: brightness(1.05); }
-button.danger { background: #b42318; }
-.item-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
-.item { display: flex; align-items: center; justify-content: space-between; gap: 10px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  color: var(--ink);
+  background: radial-gradient(circle at top center, #ffffff 0%, var(--bg) 52%);
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: saturate(180%) blur(18px);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  background: rgba(255, 255, 255, 0.78);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand-mark { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; letter-spacing: -0.015em; }
+.brand-dot { width: 10px; height: 10px; border-radius: 999px; background: linear-gradient(135deg, #0071e3, #5e5ce6); }
+.pill-badge {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--soft-bg);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.shell { max-width: 1040px; margin: 0 auto; padding: 52px 24px 72px; }
+.hero { max-width: 720px; margin-bottom: 36px; }
+.eyebrow { margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+h1 { margin: 0 0 12px; font-size: clamp(32px, 5vw, 48px); font-weight: 700; line-height: 1.08; letter-spacing: -0.035em; color: var(--ink); }
+.subtitle { margin: 0; font-size: 17px; line-height: 1.55; color: var(--muted); font-weight: 400; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; align-items: start; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+.card-head { margin-bottom: 18px; }
+h2 { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+.muted { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.feature-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.feature-list li {
+  position: relative;
+  padding: 12px 14px 12px 36px;
+  background: var(--bg);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.feature-list li::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: #34c759;
+  box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.16);
+}
+.item-form { display: flex; gap: 8px; margin: 0 0 14px; }
+.item-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.item-form input:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.14);
+}
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.18s ease, transform 0.12s ease;
+}
+button:hover { background: var(--accent-hover); }
+button:active { transform: scale(0.98); }
+.item-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.item-title { font-size: 14px; font-weight: 500; line-height: 1.4; }
 .item-title.done { text-decoration: line-through; color: var(--muted); }
-.item-actions { display: flex; gap: 6px; }
-.item-actions button { padding: 6px 10px; font-size: 12px; background: #eef2ff; color: #3730a3; }
-.item-actions button.danger { background: #fee4e2; color: #b42318; }
-.error { color: #b42318; font-size: 13px; }
-.empty { color: var(--muted); font-size: 13px; }
+.item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.item-actions button { padding: 6px 12px; font-size: 12px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.item-actions button:hover { background: var(--soft-bg); }
+.item-actions button.danger { background: var(--danger-bg); color: var(--danger); border-color: rgba(217, 45, 32, 0.15); }
+.error { margin: 8px 0 0; color: var(--danger); font-size: 13px; }
+.empty { margin: 8px 0 0; color: var(--muted); font-size: 13px; text-align: center; padding: 18px 12px; border: 1px dashed var(--line); border-radius: 14px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (max-width: 520px) { .shell { padding: 28px 14px; } .item { align-items: flex-start; flex-direction: column; } }
+@media (max-width: 600px) {
+  .topbar-inner { padding: 12px 16px; }
+  .shell { padding: 32px 16px 56px; }
+  .card { padding: 20px; border-radius: 18px; }
+  .item { align-items: flex-start; flex-direction: column; }
+}
 """
 
 TEST_JS = """'use strict';
@@ -1734,6 +1868,18 @@ def proxy_preview_request(
     return upstream.content, upstream.status_code, out_headers
 
 
+def _is_preview_healthy(url: str, timeout: float = 0.8) -> bool:
+    """Return True if the preview server responds 200 on /health (or / as fallback)."""
+    for probe in (f"{url}/health", f"{url}/"):
+        try:
+            response = httpx.get(probe, timeout=timeout)
+            if response.status_code == 200:
+                return True
+        except Exception:
+            continue
+    return False
+
+
 def start_preview(db: Session, project_id: str, build_id: str | None = None) -> dict[str, Any]:
     project = ps.ensure_project(db, project_id=project_id, create_if_missing=False)
     if build_id:
@@ -1770,13 +1916,10 @@ def start_preview(db: Session, project_id: str, build_id: str | None = None) -> 
     while time.monotonic() < deadline:
         if proc.poll() is not None:
             break
-        try:
-            response = httpx.get(f"{url}/health", timeout=0.8)
-            if response.status_code == 200 and response.json().get("status") == "ok":
-                healthy = True
-                break
-        except Exception:
-            time.sleep(0.2)
+        if _is_preview_healthy(url, timeout=0.8):
+            healthy = True
+            break
+        time.sleep(0.2)
     log_handle.close()
     logs = log_path.read_text(encoding="utf-8", errors="replace")[-4000:]
     if not healthy:
@@ -1813,11 +1956,7 @@ def preview_status(db: Session, project_id: str) -> dict[str, Any]:
         alive = _pid_alive(row.pid)
         healthy = False
         if alive:
-            try:
-                response = httpx.get(f"{row.url}/health", timeout=1.0)
-                healthy = response.status_code == 200 and response.json().get("status") == "ok"
-            except Exception:
-                healthy = False
+            healthy = _is_preview_healthy(row.url, timeout=1.0)
         if healthy:
             row.last_health = _now()
         elif not alive:
