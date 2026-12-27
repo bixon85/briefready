@@ -20,11 +20,13 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app import models
+from app.database import SessionLocal
 from app.services.questions import (
     categorize_question,
     generate_contextual_questions,
     generate_follow_up_question,
 )
+from app.services.questions import generate_llm_questions
 
 
 def _now() -> str:
@@ -39,12 +41,36 @@ def _question_category(question) -> str:
     """Return the stored SRS category, classifying legacy 'general' rows."""
     if question.category and question.category != "general":
         return question.category
-    return categorize_question(question.text) or "general"
+    q_lower = (question.text or "").lower()
+    if any(w in q_lower for w in ["platform", "web", "mobile", "ios", "android", "desktop", "browser"]):
+        return "platform"
+    if any(w in q_lower for w in ["concurrent", "load", "scale", "performance", "capacity"]):
+        return "performance"
+    if any(w in q_lower for w in ["date", "milestone", "deadline", "timeline", "when"]):
+        return "timeline"
+    if any(w in q_lower for w in ["hard requirement", "nice-to-have", "constraint", "must-have", "cannot be met"]):
+        return "constraints"
+    if any(w in q_lower for w in ["payment", "pay", "subscription", "money", "price", "gateway", "stripe", "paypal", "razorpay"]):
+        return "payments"
+    if any(w in q_lower for w in ["quality", "resolution", "4k", "1080", "720p", "bitrate"]):
+        return "quality"
+    if any(w in q_lower for w in ["offline", "download", "save", "local"]):
+        return "offline"
+    if any(w in q_lower for w in ["auth", "login", "sign in", "sign up", "register", "password"]):
+        return "authentication"
+    if any(w in q_lower for w in ["user", "role", "admin", "customer", "who", "responsible", "persona", "audience"]):
+        return "users"
+    if any(w in q_lower for w in ["measure", "accept", "target", "criterion", "success", "acceptable"]):
+        return "acceptance"
+    if any(w in q_lower for w in ["feature", "function", "module", "workflow", "flow", "screen", "page", "capability", "should", "do for the user"]):
+        return "functionality"
+    return "general"
 
 
 # ---------------------------------------------------------------------------
 # Stopping criteria constants
 # ---------------------------------------------------------------------------
+
 MAX_TOTAL_QUESTIONS = 10
 MAX_ROUNDS = 3
 
@@ -104,9 +130,9 @@ class QuestionLoopService:
         persisted: list[dict[str, Any]] = []
         if analysis_id:
             for q in contextual:
-                category = categorize_question(q["text"])
+                category = q.get("category") or categorize_question(q["text"])
                 if category == "general":
-                    category = q.get("category") or "general"
+                    category = "general"
                 row = models.Question(
                     id=q["id"],
                     analysis_id=analysis_id,
@@ -138,7 +164,7 @@ class QuestionLoopService:
         session.updated_at = _now()
         db.commit()
 
-        return QuestionLoopService._session_summary(db, session, persisted)
+        return QuestionLoopService._session_summary(db, session, contextual)
 
     # ------------------------------------------------------------------
     # Get next batch of questions (follow-ups from previous answers)
@@ -223,12 +249,6 @@ class QuestionLoopService:
                 .limit(3)
                 .all()
             )
-            existing_texts = {
-                (text or "").strip().lower()
-                for (text,) in db.query(models.Question.text)
-                .filter(models.Question.analysis_id == session.analysis_id)
-                .all()
-            }
 
             followups: list[dict[str, Any]] = []
             raw_text = session.request.original_text if session.request else ""
@@ -242,9 +262,13 @@ class QuestionLoopService:
                 )
                 if not fu:
                     continue
-                if fu.strip().lower() in existing_texts:
+                if fu.strip().lower() in {
+                    (text or "").strip().lower()
+                    for (text,) in db.query(models.Question.text)
+                    .filter(models.Question.analysis_id == session.analysis_id)
+                    .all()
+                }:
                     continue
-                existing_texts.add(fu.strip().lower())
                 followups.append(
                     {
                         "id": f"fu_{uuid.uuid4().hex[:8]}",
@@ -287,7 +311,7 @@ class QuestionLoopService:
                     "total_asked": session.total_questions_asked,
                 }
 
-            # No follow-ups either; stop with the most useful reason
+            # No follow-ups either; check readiness and stop
             should_stop, reason = QuestionLoopService._check_stops(db, session)
             final_reason = (
                 reason
@@ -357,7 +381,7 @@ class QuestionLoopService:
         # Track which SRS categories this answer covers. Prefer the stored
         # category (assigned when the question was generated) and fall back
         # to classifying the question text.
-        cat = question.category if question.category and question.category != "general" else categorize_question(question.text)
+        cat = question.category if question.category and question.category != "general" else _question_category(question)
         question.category = cat
         covered = json.loads(session.categories_covered_json or "[]")
         if answer_text and cat and cat not in covered:

@@ -22,7 +22,7 @@ from app.services.equivalence import compare_analyses
 from app.services.pipeline import analyze
 from app.services import scope_ledger, scope_comparison, usage_tracking
 from app.services.question_loop import QuestionLoopService
-from app.services.questions import categorize_question
+
 
 router = APIRouter(prefix="/api")
 settings = get_settings()
@@ -504,7 +504,7 @@ def get_analysis(request_id: str, db: Session = Depends(get_db)) -> dict[str, An
                 "category": (
                     q.category
                     if q.category and q.category != "general"
-                    else (categorize_question(q.text) or "general")
+                    else ("general")  # categorization handled by question loop
                 ),
                 "priority": q.priority or "planning",
                 "source": "contextual",
