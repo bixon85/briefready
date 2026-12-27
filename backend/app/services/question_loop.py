@@ -1,6 +1,6 @@
 """Question Loop Service: manages the adaptive question-asking loop.
 
-The loop asks contextual questions based on extracted requirements,
+The loop asks questions based on extracted requirements,
 processes user answers, generates follow-ups, and decides when to stop
 based on:
   1. User explicitly requesting SRS generation
@@ -116,15 +116,32 @@ class QuestionLoopService:
         db.commit()
         db.refresh(session)
 
-        # Generate initial contextual questions from extracted requirements.
-        contextual = generate_contextual_questions(
-            user_text=raw_text,
-            extracted_requirements=extracted_requirements,
-            existing_questions=existing_questions,
-            max_questions=MAX_TOTAL_QUESTIONS,
-        )
+        # Generate initial questions: try LLM first, fall back to contextual.
+        # This ensures project-specific questions when Gemini is configured,
+        # and graceful fallback when it's not.
+        llm_questions = None
+        try:
+            llm_questions = generate_llm_questions(
+                user_text=raw_text,
+                extracted_requirements=extracted_requirements,
+                already_asked=existing_questions,
+                max_questions=MAX_TOTAL_QUESTIONS,
+            )
+        except Exception as e:
+            print(f"LLM question generation failed: {e}")
 
-        # Persist contextual questions as Question rows so they can be
+        if llm_questions is None or len(llm_questions) == 0:
+            # Fallback to contextual generation (works without LLM key)
+            contextual = generate_contextual_questions(
+                user_text=raw_text,
+                extracted_requirements=extracted_requirements,
+                existing_questions=existing_questions,
+                max_questions=MAX_TOTAL_QUESTIONS,
+            )
+        else:
+            contextual = llm_questions
+
+        # Persist questions as Question rows so they can be
         # answered and tracked through the loop. Only persist when we have a
         # real analysis to attach them to (the FK requires it).
         persisted: list[dict[str, Any]] = []
@@ -150,7 +167,7 @@ class QuestionLoopService:
 
         # Mark round 1 as started. Count every question attached to this
         # analysis (including the analysis pipeline's own questions), not just
-        # the contextual ones added above.
+        # the LLM-generated ones added above.
         db.flush()
         total_for_analysis = (
             db.query(models.Question)

@@ -227,24 +227,29 @@ def generate_llm_questions(
             return _fallback_questions(user_text, extracted_requirements, asked_set, max_questions)
 
         # The gateway may return a structured response; extract the questions
+        questions_data: list[Any] = []
         if hasattr(result, "structured") and result.structured:
-            questions_data = result.structured
+            questions_data = result.structured if isinstance(result.structured, list) else [result.structured]
         elif hasattr(result, "text") and result.text:
             # Try to parse the text as JSON array
             try:
                 questions_data = json.loads(result.text)
             except Exception:
-                questions_data = _parse_llm_text(result.text)
+                questions_data = []
+        elif isinstance(result, str):
+            questions_data = _parse_llm_text(result)
         else:
-            questions_data = _parse_llm_text(result) if isinstance(result, str) else [result]
+            questions_data = [result] if result else []
+
+        # Ensure we have a list
+        if not isinstance(questions_data, list):
+            questions_data = []
 
         # Ensure we have exactly 15 questions
-        if isinstance(questions_data, list) and len(questions_data) >= max_questions:
+        if len(questions_data) >= max_questions:
             selected = questions_data[:max_questions]
-        elif isinstance(questions_data, list):
-            selected = questions_data + _fill_questions(max_questions - len(questions_data), asked_set)
         else:
-            selected = _fill_questions(max_questions, asked_set)
+            selected = questions_data + _fill_questions(max_questions - len(questions_data), asked_set)
 
         # Convert to the expected output format
         result_questions = []
@@ -295,7 +300,7 @@ def generate_llm_questions(
         return final[:max_questions]
 
     except Exception as e:
-        # If LLM fails, fall back to contextual questions
+        # If LLM fails, fall back to contextual questions (do not raise)
         print(f"LLM question generation failed: {e}")
         return _fallback_questions(user_text, extracted_requirements, asked_set, max_questions)
 
