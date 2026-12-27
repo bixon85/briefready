@@ -441,28 +441,52 @@ def generate_llm_questions(
             if len(cleaned) >= max_questions:
                 return cleaned[:max_questions]
             if cleaned:
-                # Top up ONLY if Gemini returned fewer than requested after dedupe
-                topup = _fallback_questions(
+                # Top up ONLY if LLM returned fewer than requested after dedupe
+                has_struct = any(q.get("category") == "structure_pages" or is_structure_question(q["text"]) for q in cleaned)
+                seen_now = asked_set | {q["text"].lower() for q in cleaned}
+                stored_topup = _stored_questions_for_topic(
+                    db=db,
                     user_text=user_text,
-                    extracted_requirements=extracted_requirements,
-                    asked_set=asked_set | {q["text"].lower() for q in cleaned},
+                    asked_set=seen_now,
                     max_questions=max_questions - len(cleaned),
-                    has_structure_question=any(q.get("category") == "structure_pages" or is_structure_question(q["text"]) for q in cleaned),
+                    has_structure_question=has_struct,
                 )
-                combined = cleaned + topup
+                combined = cleaned + stored_topup
+                if len(combined) < max_questions:
+                    has_struct = has_struct or any(q.get("category") == "structure_pages" or is_structure_question(q["text"]) for q in stored_topup)
+                    topup = _fallback_questions(
+                        user_text=user_text,
+                        extracted_requirements=extracted_requirements,
+                        asked_set=seen_now | {q["text"].lower() for q in stored_topup},
+                        max_questions=max_questions - len(combined),
+                        has_structure_question=has_struct,
+                    )
+                    combined = combined + topup
                 return _reindex_questions(combined[:max_questions])
     except Exception as exc:  # noqa: BLE001 - never break analysis
         print(f"LLM question generation failed: {exc}")
 
-    return _reindex_questions(
-        _fallback_questions(
-            user_text=user_text,
-            extracted_requirements=extracted_requirements,
-            asked_set=asked_set,
-            max_questions=max_questions,
-            has_structure_question=False,
-        )
+    # Tier 3: Reuse stored LLM-generated questions from matching past projects
+    # before falling back to deterministic rule-based questions (Tier 4).
+    stored = _stored_questions_for_topic(
+        db=db,
+        user_text=user_text,
+        asked_set=asked_set,
+        max_questions=max_questions,
+        has_structure_question=False,
     )
+    if len(stored) >= max_questions:
+        return _reindex_questions(stored[:max_questions])
+
+    has_struct = any(q.get("category") == "structure_pages" or is_structure_question(q["text"]) for q in stored)
+    fallback = _fallback_questions(
+        user_text=user_text,
+        extracted_requirements=extracted_requirements,
+        asked_set=asked_set | {q["text"].lower() for q in stored},
+        max_questions=max_questions - len(stored),
+        has_structure_question=has_struct,
+    )
+    return _reindex_questions((stored + fallback)[:max_questions])
 
 
 def _reindex_questions(questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
@@ -482,6 +506,125 @@ def _reindex_questions(questions: list[dict[str, Any]]) -> list[dict[str, Any]]:
             }
         )
     return result
+
+
+# ---------------------------------------------------------------------------
+# Tier 3: Reuse stored LLM questions from matching past projects (DB cache)
+# ---------------------------------------------------------------------------
+
+_TOPIC_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "over", "also",
+    "want", "build", "create", "make", "need", "app", "application", "web",
+    "website", "system", "platform", "users", "user", "allow", "lets", "let",
+    "should", "will", "can", "feature", "features", "like", "using", "about",
+    "their", "have", "please", "project", "tool", "software",
+}
+
+
+def _topic_tokens(text: str) -> set[str]:
+    return {
+        tok
+        for tok in re.findall(r"[a-z0-9]+", (text or "").lower())
+        if len(tok) >= 3 and tok not in _TOPIC_STOPWORDS
+    }
+
+
+def _stored_questions_for_topic(
+    db: Any,
+    user_text: str,
+    asked_set: set[str],
+    max_questions: int,
+    has_structure_question: bool = False,
+) -> list[dict[str, Any]]:
+    """Reuse previously stored LLM-generated questions from similar projects.
+
+    Only runs when the live LLM chain (Gemini -> OpenAI) fails or returns fewer
+    than ``max_questions``. Never mixes unrelated domains: requires at least 2
+    shared domain keywords between the new request and the stored project.
+    """
+    if db is None or max_questions <= 0:
+        return []
+    target_tokens = _topic_tokens(user_text)
+    if len(target_tokens) < 2:
+        return []
+
+    try:
+        from app import models
+
+        recent_rows = (
+            db.query(models.Analysis, models.Request.original_text, models.Request.title)
+            .join(models.Request, models.Request.id == models.Analysis.request_id)
+            .order_by(models.Analysis.created_at.desc())
+            .limit(40)
+            .all()
+        )
+    except Exception:  # noqa: BLE001 - safe fallback if DB lookup fails
+        return []
+
+    scored_candidates: list[tuple[int, dict[str, Any]]] = []
+    for analysis, req_text, req_title in recent_rows:
+        candidate_tokens = _topic_tokens(f"{req_title or ''} {req_text or ''}")
+        overlap = len(target_tokens & candidate_tokens)
+        if overlap < 2:
+            continue
+        try:
+            payload = json.loads(analysis.result_json or "{}")
+        except (TypeError, ValueError):
+            continue
+        ql = payload.get("question_loop") if isinstance(payload, dict) else None
+        qs = (ql or {}).get("questions") if isinstance(ql, dict) else None
+        if not isinstance(qs, list):
+            continue
+        for item in qs:
+            if not isinstance(item, dict):
+                continue
+            src = str(item.get("source") or "").lower()
+            if src not in {"llm", "stored_llm"}:
+                continue
+            text = str(item.get("text") or "").strip()
+            if not text:
+                continue
+            scored_candidates.append((overlap, item))
+
+    if not scored_candidates:
+        return []
+
+    scored_candidates.sort(key=lambda pair: pair[0], reverse=True)
+    reused: list[dict[str, Any]] = []
+    seen = set(asked_set)
+    struct_used = has_structure_question
+
+    for _, item in scored_candidates:
+        if len(reused) >= max_questions:
+            break
+        text = str(item.get("text") or "").strip()
+        key = text.lower()
+        if not text or key in seen:
+            continue
+        cat = str(item.get("category") or categorize_question(text))
+        is_struct = cat == "structure_pages" or is_structure_question(text)
+        if is_struct and struct_used:
+            continue
+        if is_struct:
+            struct_used = True
+        seen.add(key)
+        raw_opts = item.get("options") if isinstance(item.get("options"), list) else []
+        reused.append(
+            {
+                "id": f"stored_{uuid.uuid4().hex[:8]}",
+                "text": text,
+                "category": cat,
+                "priority": str(item.get("priority") or "planning"),
+                "rationale": str(item.get("rationale") or "Reused from a matching stored project question bank."),
+                "options": [str(o) for o in raw_opts if str(o).strip()][:5],
+                "source": "stored_llm",
+                "evidence": [],
+                "status": "open",
+                "resolved": False,
+                "answer": "",
+            }
+        )
+    return reused
 
 
 # ---------------------------------------------------------------------------

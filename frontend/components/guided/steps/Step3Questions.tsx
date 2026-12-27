@@ -1146,8 +1146,12 @@ export function Step3Questions({
             <Badge tone={entry.required ? "amber" : "slate"}>{entry.required ? "Required (Q1–Q5)" : "Optional"}</Badge>
           )}
           {entry.originSource && (
-            <Badge tone={isLlmOrigin(entry.originSource) ? "green" : "slate"}>
-              {isLlmOrigin(entry.originSource) ? "Gemini AI" : "Rule-based"}
+            <Badge tone={isLlmOrigin(entry.originSource) ? "green" : entry.originSource === "stored_llm" ? "violet" : "slate"}>
+              {isLlmOrigin(entry.originSource)
+                ? "Gemini AI"
+                : entry.originSource === "stored_llm"
+                  ? "Saved AI bank"
+                  : "Rule-based"}
             </Badge>
           )}
           {entry.question?.priority && <span className="text-xs text-slate-400">Priority: {humanize(entry.question.priority)}</span>}
