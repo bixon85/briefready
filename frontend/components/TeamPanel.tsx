@@ -349,6 +349,11 @@ export function TeamPanel({
       </div>
 
       <div className="thin-scroll min-h-0 flex-1 overflow-y-auto p-5">
+        {me.user.id === "local-owner" && (
+          <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-800">
+            <strong>Local single-user mode.</strong> To create shared workspaces, invite teammates, or record per-user activity history, open the Account menu and click <strong>Sign out</strong> to sign in or register an account.
+          </div>
+        )}
         {error && (
           <div role="alert" className="mb-3 flex items-start gap-2 rounded-lg bg-rose-50 p-3 text-[11.5px] text-rose-700">
             <AlertTriangle size={13} className="mt-0.5 shrink-0" />
@@ -694,19 +699,34 @@ export function TeamPanel({
               >
                 {auditLoading ? <Loader2 size={12} className="animate-spin" /> : <RefreshCw size={12} />} Refresh
               </button>
-              {audit && (
-                <span
-                  data-testid="audit-chain-status"
-                  className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10.5px] font-semibold ${
-                    audit.verification.valid ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700"
-                  }`}
-                >
-                  {audit.verification.valid ? <CheckCircle2 size={12} /> : <AlertTriangle size={12} />}
-                  {audit.verification.valid
-                    ? `Hash chain verified · ${audit.verification.event_count} event(s)`
-                    : `Hash chain broken at ${audit.verification.broken_at}`}
-                </span>
-              )}
+              {audit && (() => {
+                const hasHashes = audit.events.some((ev) => Boolean(ev.event_hash));
+                return (
+                  <span
+                    data-testid="audit-chain-status"
+                    className={`flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[10.5px] font-semibold ${
+                      !hasHashes
+                        ? "bg-slate-100 text-slate-600"
+                        : audit.verification.valid
+                          ? "bg-emerald-50 text-emerald-700"
+                          : "bg-rose-50 text-rose-700"
+                    }`}
+                  >
+                    {!hasHashes ? (
+                      <History size={12} />
+                    ) : audit.verification.valid ? (
+                      <CheckCircle2 size={12} />
+                    ) : (
+                      <AlertTriangle size={12} />
+                    )}
+                    {!hasHashes
+                      ? `Activity history · ${audit.events.length} event(s)`
+                      : audit.verification.valid
+                        ? `Hash chain verified · ${audit.verification.event_count} event(s)`
+                        : `Hash chain broken at ${audit.verification.broken_at}`}
+                  </span>
+                );
+              })()}
               {audit?.verification.chain_head && (
                 <span className="font-mono text-[9.5px] text-slate-400">
                   head {audit.verification.chain_head.slice(0, 16)}…

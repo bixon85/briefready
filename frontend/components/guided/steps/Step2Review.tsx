@@ -541,6 +541,17 @@ export function Step2Review({
   }
 
   const projectType = analysis.project_overview?.project_type || "Software application";
+  const detectedLang = analysis.language?.code || "";
+  const detectedDomain = analysis.project_profile?.primary_domain || analysis.project_overview?.primary_domain || "";
+  const langLabel =
+    detectedLang === "hi" ? "Hindi" :
+    detectedLang === "mr" ? "Marathi" :
+    detectedLang === "hi_roman" ? "Hinglish" :
+    detectedLang === "en" ? "English" :
+    detectedLang === "ar" ? "Arabic" :
+    detectedLang === "es" ? "Spanish" :
+    detectedLang === "ja" ? "Japanese" :
+    detectedLang ? detectedLang.toUpperCase() : "";
   const decisionsCount = openQuestions.length || analysis.summary?.open_question_count || 0;
   const confirmedCount = grouped.confirmed.length;
   const unclearCount = grouped.unclear.length;
@@ -596,6 +607,16 @@ export function Step2Review({
           <Badge tone="violet" icon>
             {projectType}
           </Badge>
+          {langLabel && (
+            <Badge tone="slate">
+              {langLabel}{analysis.language?.mixed_language ? " · mixed" : ""}
+            </Badge>
+          )}
+          {detectedDomain && detectedDomain !== "generic" && (
+            <Badge tone="green">
+              Domain: {humanize(detectedDomain)}
+            </Badge>
+          )}
           <span className="text-sm font-semibold text-slate-700">
             {confirmedCount} confirmed <span className="text-slate-300">·</span> {unclearCount} unclear <span className="text-slate-300">·</span> {decisionsCount} decision{decisionsCount === 1 ? "" : "s"} to ask
           </span>

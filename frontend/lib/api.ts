@@ -549,13 +549,13 @@ export const api = {
     }));
   },
 
-  updateMemberRole: async (workspaceId: string, userId: string, role: string): Promise<WorkspaceMember> => {
-    const members = await api.listMembers(workspaceId);
-    const target = members.find((m) => m.user_id === userId) || members[0];
-    return { ...target, role, role_label: ROLE_LABELS[role] || role };
+  updateMemberRole: async (_workspaceId: string, _userId: string, _role: string): Promise<WorkspaceMember> => {
+    throw new ApiError("Changing member roles is not supported by this backend build yet.", 501);
   },
 
-  removeMember: async (_workspaceId: string, _userId: string) => ({ removed: false }),
+  removeMember: async (_workspaceId: string, _userId: string) => {
+    throw new ApiError("Removing workspace members is not supported by this backend build yet.", 501);
+  },
 
   listInvitations: async (workspaceId: string): Promise<InvitationRecord[]> => {
     if (!getAuthToken() || workspaceId === LOCAL_WS_ID) return [];
@@ -598,7 +598,9 @@ export const api = {
     };
   },
 
-  revokeInvitation: async (_workspaceId: string, _invitationId: string) => ({ revoked: false }),
+  revokeInvitation: async (_workspaceId: string, _invitationId: string) => {
+    throw new ApiError("Revoking invitations is not supported by this backend build yet.", 501);
+  },
 
   getProjectAccess: async (projectId: string): Promise<ProjectAccessResponse> => {
     const token = getAuthToken();
@@ -860,7 +862,14 @@ export const api = {
   },
 
   finalizeScopeChange: async (changeSetId: string, _reason: string): Promise<ScopeChangeSet> => {
-    // Parent backend persists each item decision immediately on /review; return the refreshed set.
+    const reqId = changeSetRequestMap.get(changeSetId);
+    if (reqId) {
+      const current = await api.getScopeChange(changeSetId);
+      if (current.accepted_count > 0 && current.pending_decisions === 0) {
+        await api.approve(reqId);
+      }
+      return api.getScopeChange(changeSetId);
+    }
     return api.getScopeChange(changeSetId);
   },
 
