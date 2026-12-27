@@ -43,6 +43,10 @@ interface QueueEntry {
   options: Option[];
   multi: boolean;
   retired?: boolean;
+  batch?: number;
+  position?: number;
+  required?: boolean;
+  originSource?: string;
 }
 
 interface QuestionDraft {
@@ -147,7 +151,13 @@ function domainCapabilities(domain: string): string[] {
   }
 }
 
-function optionValuesFromQuestion(text: string, analysis: Analysis | null, backendOptions: string[] | undefined, domain: string): { values: string[]; multi: boolean } {
+function optionValuesFromQuestion(
+  text: string,
+  analysis: Analysis | null,
+  backendOptions: string[] | undefined,
+  domain: string,
+  preferBackend = false,
+): { values: string[]; multi: boolean } {
   const lower = norm(text);
   const roles = uniq([
     ...((analysis?.project_overview?.roles || []) as string[]),
@@ -159,6 +169,12 @@ function optionValuesFromQuestion(text: string, analysis: Analysis | null, backe
   // Real backend choices always win over local fallbacks; a generic Yes/No
   // fallback is only used by the explicit yes/no branch below.
   const backendChoices = cleanBackend.length > 1 && !backendIsGenericYesNo ? cleanBackend : [];
+
+  // Single-shot Gemini questions return domain-tailored options directly —
+  // always surface them verbatim instead of replacing with generic heuristics.
+  if (preferBackend && backendChoices.length >= 2) {
+    return { values: uniq(backendChoices).slice(0, 6), multi: false };
+  }
 
   const addGeneric = (values: string[], multi = false) => ({ values, multi });
   const withBackend = (fallback: string[], multi = false) => addGeneric(backendChoices.length ? backendChoices : fallback, multi);
@@ -242,8 +258,14 @@ function optionValuesFromQuestion(text: string, analysis: Analysis | null, backe
   return addGeneric(["Follow the details already in my request", "Keep it simple for the first release", "Add this as a later enhancement"]);
 }
 
-function buildOptions(text: string, analysis: Analysis | null, backendOptions: string[] | undefined, domain: string): { options: Option[]; multi: boolean } {
-  const base = optionValuesFromQuestion(text, analysis, backendOptions, domain);
+function buildOptions(
+  text: string,
+  analysis: Analysis | null,
+  backendOptions: string[] | undefined,
+  domain: string,
+  preferBackend = false,
+): { options: Option[]; multi: boolean } {
+  const base = optionValuesFromQuestion(text, analysis, backendOptions, domain, preferBackend);
   const options: Option[] = base.values.map((value) => ({ value, label: value }));
   options.push({ value: OTHER, label: "Other", hint: "Type your own answer" });
   options.push({ value: NOT_SURE, label: "I am not sure yet", hint: "Keep this decision open for now" });
@@ -288,29 +310,120 @@ function planAnswerFor(answers: any[], questionId: string, text: string): any | 
   return null;
 }
 
+function isLlmOrigin(source?: string): boolean {
+  const s = norm(source || "");
+  return s === "llm" || s.includes("gemini") || s.includes("openai") || s.includes("anthropic");
+}
+
 function buildQueue(
   analysis: Analysis | null,
   session: any | null,
   domain: string,
-): { active: QueueEntry[]; history: QueueEntry[]; retiredCount: number } {
-  // Merge wecodecoders's 15-question Gemini question_loop alongside analysis.questions
-  // so every backend-generated question with its options & rationale appears in the
-  // exact 1-question-at-a-time guided Step 3 UI (deduped by id and text).
-  const loopQuestions = (analysis?.question_loop?.questions || []) as Question[];
-  const questions = [...(analysis?.questions || [])];
-  const baseIds = new Set(questions.map((q) => q.id));
-  const baseTexts = new Set(questions.map((q) => norm(q.text)));
-  for (const lq of loopQuestions) {
-    if (!lq?.id || !lq?.text) continue;
-    if (baseIds.has(lq.id) || baseTexts.has(norm(lq.text))) continue;
-    baseIds.add(lq.id);
-    baseTexts.add(norm(lq.text));
-    questions.push(lq);
-  }
-  const analysisIds = new Set(questions.map((q) => q.id));
-  const analysisTexts = new Set(questions.map((q) => norm(q.text)));
+): {
+  active: QueueEntry[];
+  history: QueueEntry[];
+  retiredCount: number;
+  isQuestionLoop: boolean;
+  requiredCount: number;
+  requiredAnsweredCount: number;
+  totalCount: number;
+  answeredCount: number;
+  batches: Array<{ batch: number; label: string; required: boolean; total: number; answered: number }>;
+} {
+  const loop = analysis?.question_loop;
+  const loopQuestions = Array.isArray(loop?.questions) ? loop!.questions! : [];
   const planAnswers: any[] = session?.answers || [];
   const planQuestions: any[] = session?.open_questions || [];
+
+  // Prefer the parent backend's single-shot 15-question Gemini set (5 per batch:
+  // Q1–Q5 required, Q6–Q10 optional, Q11–Q15 optional) so we never loop or show
+  // duplicate seeded Plan Mode questions.
+  if (loopQuestions.length > 0) {
+    const batchSize = loop?.batch_size || 5;
+    const requiredCount = Math.min(loopQuestions.length, loop?.required_count ?? 5);
+    const ordered = [...loopQuestions]
+      .map((q, idx) => ({ q, idx }))
+      .sort((a, b) => (a.q.position ?? a.idx + 1) - (b.q.position ?? b.idx + 1));
+
+    const analysisById = new Map((analysis?.questions || []).map((q) => [q.id, q]));
+    const active: QueueEntry[] = [];
+    const history: QueueEntry[] = [];
+    let requiredAnsweredCount = 0;
+    const batchStats = new Map<number, { total: number; answered: number; required: boolean }>();
+
+    for (const { q, idx } of ordered) {
+      const merged = { ...(analysisById.get(q.id) || {}), ...q };
+      const position = merged.position ?? idx + 1;
+      const batch = merged.batch ?? Math.floor(idx / batchSize) + 1;
+      const required = typeof merged.required === "boolean" ? merged.required : idx < requiredCount;
+      const planAnswer = planAnswerFor(planAnswers, merged.id, merged.text);
+      const rawAnswer = String(merged.answer || planAnswer?.answer || "").trim();
+      const answered = merged.status === "answered" || Boolean(merged.resolved) || Boolean(rawAnswer);
+      const deferred = answered && isDeferredAnswer(rawAnswer);
+      const backendOpts = Array.isArray(merged.options) && merged.options.length > 0
+        ? merged.options
+        : (planQuestions.find((item) => (item.question_id || item.id) === merged.id)?.options as string[] | undefined);
+      const built = buildOptions(merged.text, analysis, backendOpts, domain, true);
+
+      const stat = batchStats.get(batch) || { total: 0, answered: 0, required: batch === 1 };
+      stat.total += 1;
+      if (answered) {
+        stat.answered += 1;
+        if (required) requiredAnsweredCount += 1;
+      }
+      batchStats.set(batch, stat);
+
+      const entry: QueueEntry = {
+        key: `analysis:${merged.id}`,
+        source: "analysis",
+        id: merged.id,
+        text: merged.text,
+        question: merged,
+        persistedAnswer: answered ? rawAnswer : "",
+        deferred,
+        priority: merged.priority || (required ? "blocking" : "planning"),
+        reason: merged.rationale?.trim() || whyWeAsk(merged.text, merged.category),
+        options: built.options,
+        multi: built.multi,
+        batch,
+        position,
+        required,
+        originSource: merged.source || (String(merged.id).startsWith("llm_") ? "llm" : "contextual"),
+      };
+      if (answered) history.push(entry);
+      else active.push(entry);
+    }
+
+    const batches = Array.from(batchStats.entries())
+      .sort((a, b) => a[0] - b[0])
+      .map(([batch, stat]) => {
+        const start = (batch - 1) * batchSize + 1;
+        const end = Math.min(ordered.length, batch * batchSize);
+        return {
+          batch,
+          label: `Q${start}–Q${end}`,
+          required: batch === 1,
+          total: stat.total,
+          answered: stat.answered,
+        };
+      });
+
+    return {
+      active,
+      history,
+      retiredCount: 0,
+      isQuestionLoop: true,
+      requiredCount,
+      requiredAnsweredCount,
+      totalCount: ordered.length,
+      answeredCount: history.length,
+      batches,
+    };
+  }
+
+  const questions = analysis?.questions || [];
+  const analysisIds = new Set(questions.map((q) => q.id));
+  const analysisTexts = new Set(questions.map((q) => norm(q.text)));
 
   const active: QueueEntry[] = [];
   const history: QueueEntry[] = [];
@@ -325,10 +438,11 @@ function buildQueue(
     const planDeferred = Boolean(planAnswer && isDeferredAnswer(planAnswer.answer));
     const answered = question.status === "answered" || Boolean(question.resolved) || Boolean(String(question.answer || "").trim());
     const backendOptions = (
-      (question.options && question.options.length ? question.options : undefined) ||
-      (planQuestions.find((item) => (item.question_id || item.id) === question.id)?.options as string[] | undefined)
-    );
-    const built = buildOptions(question.text, analysis, backendOptions, domain);
+      Array.isArray(question.options) && question.options.length > 0
+        ? question.options
+        : planQuestions.find((item) => (item.question_id || item.id) === question.id)?.options
+    ) as string[] | undefined;
+    const built = buildOptions(question.text, analysis, backendOptions, domain, Boolean(question.options?.length));
     const entry: QueueEntry = {
       key: `analysis:${question.id}`,
       source: "analysis",
@@ -338,9 +452,10 @@ function buildQueue(
       persistedAnswer: answered ? String(question.answer || planAnswer?.answer || "") : planDeferred ? "Decide later" : "",
       deferred: !answered && planDeferred,
       priority: question.priority || "planning",
-      reason: question.rationale || whyWeAsk(question.text, question.category),
+      reason: question.rationale?.trim() || whyWeAsk(question.text, question.category),
       options: built.options,
       multi: built.multi,
+      originSource: question.source,
     };
     if (answered) history.push({ ...entry, deferred: false });
     else if (planDeferred) history.push({ ...entry, deferred: true });
@@ -397,7 +512,19 @@ function buildQueue(
       .sort((a, b) => (PRIORITY_ORDER[a.entry.priority.toLowerCase()] ?? 1) - (PRIORITY_ORDER[b.entry.priority.toLowerCase()] ?? 1) || a.index - b.index)
       .map((item) => item.entry);
 
-  return { active: sort(active), history: sort(history), retiredCount };
+  const sortedActive = sort(active);
+  const sortedHistory = sort(history);
+  return {
+    active: sortedActive,
+    history: sortedHistory,
+    retiredCount,
+    isQuestionLoop: false,
+    requiredCount: 0,
+    requiredAnsweredCount: sortedHistory.length,
+    totalCount: sortedActive.length + sortedHistory.length,
+    answeredCount: sortedHistory.length,
+    batches: [],
+  };
 }
 
 export function Step3Questions({
@@ -439,6 +566,7 @@ export function Step3Questions({
   const [syncingNote, setSyncingNote] = useState("");
   const [copiedQuestions, setCopiedQuestions] = useState(false);
   const currentKeyRef = useRef<string>("");
+  const creatingSessionRef = useRef(false);
   const flashTimer = useRef<number | null>(null);
   const copyTimer = useRef<number | null>(null);
 
@@ -455,12 +583,15 @@ export function Step3Questions({
     let sessionList: any[] = sessions || [];
     let warning = "";
     const editable = can("studio.edit") || can("brief.edit") || can("request.edit") || can("scope.propose");
-    if (sessionList.length === 0 && editable) {
+    if (sessionList.length === 0 && editable && !creatingSessionRef.current) {
+      creatingSessionRef.current = true;
       try {
         const created = await studioApi.createSession(projectId);
         sessionList = [created];
       } catch (err) {
         warning = `We could not start a planning session (${err instanceof Error ? err.message : "unknown error"}). Questions from your request can still be answered, but "I am not sure yet" needs a planning session.`;
+      } finally {
+        creatingSessionRef.current = false;
       }
     }
     return { requestRecord, analysisData, projectData, sessionData: sessionList[0] || null, warning };
@@ -520,7 +651,32 @@ export function Step3Questions({
   const current: QueueEntry | null = reviewEntry || remainingActive[0] || null;
   const isReview = Boolean(reviewEntry);
   const activeIndex = current && !isReview ? queue.active.findIndex((entry) => entry.key === current.key) : -1;
-  const questionCounter = current && !isReview && activeIndex >= 0 ? `Question ${activeIndex + 1} of ${queue.active.length}` : "";
+  const canStopAndContinue = !queue.isQuestionLoop || queue.requiredAnsweredCount >= queue.requiredCount;
+  const questionCounter =
+    current && !isReview
+      ? queue.isQuestionLoop && current.position
+        ? `Question ${current.position} of ${queue.totalCount} · Batch ${current.batch || 1} (${current.required ? "Required" : "Optional"})`
+        : activeIndex >= 0
+          ? `Question ${activeIndex + 1} of ${queue.active.length}`
+          : ""
+      : "";
+
+  const stopAndContinue = async () => {
+    if (!canStopAndContinue) {
+      setSaveError(`Please answer the first ${queue.requiredCount} required questions before continuing to scope.`);
+      return;
+    }
+    setSaving(true);
+    setSaveError("");
+    try {
+      if (session?.id) {
+        await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+      }
+      onContinue();
+    } finally {
+      setSaving(false);
+    }
+  };
 
   // Reset the local choice when the visible question changes.
   useEffect(() => {
@@ -602,16 +758,22 @@ export function Step3Questions({
 
       if (current.source === "analysis") {
         if (notSure) {
-          if (!session) throw new Error("A planning session is required to keep an answer as “I am not sure yet”.");
-          // Clear any earlier concrete answer so the analysis question truly stays unresolved.
-          if (previousValue && !isDeferredAnswer(previousValue) && !current.deferred) {
-            await api.answerQuestion(requestId, current.id, "");
+          if (queue.isQuestionLoop) {
+            await api.answerQuestion(requestId, current.id, "Decide later");
+          } else {
+            if (!session) throw new Error("A planning session is required to keep an answer as “I am not sure yet”.");
+            // Clear any earlier concrete answer so the analysis question truly stays unresolved.
+            if (previousValue && !isDeferredAnswer(previousValue) && !current.deferred) {
+              await api.answerQuestion(requestId, current.id, "");
+            }
           }
-          await studioApi.postPlanAnswer(projectId, session.id, {
-            question_id: current.id,
-            question: current.text,
-            answer: "Decide later",
-          });
+          if (session) {
+            await studioApi.postPlanAnswer(projectId, session.id, {
+              question_id: current.id,
+              question: current.text,
+              answer: "Decide later",
+            });
+          }
         } else {
           await api.answerQuestion(requestId, current.id, storedValue);
           if (session) {
@@ -777,9 +939,21 @@ export function Step3Questions({
           <GuidedFooter
             onBack={onBack}
             backLabel="Back"
-            onNext={onContinue}
+            onNext={() => void stopAndContinue()}
             nextLabel="Continue to confirm scope"
-            status={skippedEntries.length > 0 ? `${skippedEntries.length} question${skippedEntries.length === 1 ? "" : "s"} still open — unresolved answers stay clearly marked as needs confirmation.` : "All open questions are addressed."}
+            nextDisabled={!canStopAndContinue}
+            nextReason={
+              !canStopAndContinue
+                ? `Answer the first ${queue.requiredCount} required questions (${queue.requiredAnsweredCount}/${queue.requiredCount} done) before continuing.`
+                : undefined
+            }
+            status={
+              !canStopAndContinue
+                ? `${queue.requiredCount - queue.requiredAnsweredCount} required question${queue.requiredCount - queue.requiredAnsweredCount === 1 ? "" : "s"} still unanswered.`
+                : skippedEntries.length > 0
+                  ? `${skippedEntries.length} question${skippedEntries.length === 1 ? "" : "s"} still open — unresolved answers stay clearly marked as needs confirmation.`
+                  : "All open questions are addressed."
+            }
           />
         }
       >
@@ -882,7 +1056,7 @@ export function Step3Questions({
           onBack={onBack}
           backLabel="Back"
           onNext={() => void onContinueClick()}
-          nextLabel={isReview ? "Save changes" : remainingActive.length <= 1 && queue.active.length <= 1 ? "Review scope" : remainingActive.length <= 1 ? "Review scope" : "Next question"}
+          nextLabel={isReview ? "Save changes" : remainingActive.length <= 1 ? "Review scope" : "Next question"}
           busy={saving}
           nextDisabled={disabled || draft.selected.length === 0}
           nextReason={!canAnswer ? "Your role cannot save answers. Ask a workspace owner or admin for edit access." : draft.selected.length === 0 ? "Choose an answer, select Other, or use Skip for now." : undefined}
@@ -893,8 +1067,13 @@ export function Step3Questions({
                   Cancel review
                 </button>
               ) : (
-                <button type="button" onClick={skipCurrent} className={SECONDARY_BTN} disabled={saving}>
+                <button type="button" onClick={skipCurrent} className={SECONDARY_BTN} disabled={saving || Boolean(queue.isQuestionLoop && entry.required && queue.active.filter((item) => item.required && !skipped.includes(item.key)).length <= 1)}>
                   <SkipForward size={15} aria-hidden="true" /> Skip for now
+                </button>
+              )}
+              {!isReview && queue.isQuestionLoop && canStopAndContinue && (
+                <button type="button" onClick={() => void stopAndContinue()} className={SECONDARY_BTN} disabled={saving}>
+                  Stop &amp; continue to scope
                 </button>
               )}
               {!isReview && trail.length > 0 && (
@@ -911,6 +1090,10 @@ export function Step3Questions({
               </span>
             ) : syncingNote ? (
               <span role="status" aria-live="polite">{syncingNote}</span>
+            ) : queue.isQuestionLoop && !canStopAndContinue ? (
+              <span>Answer the first {queue.requiredCount} required questions ({queue.requiredAnsweredCount}/{queue.requiredCount} done), then stop anytime up to Q{queue.totalCount}.</span>
+            ) : queue.isQuestionLoop ? (
+              <span>First {queue.requiredCount} answered — continue up to Q{queue.totalCount} or stop &amp; continue to scope anytime.</span>
             ) : (
               <span>Your answer is saved only after BriefReady confirms it.</span>
             )
@@ -926,9 +1109,47 @@ export function Step3Questions({
       {sessionWarning && <Notice tone="amber">{sessionWarning}</Notice>}
       {!canAnswer && <Notice tone="amber">You can view the questions, but your role cannot save answers. Ask a workspace owner or admin for edit access.</Notice>}
 
+      {queue.isQuestionLoop && queue.batches.length > 0 && (
+        <div className="grid gap-2 sm:grid-cols-3" aria-label="Question batches">
+          {queue.batches.map((b) => {
+            const activeBatch = !isReview && entry.batch === b.batch;
+            const complete = b.answered >= b.total && b.total > 0;
+            return (
+              <div
+                key={b.batch}
+                className={cn(
+                  "flex items-center justify-between gap-2 rounded-xl border px-3 py-2 text-xs transition",
+                  activeBatch
+                    ? "border-violet-400 bg-violet-50/80 text-violet-900"
+                    : complete
+                      ? "border-emerald-200 bg-emerald-50/70 text-emerald-900"
+                      : "border-slate-200 bg-white/80 text-slate-600",
+                )}
+              >
+                <span className="font-semibold">
+                  Batch {b.batch} · {b.label}
+                  <span className="ml-1 font-normal text-slate-500">({b.required ? "Required" : "Optional"})</span>
+                </span>
+                <span className="shrink-0 font-bold tabular-nums">
+                  {b.answered}/{b.total}
+                </span>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
       <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_24px_rgba(76,66,140,0.05)] sm:p-6">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           <Badge tone="violet" icon>{entry.multi ? "Choose all that apply" : "Choose one option"}</Badge>
+          {queue.isQuestionLoop && (
+            <Badge tone={entry.required ? "amber" : "slate"}>{entry.required ? "Required (Q1–Q5)" : "Optional"}</Badge>
+          )}
+          {entry.originSource && (
+            <Badge tone={isLlmOrigin(entry.originSource) ? "green" : "slate"}>
+              {isLlmOrigin(entry.originSource) ? "Gemini AI" : "Rule-based"}
+            </Badge>
+          )}
           {entry.question?.priority && <span className="text-xs text-slate-400">Priority: {humanize(entry.question.priority)}</span>}
           {isReview && <Badge tone="amber">Previous answer</Badge>}
         </div>

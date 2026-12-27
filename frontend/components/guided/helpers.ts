@@ -1,3 +1,4 @@
+import { authHeaders } from "@/lib/auth";
 import type { Analysis, Brief, ProjectAccessResponse, RequestRecord } from "@/lib/types";
 
 export const STEP_TITLES: Record<number, string> = {
@@ -272,7 +273,9 @@ export async function fetchVerifiedDownload(
   },
 ): Promise<VerifiedDownload> {
   const method = (options.method || "GET").toUpperCase();
-  const headers: Record<string, string> = {};
+  const headers: Record<string, string> = {
+    ...authHeaders(),
+  };
   if (method !== "GET" && method !== "HEAD") {
     const csrf = readCookie("briefready_csrf");
     if (csrf) headers["X-CSRF-Token"] = csrf;

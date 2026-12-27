@@ -1,29 +1,16 @@
+import { authHeaders } from "./auth";
+
 // Same-origin API base via the Next.js /api proxy (see app/api/[...path]/route.ts).
 const BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
-function csrfHeaders(method: string): Record<string, string> {
-  const headers: Record<string, string> = {};
-  if (typeof document === "undefined") return headers;
-  if (["GET", "HEAD", "OPTIONS"].includes(method.toUpperCase())) return headers;
-  const match = document.cookie.split(";").map((part) => part.trim()).find((part) => part.startsWith("briefready_csrf="));
-  if (match) headers["X-CSRF-Token"] = decodeURIComponent(match.slice("briefready_csrf=".length));
-  return headers;
-}
-
 function authFetch(path: string, options?: RequestInit): Promise<Response> {
-  const method = (options?.method || "GET").toUpperCase();
-  const workspaceId = typeof window !== "undefined" ? window.localStorage.getItem("briefready_workspace_id") || "" : "";
-  const token = typeof window !== "undefined" ? window.localStorage.getItem("briefready_token") || "" : "";
   return fetch(`${BASE}${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
-      ...(workspaceId ? { "X-Workspace-Id": workspaceId } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-      ...csrfHeaders(method),
+      ...authHeaders(),
       ...(options?.headers || {}),
     },
-    credentials: "include",
     cache: "no-store",
   });
 }
@@ -87,7 +74,7 @@ export const studioApi = {
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/answers`, post(payload)),
   generatePlan: (projectId: string, sessionId: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/plan`, post({})),
-  stopPlanSession: (projectId: string, sessionId: string) =>
+  stopSession: (projectId: string, sessionId: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/stop`, post({})),
   approvePlan: (projectId: string, sessionId: string, approvedBy: string) =>
     request<AnyRecord>(`/api/projects/${projectId}/planning-sessions/${sessionId}/approve`, post({ approved_by: approvedBy })),

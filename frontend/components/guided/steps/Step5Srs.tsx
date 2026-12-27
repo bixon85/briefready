@@ -918,7 +918,7 @@ export function Step5Srs({
               ["All 29 IEEE-style sections", "Cover, revision history, product scope, system features, interfaces, non-functional needs and appendices."],
               ["Unique functional requirement IDs", "Every FR links back to its source requirement and the exact quote from your original request."],
               ["Explicit open decisions", "Unresolved items appear as TBD — needs confirmation, never replaced with invented values."],
-              ["Validation & traceability", "14 automated structural checks plus a traceability map you can review before approval."],
+              ["Validation & traceability", "Automated structural checks plus a traceability map you can review before approval."],
             ].map(([title, detail]) => (
               <li key={title} className="flex items-start gap-2 rounded-xl bg-slate-50/80 px-3 py-2.5">
                 <CheckCircle2 size={16} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
@@ -1135,12 +1135,16 @@ export function Step5Srs({
               onChange={(event) => goToSection(event.target.value)}
               className="mb-2 h-10 w-full rounded-xl border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100 lg:hidden"
             >
-              {sections.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.number ? `${item.number} ` : ""}
-                  {item.title || item.id}
-                </option>
-              ))}
+              {sections.map((item) => {
+                const rawTitle = String(item.title || item.id || "").trim();
+                const num = String(item.number || "").trim();
+                const label = num && !rawTitle.startsWith(num) ? `${num} ${rawTitle}` : rawTitle;
+                return (
+                  <option key={item.id} value={item.id}>
+                    {label}
+                  </option>
+                );
+              })}
             </select>
             <nav aria-label="SRS sections" className="thin-scroll hidden max-h-[62vh] space-y-0.5 overflow-y-auto pr-1 lg:block">
               {sections.map((item) => {

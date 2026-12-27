@@ -14,7 +14,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { api, authHeaders } from "@/lib/api";
+import { api } from "@/lib/api";
 import { studioApi } from "@/lib/studio-api";
 import type { Analysis, Comment, Dependency, Feedback, Finding, MeResponse, ProposedChange, ScopeLedger } from "@/lib/types";
 import { FindingsPanel } from "@/components/FindingsPanel";
@@ -353,7 +353,7 @@ function VersionsTool({ projectId }: { projectId: string }) {
             {data.prompts.map((prompt) => (
               <li key={prompt.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2 text-sm">
                 <span className="font-semibold text-slate-800">
-                  Group {prompt.group_order ?? prompt.group_no ?? "—"} · {prompt.title || prompt.name || "Prompt group"}
+                  Group {prompt.group_order ?? prompt.group_no ?? prompt.order_index ?? prompt.position ?? prompt.group_number ?? "—"} · {prompt.title || prompt.name || "Prompt group"}
                 </span>
                 <span className="flex items-center gap-2 text-xs text-slate-500">
                   <Badge tone="slate">v{prompt.version}</Badge>
@@ -458,7 +458,7 @@ function ExportsTool({ projectId, notify }: { projectId: string; notify: (messag
   };
 
   const fetchBlob = async (url: string): Promise<Blob> => {
-    const response = await fetch(url, { credentials: "include", cache: "no-store", headers: authHeaders() });
+    const response = await fetch(url, { credentials: "include", cache: "no-store" });
     if (!response.ok) throw new Error(`Export failed (${response.status})`);
     return response.blob();
   };

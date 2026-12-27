@@ -97,10 +97,9 @@ export function BriefEditor({
         <div>
           <h3 className="text-[15px] font-semibold text-ink">{content.title || "Scope Brief"}</h3>
           <p className="mt-0.5 text-[11px] text-slate-400">
-            Tiptap editor —{" "}
             {canEdit
-              ? "click Save edits to persist; saved edits survive reload and copy."
-              : "read-only for your role. Editing needs the brief-edit permission."}
+              ? "Click Save edits to persist; saved edits survive reload and copy."
+              : "Read-only for your role. Editing needs the brief-edit permission."}
           </p>
         </div>
         <div className="flex items-center gap-2">

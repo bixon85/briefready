@@ -35,7 +35,7 @@ import { Step6Plan } from "./steps/Step6Plan";
 import { Step7Build } from "./steps/Step7Build";
 import { Step8Preview } from "./steps/Step8Preview";
 import { AppShell, Modal, Notice, Spinner, PRIMARY_BTN, SECONDARY_BTN, type GlobalDestination } from "./ui";
-import { STEP_TITLES, deriveProjectStep, readRememberedStep, rememberStep } from "./helpers";
+import { STEP_INTRO, STEP_TITLES, deriveProjectStep, readRememberedStep, rememberStep } from "./helpers";
 
 // Actions that the backend can grant or deny per project. Everything else
 // (workspace administration, creating requests) stays workspace-level.
@@ -368,9 +368,8 @@ export function GuidedApp() {
       rememberStep(projectId, safeStep);
       setStepDirty(false);
       applyUrl(buildAppUrl({ projectId, step: safeStep }));
-      void loadProjects(true);
     },
-    [applyUrl, loadProjects],
+    [applyUrl],
   );
 
   const openProject = useCallback(
@@ -622,7 +621,7 @@ export function GuidedApp() {
     <div
       role="status"
       aria-live="polite"
-      className="pointer-events-none fixed bottom-24 left-1/2 z-[60] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg md:bottom-6"
+      className="pointer-events-none fixed left-1/2 top-16 z-[60] max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-center text-xs font-semibold text-white shadow-lg"
     >
       {toast}
     </div>
@@ -934,7 +933,7 @@ export function GuidedApp() {
                   </span>
                   <span>
                     <strong className="text-slate-800">{STEP_TITLES[step]}</strong>
-                    <span className="text-slate-500"> - {stepTitle(step).split(" - ")[1]}</span>
+                    <span className="text-slate-500"> — {STEP_INTRO[step]}</span>
                   </span>
                 </li>
               ))}

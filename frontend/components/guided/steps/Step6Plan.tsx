@@ -72,8 +72,9 @@ function itemText(item: any): string {
 }
 
 function stringList(value: any): string[] {
-  if (Array.isArray(value)) return value.map((entry) => (typeof entry === "string" ? entry : String(entry?.text ?? entry?.name ?? JSON.stringify(entry))));
-  if (typeof value === "string" && value.trim()) return [value];
+  const clean = (s: string) => s.replace(/:\s*None\b/g, "").trim();
+  if (Array.isArray(value)) return value.map((entry) => clean(typeof entry === "string" ? entry : String(entry?.text ?? entry?.name ?? JSON.stringify(entry)))).filter(Boolean);
+  if (typeof value === "string" && value.trim()) return [clean(value)].filter(Boolean);
   return [];
 }
 

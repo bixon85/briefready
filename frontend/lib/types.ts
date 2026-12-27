@@ -152,6 +152,12 @@ export interface Question {
   status: string;
   resolved: boolean;
   answer: string;
+  source?: string;
+  rationale?: string;
+  options?: string[];
+  batch?: number;
+  position?: number;
+  required?: boolean;
   language?: string;
   source_text?: string;
   translated?: boolean;
@@ -170,13 +176,6 @@ export interface Question {
   linked_requirement_id?: string;
   answered_at?: string;
   answered_by?: string;
-  // wecodecoders question-loop metadata (optional)
-  source?: string;
-  rationale?: string;
-  options?: string[];
-  batch?: number | null;
-  position?: number | null;
-  required?: boolean;
 }
 
 export interface Radar {
@@ -348,6 +347,22 @@ export interface Analysis {
   repair_report?: { attempts: { attempt: number; fixes: string[]; passed: boolean; remaining_failures: number }[]; attempts_used: number; safe_fallback_applied: boolean; policy: string } | null;
   total_ms?: number;
   validation_mode?: string;
+  question_loop?: {
+    session_id?: string;
+    status?: string;
+    round?: number;
+    batch_size?: number;
+    required_count?: number;
+    answered_count?: number;
+    total_asked?: number;
+    max_questions?: number;
+    questions?: Question[];
+    categories_covered?: string[];
+    missing_categories?: string[];
+    srs_ready?: boolean;
+    can_generate_srs?: boolean;
+    error?: string;
+  };
   analysis_metadata?: {
     engine?: string;
     llm_provider?: string;
@@ -401,22 +416,6 @@ export interface Analysis {
     original_text_preserved: boolean;
     masked_spans: { start: number; end: number; text: string; category: string; reason: string }[];
     analysis_text?: string;
-  };
-  question_loop?: {
-    session_id: string;
-    status: string;
-    round: number;
-    batch_size?: number;
-    required_count?: number;
-    answered_count?: number;
-    questions: Question[];
-    total_asked: number;
-    max_questions?: number;
-    categories_covered: string[];
-    missing_categories: string[];
-    srs_ready: boolean;
-    can_generate_srs?: boolean;
-    error?: string;
   };
 }
 

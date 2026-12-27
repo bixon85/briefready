@@ -18,7 +18,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { ApiError, api, authHeaders, setStoredWorkspace } from "@/lib/api";
+import { ApiError, api, setStoredWorkspace } from "@/lib/api";
 import type {
   Analysis,
   Brief,
@@ -515,7 +515,7 @@ export function Workspace() {
     if (!selected) return;
     try {
       if (dirty) await handleSaveBrief();
-      const response = await fetch(api.exportUrl(selected.id, "md"), { credentials: "include", headers: authHeaders() });
+      const response = await fetch(api.exportUrl(selected.id, "md"), { credentials: "include" });
       const text = await response.text();
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -526,7 +526,7 @@ export function Workspace() {
   };
 
   const download = async (url: string, filename: string, message: string) => {
-    const response = await fetch(url, { credentials: "include", headers: authHeaders() });
+    const response = await fetch(url, { credentials: "include" });
     if (!response.ok) throw new Error("Export failed");
     const blob = await response.blob();
     const objectUrl = URL.createObjectURL(blob);

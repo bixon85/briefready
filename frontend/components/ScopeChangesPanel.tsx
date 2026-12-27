@@ -386,7 +386,7 @@ export function ScopeChangesPanel({
             </label>
             <span className="text-[10px] text-slate-400">
               {canPropose
-                ? "Needs an analysis and at least one approved brief version (the baseline)."
+                ? "Replies are compared against the latest approved brief without changing it."
                 : "Your role can read the ledger but cannot add client replies."}
             </span>
             <button
@@ -492,7 +492,7 @@ export function ScopeChangesPanel({
                   </div>
                   {active.result_version && (
                     <span className="flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-[11px] font-semibold text-emerald-700">
-                      <CheckCircle2 size={13} /> Became approved brief v{active.result_version}
+                      <CheckCircle2 size={13} /> Applied to brief v{active.result_version}
                     </span>
                   )}
                 </div>

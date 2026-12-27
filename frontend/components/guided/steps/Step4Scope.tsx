@@ -590,7 +590,7 @@ export function Step4Scope({
     >
       {approvedFlash && (
         <Notice tone="green" title={approvedFlash}>
-          Opening your SRS document…
+          Baseline frozen — click Continue to SRS document when you are ready.
         </Notice>
       )}
       {saveError && (
