@@ -11,6 +11,7 @@ import html
 import io
 import json
 import os
+import re
 import shutil
 import signal
 import socket
@@ -1624,13 +1625,113 @@ def _latest_preview(db: Session, project_id: str) -> models.PreviewSession | Non
 
 def _preview_dict(row: models.PreviewSession | None) -> dict[str, Any]:
     if row is None:
-        return {"project_id": "", "status": "stopped", "running": False, "port": 0, "pid": 0, "url": "", "logs": "", "started_at": None, "stopped_at": None, "last_health": ""}
+        return {
+            "project_id": "", "status": "stopped", "running": False, "port": 0, "pid": 0,
+            "url": "", "proxy_url": "", "logs": "", "started_at": None, "stopped_at": None, "last_health": "",
+        }
     return {
         "id": row.id, "project_id": row.project_id, "build_id": row.build_id, "status": row.status,
         "running": row.status == "running", "port": row.port, "pid": row.pid, "url": row.url,
+        "proxy_url": f"/api/projects/{row.project_id}/preview/app/",
         "logs": row.logs, "started_at": row.started_at, "stopped_at": row.stopped_at,
         "last_health": row.last_health,
     }
+
+
+def _rewrite_preview_paths(text: str, content_type: str, prefix: str) -> str:
+    """Rewrite root-relative asset and API URLs in generated apps to stay inside the preview proxy."""
+    ctype = (content_type or "").lower()
+    if "html" in ctype or "javascript" in ctype or "css" in ctype:
+        # Rewrite /api/... literals (avoid double-prefixing our own proxy path).
+        esc = re.escape(prefix)
+        text = re.sub(
+            rf"""(['"`])/api/(?!projects/[^/]+/preview/app/)""",
+            rf"\1{prefix}api/",
+            text,
+        )
+        # Rewrite HTML href="/...", src="/...", action="/..." (skip protocol-relative // and proxy prefix).
+        if "html" in ctype:
+            text = re.sub(
+                rf"""(\b(?:href|src|action)=['"])/(?!/|{esc.lstrip('/')})""",
+                rf"\1{prefix}",
+                text,
+            )
+            # Ensure relative URLs also resolve inside the preview proxy.
+            if "<base " not in text.lower() and re.search(r"<head\b[^>]*>", text, re.IGNORECASE):
+                text = re.sub(
+                    r"(<head\b[^>]*>)",
+                    rf'\1<base href="{prefix}" />',
+                    text,
+                    count=1,
+                    flags=re.IGNORECASE,
+                )
+        # Rewrite CSS url(/...)
+        if "css" in ctype or "html" in ctype:
+            text = re.sub(
+                rf"""url\(\s*(['"]?)/(?!/|{esc.lstrip('/')})""",
+                rf"url(\1{prefix}",
+                text,
+            )
+    return text
+
+
+def proxy_preview_request(
+    db: Session,
+    project_id: str,
+    subpath: str,
+    method: str,
+    query_string: str = "",
+    body: bytes = b"",
+    content_type: str = "",
+) -> tuple[bytes, int, dict[str, str]]:
+    """Reverse-proxy HTTP traffic from BriefReady to the running container-local preview server."""
+    ps.ensure_project(db, project_id=project_id, create_if_missing=False)
+    row = _latest_preview(db, project_id)
+    if row is None or row.status != "running" or not row.port:
+        html = (
+            "<!DOCTYPE html><html><body style='font-family:system-ui;padding:2rem;color:#334155'>"
+            "<h2 style='margin:0 0 .5rem'>Preview is not running</h2>"
+            "<p style='margin:0;color:#64748b'>Click <strong>Open preview</strong> in Step 8 to start this app.</p>"
+            "</body></html>"
+        ).encode("utf-8")
+        return html, 503, {"content-type": "text/html; charset=utf-8", "cache-control": "no-store"}
+
+    clean_path = (subpath or "").lstrip("/")
+    target = f"http://127.0.0.1:{row.port}/{clean_path}"
+    if query_string:
+        target = f"{target}?{query_string}"
+    forward_headers: dict[str, str] = {}
+    if content_type:
+        forward_headers["content-type"] = content_type
+
+    try:
+        upstream = httpx.request(
+            method=method.upper(),
+            url=target,
+            content=body if method.upper() not in {"GET", "HEAD"} else None,
+            headers=forward_headers,
+            timeout=15.0,
+            follow_redirects=False,
+        )
+    except Exception as exc:
+        html = (
+            "<!DOCTYPE html><html><body style='font-family:system-ui;padding:2rem;color:#991b1b'>"
+            "<h2 style='margin:0 0 .5rem'>Could not reach preview server</h2>"
+            f"<p style='margin:0;color:#64748b'>{exc}. Try clicking <strong>Stop preview</strong> then <strong>Open preview</strong>.</p>"
+            "</body></html>"
+        ).encode("utf-8")
+        return html, 502, {"content-type": "text/html; charset=utf-8", "cache-control": "no-store"}
+
+    resp_ctype = upstream.headers.get("content-type", "application/octet-stream")
+    out_headers: dict[str, str] = {
+        "content-type": resp_ctype,
+        "cache-control": "no-store",
+    }
+    prefix = f"/api/projects/{project_id}/preview/app/"
+    if any(kind in resp_ctype.lower() for kind in ("text/html", "javascript", "text/css")):
+        rewritten = _rewrite_preview_paths(upstream.text, resp_ctype, prefix)
+        return rewritten.encode("utf-8"), upstream.status_code, out_headers
+    return upstream.content, upstream.status_code, out_headers
 
 
 def start_preview(db: Session, project_id: str, build_id: str | None = None) -> dict[str, Any]:

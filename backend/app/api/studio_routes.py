@@ -6,7 +6,7 @@ import json
 import time
 from typing import Any, Iterator
 
-from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query, Response
+from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -493,6 +493,33 @@ def preview_status(project_id: str, db: Session = Depends(get_db)) -> dict[str, 
 @router.post("/projects/{project_id}/preview/stop")
 def preview_stop(project_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
     return app_builder.stop_preview(db, project_id)
+
+
+@router.api_route(
+    "/projects/{project_id}/preview/app",
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
+)
+@router.api_route(
+    "/projects/{project_id}/preview/app/{subpath:path}",
+    methods=["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"],
+)
+async def preview_proxy(
+    project_id: str,
+    request: Request,
+    subpath: str = "",
+    db: Session = Depends(get_db),
+) -> Response:
+    body = await request.body()
+    content, status_code, headers = app_builder.proxy_preview_request(
+        db=db,
+        project_id=project_id,
+        subpath=subpath,
+        method=request.method,
+        query_string=request.url.query,
+        body=body,
+        content_type=request.headers.get("content-type", ""),
+    )
+    return Response(content=content, status_code=status_code, headers=headers)
 
 
 @router.post("/projects/{project_id}/tests/run", status_code=201)
