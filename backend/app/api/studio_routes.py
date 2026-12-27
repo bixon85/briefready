@@ -8,6 +8,7 @@ from typing import Any, Iterator
 
 from fastapi import APIRouter, Body, Depends, Header, HTTPException, Query, Response
 from fastapi.responses import FileResponse, StreamingResponse
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app import models, schemas, studio_schemas
@@ -33,26 +34,64 @@ def _now() -> str:
 @router.get("/projects")
 def list_projects(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
     requests = db.query(models.Request).order_by(models.Request.updated_at.desc()).all()
-    result = []
+    if not requests:
+        return []
+
+    existing_projects = db.query(models.Project).all()
+    projects_by_req: dict[str, models.Project] = {
+        p.request_id: p for p in existing_projects if p.request_id
+    }
+    projects_by_id: dict[str, models.Project] = {p.id: p for p in existing_projects}
+
+    resolved_projects: list[tuple[models.Request, models.Project]] = []
     for request in requests:
-        project = project_service.ensure_project(db, request_id=request.id)
-        baseline = project_service.latest_baseline(db, project.id)
-        srs = (
-            db.query(models.SrsDocument)
-            .filter(models.SrsDocument.project_id == project.id)
-            .order_by(models.SrsDocument.version.desc())
-            .first()
-        )
-        groups = (
-            db.query(models.PromptGroup)
-            .filter(models.PromptGroup.project_id == project.id)
-            .count()
-        )
-        builds = (
-            db.query(models.BuildJob)
-            .filter(models.BuildJob.project_id == project.id)
-            .count()
-        )
+        project = projects_by_req.get(request.id) or projects_by_id.get(request.id)
+        if project is None:
+            project = project_service.ensure_project(db, request_id=request.id)
+            projects_by_id[project.id] = project
+            if project.request_id:
+                projects_by_req[project.request_id] = project
+        resolved_projects.append((request, project))
+
+    project_ids = [project.id for _, project in resolved_projects]
+
+    baselines_by_proj: dict[str, models.ProjectBaseline] = {}
+    for row in (
+        db.query(models.ProjectBaseline)
+        .filter(models.ProjectBaseline.project_id.in_(project_ids))
+        .all()
+    ):
+        prev = baselines_by_proj.get(row.project_id)
+        if prev is None or (row.version or 0) > (prev.version or 0):
+            baselines_by_proj[row.project_id] = row
+
+    srs_by_proj: dict[str, models.SrsDocument] = {}
+    for row in (
+        db.query(models.SrsDocument)
+        .filter(models.SrsDocument.project_id.in_(project_ids))
+        .all()
+    ):
+        prev = srs_by_proj.get(row.project_id)
+        if prev is None or (row.version or 0) > (prev.version or 0):
+            srs_by_proj[row.project_id] = row
+
+    group_counts: dict[str, int] = dict(
+        db.query(models.PromptGroup.project_id, func.count(models.PromptGroup.id))
+        .filter(models.PromptGroup.project_id.in_(project_ids))
+        .group_by(models.PromptGroup.project_id)
+        .all()
+    )
+    build_counts: dict[str, int] = dict(
+        db.query(models.BuildJob.project_id, func.count(models.BuildJob.id))
+        .filter(models.BuildJob.project_id.in_(project_ids))
+        .group_by(models.BuildJob.project_id)
+        .all()
+    )
+
+    result = []
+    for request, project in resolved_projects:
+        baseline = baselines_by_proj.get(project.id)
+        srs = srs_by_proj.get(project.id)
         item = project_service.project_dict(project)
         item.update({
             "request_title": request.title,
@@ -62,8 +101,8 @@ def list_projects(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
             "baseline_id": baseline.id if baseline else None,
             "srs_version": srs.version if srs else None,
             "srs_status": srs.status if srs else None,
-            "prompt_group_count": groups,
-            "build_count": builds,
+            "prompt_group_count": group_counts.get(project.id, 0),
+            "build_count": build_counts.get(project.id, 0),
         })
         result.append(item)
     return result

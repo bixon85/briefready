@@ -4,7 +4,7 @@ from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response, Header
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app import models, schemas
 from app.config import get_settings
@@ -268,8 +268,14 @@ def list_requests(
     q: str | None = Query(None, max_length=200),
     db: Session = Depends(get_db),
 ) -> list[dict[str, Any]]:
-    records = db.query(models.Request).order_by(models.Request.updated_at.desc()).all()
     needle = (q or "").strip().lower()
+    query = db.query(models.Request).options(
+        selectinload(models.Request.analyses),
+        selectinload(models.Request.segments),
+    )
+    if needle:
+        query = query.options(selectinload(models.Request.requirements))
+    records = query.order_by(models.Request.updated_at.desc()).all()
     if needle:
         records = [
             r
@@ -1239,21 +1245,33 @@ def create_scope_comparison(
     left = _payload(left_analysis)
     left.setdefault("created_at", left_analysis.created_at)
 
+    # Match the client reply that produced this analysis (fall back to latest).
+    client_reply = (
+        db.query(models.ClientReply)
+        .filter(
+            models.ClientReply.request_id == request_id,
+            models.ClientReply.analysis_id == payload.new_analysis_id,
+        )
+        .first()
+    )
+    if client_reply is None:
+        client_reply = (
+            db.query(models.ClientReply)
+            .filter(models.ClientReply.request_id == request_id)
+            .order_by(models.ClientReply.created_at.desc())
+            .first()
+        )
+
     result = scope_comparison.compare_scope(
         request_id=request_id,
         left_analysis=left,
         right_analysis=right,
         baseline_version=payload.baseline_brief_version,
         new_version=(baseline.version + 1),
+        client_reply_text=client_reply.original_text if client_reply else None,
     )
 
     # Persist scope change records.
-    client_reply = (
-        db.query(models.ClientReply)
-        .filter(models.ClientReply.request_id == request_id)
-        .order_by(models.ClientReply.created_at.desc())
-        .first()
-    )
     change_records = scope_comparison.build_scope_changes_from_comparison(
         result, client_reply_id=client_reply.id if client_reply else None
     )

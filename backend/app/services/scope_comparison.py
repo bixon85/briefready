@@ -11,6 +11,7 @@ scope change records that require human review (approve / reject).
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from typing import Any
 
@@ -140,16 +141,60 @@ def _extract_change_items(
     return {"unchanged": unchanged, "added": added, "removed": removed, "modified": modified}
 
 
+_REMOVAL_PATTERN = re.compile(
+    r"\b(?:remove|drop|delete|exclude|cancel|cut|omit|without|no longer need|don'?t need|do not need|replace|skip)\b",
+    re.IGNORECASE,
+)
+_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "over", "also",
+    "app", "web", "website", "system", "shall", "support", "users", "user",
+    "allow", "lets", "let", "feature", "features", "file", "files", "page",
+    "need", "needs", "want", "please", "add", "remove", "drop", "delete",
+    "exclude", "cancel", "make", "keep", "only", "more", "new",
+}
+
+
+def _content_tokens(text: str) -> set[str]:
+    return {
+        tok
+        for tok in re.findall(r"[a-z0-9]+", (text or "").lower())
+        if len(tok) >= 3 and tok not in _STOPWORDS
+    }
+
+
+def _removal_clauses(reply_text: str) -> list[str]:
+    parts = re.split(r"[.!?\n;]+", reply_text or "")
+    return [part.strip() for part in parts if part.strip() and _REMOVAL_PATTERN.search(part)]
+
+
+def _matches_removal_clause(statement: str, clauses: list[str]) -> bool:
+    if not clauses or not statement:
+        return False
+    req_tokens = _content_tokens(statement)
+    if not req_tokens:
+        return False
+    for clause in clauses:
+        clause_tokens = _content_tokens(clause)
+        if req_tokens & clause_tokens:
+            return True
+    return False
+
+
 def _decision_changes(
     left_analysis: dict[str, Any], right_analysis: dict[str, Any]
 ) -> dict[str, Any]:
     """Compare missing decisions between two analyses."""
 
-    def decisions(analysis: dict[str, Any]) -> list[dict[str, Any]]:
-        return analysis.get("missing_decisions", []) or analysis.get("questions", [])
+    def decisions(analysis: dict[str, Any]) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
+        for d in (analysis.get("missing_decisions", []) or analysis.get("questions", [])):
+            key = str(d.get("question") or d.get("statement") or d.get("text") or "").strip()
+            if key:
+                out[key] = d
+        return out
 
-    left_decisions = {d.get("question", d.get("statement", "")): d for d in decisions(left_analysis)}
-    right_decisions = {d.get("question", d.get("statement", "")): d for d in decisions(right_analysis)}
+    left_decisions = decisions(left_analysis)
+    right_decisions = decisions(right_analysis)
 
     left_keys = set(left_decisions)
     right_keys = set(right_decisions)
@@ -197,8 +242,14 @@ def compare_scope(
     right_analysis: dict[str, Any],
     baseline_version: int,
     new_version: int,
+    client_reply_text: str | None = None,
 ) -> dict[str, Any]:
-    """Compare two analyses and return scope change items."""
+    """Compare two analyses and return scope change items.
+
+    When ``client_reply_text`` is provided (short incremental client message),
+    baseline requirements that were simply not repeated are kept as
+    ``unchanged`` unless the reply explicitly requests removing them.
+    """
 
     # Tag requirements with canonical concepts for item building.
     for req in left_analysis.get("requirements", []):
@@ -214,6 +265,58 @@ def compare_scope(
         left_analysis,
         right_analysis,
     )
+
+    if client_reply_text is not None:
+        clauses = _removal_clauses(client_reply_text)
+        explicitly_removed: list[dict[str, Any]] = []
+        kept_unchanged: list[dict[str, Any]] = []
+        for rem in items["removed"]:
+            stmt = rem.get("old_statement", "")
+            if _matches_removal_clause(stmt, clauses):
+                rem["explanation"] = "Client reply explicitly requested removing this requirement."
+                explicitly_removed.append(rem)
+            else:
+                kept_unchanged.append(
+                    {
+                        **rem,
+                        "change_type": "unchanged",
+                        "new_statement": stmt,
+                        "new_quote": rem.get("old_quote"),
+                        "explanation": "Baseline requirement was not changed by this client reply.",
+                        "impact": "No action required.",
+                    }
+                )
+        items["removed"] = explicitly_removed
+        items["unchanged"].extend(kept_unchanged)
+
+        # Also catch explicit removal requests whose item wasn't emitted as left_only
+        # (for example, if the extractor matched it as an exclusion on the right side).
+        already_removed_ids = {r.get("requirement_id") for r in items["removed"] if r.get("requirement_id")}
+        for clause in clauses:
+            for req in left_analysis.get("requirements", []):
+                rid = req.get("id", "")
+                if rid and rid in already_removed_ids:
+                    continue
+                stmt = req.get("statement") or req.get("label") or ""
+                if _matches_removal_clause(stmt, [clause]):
+                    items["removed"].append(
+                        {
+                            "change_type": "removed",
+                            "requirement_id": rid,
+                            "old_statement": stmt,
+                            "new_statement": "",
+                            "old_quote": req.get("quote"),
+                            "new_quote": clause,
+                            "old_start_char": req.get("start_char", -1),
+                            "old_end_char": req.get("end_char", -1),
+                            "new_start_char": -1,
+                            "new_end_char": -1,
+                            "explanation": "Client reply explicitly requested removing this requirement.",
+                            "impact": "May reduce scope or remove a deliverable.",
+                        }
+                    )
+                    if rid:
+                        already_removed_ids.add(rid)
 
     decision_changes = _decision_changes(left_analysis, right_analysis)
     new_conflicts = _conflicts(right_analysis)
