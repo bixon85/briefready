@@ -49,6 +49,9 @@ export function BriefEditor({
   approved,
   dirty,
   saving,
+  canEdit = true,
+  canApprove = true,
+  showApproveButton = true,
 }: {
   content: Record<string, string>;
   onChange: (key: string, value: string) => void;
@@ -57,20 +60,30 @@ export function BriefEditor({
   approved: boolean;
   dirty: boolean;
   saving: boolean;
+  canEdit?: boolean;
+  canApprove?: boolean;
+  showApproveButton?: boolean;
 }) {
   const [section, setSection] = useState(SECTIONS[0].key);
   const value = content[section] || "";
 
   const editor = useEditor({
     immediatelyRender: false,
+    editable: canEdit,
     extensions: [
       StarterKit,
       Highlight,
       Placeholder.configure({ placeholder: `Write the ${SECTIONS.find((s) => s.key === section)?.label.toLowerCase()}...` }),
     ],
     content: textToHtml(value),
-    onUpdate: ({ editor: instance }) => onChange(section, instance.getText()),
+    onUpdate: ({ editor: instance }) => {
+      if (canEdit) onChange(section, instance.getText());
+    },
   });
+
+  useEffect(() => {
+    editor?.setEditable(canEdit);
+  }, [editor, canEdit]);
 
   useEffect(() => {
     if (editor && editor.getText() !== value) {
@@ -84,23 +97,32 @@ export function BriefEditor({
         <div>
           <h3 className="text-[15px] font-semibold text-ink">{content.title || "Scope Brief"}</h3>
           <p className="mt-0.5 text-[11px] text-slate-400">
-            Tiptap editor — click Save edits to persist; saved edits survive reload and copy.
+            Tiptap editor —{" "}
+            {canEdit
+              ? "click Save edits to persist; saved edits survive reload and copy."
+              : "read-only for your role. Editing needs the brief-edit permission."}
           </p>
         </div>
         <div className="flex items-center gap-2">
           <button
             onClick={onSave}
-            disabled={!dirty || saving}
-            className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[11px] font-medium text-slate-600 enabled:hover:border-indigo-200 disabled:opacity-50"
+            disabled={!canEdit || !dirty || saving}
+            title={canEdit ? "Save brief edits" : "Your role cannot edit the brief"}
+            className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-3 text-[11px] font-medium text-slate-600 enabled:hover:border-indigo-200 disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Save size={13} /> {saving ? "Saving..." : "Save edits"}
           </button>
-          <button
-            onClick={onApprove}
-            className="flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700"
-          >
-            {approved ? "✓ Approved" : "Approve"}
-          </button>
+          {showApproveButton && (
+            <button
+              onClick={onApprove}
+              disabled={!canApprove}
+              title={canApprove ? "Approve this brief as the baseline" : "Your role cannot approve briefs"}
+              data-testid="approve-brief"
+              className="flex h-8 items-center gap-1.5 rounded-lg bg-emerald-600 px-3 text-[11px] font-semibold text-white hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              {approved ? "✓ Approved" : "Approve"}
+            </button>
+          )}
         </div>
       </div>
 

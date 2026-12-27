@@ -89,6 +89,7 @@ export function ProvidersPanel() {
     fallback_provider: settingsDraft.fallback_provider || "",
     allow_cross_privacy_fallback: Boolean(settingsDraft.allow_cross_privacy_fallback),
     enabled: settingsDraft.enabled,
+    priority: settingsDraft.priority,
     models: settingsDraft.models,
     task_routes: settingsDraft.task_routes || {},
   }), "Routing settings saved.");
@@ -112,12 +113,81 @@ export function ProvidersPanel() {
 
   return (
     <div className="space-y-4">
-      <Card title="AI Provider Settings" subtitle="Server-side adapters for Ollama, OpenAI, xAI and Gemini. Secrets never reach the browser.">
+      <Card title="AI Provider Settings" subtitle="Server-side adapters for Gemini, OpenAI, Groq, xAI and Ollama. Secrets never reach the browser.">
         <ErrorText error={error} />
         {notice && <div className="mb-3"><Notice tone="green">{notice}</Notice></div>}
         <Notice tone="indigo">
           Cloud providers receive project text only when selected or allowed by routing policy. Keys are encrypted at rest with a key stored outside the database; only a masked suffix is shown.
         </Notice>
+      </Card>
+
+      <Card title="Automatic Failover &amp; Provider Health" subtitle="Priority chain, persistent health metrics, cooldowns and failover history (Gemini → OpenAI → Groq → deterministic).">
+        {(() => {
+          const orch = data.orchestrator || {};
+          const metrics = orch.providers || {};
+          const priority: string[] = orch.priority || settingsDraft.priority || ["gemini", "openai", "groq"];
+          const history: any[] = orch.failover_history || [];
+          return (
+            <div className="space-y-3 text-xs text-slate-600">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-slate-700">Priority:</span>
+                {priority.map((name, index) => (
+                  <Badge key={name} tone={metrics[name]?.enabled === false ? "red" : "indigo"}>
+                    {index + 1}. {name}
+                  </Badge>
+                ))}
+                <Badge tone="slate">4. deterministic</Badge>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <span>Active provider: <strong className="text-slate-800">{orch.active_provider || "none"}</strong></span>
+                <span>Current selection: <strong className="text-slate-800">{orch.current_provider_selection || "standby"}</strong></span>
+                <span>Deterministic fallback: <strong className="text-slate-800">{orch.deterministic_fallback_status || "standby"}</strong></span>
+              </div>
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full border-collapse text-left text-[11px]">
+                  <thead className="bg-slate-50 text-slate-500">
+                    <tr>
+                      <th className="border-b px-2.5 py-2 font-semibold">Provider</th>
+                      <th className="border-b px-2.5 py-2 font-semibold">Availability</th>
+                      <th className="border-b px-2.5 py-2 font-semibold">Requests / OK / Fail</th>
+                      <th className="border-b px-2.5 py-2 font-semibold">Latency (avg / last ms)</th>
+                      <th className="border-b px-2.5 py-2 font-semibold">Last error</th>
+                      <th className="border-b px-2.5 py-2 font-semibold">Cooldown until</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {priority.map((name) => {
+                      const m = metrics[name] || {};
+                      return (
+                        <tr key={name} className="border-b border-slate-100 last:border-0">
+                          <td className="px-2.5 py-1.5 font-mono">{name}</td>
+                          <td className="px-2.5 py-1.5"><Badge tone={m.availability === "healthy" ? "green" : m.availability === "disabled" ? "red" : "amber"}>{m.availability || "unknown"}</Badge></td>
+                          <td className="px-2.5 py-1.5">{m.request_count || 0} / {m.successes || 0} / {m.failures || 0}</td>
+                          <td className="px-2.5 py-1.5">{m.latency_ms_avg ?? 0} / {m.latency_ms_last ?? 0}</td>
+                          <td className="px-2.5 py-1.5 font-mono text-[10px]">{m.last_error_category || "—"}{m.admin_alert ? " · admin alert" : ""}</td>
+                          <td className="px-2.5 py-1.5 text-[10px]">{m.cooldown_until ? new Date(m.cooldown_until).toLocaleTimeString() : "—"}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {priority.filter((name) => metrics[name]?.admin_alert).map((name) => (
+                <Notice key={name} tone="red">{metrics[name].admin_alert}</Notice>
+              ))}
+              {history.length > 0 && (
+                <div className="max-h-40 overflow-y-auto rounded-lg border border-slate-200 bg-slate-50 p-2 text-[10px]">
+                  <div className="mb-1 font-semibold text-slate-600">Recent failover events</div>
+                  {history.slice(-12).reverse().map((entry, i) => (
+                    <div key={`${entry.at}-${i}`} className="border-b border-slate-200/70 py-1 last:border-0">
+                      <span className="font-mono">{entry.provider}</span> · {entry.action} · {entry.error_category || "ok"} · {entry.latency_ms} ms · {new Date(entry.at).toLocaleTimeString()}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })()}
       </Card>
 
       <div className="grid gap-4 lg:grid-cols-2">

@@ -6,6 +6,7 @@ import {
   Download,
   FileQuestion,
   Loader2,
+  LogOut,
   MoreHorizontal,
   PanelRight,
   Plus,
@@ -14,7 +15,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import type { RequestRecord } from "@/lib/types";
+import type { MeResponse, RequestRecord } from "@/lib/types";
 
 export function TopBar({
   title,
@@ -32,9 +33,13 @@ export function TopBar({
   onExport,
   onExportQuestions,
   onDelete,
-  onOpenTeam,
-  teamLabel,
   crumbs,
+  me,
+  onSwitchWorkspace,
+  onOpenTeam,
+  onLogout,
+  canCreate,
+  canDelete,
 }: {
   title: string;
   hasRequest: boolean;
@@ -51,9 +56,13 @@ export function TopBar({
   onExport: () => void;
   onExportQuestions: () => void;
   onDelete: () => void;
-  onOpenTeam?: () => void;
-  teamLabel?: string;
   crumbs?: { label: string; onClick?: () => void }[];
+  me?: MeResponse | null;
+  onSwitchWorkspace?: (workspaceId: string) => void;
+  onOpenTeam?: () => void;
+  onLogout?: () => void;
+  canCreate?: boolean;
+  canDelete?: boolean;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -225,20 +234,73 @@ export function TopBar({
       </div>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
-        {onOpenTeam && (
-          <button
-            type="button"
-            onClick={onOpenTeam}
-            title="Account & collaborative workspaces"
-            className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 text-[11px] font-semibold text-slate-600 hover:border-indigo-200 hover:text-indigo-700"
-          >
-            <Users size={13} />
-            <span className="hidden max-w-[130px] truncate sm:inline">{teamLabel || "Sign in"}</span>
-          </button>
+        {me && (
+          <div className="flex items-center gap-1.5" data-testid="workspace-controls">
+            <div className="hidden items-center gap-1.5 md:flex">
+              {me.workspaces.length > 1 && onSwitchWorkspace ? (
+                <select
+                  aria-label="Active workspace"
+                  data-testid="workspace-select"
+                  value={me.workspace.id}
+                  onChange={(event) => onSwitchWorkspace(event.target.value)}
+                  className="h-8 max-w-[150px] rounded-lg border border-line bg-white px-2 text-[11px] font-medium text-slate-600 outline-none focus:border-indigo-300"
+                >
+                  {me.workspaces.map((workspace) => (
+                    <option key={workspace.id} value={workspace.id}>
+                      {workspace.name}
+                    </option>
+                  ))}
+                </select>
+              ) : (
+                <span
+                  data-testid="workspace-name"
+                  title={`Workspace: ${me.workspace.name}`}
+                  className="max-w-[140px] truncate text-[11px] font-semibold text-slate-600"
+                >
+                  {me.workspace.name}
+                </span>
+              )}
+              <span
+                data-testid="role-badge"
+                title={`Signed in as ${me.user.email}`}
+                className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700"
+              >
+                {me.role_label}
+              </span>
+            </div>
+            {onOpenTeam && (
+              <button
+                type="button"
+                onClick={onOpenTeam}
+                title="Workspace, members, project access and audit trail"
+                aria-label="Open workspace and team panel"
+                data-testid="open-team"
+                className="flex h-8 items-center gap-1.5 rounded-lg border border-line bg-white px-2 text-[11px] font-medium text-slate-500 hover:bg-slate-50"
+              >
+                <Users size={14} />
+                <span className="hidden lg:inline">Team</span>
+              </button>
+            )}
+            {onLogout && (
+              <button
+                type="button"
+                onClick={onLogout}
+                title={`Sign out ${me.user.email}`}
+                aria-label="Sign out"
+                data-testid="logout"
+                className="flex h-8 w-8 items-center justify-center rounded-lg border border-line bg-white text-slate-500 hover:bg-slate-50 hover:text-rose-600"
+              >
+                <LogOut size={14} />
+              </button>
+            )}
+          </div>
         )}
         <button
           onClick={onNew}
-          className="flex h-8 items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-3 text-[11px] font-semibold text-white shadow-sm transition hover:brightness-105"
+          disabled={canCreate === false}
+          title={canCreate === false ? "Your role cannot create requests" : "Create a new request"}
+          data-testid="new-request"
+          className="flex h-8 items-center gap-1.5 rounded-lg bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 px-3 text-[11px] font-semibold text-white shadow-sm transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={14} /> New
         </button>
@@ -288,7 +350,7 @@ export function TopBar({
                   setMenuOpen(false);
                   onDelete();
                 }}
-                disabled={!hasRequest}
+                disabled={!hasRequest || canDelete === false}
                 className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[11.5px] text-rose-600 hover:bg-rose-50 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Trash2 size={13} /> Delete request

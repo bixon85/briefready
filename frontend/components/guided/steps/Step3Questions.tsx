@@ -1,0 +1,1062 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  CircleHelp,
+  ClipboardCopy,
+  History,
+  Loader2,
+  RotateCcw,
+  SkipForward,
+} from "lucide-react";
+import { api } from "@/lib/api";
+import { studioApi } from "@/lib/studio-api";
+import type { Analysis, MeResponse, Question } from "@/lib/types";
+import { cn, copyToClipboard, humanize } from "../helpers";
+import { Badge, EmptyState, GuidedFooter, LoadingCard, Notice, StepScaffold, PRIMARY_BTN, QUIET_BTN, SECONDARY_BTN } from "../ui";
+
+const NOT_SURE = "__NOT_SURE__";
+const OTHER = "__OTHER__";
+
+interface Option {
+  value: string;
+  label: string;
+  hint?: string;
+}
+
+interface QueueEntry {
+  key: string;
+  source: "analysis" | "plan";
+  id: string;
+  text: string;
+  question?: Question;
+  persistedAnswer: string;
+  deferred: boolean;
+  priority: string;
+  reason?: string;
+  options: Option[];
+  multi: boolean;
+  retired?: boolean;
+}
+
+interface QuestionDraft {
+  selected: string[];
+  otherText: string;
+}
+
+const PRIORITY_ORDER: Record<string, number> = {
+  blocking: 0,
+  high: 0,
+  must: 0,
+  p0: 0,
+  planning: 1,
+  medium: 1,
+  should: 1,
+  refinement: 2,
+  low: 2,
+  could: 2,
+};
+
+function isDeferredAnswer(value: string): boolean {
+  const normalized = String(value || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return new Set([
+    "decide later", "decide this later", "tbd", "tbc", "to be decided", "to be confirmed",
+    "not decided", "not yet decided", "undecided", "pending", "pending decision", "needs decision",
+    "open", "later", "not sure", "not sure yet", "i am not sure yet", "unknown",
+  ]).has(normalized) || normalized.startsWith("decide later") || normalized.startsWith("decide it later");
+}
+
+function norm(value: string): string {
+  return String(value || "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function uniq(values: string[]): string[] {
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const value of values) {
+    const clean = String(value || "").trim();
+    const key = norm(clean);
+    if (!clean || seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+  }
+  return out;
+}
+
+function whyWeAsk(text: string, category?: string): string {
+  const lower = `${text} ${category || ""}`.toLowerCase();
+  if (/audience|target user|persona|who will use|user classes|user roles/.test(lower)) return "This helps us define who needs access and which screens to build.";
+  if (/capabilit|scope|features|modules|functionality/.test(lower)) return "This helps us separate confirmed scope from optional features.";
+  if (/organi[sz]er|permission|roles/.test(lower)) return "This helps us define what each person can see and do.";
+  if (/registration|attendee|sign.?up|participant/.test(lower)) return "This helps us capture the right information and build the right forms.";
+  if (/capacity|waitlist|limit/.test(lower)) return "This helps us define booking rules and avoid surprises at launch.";
+  if (/notification|channel|trigger|reminder|email|alert/.test(lower)) return "This helps us define which messages are sent, when, and to whom.";
+  if (/date|time|venue|recurrence|deadline|timeline|schedule/.test(lower)) return "This helps us define scheduling rules and delivery deadlines.";
+  if (/payment|checkout|refund|pricing|billing/.test(lower)) return "This helps us specify checkout and payment handling accurately.";
+  if (/login|auth|security|access control|password/.test(lower)) return "This helps us define access rules and screens.";
+  if (/browser|device|hosting|platform|performance|scale/.test(lower)) return "This helps us choose realistic delivery constraints for the first release.";
+  if (/delivery|shipping/.test(lower)) return "This helps us clarify fulfilment details that affect checkout and orders.";
+  return "This helps resolve an open decision before the specification is written.";
+}
+
+function domainKey(analysis: Analysis | null): "ecommerce" | "college" | "food" | "event" | "finance" | "generic" {
+  const haystack = norm([
+    analysis?.project_overview?.primary_domain,
+    analysis?.project_overview?.project_type,
+    analysis?.project_overview?.title,
+    analysis?.project_overview?.purpose,
+    ...(analysis?.requirements || []).slice(0, 12).map((r) => `${r.label || ""} ${r.statement || ""}`),
+  ].join(" "));
+  if (/e-?commerce|online shop|shopping|store|cart|checkout/.test(haystack)) return "ecommerce";
+  if (/college|school|university|student|teacher|course|exam/.test(haystack)) return "college";
+  if (/food|restaurant|delivery partner|menu/.test(haystack)) return "food";
+  if (/event|ticket|attendee|conference|fest/.test(haystack)) return "event";
+  if (/finance|budget|expense|income|personal accounting/.test(haystack)) return "finance";
+  return "generic";
+}
+
+function domainAudience(domain: string): string[] {
+  switch (domain) {
+    case "ecommerce": return ["Customers", "Store administrators", "Delivery staff"];
+    case "college": return ["Students", "Teachers", "Administrators", "Parents"];
+    case "food": return ["Customers", "Restaurants", "Delivery partners", "Administrators"];
+    case "event": return ["Attendees", "Organisers", "Administrators"];
+    case "finance": return ["Individual users", "Administrators"];
+    default: return ["End users", "Administrators"];
+  }
+}
+
+function domainCapabilities(domain: string): string[] {
+  switch (domain) {
+    case "ecommerce": return ["Browse products and search categories", "Cart and online checkout", "Customer accounts and order tracking", "Admin product and order management"];
+    case "college": return ["Attendance and timetable", "Exams and results", "Course materials", "Notifications and reports"];
+    case "food": return ["Browse restaurants and menus", "Place and pay for orders", "Restaurant order acceptance", "Delivery partner updates and admin tracking"];
+    case "event": return ["Create and publish events", "Event registration and tickets", "Attendance tracking and check-in", "Feedback collection after events"];
+    case "finance": return ["Record income and expenses", "Monthly budgets by category", "Spending charts and insights", "Export monthly summaries"];
+    default: return ["Core features listed in my request", "User accounts and access", "Admin dashboard and reports", "Notifications"];
+  }
+}
+
+function optionValuesFromQuestion(text: string, analysis: Analysis | null, backendOptions: string[] | undefined, domain: string): { values: string[]; multi: boolean } {
+  const lower = norm(text);
+  const roles = uniq([
+    ...((analysis?.project_overview?.roles || []) as string[]),
+    ...((analysis?.roles || []).map((role) => role?.name || "").filter(Boolean) as string[]),
+  ]);
+  const confirmed = (analysis?.requirements || []).filter((req) => req.status === "confirmed" && !req.conflict_flag && !req.exclusion && req.type !== "exclusion");
+  const cleanBackend = (backendOptions || []).filter((option) => !isDeferredAnswer(option));
+  const backendIsGenericYesNo = cleanBackend.length > 0 && cleanBackend.every((option) => /^(yes|no)$/i.test(option.trim()));
+  // Real backend choices always win over local fallbacks; a generic Yes/No
+  // fallback is only used by the explicit yes/no branch below.
+  const backendChoices = cleanBackend.length > 1 && !backendIsGenericYesNo ? cleanBackend : [];
+
+  const addGeneric = (values: string[], multi = false) => ({ values, multi });
+  const withBackend = (fallback: string[], multi = false) => addGeneric(backendChoices.length ? backendChoices : fallback, multi);
+
+  if (/audience|target user|persona|who will use|user classes/.test(lower)) {
+    const base = domainAudience(domain);
+    const merged = uniq([...(roles.length ? roles : []), ...base]);
+    return addGeneric(merged.slice(0, 5));
+  }
+  if (/capabilit|features in scope|modules|functionality|event-management capabilities|what should .* include/.test(lower)) {
+    return addGeneric(uniq(domainCapabilities(domain)), true);
+  }
+  if (/permission|organi[sz]er roles|what can each role|roles and responsibilities/.test(lower)) {
+    const useRoles = roles.length ? roles : domainAudience(domain).slice(0, 3);
+    const values = useRoles.slice(0, 4).map((role, index) => {
+      if (index === 0) return `${role} manage their own work and data`;
+      if (/admin/i.test(role)) return `${role} manage users, content and reports`;
+      return `${role} view and act on what they need`;
+    });
+    return addGeneric(uniq(values));
+  }
+  if (/what should .*admin.*manage|admin.*(?:able|need) to manage/.test(lower)) {
+    return withBackend(["Manage products and content", "Manage products, orders and customer records", "Manage everything including users and settings"]);
+  }
+  if (/registration|attendee information|sign.?up|participant/.test(lower)) {
+    return addGeneric(["Name and email", "Name, email and phone number", "Name, email, phone and organisation", "Name and email, with an optional phone number"]);
+  }
+  if (/capacity|waitlist|limit/.test(lower)) {
+    return addGeneric(["Set capacity with a waitlist", "Set capacity, no waitlist", "No capacity limit"]);
+  }
+  if (/notification|channel|trigger|reminder|alert/.test(lower)) {
+    return addGeneric(["Email confirmation only", "Email confirmation and reminders", "Email and in-app notifications", "Email, reminders and admin alerts"]);
+  }
+  // Delivery timeline wording ("quickly", "launch date", "deadline") must not
+  // be swallowed by the event-scheduling branch below. Ask for the launch
+  // date or a measurable speed target instead of event-format choices.
+  if (/\b(?:quickly|speed target|launch date|launch timeline|deadline|go[- ]live|time to market|how soon|how fast|delivery timeline)\b/.test(lower)) {
+    return withBackend(["Set a launch date/deadline", "Define a measurable speed target", "Both a date and speed target"]);
+  }
+  // Vague design wording ("modern", "attractive", "professional") needs
+  // visual references or style guidelines - not a list of already-confirmed
+  // feature names.
+  if (/\b(?:modern|design|visual|style|brand|reference|guideline|attractive|beautiful|premium|look\s+and\s+feel|theme|aesthetic)\b/.test(lower)) {
+    return withBackend(["Reference sites or moodboard", "Brand/style guidelines", "Clean, minimal visual style"]);
+  }
+  if (/\b(?:venue|recurrence|recurring|schedule|one-off|event date|date and time|date, time|time and venue)\b/.test(lower) || (domain === "event" && /date|time/.test(lower))) {
+    return addGeneric(["One-off events with date, time and venue", "Recurring events with schedules", "Both one-off and recurring events"]);
+  }
+  if (/payment provider or methods|payment methods|currencies|currency|checkout/.test(lower)) {
+    return withBackend(["INR with UPI and cards", "INR and USD with UPI, cards and netbanking", "Multiple currencies with wallets"]);
+  }
+  if (/payment\s+(?:provider|gateway)s?\b/.test(lower) && !/method|currenc/.test(lower)) {
+    return withBackend(["Razorpay", "Stripe", "PayPal", "Cash on delivery"]);
+  }
+  if (/refund|failed-payment/.test(lower)) {
+    return withBackend(["Standard refund within 7 days", "No refunds"]);
+  }
+  if (/delivery|shipping/.test(lower)) {
+    return withBackend(["Flat-rate shipping", "Free shipping", "Weight or location based"]);
+  }
+  if (/security|access control|login|auth/.test(lower)) {
+    return withBackend(["Email and password login", "Email and password login with role-based access", "No login for the first release"]);
+  }
+  if (/performance|latency|scale/.test(lower)) {
+    return withBackend(["Fast demo scale (< 100 users)", "Production scale (specify)"]);
+  }
+  if (/business rules|approval polic/.test(lower)) {
+    return withBackend(["Admin approves all changes", "No approval workflow"]);
+  }
+  if (/primary outcome|what is the primary|main goal/.test(lower)) {
+    return addGeneric(["Deliver the confirmed features in my request to its intended users", "Launch a simple first version quickly", "Replace an existing manual process"]);
+  }
+  if (backendChoices.length) return addGeneric(backendChoices);
+  if (/^(is|are|do|does|did|should|will|would|can|could|has|have|was|were)\b/.test(lower) || backendIsGenericYesNo) {
+    return addGeneric(["Yes", "No"]);
+  }
+  const featureFallback = confirmed.slice(0, 4).map((req) => req.label || req.statement || req.text).filter(Boolean);
+  if (featureFallback.length && /\b(?:features?|requirements?|modules?|scope|pages?|include|deliverables?)\b/.test(lower)) {
+    return addGeneric(uniq([...featureFallback, "All confirmed items in my request"]).slice(0, 5));
+  }
+  return addGeneric(["Follow the details already in my request", "Keep it simple for the first release", "Add this as a later enhancement"]);
+}
+
+function buildOptions(text: string, analysis: Analysis | null, backendOptions: string[] | undefined, domain: string): { options: Option[]; multi: boolean } {
+  const base = optionValuesFromQuestion(text, analysis, backendOptions, domain);
+  const options: Option[] = base.values.map((value) => ({ value, label: value }));
+  options.push({ value: OTHER, label: "Other", hint: "Type your own answer" });
+  options.push({ value: NOT_SURE, label: "I am not sure yet", hint: "Keep this decision open for now" });
+  return { options, multi: base.multi };
+}
+
+function draftFromAnswer(entry: QueueEntry): QuestionDraft {
+  const raw = String(entry.persistedAnswer || "").trim();
+  if (!raw) return { selected: [], otherText: "" };
+  if (entry.deferred || isDeferredAnswer(raw)) return { selected: [NOT_SURE], otherText: "" };
+  const normalOptions = entry.options.filter((option) => option.value !== OTHER && option.value !== NOT_SURE).map((option) => option.value);
+  if (normalOptions.includes(raw)) return { selected: [raw], otherText: "" };
+  if (entry.multi) {
+    const parts = raw.split(/\s*;\s*/).map((part) => part.trim()).filter(Boolean);
+    if (parts.length && parts.every((part) => normalOptions.includes(part))) return { selected: parts, otherText: "" };
+  }
+  return { selected: [OTHER], otherText: raw };
+}
+
+function draftValue(entry: QueueEntry, draft: QuestionDraft): string {
+  if (draft.selected.includes(NOT_SURE)) return "Decide later";
+  const values: string[] = [];
+  for (const selected of draft.selected) {
+    if (selected === OTHER) {
+      const custom = draft.otherText.trim();
+      if (custom) values.push(custom);
+    } else {
+      values.push(selected);
+    }
+  }
+  return entry.multi ? values.join("; ") : values[0] || "";
+}
+
+function displayAnswer(entry: QueueEntry): string {
+  if (entry.deferred || isDeferredAnswer(entry.persistedAnswer)) return "I am not sure yet";
+  return entry.persistedAnswer || "";
+}
+
+function planAnswerFor(answers: any[], questionId: string, text: string): any | null {
+  const byId = [...answers].reverse().find((answer) => answer.question_id === questionId);
+  if (byId) return byId;
+  return null;
+}
+
+function buildQueue(
+  analysis: Analysis | null,
+  session: any | null,
+  domain: string,
+): { active: QueueEntry[]; history: QueueEntry[]; retiredCount: number } {
+  // Merge wecodecoders's 15-question Gemini question_loop alongside analysis.questions
+  // so every backend-generated question with its options & rationale appears in the
+  // exact 1-question-at-a-time guided Step 3 UI (deduped by id and text).
+  const loopQuestions = (analysis?.question_loop?.questions || []) as Question[];
+  const questions = [...(analysis?.questions || [])];
+  const baseIds = new Set(questions.map((q) => q.id));
+  const baseTexts = new Set(questions.map((q) => norm(q.text)));
+  for (const lq of loopQuestions) {
+    if (!lq?.id || !lq?.text) continue;
+    if (baseIds.has(lq.id) || baseTexts.has(norm(lq.text))) continue;
+    baseIds.add(lq.id);
+    baseTexts.add(norm(lq.text));
+    questions.push(lq);
+  }
+  const analysisIds = new Set(questions.map((q) => q.id));
+  const analysisTexts = new Set(questions.map((q) => norm(q.text)));
+  const planAnswers: any[] = session?.answers || [];
+  const planQuestions: any[] = session?.open_questions || [];
+
+  const active: QueueEntry[] = [];
+  const history: QueueEntry[] = [];
+  let retiredCount = 0;
+
+  for (const question of questions) {
+    if (question.status === "retired") {
+      retiredCount += 1;
+      continue;
+    }
+    const planAnswer = planAnswerFor(planAnswers, question.id, question.text);
+    const planDeferred = Boolean(planAnswer && isDeferredAnswer(planAnswer.answer));
+    const answered = question.status === "answered" || Boolean(question.resolved) || Boolean(String(question.answer || "").trim());
+    const backendOptions = (
+      (question.options && question.options.length ? question.options : undefined) ||
+      (planQuestions.find((item) => (item.question_id || item.id) === question.id)?.options as string[] | undefined)
+    );
+    const built = buildOptions(question.text, analysis, backendOptions, domain);
+    const entry: QueueEntry = {
+      key: `analysis:${question.id}`,
+      source: "analysis",
+      id: question.id,
+      text: question.text,
+      question,
+      persistedAnswer: answered ? String(question.answer || planAnswer?.answer || "") : planDeferred ? "Decide later" : "",
+      deferred: !answered && planDeferred,
+      priority: question.priority || "planning",
+      reason: question.rationale || whyWeAsk(question.text, question.category),
+      options: built.options,
+      multi: built.multi,
+    };
+    if (answered) history.push({ ...entry, deferred: false });
+    else if (planDeferred) history.push({ ...entry, deferred: true });
+    else active.push(entry);
+  }
+
+  // Plan Mode questions that are not already represented by analysis questions.
+  const seenTexts = new Set<string>([...analysisTexts, ...active.map((e) => norm(e.text)), ...history.map((e) => norm(e.text))]);
+  for (const item of planQuestions) {
+    const qid = String(item.question_id || item.id || "");
+    const text = String(item.text || "").trim();
+    if (!qid || !text || analysisIds.has(qid) || seenTexts.has(norm(text))) continue;
+    seenTexts.add(norm(text));
+    const built = buildOptions(text, analysis, item.options as string[] | undefined, domain);
+    active.push({
+      key: `plan:${qid}`,
+      source: "plan",
+      id: qid,
+      text,
+      persistedAnswer: "",
+      deferred: false,
+      priority: String(item.priority || "planning"),
+      reason: whyWeAsk(text, item.category),
+      options: built.options,
+      multi: built.multi,
+    });
+  }
+
+  for (const answer of planAnswers) {
+    const qid = String(answer.question_id || "");
+    const text = String(answer.question || "").trim();
+    const answerText = String(answer.answer || "").trim();
+    if (!qid || !text || analysisIds.has(qid) || analysisTexts.has(norm(text)) || seenTexts.has(norm(text))) continue;
+    if (answer.source === "follow_up_rule" || /^Not applicable\b/i.test(answerText)) continue;
+    seenTexts.add(norm(text));
+    const built = buildOptions(text, analysis, undefined, domain);
+    history.push({
+      key: `plan:${qid}`,
+      source: "plan",
+      id: qid,
+      text,
+      persistedAnswer: answerText,
+      deferred: isDeferredAnswer(answerText),
+      priority: "planning",
+      reason: whyWeAsk(text),
+      options: built.options,
+      multi: built.multi,
+    });
+  }
+
+  const sort = (list: QueueEntry[]) =>
+    list
+      .map((entry, index) => ({ entry, index }))
+      .sort((a, b) => (PRIORITY_ORDER[a.entry.priority.toLowerCase()] ?? 1) - (PRIORITY_ORDER[b.entry.priority.toLowerCase()] ?? 1) || a.index - b.index)
+      .map((item) => item.entry);
+
+  return { active: sort(active), history: sort(history), retiredCount };
+}
+
+export function Step3Questions({
+  projectId,
+  requestId,
+  me,
+  can,
+  onBack,
+  onContinue,
+  onExit,
+  onDirtyChange,
+  notify,
+}: {
+  projectId: string;
+  requestId: string;
+  me: MeResponse;
+  can: (action: string) => boolean;
+  onBack: () => void;
+  onContinue: () => void;
+  onExit: () => void;
+  onDirtyChange?: (dirty: boolean) => void;
+  notify?: (message: string) => void;
+}) {
+  const [analysis, setAnalysis] = useState<Analysis | null>(null);
+  const [session, setSession] = useState<any | null>(null);
+  const [project, setProject] = useState<any | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState("");
+  const [sessionWarning, setSessionWarning] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [savedFlash, setSavedFlash] = useState("");
+  const [staleNotice, setStaleNotice] = useState("");
+  const [skipped, setSkipped] = useState<string[]>([]);
+  const [trail, setTrail] = useState<QueueEntry[]>([]);
+  const [reviewKey, setReviewKey] = useState<string | null>(null);
+  const [draft, setDraft] = useState<QuestionDraft>({ selected: [], otherText: "" });
+  const [showHistory, setShowHistory] = useState(false);
+  const [syncingNote, setSyncingNote] = useState("");
+  const [copiedQuestions, setCopiedQuestions] = useState(false);
+  const currentKeyRef = useRef<string>("");
+  const flashTimer = useRef<number | null>(null);
+  const copyTimer = useRef<number | null>(null);
+
+  const domain = useMemo(() => domainKey(analysis), [analysis]);
+  const canAnswer = can("studio.edit") || can("brief.edit") || can("request.edit") || can("scope.propose");
+
+  const fetchState = useCallback(async () => {
+    const [requestRecord, analysisData, projectData, sessions] = await Promise.all([
+      api.getRequest(requestId),
+      api.getAnalysis(requestId),
+      studioApi.getProject(projectId),
+      studioApi.listSessions(projectId),
+    ]);
+    let sessionList: any[] = sessions || [];
+    let warning = "";
+    const editable = can("studio.edit") || can("brief.edit") || can("request.edit") || can("scope.propose");
+    if (sessionList.length === 0 && editable) {
+      try {
+        const created = await studioApi.createSession(projectId);
+        sessionList = [created];
+      } catch (err) {
+        warning = `We could not start a planning session (${err instanceof Error ? err.message : "unknown error"}). Questions from your request can still be answered, but "I am not sure yet" needs a planning session.`;
+      }
+    }
+    return { requestRecord, analysisData, projectData, sessionData: sessionList[0] || null, warning };
+  }, [projectId, requestId, can]);
+
+  const load = useCallback(async () => {
+    setLoading(true);
+    setLoadError("");
+    try {
+      const state = await fetchState();
+      setAnalysis(state.analysisData);
+      setProject(state.projectData);
+      setSession(state.sessionData);
+      setSessionWarning(state.warning);
+    } catch (err) {
+      setLoadError(err instanceof Error ? err.message : "Could not load questions");
+    } finally {
+      setLoading(false);
+    }
+  }, [fetchState]);
+
+  useEffect(() => {
+    void load();
+  }, [load]);
+
+  useEffect(() => {
+    return () => {
+      if (flashTimer.current) window.clearTimeout(flashTimer.current);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+    };
+  }, []);
+
+  const queue = useMemo(() => buildQueue(analysis, session, domain), [analysis, session, domain]);
+
+  const copyQuestionList = async () => {
+    if (!queue.active.length) return;
+    const lines = queue.active.map((item, index) => `${index + 1}. [${humanize(item.priority || "planning")}] ${item.text}`);
+    const ok = await copyToClipboard(`Open questions\n\n${lines.join("\n")}`);
+    if (ok) {
+      setCopiedQuestions(true);
+      if (copyTimer.current) window.clearTimeout(copyTimer.current);
+      copyTimer.current = window.setTimeout(() => setCopiedQuestions(false), 4000);
+    }
+    notify?.(ok ? "Open questions copied to the clipboard." : "Clipboard access is unavailable in this browser.");
+  };
+  const copyQuestionsButton = queue.active.length > 0 ? (
+    <button type="button" onClick={() => void copyQuestionList()} className={QUIET_BTN} aria-label="Copy all open questions">
+      {copiedQuestions ? <Check size={14} aria-hidden="true" /> : <ClipboardCopy size={14} aria-hidden="true" />}
+      {copiedQuestions ? "Copied" : "Copy questions"}
+    </button>
+  ) : null;
+  const remainingActive = useMemo(() => queue.active.filter((entry) => !skipped.includes(entry.key)), [queue.active, skipped]);
+  const reviewEntry = useMemo(() => {
+    if (!reviewKey) return null;
+    return queue.history.find((entry) => entry.key === reviewKey) || trail.find((entry) => entry.key === reviewKey) || null;
+  }, [reviewKey, queue.history, trail]);
+  const current: QueueEntry | null = reviewEntry || remainingActive[0] || null;
+  const isReview = Boolean(reviewEntry);
+  const activeIndex = current && !isReview ? queue.active.findIndex((entry) => entry.key === current.key) : -1;
+  const questionCounter = current && !isReview && activeIndex >= 0 ? `Question ${activeIndex + 1} of ${queue.active.length}` : "";
+
+  // Reset the local choice when the visible question changes.
+  useEffect(() => {
+    const key = current?.key || "";
+    if (key === currentKeyRef.current) return;
+    currentKeyRef.current = key;
+    setSaveError("");
+    setDraft(current ? draftFromAnswer(current) : { selected: [], otherText: "" });
+    onDirtyChange?.(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [current?.key]);
+
+  useEffect(() => {
+    if (!current) {
+      onDirtyChange?.(false);
+      return;
+    }
+    const initial = draftFromAnswer(current);
+    const changed = JSON.stringify(initial) !== JSON.stringify(draft);
+    onDirtyChange?.(changed);
+  }, [draft, current, onDirtyChange]);
+
+  const selectOption = (value: string) => {
+    setSaveError("");
+    setDraft((prev) => {
+      if (value === NOT_SURE) return { selected: [NOT_SURE], otherText: "" };
+      if (!current?.multi) {
+        return { selected: [value], otherText: value === OTHER ? prev.otherText : "" };
+      }
+      // Multi-select: Other/Not sure are exclusive toggles.
+      if (value === OTHER) {
+        const hasOther = prev.selected.includes(OTHER);
+        return { selected: hasOther ? prev.selected.filter((v) => v !== OTHER) : [OTHER], otherText: hasOther ? "" : prev.otherText };
+      }
+      const base = prev.selected.filter((v) => v !== NOT_SURE && v !== OTHER);
+      const exists = base.includes(value);
+      return { selected: exists ? base.filter((v) => v !== value) : [...base, value], otherText: "" };
+    });
+  };
+
+  const finishSaved = (message = "Saved") => {
+    setSavedFlash(message);
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setSavedFlash(""), 4000);
+  };
+
+  const saveAnswer = async (options?: { advance?: boolean }): Promise<boolean> => {
+    if (!current || saving) return false;
+    setSaveError("");
+    const answerValue = draftValue(current, draft);
+    if (draft.selected.length === 0) {
+      setSaveError("Choose an option, select Other to type your answer, or skip for now.");
+      return false;
+    }
+    if (draft.selected.includes(OTHER) && !draft.otherText.trim() && !current.multi) {
+      setSaveError("Type your answer for Other, or choose a different option.");
+      return false;
+    }
+    if (draft.selected.includes(OTHER) && current.multi && !draft.otherText.trim() && draft.selected.length === 1) {
+      setSaveError("Type your answer for Other, or choose a different option.");
+      return false;
+    }
+    if (!answerValue) {
+      setSaveError("Choose an option, select Other to type your answer, or skip for now.");
+      return false;
+    }
+    if (current.source === "plan" && !session) {
+      setSaveError("A planning session is required to save this answer. Check your permissions and retry.");
+      return false;
+    }
+
+    setSaving(true);
+    setSyncingNote("");
+    try {
+      const notSure = draft.selected.includes(NOT_SURE);
+      const storedValue = notSure ? "Decide later" : answerValue;
+      const hadDownstream = Boolean(project?.baseline);
+      const previousValue = current.persistedAnswer;
+
+      if (current.source === "analysis") {
+        if (notSure) {
+          if (!session) throw new Error("A planning session is required to keep an answer as “I am not sure yet”.");
+          // Clear any earlier concrete answer so the analysis question truly stays unresolved.
+          if (previousValue && !isDeferredAnswer(previousValue) && !current.deferred) {
+            await api.answerQuestion(requestId, current.id, "");
+          }
+          await studioApi.postPlanAnswer(projectId, session.id, {
+            question_id: current.id,
+            question: current.text,
+            answer: "Decide later",
+          });
+        } else {
+          await api.answerQuestion(requestId, current.id, storedValue);
+          if (session) {
+            const existing = (session.answers || []).find((item: any) => item.question_id === current.id && String(item.source || "user") !== "follow_up_rule");
+            if (!existing) {
+              setSyncingNote("Syncing your answer with the project plan…");
+              await studioApi.postPlanAnswer(projectId, session.id, {
+                question_id: current.id,
+                question: current.text,
+                answer: storedValue,
+              });
+            }
+          }
+        }
+      } else {
+        await studioApi.postPlanAnswer(projectId, session.id, {
+          question_id: current.id,
+          question: current.text,
+          answer: storedValue,
+        });
+      }
+
+      // Reload all persisted state after backend confirms.
+      const state = await fetchState();
+      setAnalysis(state.analysisData);
+      setProject(state.projectData);
+      setSession(state.sessionData);
+      setSessionWarning(state.warning);
+      setSyncingNote("");
+      finishSaved("Saved");
+
+      const changed = Boolean(previousValue && norm(previousValue) !== norm(storedValue)) || Boolean(current.deferred && !notSure);
+      if (hadDownstream && (changed || isReview)) {
+        setStaleNotice(
+          "Your earlier answer changed. Later outputs — the approved scope draft, SRS, developer instructions and any build — are based on the previous answer and are marked Needs update. Review and regenerate them to include this change. Previously approved versions stay intact.",
+        );
+      } else if (changed && isReview) {
+        setStaleNotice("Answer updated. Later steps will use the revised answer when you continue.");
+      }
+
+      const answeredEntry: QueueEntry = {
+        ...current,
+        persistedAnswer: storedValue,
+        deferred: notSure,
+      };
+      setTrail((prev) => [...prev.filter((item) => item.key !== current.key), answeredEntry]);
+      setReviewKey(null);
+
+      if (options?.advance) {
+        // The re-rendered queue below decides whether to advance automatically.
+        setPendingAdvance(true);
+      }
+      return true;
+    } catch (err) {
+      setSaveError(
+        `${err instanceof Error ? err.message : "Could not save your answer"}. Your selection is still here — retry when ready.`,
+      );
+      return false;
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  // Auto-advance after a successful save on Continue:
+  // if the last relevant question was answered and no optional questions were skipped,
+  // go straight to Step 4. If follow-ups appeared, remain and show them.
+  const [pendingAdvance, setPendingAdvance] = useState(false);
+  useEffect(() => {
+    if (!pendingAdvance || saving) return;
+    setPendingAdvance(false);
+    // If the saved question is still visible (e.g. history review), don't jump away.
+    if (isReview) return;
+    if (remainingActive.length === 0 && skipped.length === 0 && queue.active.length === 0) {
+      onContinue();
+    }
+  }, [pendingAdvance, saving, isReview, remainingActive.length, skipped.length, queue.active.length, onContinue]);
+
+  const onContinueClick = async () => {
+    if (!current) {
+      onContinue();
+      return;
+    }
+    if (!canAnswer) {
+      setSaveError("Your role cannot save answers. Ask a workspace owner or admin for edit access.");
+      return;
+    }
+    await saveAnswer({ advance: true });
+  };
+
+  const skipCurrent = () => {
+    if (!current) return;
+    setSaveError("");
+    if (isReview) {
+      setReviewKey(null);
+      return;
+    }
+    setSkipped((prev) => (prev.includes(current.key) ? prev : [...prev, current.key]));
+  };
+
+  const openReview = (entry: QueueEntry) => {
+    setSaveError("");
+    setReviewKey(entry.key);
+    setShowHistory(false);
+  };
+
+  const backToPreviousQuestion = () => {
+    if (reviewKey) {
+      const index = trail.findIndex((item) => item.key === reviewKey);
+      if (index > 0) setReviewKey(trail[index - 1].key);
+      else setReviewKey(null);
+      return;
+    }
+    const last = trail[trail.length - 1];
+    if (last) {
+      const latest = queue.history.find((entry) => entry.key === last.key) || last;
+      openReview(latest);
+    }
+  };
+
+  if (loading) {
+    return (
+      <StepScaffold step={3} title="Let’s clarify your project" intro="Loading the open questions…" onExit={onExit}>
+        <LoadingCard label="Loading open questions…" />
+      </StepScaffold>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <StepScaffold step={3} title="Let’s clarify your project" intro="We could not load the questions for this request." onExit={onExit}>
+        <Notice tone="red" title="Questions could not be loaded" action={<button type="button" onClick={() => void load()} className={PRIMARY_BTN}><RotateCcw size={15} aria-hidden="true" /> Retry</button>}>
+          {loadError}
+        </Notice>
+        <GuidedFooter onBack={onBack} onNext={onContinue} nextLabel="Continue to confirm scope" />
+      </StepScaffold>
+    );
+  }
+
+  const answeredCount = queue.history.length;
+  const skippedEntries = queue.active.filter((entry) => skipped.includes(entry.key));
+  const allDone = !current;
+
+  if (allDone) {
+    return (
+      <StepScaffold
+        step={3}
+        title={answeredCount > 0 || skippedEntries.length > 0 ? "No extra answers needed" : "No extra answers needed"}
+        intro={
+          skippedEntries.length > 0
+            ? "Some questions were skipped for now and stay open. You can answer them now or continue and keep them unresolved."
+            : answeredCount > 0
+              ? "You have answered the open questions. Your answers are saved to this project."
+              : "No open questions were found for this request. You can continue to confirm your project scope."
+        }
+        onExit={onExit}
+        headerAside={
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">Answer a few questions</span>
+            {copyQuestionsButton}
+          </div>
+        }
+        footer={
+          <GuidedFooter
+            onBack={onBack}
+            backLabel="Back"
+            onNext={onContinue}
+            nextLabel="Continue to confirm scope"
+            status={skippedEntries.length > 0 ? `${skippedEntries.length} question${skippedEntries.length === 1 ? "" : "s"} still open — unresolved answers stay clearly marked as needs confirmation.` : "All open questions are addressed."}
+          />
+        }
+      >
+        {staleNotice && <Notice tone="amber" title="Later outputs need review">{staleNotice}</Notice>}
+        {staleNotice && <button type="button" onClick={() => setStaleNotice("")} className={QUIET_BTN}>Dismiss notice</button>}
+        {saveError && <Notice tone="red">{saveError}</Notice>}
+
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4 sm:p-5">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 size={22} className="mt-0.5 shrink-0 text-emerald-600" aria-hidden="true" />
+            <div>
+              <h2 className="text-base font-bold text-emerald-900">{skippedEntries.length > 0 ? "Ready to review your scope" : "All set for now"}</h2>
+              <p className="mt-1 text-sm leading-relaxed text-emerald-800">
+                {answeredCount} answer{answeredCount === 1 ? "" : "s"} recorded{skippedEntries.length > 0 ? ` · ${skippedEntries.length} left open for now` : ""}. Answers you gave are treated as your clarifications; anything left open stays unresolved.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {skippedEntries.length > 0 && (
+          <section className="rounded-2xl border border-amber-200 bg-white p-4 sm:p-5" aria-labelledby="skipped-heading">
+            <h2 id="skipped-heading" className="text-base font-bold text-slate-900">Skipped for now ({skippedEntries.length})</h2>
+            <p className="mt-1 text-sm text-slate-500">These still need a decision. Choose one to answer it now, or continue and leave it unresolved.</p>
+            <ul className="mt-3 space-y-2">
+              {skippedEntries.map((entry) => (
+                <li key={entry.key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 px-3 py-2.5">
+                  <span className="min-w-0 flex-1 text-sm font-medium text-slate-700">{entry.text}</span>
+                  <button type="button" onClick={() => { setSkipped((prev) => prev.filter((key) => key !== entry.key)); setReviewKey(null); }} className={SECONDARY_BTN}>
+                    Answer this
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {queue.history.length > 0 && (
+          <section className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5" aria-labelledby="history-heading">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 id="history-heading" className="flex items-center gap-2 text-base font-bold text-slate-900">
+                <History size={16} aria-hidden="true" /> Answered or left open ({queue.history.length})
+              </h2>
+              <button type="button" onClick={() => setShowHistory((v) => !v)} className={QUIET_BTN} aria-expanded={showHistory}>
+                {showHistory ? "Hide list" : "Review answers"} {showHistory ? <ChevronUp size={14} aria-hidden="true" /> : <ChevronDown size={14} aria-hidden="true" />}
+              </button>
+            </div>
+            {showHistory && (
+              <ul className="mt-3 space-y-2">
+                {queue.history.map((entry) => (
+                  <li key={entry.key} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-semibold text-slate-800">{entry.text}</p>
+                        <p className="mt-1 text-sm text-slate-600">
+                          <span className="font-semibold text-slate-500">Your answer: </span>
+                          {displayAnswer(entry)}
+                        </p>
+                      </div>
+                      <div className="flex flex-col items-end gap-1">
+                        <Badge tone={entry.deferred ? "amber" : "green"}>{entry.deferred ? "Left open" : "Saved"}</Badge>
+                        <button type="button" onClick={() => openReview(entry)} disabled={!canAnswer} className={QUIET_BTN}>
+                          Change answer
+                        </button>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {!showHistory && <p className="mt-2 text-xs text-slate-400">Open the list to change an earlier answer. Changing it may mark later outputs as Needs update.</p>}
+          </section>
+        )}
+      </StepScaffold>
+    );
+  }
+
+  // Active or review question
+  const entry = current!;
+  const title = entry.text;
+  const options = entry.options;
+  const otherSelected = draft.selected.includes(OTHER);
+  const disabled = saving || !canAnswer;
+
+  return (
+    <StepScaffold
+      step={3}
+      title={title}
+      intro={isReview ? "Reviewing an earlier answer. Saving a change may mark later outputs as Needs update." : "Choose the option that best matches what you need."}
+      onExit={onExit}
+      headerAside={
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-semibold text-slate-500">
+            {isReview ? "Reviewing a previous answer" : questionCounter}
+          </span>
+          {copyQuestionsButton}
+        </div>
+      }
+      footer={
+        <GuidedFooter
+          onBack={onBack}
+          backLabel="Back"
+          onNext={() => void onContinueClick()}
+          nextLabel={isReview ? "Save changes" : remainingActive.length <= 1 && queue.active.length <= 1 ? "Review scope" : remainingActive.length <= 1 ? "Review scope" : "Next question"}
+          busy={saving}
+          nextDisabled={disabled || draft.selected.length === 0}
+          nextReason={!canAnswer ? "Your role cannot save answers. Ask a workspace owner or admin for edit access." : draft.selected.length === 0 ? "Choose an answer, select Other, or use Skip for now." : undefined}
+          secondary={
+            <>
+              {isReview ? (
+                <button type="button" onClick={() => setReviewKey(null)} className={SECONDARY_BTN} disabled={saving}>
+                  Cancel review
+                </button>
+              ) : (
+                <button type="button" onClick={skipCurrent} className={SECONDARY_BTN} disabled={saving}>
+                  <SkipForward size={15} aria-hidden="true" /> Skip for now
+                </button>
+              )}
+              {!isReview && trail.length > 0 && (
+                <button type="button" onClick={backToPreviousQuestion} className={SECONDARY_BTN} disabled={saving}>
+                  <ArrowLeft size={15} aria-hidden="true" /> Previous question
+                </button>
+              )}
+            </>
+          }
+          status={
+            savedFlash ? (
+              <span role="status" aria-live="polite" className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                <Check size={13} aria-hidden="true" /> {savedFlash}
+              </span>
+            ) : syncingNote ? (
+              <span role="status" aria-live="polite">{syncingNote}</span>
+            ) : (
+              <span>Your answer is saved only after BriefReady confirms it.</span>
+            )
+          }
+        />
+      }
+    >
+      {staleNotice && (
+        <Notice tone="amber" title="Later outputs need review" action={<button type="button" onClick={() => setStaleNotice("")} className={QUIET_BTN}>Dismiss</button>}>
+          {staleNotice}
+        </Notice>
+      )}
+      {sessionWarning && <Notice tone="amber">{sessionWarning}</Notice>}
+      {!canAnswer && <Notice tone="amber">You can view the questions, but your role cannot save answers. Ask a workspace owner or admin for edit access.</Notice>}
+
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_24px_rgba(76,66,140,0.05)] sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center gap-2">
+          <Badge tone="violet" icon>{entry.multi ? "Choose all that apply" : "Choose one option"}</Badge>
+          {entry.question?.priority && <span className="text-xs text-slate-400">Priority: {humanize(entry.question.priority)}</span>}
+          {isReview && <Badge tone="amber">Previous answer</Badge>}
+        </div>
+
+        <form onSubmit={(event) => { event.preventDefault(); void onContinueClick(); }}>
+          <fieldset disabled={disabled} className="space-y-2.5">
+            <legend className="sr-only">{entry.text}</legend>
+            {options.map((option) => {
+              const checked = draft.selected.includes(option.value);
+              const isSpecial = option.value === OTHER || option.value === NOT_SURE;
+              return (
+                <div key={option.value}>
+                  <label
+                    className={cn(
+                      "flex cursor-pointer items-start gap-3 rounded-2xl border p-3.5 transition focus-within:ring-2 focus-within:ring-violet-500 focus-within:ring-offset-1 sm:p-4",
+                      checked ? "border-violet-500 bg-violet-50/70 shadow-sm" : "border-slate-200 bg-white hover:border-violet-200 hover:bg-violet-50/30",
+                      disabled && "cursor-not-allowed opacity-70",
+                    )}
+                  >
+                    <input
+                      type={entry.multi && !isSpecial ? "checkbox" : "radio"}
+                      name={`question-${entry.key}`}
+                      value={option.value}
+                      checked={checked}
+                      onChange={() => selectOption(option.value)}
+                      className="mt-0.5 h-4 w-4 shrink-0 accent-violet-600"
+                    />
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug text-slate-800">{option.label}</span>
+                      {option.hint && <span className="mt-0.5 block text-xs text-slate-500">{option.hint}</span>}
+                    </span>
+                    {checked && <Check size={17} className="mt-0.5 shrink-0 text-violet-600" aria-hidden="true" />}
+                  </label>
+                  {option.value === OTHER && checked && (
+                    <div className="mt-2 pl-1 sm:pl-4">
+                      <label htmlFor={`other-${entry.key}`} className="text-xs font-semibold text-slate-600">
+                        Your answer
+                      </label>
+                      <textarea
+                        id={`other-${entry.key}`}
+                        value={draft.otherText}
+                        onChange={(event) => { setDraft((prev) => ({ ...prev, otherText: event.target.value })); setSaveError(""); }}
+                        rows={2}
+                        disabled={disabled}
+                        placeholder="Type your answer in your own words…"
+                        className="mt-1 w-full rounded-xl border border-violet-200 bg-white px-3 py-2 text-sm text-slate-800 outline-none focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </fieldset>
+        </form>
+
+        {saveError && (
+          <div role="alert" className="mt-3">
+            <Notice
+              tone="red"
+              action={
+                <button type="button" onClick={() => void saveAnswer({ advance: true })} disabled={saving} className={SECONDARY_BTN}>
+                  {saving ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <RotateCcw size={14} aria-hidden="true" />}
+                  Retry saving
+                </button>
+              }
+            >
+              {saveError}
+            </Notice>
+          </div>
+        )}
+
+        <details className="mt-4 rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-2.5">
+          <summary className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-600">
+            <CircleHelp size={14} aria-hidden="true" /> Why we ask
+          </summary>
+          <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{entry.reason || whyWeAsk(entry.text)}</p>
+        </details>
+      </div>
+
+      {trail.length > 0 && !isReview && (
+        <p className="px-1 text-xs text-slate-400">
+          {trail.length} question{trail.length === 1 ? "" : "s"} already addressed in this session. Use “Previous question” to change an earlier answer.
+        </p>
+      )}
+
+      {queue.history.length > 0 && (
+        <section className="rounded-2xl border border-slate-200 bg-white/80 p-4" aria-labelledby="answered-heading">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 id="answered-heading" className="flex items-center gap-2 text-sm font-bold text-slate-800">
+              <History size={15} aria-hidden="true" /> Answered or left open ({queue.history.length})
+            </h2>
+            <button type="button" onClick={() => setShowHistory((v) => !v)} className={QUIET_BTN} aria-expanded={showHistory}>
+              {showHistory ? "Hide" : "Review answers"}
+            </button>
+          </div>
+          {showHistory && (
+            <ul className="mt-3 space-y-2">
+              {queue.history.map((historyEntry) => (
+                <li key={historyEntry.key} className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-sm font-semibold text-slate-800">{historyEntry.text}</p>
+                      <p className="mt-1 text-xs text-slate-600"><span className="font-semibold">Answer: </span>{displayAnswer(historyEntry)}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1">
+                      <Badge tone={historyEntry.deferred ? "amber" : "green"}>{historyEntry.deferred ? "Left open" : "Saved"}</Badge>
+                      <button type="button" onClick={() => openReview(historyEntry)} disabled={disabled} className={QUIET_BTN}>Change answer</button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {queue.retiredCount > 0 && (
+        <p className="px-1 text-xs text-slate-400">
+          {queue.retiredCount} follow-up question{queue.retiredCount === 1 ? " was" : "s were"} automatically retired because your earlier answer made {queue.retiredCount === 1 ? "it" : "them"} not applicable.
+        </p>
+      )}
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white/70 px-3.5 py-2.5 text-xs text-slate-500">
+        <span>
+          Answering as <strong className="text-slate-700">{me.user.name}</strong> · these are saved as your clarifications, not as client-authored evidence.
+        </span>
+        <span className="text-slate-400">Step 3 of 8 · {queue.active.length + queue.history.length - queue.retiredCount} relevant question{queue.active.length + queue.history.length - queue.retiredCount === 1 ? "" : "s"}</span>
+      </div>
+    </StepScaffold>
+  );
+}

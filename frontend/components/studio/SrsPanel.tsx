@@ -187,7 +187,7 @@ export function SrsPanel({ projectId, refreshKey, onChanged }: { projectId: stri
       ) : (
         <>
           <div className="grid gap-4 lg:grid-cols-3">
-            <Card title="Validation" subtitle="Structural checks; TBD items may still remain open.">
+            <Card title="Validation" subtitle="Structural and semantic checks; TBD items may still remain open.">
               <div className="flex items-center gap-2">
                 <Badge tone={validation.passed ? "green" : "red"}>{validation.passed ? "PASSED" : "FAILED"}</Badge>
                 <span className="text-xs text-slate-500">{validation.checks_passed || 0} / {validation.checks_total || 0} checks</span>

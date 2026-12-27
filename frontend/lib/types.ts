@@ -1,6 +1,6 @@
 export type RequirementType =
   | "feature" | "deliverable" | "constraint" | "date"
-  | "responsibility" | "acceptance_criterion" | "project_type" | "decision";
+  | "responsibility" | "acceptance_criterion" | "project_type" | "decision" | "exclusion";
 
 export type Status = "confirmed" | "unclear" | "missing";
 export type EvidenceStatus =
@@ -48,6 +48,29 @@ export interface Requirement {
   evidence: Evidence[];
   label?: string;
   priority?: string;
+  // Round 3 intelligence metadata (all optional, attached by the backend).
+  language?: string;
+  exclusion?: boolean;
+  polarity?: string;
+  original_type?: string;
+  actor?: string;
+  action?: string;
+  object?: string;
+  actor_action?: boolean;
+  condition?: string;
+  translation?: string;
+  rationale?: string;
+  // Round 3 human-answer resolution metadata (optional for older analyses).
+  human_answer?: string | null;
+  answer?: string | null;
+  approved_by?: string | null;
+  approved_at?: string | null;
+  resolution_source?: string | null;
+  resolved_question_id?: string | null;
+  original_question?: string | null;
+  question_text?: string | null;
+  resolved?: boolean;
+  resolution?: string | null;
 }
 
 export interface Finding {
@@ -67,6 +90,13 @@ export interface Finding {
   confidence: number;
   source_kind?: string;
   requires_human_review?: boolean;
+  // Round 3 resolution metadata (optional for older analyses).
+  resolved?: boolean;
+  resolved_at?: string | null;
+  resolved_by?: string | null;
+  resolution?: string | null;
+  resolution_answer?: string | null;
+  resolved_question_id?: string | null;
 }
 
 export interface Dependency {
@@ -78,6 +108,37 @@ export interface Dependency {
   explanation: string;
   kind?: "explicit" | "inferred";
   ask_question?: boolean;
+  from_requirement_id?: string;
+  to_requirement_id?: string;
+  provenance?: string;
+  evidence?: Evidence[];
+  reason?: string;
+  rule_id?: string;
+  relation_quote?: string;
+}
+
+export interface QuestionAnswerHistoryEntry {
+  revision: number;
+  answer: string;
+  previous_answer: string;
+  answered_at: string;
+  answered_by: string;
+  rule_id: string;
+  classification: string;
+  outcome: string;
+  follow_up_ids: string[];
+  retired_reason: string;
+}
+
+export interface QuestionLineage {
+  triggered_by_question_id?: string;
+  triggered_by_answer?: string;
+  branch?: string;
+  rule_id?: string;
+  reason?: string;
+  created_at?: string;
+  reactivated_at?: string;
+  [key: string]: unknown;
 }
 
 export interface Question {
@@ -91,11 +152,30 @@ export interface Question {
   status: string;
   resolved: boolean;
   answer: string;
+  language?: string;
+  source_text?: string;
+  translated?: boolean;
+  translation_note?: string;
+  normalized_answer?: string;
+  answer_branch?: string;
+  rule_id?: string;
+  parent_question_id?: string;
+  lineage?: QuestionLineage;
+  follow_up_state?: string;
+  retired_reason?: string;
+  retired_at?: string;
+  follow_up_ids?: string[];
+  answer_history?: QuestionAnswerHistoryEntry[];
+  answer_revision?: number;
+  linked_requirement_id?: string;
+  answered_at?: string;
+  answered_by?: string;
+  // wecodecoders question-loop metadata (optional)
   source?: string;
   rationale?: string;
   options?: string[];
-  batch?: number;
-  position?: number;
+  batch?: number | null;
+  position?: number | null;
   required?: boolean;
 }
 
@@ -104,6 +184,39 @@ export interface Radar {
   evidence_coverage: number;
   decision_readiness: number;
   requirement_stability: number;
+}
+
+export interface RadarComponent {
+  label: string;
+  count: number;
+  weight: number;
+  delta: number;
+  finding_ids: string[];
+  requirement_ids: string[];
+}
+
+export interface RadarDimension {
+  key: keyof Radar;
+  label: string;
+  score: number;
+  formula: string;
+  hint: string;
+  components: RadarComponent[];
+  why: string[];
+  raw_score?: number | null;
+  applied_cap?: { cap: number; reason: string } | null;
+  resolved_finding_count?: number | null;
+}
+
+export interface RadarExplanation {
+  formula_version: string;
+  generated_by: string;
+  dimensions: RadarDimension[];
+  why: string[];
+  recommended_actions: string[];
+  score_components: Record<string, RadarComponent[]>;
+  inputs: Record<string, unknown>;
+  applied_caps: { dimension: string; raw_score: number; cap: number; reason: string }[];
 }
 
 export interface QualityReport {
@@ -192,33 +305,49 @@ export interface Analysis {
     question_count: number;
     categories: string[];
     headline: string;
+    // Round 3 lifecycle counters (optional for older saved analyses).
+    resolved_finding_count?: number;
+    open_question_count?: number;
+    answered_question_count?: number;
+    retired_question_count?: number;
   };
   radar: Radar;
+  radar_explanation?: RadarExplanation;
   brief: Record<string, string>;
+  lifecycle?: {
+    answer_revision_total?: number;
+    retired_question_ids?: string[];
+    follow_up_question_ids?: string[];
+  };
   intent?: { intent: string; confidence: number; signals: string[]; normalized_text: string; note: string };
-  language?: { code: string; scripts: string[]; mixed_language?: boolean; deterministic_rules_supported: boolean; rules_supported_for?: string[]; note: string };
-  project_profile?: { domains: { key: string; label: string; signals: string[] }[]; primary_domain: string; generic_fallback: boolean };
+  language?: {
+    code: string;
+    primary?: string;
+    scripts: string[];
+    mixed_language?: boolean;
+    romanized?: boolean;
+    multilingual_active?: boolean;
+    confidence?: number;
+    deterministic_rules_supported: boolean;
+    rules_supported_for?: string[];
+    note: string;
+  };
+  project_profile?: {
+    domains: { key: string; label: string; confidence?: number; signals?: string[] }[];
+    primary_domain: string;
+    generic_fallback: boolean;
+    domain_override?: string;
+    domain_confirmed?: boolean;
+    language?: string;
+    language_primary?: string;
+    language_components?: Record<string, number>;
+    language_romanized?: boolean;
+  };
   stage_report?: StageReport[];
   quality_report?: QualityReport;
   repair_report?: { attempts: { attempt: number; fixes: string[]; passed: boolean; remaining_failures: number }[]; attempts_used: number; safe_fallback_applied: boolean; policy: string } | null;
   total_ms?: number;
   validation_mode?: string;
-  question_loop?: {
-    session_id?: string;
-    status?: string;
-    round?: number;
-    batch_size?: number;
-    required_count?: number;
-    answered_count?: number;
-    total_asked?: number;
-    max_questions?: number;
-    questions?: Question[];
-    categories_covered?: string[];
-    missing_categories?: string[];
-    srs_ready?: boolean;
-    can_generate_srs?: boolean;
-    error?: string;
-  };
   analysis_metadata?: {
     engine?: string;
     llm_provider?: string;
@@ -229,6 +358,8 @@ export interface Analysis {
     validation_mode?: string;
     segmenter?: string;
     llm?: {
+      provider?: string;
+      model?: string;
       structured_output?: string;
       attempts?: number;
       accepted?: number;
@@ -236,6 +367,10 @@ export interface Analysis {
       duplicates?: number;
       input_tokens?: number;
       output_tokens?: number;
+      fallback_used?: boolean;
+      fallback_reason?: string;
+      latency_ms?: number;
+      routed?: boolean;
     };
     nli?: { enabled?: boolean; loaded?: boolean; model?: string; error?: string; validation_state?: string };
   };
@@ -267,6 +402,22 @@ export interface Analysis {
     masked_spans: { start: number; end: number; text: string; category: string; reason: string }[];
     analysis_text?: string;
   };
+  question_loop?: {
+    session_id: string;
+    status: string;
+    round: number;
+    batch_size?: number;
+    required_count?: number;
+    answered_count?: number;
+    questions: Question[];
+    total_asked: number;
+    max_questions?: number;
+    categories_covered: string[];
+    missing_categories: string[];
+    srs_ready: boolean;
+    can_generate_srs?: boolean;
+    error?: string;
+  };
 }
 
 export interface Segment {
@@ -292,6 +443,9 @@ export interface RequestRecord {
   updated_at: string;
   segments: Segment[];
   needs_review?: boolean;
+  domain_override?: string;
+  domain_confirmed?: boolean;
+  workspace_id?: string | null;
   analysis_summary?: {
     requirement_count?: number;
     confirmed_count?: number;
@@ -342,6 +496,11 @@ export interface Brief {
   version: number;
   approved: boolean;
   updated_at: string;
+  analysis_id?: string | null;
+  parent_version?: number | null;
+  source?: string;
+  approved_by?: string | null;
+  approved_at?: string | null;
 }
 
 export interface UsageSummary {
@@ -375,16 +534,6 @@ export interface ScopeLedgerEntry {
   items?: { statement: string; status: string; quote?: string | null }[];
   applied_to_brief: boolean | null;
   requires_manual_brief_update?: boolean;
-  change_type?: string;
-  old_statement?: string;
-  new_statement?: string;
-  old_quote?: string | null;
-  new_quote?: string | null;
-  explanation?: string;
-  impact?: string;
-  change_id?: string;
-  reviewed?: boolean;
-  review_note?: string;
 }
 
 export interface ScopeLedger {
@@ -396,74 +545,264 @@ export interface ScopeLedger {
     proposed_changes: number;
     accepted_not_applied: number;
     pending_review: number;
-    scope_changes: number;
-    scope_pending: number;
-    scope_approved: number;
     note: string;
   };
 }
 
-export interface ClientReply {
+// ---------------------------------------------------------------------------
+// Round 3 — identity, workspaces, collaboration, living scope ledger
+// ---------------------------------------------------------------------------
+
+export interface UserInfo {
   id: string;
-  request_id: string;
-  original_text: string;
-  analysis_id: string | null;
-  compared_to_version: number;
-  created_at: string;
+  email: string;
+  name: string;
 }
 
-export interface ScopeChange {
+export interface WorkspaceSummary {
   id: string;
-  request_id: string;
-  client_reply_id: string | null;
-  change_type: string;
-  requirement_id: string | null;
-  old_statement: string;
-  new_statement: string;
-  old_quote: string | null;
-  new_quote: string | null;
-  old_start_char: number;
-  old_end_char: number;
-  new_start_char: number;
-  new_end_char: number;
-  explanation: string;
-  impact: string;
+  name: string;
+  slug: string;
+  owner_id: string;
+  role: string;
+  role_label: string;
+  member_count: number;
+  project_count: number;
+  created_at: string;
+  permissions?: string[];
+}
+
+export interface MeResponse {
+  user: UserInfo;
+  workspace: { id: string; name: string; slug: string; owner_id: string };
+  role: string;
+  role_label: string;
+  permissions: string[];
+  csrf_token?: string;
+  session: { id: string; created_at: string; expires_at: string; last_seen_at: string } | null;
+  workspaces: WorkspaceSummary[];
+  demo: { enabled: boolean };
+}
+
+export interface DemoAccount {
+  role: string;
+  name: string;
+  email: string;
+  password: string;
+}
+
+export interface DemoAccountsResponse {
+  enabled: boolean;
+  accounts: DemoAccount[];
+  note: string;
+}
+
+export interface InvitationPreview {
+  valid: boolean;
   status: string;
-  reviewed_by: string | null;
-  review_note: string;
-  reviewed_at: string | null;
+  workspace_name?: string;
+  email?: string;
+  role?: string;
+  expires_at?: string;
+}
+
+export interface InvitationRecord {
+  id: string;
+  workspace_id: string;
+  email: string;
+  role: string;
+  status: string;
+  invited_by: string;
+  expires_at: string;
+  accepted_at: string | null;
+  revoked_at: string | null;
   created_at: string;
 }
 
-export interface ScopeComparison {
-  comparison_id: string;
+export interface InvitationCreated {
+  invitation: InvitationRecord;
+  token: string;
+  invite_path: string;
+  note: string;
+}
+
+export interface WorkspaceMember {
+  user_id: string;
+  email: string;
+  name: string;
+  role: string;
+  role_label: string;
+  status: string;
+  accepted_at: string | null;
+  created_at: string;
+  is_owner: boolean;
+}
+
+export interface AuditEvent {
+  id: string;
+  workspace_id: string;
+  project_id: string | null;
+  actor_user_id: string | null;
+  actor: string;
+  action: string;
+  target_type: string;
+  target_id: string;
+  detail: Record<string, unknown>;
+  created_at: string;
+  seq: number;
+  prev_hash: string;
+  event_hash: string;
+}
+
+export interface WorkspaceAudit {
+  workspace_id: string;
+  events: AuditEvent[];
+  verification: {
+    workspace_id?: string;
+    event_count?: number;
+    valid: boolean;
+    broken_at?: string | null;
+    chain_head?: string;
+  };
+}
+
+export interface ProjectAccessOverride {
+  role: string | null;
+  permissions: string[];
+  denied: boolean;
+  updated_at: string;
+}
+
+export interface ProjectAccessEntry {
+  user_id: string;
+  email: string;
+  name: string;
+  workspace_role: string;
+  override: ProjectAccessOverride | null;
+  effective_role: string;
+  denied: boolean;
+  effective_permissions: string[];
+}
+
+export interface ProjectAccessResponse {
+  project_id: string;
+  workspace_id: string;
+  can_manage: boolean;
+  valid_grants: string[];
+  assignable_roles: string[];
+  members: ProjectAccessEntry[];
+}
+
+export interface SourceMessage {
+  id: string;
   request_id: string;
-  baseline_version: number;
-  new_version: number;
-  equivalent: boolean;
-  score: number;
-  precision: number;
-  recall: number;
-  unchanged: ScopeChangeItem[];
-  added: ScopeChangeItem[];
-  removed: ScopeChangeItem[];
-  modified: ScopeChangeItem[];
-  decision_changes: Record<string, any>;
-  conflicts: any[];
-  summary: Record<string, any>;
+  project_id: string | null;
+  sequence: number;
+  kind: string;
+  body: string;
+  author_label: string;
+  created_by: string | null;
+  created_at: string;
+  immutable: boolean;
+}
+
+export type ScopeCategory =
+  | "added" | "removed" | "modified" | "unchanged" | "resolved" | "still_unresolved" | "conflict";
+
+export interface ScopeEvidence {
+  side: "baseline" | "reply";
+  quote: string | null;
+  start_char: number;
+  end_char: number;
+  statement: string | null;
+  requirement_id: string | null;
+}
+
+export interface ScopeImpact {
+  classified_as?: string;
+  area?: string;
+  scope_effect?: string;
+  requirement_type?: string;
+  category?: string;
+  budget_impact?: string;
+  schedule_impact?: string;
+  basis?: string;
+  [key: string]: unknown;
 }
 
 export interface ScopeChangeItem {
-  change_type: string;
-  requirement_id: string | null;
-  old_statement: string;
-  new_statement: string;
-  old_quote: string | null;
-  new_quote: string | null;
-  old_start_char: number;
-  old_end_char: number;
-  new_start_char: number;
-  new_end_char: number;
-  explanation: string;
-  impact: string;
+  id: string;
+  change_set_id: string;
+  order_index: number;
+  category: ScopeCategory;
+  category_label: string;
+  area: string;
+  decidable: boolean;
+  decision: "pending" | "accepted" | "rejected" | "not_required";
+  baseline_requirement_id: string | null;
+  baseline_statement: string | null;
+  baseline_status: string | null;
+  baseline_type: string | null;
+  baseline_quote: string | null;
+  baseline_start_char: number | null;
+  baseline_end_char: number | null;
+  proposed_statement: string | null;
+  proposed_type: string | null;
+  proposed_status: string | null;
+  proposed_quote: string | null;
+  proposed_start_char: number | null;
+  proposed_end_char: number | null;
+  rationale: string;
+  impact: ScopeImpact;
+  evidence: ScopeEvidence[];
+  confidence: number;
+  decided_by: string | null;
+  decided_at: string | null;
+  decision_reason: string;
+  resulting_version: number | null;
+}
+
+export interface ScopeChangeSet {
+  id: string;
+  request_id: string;
+  project_id: string | null;
+  status: "proposed" | "reviewing" | "approved" | "rejected" | "superseded" | string;
+  baseline_brief_id: string;
+  baseline_version: number;
+  source_reply_id: string;
+  source_reply: SourceMessage | null;
+  summary: Record<string, unknown>;
+  engine: string;
+  created_by: string | null;
+  created_at: string;
+  updated_at: string;
+  decided_by: string | null;
+  decided_at: string | null;
+  decision_reason: string;
+  result_brief_id: string | null;
+  result_version: number | null;
+  parent_version: number | null;
+  counts_by_category: Record<string, number>;
+  counts_by_decision: Record<string, number>;
+  pending_decisions: number;
+  accepted_count: number;
+  rejected_count: number;
+  items?: ScopeChangeItem[];
+  result_brief?: {
+    id: string;
+    version: number;
+    approved: boolean;
+    parent_version: number | null;
+    source: string;
+    change_set_id: string | null;
+    approved_by: string;
+    approved_at: string | null;
+  };
+}
+
+export interface ProjectProfileResponse {
+  request: RequestRecord;
+  domain_override: string;
+  domain_confirmed: boolean;
+  analysis: Analysis | null;
 }

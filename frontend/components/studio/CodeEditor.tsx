@@ -23,14 +23,16 @@ export function CodeEditor({
   onChange,
   height = 380,
   readOnly = false,
+  initialPlain = false,
 }: {
   path: string;
   value: string;
   onChange: (value: string) => void;
   height?: number;
   readOnly?: boolean;
+  initialPlain?: boolean;
 }) {
-  const [plain, setPlain] = useState(false);
+  const [plain, setPlain] = useState(initialPlain);
   return (
     <div className="overflow-hidden rounded-xl border border-slate-200">
       <div className="flex items-center justify-between border-b border-slate-200 bg-slate-50 px-2 py-1">

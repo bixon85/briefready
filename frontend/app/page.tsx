@@ -1,5 +1,5 @@
-import { Workspace } from "@/components/Workspace";
+import { GuidedApp } from "@/components/guided/GuidedApp";
 
 export default function Home() {
-  return <Workspace />;
+  return <GuidedApp />;
 }

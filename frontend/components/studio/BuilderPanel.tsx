@@ -41,8 +41,10 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
   const [refreshTick, setRefreshTick] = useState(0);
   const [previewTick, setPreviewTick] = useState(0);
   const selectedRef = useRef<any | null>(null);
+  const selectedFileIdRef = useRef("");
 
   useEffect(() => { selectedRef.current = selected; }, [selected]);
+  useEffect(() => { selectedFileIdRef.current = selectedFileId; }, [selectedFileId]);
 
   const loadFile = useCallback(async (fileId: string) => {
     if (!fileId) {
@@ -69,13 +71,17 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
     try {
       const list = await studioApi.listFiles(projectId);
       setFiles(list);
-      const next = preferred && list.some((f) => f.id === preferred) ? preferred : list.some((f) => f.id === selectedFileId) ? selectedFileId : list[0]?.id || "";
+      // Read the selected file through a ref so choosing a file does not change
+      // loadFiles identity (which would re-run the whole panel load and could
+      // overwrite an unsaved draft).
+      const currentFileId = selectedFileIdRef.current;
+      const next = preferred && list.some((f) => f.id === preferred) ? preferred : list.some((f) => f.id === currentFileId) ? currentFileId : list[0]?.id || "";
       setSelectedFileId(next);
       if (next) await loadFile(next);
     } catch {
       setFiles([]);
     }
-  }, [loadFile, projectId, selectedFileId]);
+  }, [loadFile, projectId]);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -287,7 +293,7 @@ export function BuilderPanel({ projectId, refreshKey, onChanged }: { projectId: 
     <div className="space-y-4">
       <Card
         title="App Builder"
-        subtitle="Plan before code, explicit approval, persisted build events, real files, preview, tests, ZIP export and approval-gated deployment."
+        subtitle="Generates a small tested Node.js + static HTML template app (working item CRUD), not arbitrary production software. Plan before code, explicit approval, persisted build events, preview, requirement tests, ZIP export and local-only deployment gating."
         actions={
           <>
             <Button onClick={planBuild} disabled={busy === "plan" || !canPlan}>{busy === "plan" ? "Planning…" : "Plan build"}</Button>

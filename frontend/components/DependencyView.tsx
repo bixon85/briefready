@@ -32,7 +32,18 @@ export function DependencyView({ dependencies }: { dependencies: Dependency[] })
               {dependency.kind === "explicit" ? "Client-stated" : "Suggested"}
             </span>
           </div>
-          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{dependency.explanation}</p>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{dependency.reason || dependency.explanation}</p>
+          {dependency.evidence?.[0]?.quote && (
+            <p className="mt-1.5 rounded-md bg-slate-50 px-2 py-1.5 text-[10px] italic leading-relaxed text-slate-400">
+              “{dependency.evidence[0].quote}”
+            </p>
+          )}
+          {(dependency.from_requirement_id || dependency.to_requirement_id) && (
+            <p className="mt-1.5 break-all text-[8.5px] text-slate-400">
+              Requirement links: {dependency.from_requirement_id || "—"} → {dependency.to_requirement_id || "—"}
+              {dependency.provenance ? ` · ${dependency.provenance.replace(/_/g, " ")}` : ""}
+            </p>
+          )}
         </div>
       ))}
     </div>

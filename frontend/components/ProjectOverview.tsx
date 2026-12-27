@@ -84,7 +84,11 @@ export function ProjectOverview({ analysis }: { analysis: Analysis }) {
         <dl className="mt-1.5 grid gap-x-4 gap-y-1 sm:grid-cols-2">
           <div>
             <dt className="font-semibold text-slate-600">Engine</dt>
-            <dd>{analysis.engine} - deterministic rules extract requirements and check every quote against the original text.</dd>
+            <dd>
+              {analysis.engine === "deterministic"
+                ? "Deterministic rules extract requirements and check every quote against the original text."
+                : `${analysis.engine}: AI proposals are merged with deterministic rules; every accepted quote and offset is re-checked against the original text.`}
+            </dd>
           </div>
           {meta?.llm_model && (
             <div>
@@ -92,6 +96,15 @@ export function ProjectOverview({ analysis }: { analysis: Analysis }) {
               <dd>
                 {meta.llm_provider}/{meta.llm_model}
                 {meta.llm?.structured_output ? ` (structured output: ${meta.llm.structured_output})` : " (no AI proposal was accepted for this result)"}
+                {typeof meta.llm?.latency_ms === "number" ? ` · ${meta.llm.latency_ms} ms` : ""}
+              </dd>
+            </div>
+          )}
+          {meta?.llm?.fallback_used && (
+            <div>
+              <dt className="font-semibold text-slate-600">Fallback</dt>
+              <dd data-testid="llm-fallback-status">
+                Deterministic rules produced this result; provider output was not used (reason: {meta.llm.fallback_reason || "not_available"}).
               </dd>
             </div>
           )}

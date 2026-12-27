@@ -63,6 +63,8 @@ export function RequirementsView({
       </p>
       <div className="space-y-2.5">
         {requirements.map((req) => {
+          const humanApproved = req.evidence_status === "human_approved" || Boolean(req.human_answer);
+          const humanAnswer = req.human_answer || req.answer || "";
           // A confirmed item can share a source segment with vague wording that
           // belongs to a different phrase. Only show a chip on a confirmed card
           // when the finding's trigger actually occurs in that item's evidence.
@@ -97,7 +99,15 @@ export function RequirementsView({
                 <StatusBadge status={req.status} />
                 <ConflictBadge conflict={req.conflict_flag} />
                 <EvidenceTag status={req.evidence_status} />
-                {req.quote_found && req.semantic_support === "supported" && (
+                {humanApproved && (
+                  <span
+                    data-testid="human-approved-badge"
+                    className="flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700"
+                  >
+                    Human-approved answer
+                  </span>
+                )}
+                {!humanApproved && req.quote_found && req.semantic_support === "supported" && (
                   <span className="flex items-center gap-1 rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-medium text-emerald-700">
                     <ShieldCheck size={10} /> Evidence verified
                   </span>
@@ -120,7 +130,9 @@ export function RequirementsView({
               <p className="mt-2 text-[13.5px] font-semibold leading-snug text-ink">{req.statement}</p>
               <p className="mt-1 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-600">
                 <Info size={11} className="mt-0.5 shrink-0 text-indigo-400" />
-                {STATUS_MEANING[req.status] || "Review this item before it enters the brief."}
+                {req.status === "confirmed" && humanApproved
+                  ? "Confirmed by a human answer to a clarifying question; the recorded answer is approved scope."
+                  : STATUS_MEANING[req.status] || "Review this item before it enters the brief."}
               </p>
               {req.label && req.label !== req.statement && (
                 <p className="mt-0.5 text-[10px] text-slate-400">{req.label}</p>
@@ -131,6 +143,21 @@ export function RequirementsView({
                   <p className="mt-1 flex gap-2">
                     <Quote size={12} className="mt-0.5 shrink-0 text-slate-400" />
                     <span className="text-[12px] italic leading-relaxed text-slate-700">&ldquo;{req.quote}&rdquo;</span>
+                  </p>
+                </div>
+              ) : humanApproved ? (
+                <div
+                  data-testid="human-answer-block"
+                  className="mt-2 rounded-lg border border-emerald-100 bg-emerald-50/60 px-3 py-2"
+                >
+                  <p className="text-[9px] font-semibold uppercase tracking-wide text-emerald-700">Human-approved answer</p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-emerald-900">
+                    &ldquo;{humanAnswer || req.statement}&rdquo;
+                  </p>
+                  <p className="mt-1 text-[9.5px] leading-relaxed text-emerald-700">
+                    This missing decision was answered by a human and moved into confirmed scope.
+                    {req.approved_by ? ` Approved by ${req.approved_by}` : ""}
+                    {req.approved_at ? ` · ${new Date(req.approved_at).toLocaleString()}` : ""}
                   </p>
                 </div>
               ) : (
@@ -194,10 +221,20 @@ export function RequirementsView({
                         quote_found={String(req.quote_found)} · offsets {req.start_char}–{req.end_char} ·{" "}
                         {req.evidence[0]?.source || "client_brief"} · segment {req.evidence[0]?.segment_id || "—"}
                       </>
+                    ) : humanApproved ? (
+                      "human-approved answer (no client quote required)"
                     ) : (
                       "none (missing decision)"
                     )}
                   </p>
+                  {humanApproved && (
+                    <p>
+                      <span className="font-semibold text-slate-600">Human answer: </span>
+                      {humanAnswer || "—"}
+                      {req.approved_by ? ` · approved by ${req.approved_by}` : ""}
+                      {req.resolved_question_id ? ` · question ${req.resolved_question_id}` : ""}
+                    </p>
+                  )}
                   <p>
                     <span className="font-semibold text-slate-600">Validation: </span>
                     {req.semantic_support}

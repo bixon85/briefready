@@ -12,7 +12,7 @@ export function ChecklistPanel({
   checkedIds: string[];
   onToggle: (id: string) => void;
 }) {
-  const confirmed = requirements.filter((r) => r.status === "confirmed" && !r.conflict_flag);
+  const confirmed = requirements.filter((r) => r.status === "confirmed" && !r.conflict_flag && !r.exclusion);
   return (
     <div className="rounded-xl border border-line bg-slate-50/60 p-3.5">
       <div className="mb-2 flex items-center gap-2">
