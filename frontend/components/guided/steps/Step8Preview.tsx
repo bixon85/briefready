@@ -646,7 +646,7 @@ export function Step8Preview({
                 </button>
               </div>
               <a
-                href={String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}
+                href={`${process.env.NEXT_PUBLIC_API_URL || ""}${String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}`}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-xs font-semibold text-violet-700 underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
@@ -658,7 +658,7 @@ export function Step8Preview({
             <dl className="grid gap-2 rounded-xl border border-slate-200 bg-slate-50/70 p-3 text-xs sm:grid-cols-3">
               <div>
                 <dt className="font-semibold text-slate-400">Preview URL</dt>
-                <dd className="mt-0.5 break-all font-mono text-[11px] text-slate-700">{String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}</dd>
+                <dd className="mt-0.5 break-all font-mono text-[11px] text-slate-700">{`${process.env.NEXT_PUBLIC_API_URL || ""}${String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}`}</dd>
               </div>
               <div>
                 <dt className="font-semibold text-slate-400">Build snapshot</dt>
@@ -683,7 +683,7 @@ export function Step8Preview({
                 <iframe
                   key={iframeNonce}
                   title="Generated application preview"
-                  src={String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}
+                  src={`${process.env.NEXT_PUBLIC_API_URL || ""}${String(preview.proxy_url || `/api/projects/${projectId}/preview/app/`)}`}
                   onLoad={() => setIframeLoaded(true)}
                   sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                   className={cn("block w-full border-0 bg-white", viewport === "mobile" ? "h-[620px]" : "h-[480px] sm:h-[560px]")}

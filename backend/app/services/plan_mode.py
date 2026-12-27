@@ -200,7 +200,7 @@ def _session_dict(db: Session, session: models.PlanningSession) -> dict[str, Any
 
 
 def list_sessions(db: Session, project_id: str) -> list[dict[str, Any]]:
-    ps.ensure_project(db, project_id=project_id, create_if_missing=False)
+    ps.ensure_project(db, project_id=project_id, request_id=project_id, create_if_missing=True)
     rows = (
         db.query(models.PlanningSession)
         .filter(models.PlanningSession.project_id == project_id)

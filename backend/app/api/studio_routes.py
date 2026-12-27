@@ -110,7 +110,9 @@ def list_projects(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
 
 @router.get("/projects/{project_id}")
 def get_project(project_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
-    project = project_service.ensure_project(db, project_id=project_id, create_if_missing=False)
+    project = project_service.ensure_project(
+        db, project_id=project_id, request_id=project_id, create_if_missing=True
+    )
     item = project_service.project_dict(project)
     baseline = project_service.latest_baseline(db, project.id)
     item["baseline"] = project_service.baseline_dict(baseline) if baseline else None

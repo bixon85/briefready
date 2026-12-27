@@ -140,9 +140,23 @@ def build_generation_context(
     return compact_text(context, max_chars)
 
 
+FRONTEND_BUNDLE = ("public/index.html", "public/styles.css", "public/app.js")
+
+
 def _base_template_files(fallback_files: dict[str, str], generated: dict[str, str]) -> dict[str, str]:
-    """Merge generated files over the template so required files always exist."""
-    merged, _changes = merge_file_sets(fallback_files, generated)
+    """Merge generated files over the template so required files always exist.
+
+    Frontend assets (HTML, CSS, JS) share class names and DOM IDs, so they MUST
+    be updated atomically. If an LLM output was partial/truncated and only
+    included a subset of ``FRONTEND_BUNDLE``, drop those partial frontend files
+    so the UI stays 100% cohesive instead of mixing mismatched styles and HTML.
+    """
+    filtered = dict(generated)
+    present_frontend = [p for p in FRONTEND_BUNDLE if p in filtered]
+    if 0 < len(present_frontend) < len(FRONTEND_BUNDLE):
+        for p in present_frontend:
+            filtered.pop(p, None)
+    merged, _changes = merge_file_sets(fallback_files, filtered)
     return merged
 
 
@@ -162,10 +176,12 @@ def generate_project_files(
     prompt = (
         f"{context}\n\n# Task\nGenerate the complete project now. Every confirmed functional requirement "
         "must map to real code. Use only the supported zero-dependency Node.js runtime. "
-        f"Always include these files: {', '.join(REQUIRED_FILES)}."
+        f"Always include these files: {', '.join(REQUIRED_FILES)}. "
+        "Generate `public/index.html`, `public/styles.css`, and `public/app.js` together as a cohesive, "
+        "aesthetically aligned bundle whose CSS selectors and DOM IDs match exactly."
     )
     result = provider_service.generate_for_task(
-        db, "initial_scaffold", SCAFFOLD_SYSTEM_PROMPT, prompt, max_tokens=8000
+        db, "initial_scaffold", SCAFFOLD_SYSTEM_PROMPT, prompt, max_tokens=16000
     )
     if not result.ok:
         return {
