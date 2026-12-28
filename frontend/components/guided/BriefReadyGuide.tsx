@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, EyeOff, Minus, Sparkles } from "lucide-react";
+import { CheckCircle2, EyeOff, Eye, Sparkles } from "lucide-react";
 import { cn } from "./helpers";
 
 const HIDE_KEY = "briefready_guide_hidden";
@@ -21,13 +21,13 @@ function hintForContext(destination: string, step?: number | null): GuideHint {
   if (destination === "projects") {
     return {
       badge: "Your Projects",
-      message: "Every draft, baseline, and live build is saved here with full version history.",
+      message: "Every draft, baseline, and live build is saved with version history.",
     };
   }
   if (destination === "workspace") {
     return {
       badge: "Workspace",
-      message: "Manage teammates, AI providers (Gemini → OpenAI fallback), and test reports.",
+      message: "Manage teammates, AI providers (Gemini → OpenAI), and reports.",
     };
   }
   if (destination === "new" || step === 1) {
@@ -40,47 +40,48 @@ function hintForContext(destination: string, step?: number | null): GuideHint {
     case 2:
       return {
         badge: "Step 2 · Review",
-        message: "Click any item to see the exact quote from your original request.",
+        message: "Click any item to see its exact quote from your request.",
       };
     case 3:
       return {
         badge: "Step 3 · Clarify",
-        message: "Answer 5 at a time — custom notes are auto-formatted for grammar!",
+        message: "Answer 5 at a time — custom notes auto-format for grammar!",
       };
     case 4:
       return {
         badge: "Step 4 · Scope",
-        message: "Approving freezes an immutable baseline so later changes stay traceable.",
+        message: "Approving freezes a baseline so later changes stay traceable.",
       };
     case 5:
       return {
         badge: "Step 5 · SRS",
-        message: "Use the sticky button below to approve & jump straight to Step 6.",
+        message: "Click the sticky button below to approve & jump to Step 6.",
       };
     case 6:
       return {
         badge: "Step 6 · Plan",
-        message: "Expand the checklist if you like, or click once to generate & approve all 7 guides.",
+        message: "Expand the checklist or click once to generate & approve all 7 guides.",
       };
     case 7:
       return {
         badge: "Step 7 · Build",
-        message: "Approve your plan and watch BriefReady craft, validate, and test every file live.",
+        message: "Approve your plan and watch BriefReady craft and test every file live.",
       };
     case 8:
       return {
         badge: "Step 8 · Preview",
-        message: "Test desktop & phone layouts, run checks, or export your full project ZIP.",
+        message: "Test desktop & phone layouts, run checks, or download the ZIP.",
       };
     default:
       return {
-        badge: "BriefReady Guide",
-        message: "One step at a time — nothing becomes final until you approve it.",
+        badge: "One step at a time",
+        message: "Describe, review, approve, build and preview your application.",
       };
   }
 }
 
-export function BriefReadyGuide({
+/** Docked inside the left sidebar — never overlaps forms, pills, or sticky footer buttons. */
+export function BriefReadyGuideCard({
   destination,
   step,
   toast,
@@ -90,7 +91,6 @@ export function BriefReadyGuide({
   toast?: string;
 }) {
   const [hidden, setHidden] = useState(false);
-  const [minimized, setMinimized] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [pulse, setPulse] = useState(false);
 
@@ -103,123 +103,107 @@ export function BriefReadyGuide({
     }
   }, []);
 
-  // Subtle entrance pop when a milestone toast arrives or the step changes.
   useEffect(() => {
     if (!mounted) return;
     setPulse(true);
-    if (toast && minimized) setMinimized(false);
-    const t = window.setTimeout(() => setPulse(false), 600);
+    const t = window.setTimeout(() => setPulse(false), 550);
     return () => window.clearTimeout(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [toast, destination, step]);
-
-  if (!mounted) return null;
-
-  // If the user hid tips, still show milestone toasts briefly when triggered.
-  if (hidden && !toast) return null;
+  }, [toast, destination, step, mounted]);
 
   const hint = hintForContext(destination, step);
   const isCelebration = Boolean(toast);
 
-  const toggleHide = () => {
-    setHidden(true);
+  const toggleHidden = () => {
+    const next = !hidden;
+    setHidden(next);
     try {
-      window.localStorage.setItem(HIDE_KEY, "1");
+      window.localStorage.setItem(HIDE_KEY, next ? "1" : "0");
     } catch {
       // ignore
     }
   };
 
-  if (minimized && !toast) {
+  if (hidden && !isCelebration) {
     return (
       <button
         type="button"
-        onClick={() => setMinimized(false)}
-        aria-label="Open BriefReady Guide"
-        className="fixed bottom-20 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-violet-200/80 bg-white/95 text-violet-600 shadow-[0_8px_28px_rgba(76,66,140,0.18)] backdrop-blur transition hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(76,66,140,0.24)] md:bottom-5 md:right-5"
+        onClick={toggleHidden}
+        className="mt-auto inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-violet-100 bg-white/70 px-3 py-2 text-[11px] font-semibold text-slate-500 transition hover:bg-white hover:text-violet-700"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 text-white">
-          <Sparkles size={14} aria-hidden="true" />
-        </span>
+        <Eye size={13} aria-hidden="true" /> Show guide tips
       </button>
     );
   }
 
   return (
     <aside
-      role={isCelebration ? "status" : "complementary"}
-      aria-live={isCelebration ? "polite" : "off"}
       aria-label="BriefReady Guide"
       className={cn(
-        "fixed bottom-20 right-3 z-40 w-[300px] max-w-[calc(100vw-1.5rem)] rounded-2xl border p-3 backdrop-blur-xl transition-all duration-300 md:bottom-5 md:right-5",
+        "mt-auto rounded-2xl border p-3 transition-all duration-300",
         isCelebration
-          ? "border-emerald-200/90 bg-white/95 shadow-[0_12px_36px_rgba(16,185,129,0.18)]"
-          : "border-slate-200/90 bg-white/90 shadow-[0_10px_32px_rgba(31,36,55,0.12)]",
-        pulse && "scale-[1.02]",
+          ? "border-emerald-200 bg-emerald-50/75 shadow-[0_6px_20px_rgba(16,185,129,0.12)]"
+          : "border-violet-100/90 bg-white/90 shadow-[0_4px_16px_rgba(76,66,140,0.06)]",
+        pulse && "scale-[1.015]",
       )}
     >
-      <div className="flex items-start gap-2.5">
-        {/* Animated minimalist BriefReady Guide orb */}
-        <div
-          className={cn(
-            "relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white shadow-sm transition-colors duration-300",
-            isCelebration
-              ? "bg-gradient-to-br from-emerald-500 to-teal-500"
-              : "bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500",
-          )}
-          aria-hidden="true"
-        >
-          {isCelebration ? (
-            <CheckCircle2 size={17} />
-          ) : (
-            <Sparkles size={16} className={pulse ? "animate-pulse" : ""} />
-          )}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
           <span
             className={cn(
-              "absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white",
-              isCelebration ? "bg-emerald-400" : "bg-sky-400",
+              "relative flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white shadow-sm transition-colors duration-300",
+              isCelebration
+                ? "bg-gradient-to-br from-emerald-500 to-teal-500"
+                : "bg-gradient-to-br from-violet-600 via-indigo-600 to-sky-500",
             )}
-          />
-        </div>
-
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center justify-between gap-2">
-            <span
-              className={cn(
-                "text-[10px] font-bold uppercase tracking-[0.12em]",
-                isCelebration ? "text-emerald-700" : "text-violet-700",
-              )}
-            >
-              {isCelebration ? "Nice!" : hint.badge}
-            </span>
-            {!hidden && (
-              <div className="flex items-center gap-0.5">
-                <button
-                  type="button"
-                  onClick={() => setMinimized(true)}
-                  aria-label="Minimize guide"
-                  title="Minimize"
-                  className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
-                >
-                  <Minus size={12} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  onClick={toggleHide}
-                  aria-label="Hide tips"
-                  title="Hide tips"
-                  className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
-                >
-                  <EyeOff size={12} aria-hidden="true" />
-                </button>
-              </div>
+            aria-hidden="true"
+          >
+            {isCelebration ? (
+              <CheckCircle2 size={14} />
+            ) : (
+              <Sparkles size={13} className={pulse ? "animate-pulse" : ""} />
             )}
-          </div>
-          <p className="mt-0.5 text-xs leading-relaxed text-slate-700">
-            {isCelebration ? toast : hint.message}
-          </p>
+          </span>
+          <span
+            className={cn(
+              "text-[10px] font-bold uppercase tracking-[0.11em]",
+              isCelebration ? "text-emerald-700" : "text-violet-700",
+            )}
+          >
+            {isCelebration ? "Nice!" : hint.badge}
+          </span>
         </div>
+        {!isCelebration && (
+          <button
+            type="button"
+            onClick={toggleHidden}
+            aria-label="Hide guide tips"
+            title="Hide guide tips"
+            className="rounded-md p-1 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+          >
+            <EyeOff size={12} aria-hidden="true" />
+          </button>
+        )}
       </div>
+      <p className="mt-2 text-xs leading-relaxed text-slate-600">
+        {isCelebration ? toast : hint.message}
+      </p>
     </aside>
+  );
+}
+
+/** Non-overlapping top-center celebration pill shown briefly after actions complete. */
+export function BriefReadyToast({ toast }: { toast?: string }) {
+  if (!toast) return null;
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="animate-in pointer-events-none fixed left-1/2 top-16 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-200/90 bg-white/95 px-4 py-2 text-xs font-semibold text-slate-800 shadow-[0_10px_30px_rgba(16,185,129,0.18)] backdrop-blur-xl"
+    >
+      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
+        <CheckCircle2 size={12} aria-hidden="true" />
+      </span>
+      <span className="truncate">{toast}</span>
+    </div>
   );
 }

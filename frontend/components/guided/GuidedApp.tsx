@@ -35,7 +35,7 @@ import { Step6Plan } from "./steps/Step6Plan";
 import { Step7Build } from "./steps/Step7Build";
 import { Step8Preview } from "./steps/Step8Preview";
 import { AppShell, Modal, Notice, Spinner, PRIMARY_BTN, SECONDARY_BTN, type GlobalDestination } from "./ui";
-import { BriefReadyGuide } from "./BriefReadyGuide";
+import { BriefReadyGuideCard, BriefReadyToast } from "./BriefReadyGuide";
 import { STEP_INTRO, STEP_TITLES, deriveProjectStep, readRememberedStep, rememberStep } from "./helpers";
 
 // Actions that the backend can grant or deny per project. Everything else
@@ -621,7 +621,8 @@ export function GuidedApp() {
   const guideDestination =
     route.name === "new" ? "new" : route.name === "step" ? "step" : route.name === "tools" ? "tools" : route.name;
   const guideStep = route.name === "step" ? route.step : route.name === "new" ? 1 : null;
-  const toastNode = <BriefReadyGuide destination={guideDestination} step={guideStep} toast={toast} />;
+  const guideCard = <BriefReadyGuideCard destination={guideDestination} step={guideStep} toast={toast} />;
+  const toastNode = <BriefReadyToast toast={toast} />;
 
   // -------------------------------------------------------------------------
   // Main content per destination / stage
@@ -902,6 +903,7 @@ export function GuidedApp() {
           setProjectMenuOpen(false);
         }}
         toast={toastNode}
+        sidebarFooter={guideCard}
         accountMenu={accountMenu}
         projectMenu={projectMenu}
       >

@@ -383,6 +383,7 @@ export function AppShell({
   onOpenAccount,
   children,
   toast,
+  sidebarFooter,
   accountMenu,
   projectMenu,
 }: {
@@ -396,6 +397,7 @@ export function AppShell({
   onOpenAccount: () => void;
   children: ReactNode;
   toast?: ReactNode;
+  sidebarFooter?: ReactNode;
   accountMenu?: ReactNode;
   projectMenu?: ReactNode;
 }) {
@@ -478,10 +480,12 @@ export function AppShell({
               );
             })}
           </ul>
-          <div className="mt-auto rounded-2xl border border-violet-100 bg-white/80 p-3 text-xs leading-relaxed text-slate-500">
-            <p className="font-semibold text-slate-700">One step at a time</p>
-            <p className="mt-1">Describe, review, approve, build and preview your application.</p>
-          </div>
+          {sidebarFooter || (
+            <div className="mt-auto rounded-2xl border border-violet-100 bg-white/80 p-3 text-xs leading-relaxed text-slate-500">
+              <p className="font-semibold text-slate-700">One step at a time</p>
+              <p className="mt-1">Describe, review, approve, build and preview your application.</p>
+            </div>
+          )}
         </nav>
 
         <main id="guided-main" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-24 pt-5 outline-none sm:px-6 md:px-8 md:pb-10 md:pt-7">
