@@ -333,20 +333,68 @@ export function Step1Describe({
         </div>
       </div>
 
-      {(analyzeError || createdId) && (
-        <Notice
-          tone={analyzeError ? "red" : "amber"}
-          title={analyzeError ? "Analysis needs a retry" : "Request saved — analysis not finished"}
-          action={
-            <button type="button" onClick={() => void submit()} disabled={Boolean(busy)} className={PRIMARY_BTN}>
-              {busy === "analyzing" ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Play size={15} aria-hidden="true" />}
-              {busy === "analyzing" ? "Understanding your request…" : "Retry analysis"}
-            </button>
-          }
+      {busy === "analyzing" ? (
+        <section
+          role="status"
+          aria-live="polite"
+          className="animate-in rounded-2xl border border-violet-200/80 bg-gradient-to-r from-white via-violet-50/50 to-indigo-50/40 p-4 shadow-[0_6px_24px_rgba(76,66,140,0.08)] sm:p-5"
         >
-          {analyzeError || "Your original request is stored. Retry analysis; BriefReady reuses the same saved project."}
-        </Notice>
-      )}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-600 to-indigo-500 text-white shadow-sm">
+              <Loader2 size={18} className="animate-spin" aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-slate-900">Understanding your idea…</p>
+              <p className="mt-0.5 text-xs text-slate-600">
+                Your request is safely saved. Extracting requirements and preparing 15 tailored questions.
+              </p>
+            </div>
+            <span className="rounded-full bg-violet-100/80 px-2.5 py-1 text-[11px] font-semibold text-violet-700">
+              Working
+            </span>
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-2 text-[11px] font-semibold">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 px-2.5 py-1.5 text-center text-emerald-700">
+              1. Idea saved ✓
+            </div>
+            <div className="rounded-xl border border-violet-300 bg-white px-2.5 py-1.5 text-center text-violet-700 shadow-sm">
+              2. Reading scope…
+            </div>
+            <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-2.5 py-1.5 text-center text-slate-400">
+              3. 15 questions
+            </div>
+          </div>
+        </section>
+      ) : (analyzeError || createdId) ? (
+        <section
+          role="alert"
+          className="animate-in flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200/90 bg-white px-4 py-3.5 shadow-sm sm:px-5"
+        >
+          <div className="flex min-w-0 flex-1 items-start gap-2.5">
+            <AlertCircle
+              size={18}
+              className={analyzeError ? "mt-0.5 shrink-0 text-rose-500" : "mt-0.5 shrink-0 text-amber-500"}
+              aria-hidden="true"
+            />
+            <div className="min-w-0">
+              <p className="text-sm font-bold text-slate-900">
+                {analyzeError ? "Analysis paused — ready to retry" : "Idea saved — finish analyzing"}
+              </p>
+              <p className="mt-0.5 text-xs leading-relaxed text-slate-500">
+                {analyzeError || "Your text is safe. Retry analysis to reuse this exact saved request."}
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => void submit()}
+            disabled={Boolean(busy)}
+            className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-full bg-violet-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-violet-700 disabled:opacity-60"
+          >
+            <Play size={14} aria-hidden="true" /> Retry analysis
+          </button>
+        </section>
+      ) : null}
 
       <div className="rounded-2xl border border-slate-200 bg-white/80 p-4 sm:p-5">
         <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
