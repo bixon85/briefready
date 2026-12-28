@@ -58,6 +58,18 @@ const TEMPLATE_FILES = [
   "srs_traceability.json",
 ];
 
+const BUILD_PHASES = ["PLANNING", "GENERATING", "VALIDATING", "TESTING", "READY"] as const;
+
+function buildPhaseIndex(status?: string | null, phase?: string | null): number {
+  const s = String(status || "").toUpperCase();
+  const p = String(phase || "").toUpperCase();
+  if (s === "READY") return 4;
+  if (p === "TESTING" || s === "TESTING" || s === "REPAIRING") return 3;
+  if (p === "VALIDATING" || s === "VALIDATING") return 2;
+  if (p === "GENERATING" || p === "BUILDING" || s === "GENERATING" || s === "QUEUED") return 1;
+  return 0;
+}
+
 function buildStatus(status?: string | null): { tone: Tone; label: string } {
   const value = String(status || "").toUpperCase();
   if (value === "READY") return { tone: "green", label: "Ready" };
@@ -84,7 +96,7 @@ function latestGenerationEvent(detail: any): any | null {
 function RequirementRow({ row, label }: { row: any; label: string }) {
   const files: string[] = Array.isArray(row?.implementation) ? row.implementation : [];
   return (
-    <li className="rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+    <li className="rounded-xl border border-slate-200/80 bg-white px-3.5 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:border-violet-200/80 hover:shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -486,39 +498,72 @@ export function Step7Build({
     <StepScaffold
       step={7}
       title="Build your application"
-      intro="Review exactly what will be generated, approve it, then watch BriefReady write the project files. You can inspect and edit every file afterwards."
+      intro="Review your build plan, approve generation, and watch BriefReady craft clean, tested, responsive files you can inspect and preview."
       onExit={onExit}
       width="wide"
+      stickyFooter
       headerAside={
-        <span className="text-xs font-semibold text-slate-500">
-          Baseline v{baselineVersion} · SRS v{srsVersion} approved
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200/80 bg-white px-2.5 py-1 text-xs font-semibold text-slate-600 shadow-sm">
+          <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden="true" />
+          Baseline v{baselineVersion} · SRS v{srsVersion}
         </span>
       }
-      footer={
-        <GuidedFooter
-          onBack={onBack}
-          backLabel="Back to development plan"
-          onNext={onContinue}
-          nextLabel="Continue to preview & test"
-          nextDisabled={!latestReady}
-          nextReason={
-            !latestReady
-              ? isWaiting
-                ? "Approve the build plan and let the build finish (status Ready) before continuing to preview."
+      footer={(() => {
+        const needsPlan = builds.length === 0;
+        const canQuickApprove = isWaiting && canBuild && canApproveBuild;
+        const nextAction = needsPlan
+          ? () => void planBuild()
+          : canQuickApprove
+            ? () => {
+                setConfirmError("");
+                setConfirmApprove(true);
+              }
+            : onContinue;
+        const nextLabel = needsPlan
+          ? busy === "plan"
+            ? "Creating plan…"
+            : "Create build plan"
+          : canQuickApprove
+            ? "Approve & generate files"
+            : "Continue to preview & test";
+        const nextDisabled = needsPlan
+          ? !canBuild || busy === "plan"
+          : canQuickApprove
+            ? busy === "approve"
+            : !latestReady;
+        return (
+          <GuidedFooter
+            onBack={onBack}
+            backLabel="Back to development plan"
+            onNext={nextAction}
+            nextLabel={nextLabel}
+            busy={busy === "plan" || busy === "approve"}
+            nextDisabled={nextDisabled}
+            nextReason={
+              !latestReady && !needsPlan && !canQuickApprove
+                ? isWaiting
+                  ? "Approve the build plan and let the build finish (status Ready) before continuing to preview."
+                  : isActive
+                    ? "The build is still running. Continue once its status is Ready."
+                    : "Generate a build that finishes with status Ready to unlock preview and testing."
+                : selected && latestReady && selected.id !== latestReady.id && status !== "READY"
+                  ? `Continuing opens the latest Ready build (Build ${buildNumber(latestReadyIndex)}). The build shown here stays saved.`
+                  : undefined
+            }
+            status={
+              latestReady
+                ? `Ready: Build ${buildNumber(latestReadyIndex)}${files.length ? ` · ${files.length} files` : ""}`
                 : isActive
-                  ? "The build is still running. Continue once its status is Ready."
-                  : "Generate a build that finishes with status Ready to unlock preview and testing."
-              : selected && selected.id !== latestReady.id && status !== "READY"
-                ? `Continuing opens the latest Ready build (Build ${buildNumber(latestReadyIndex)}). The build shown here stays saved.`
-                : undefined
-          }
-          status={
-            latestReady
-              ? `Ready build: Build ${buildNumber(latestReadyIndex)} · ${latestReady.files_count ?? files.length ?? ""}${files.length ? ` ${files.length} files` : ""}`
-              : "Only a build that has finished with status Ready can be previewed and exported."
-          }
-        />
-      }
+                  ? `Building — ${humanize(selected?.phase || status)} (${typeof selected?.progress === "number" ? `${selected.progress}%` : "working…"})`
+                  : needsPlan
+                    ? "Step 1: create your build plan, then approve to generate files."
+                    : canQuickApprove
+                      ? "Ready for your approval — click to generate your project files."
+                      : "Only a Ready build can be previewed and exported."
+            }
+          />
+        );
+      })()}
     >
       {notice && (
         <Notice tone="green" title="Update">
@@ -561,16 +606,18 @@ export function Step7Build({
       )}
 
       {/* Summary header */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_6px_24px_rgba(76,66,140,0.05)] sm:p-5">
+      <section className="animate-in rounded-3xl border border-slate-200/80 bg-gradient-to-br from-white via-white to-violet-50/60 p-5 shadow-[0_8px_32px_rgba(31,36,55,0.06)] sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
-            <p className="text-xs font-bold uppercase tracking-[0.12em] text-violet-700">Approve &amp; build</p>
-            <h2 className="mt-1 text-xl font-bold leading-tight text-slate-900 sm:text-2xl">{projectName}</h2>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Badge tone="green">Baseline v{baselineVersion}</Badge>
-              <Badge tone="green">SRS v{srsVersion} approved</Badge>
-              <Badge tone="green">7 developer instructions approved</Badge>
-              <Badge tone="slate">Template: zero-dependency-node-fullstack</Badge>
+            <p className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-violet-700">
+              <Sparkles size={13} aria-hidden="true" /> Approve &amp; build
+            </p>
+            <h2 className="mt-1.5 text-2xl font-bold tracking-[-0.025em] text-slate-900 sm:text-[28px]">{projectName}</h2>
+            <div className="mt-3 flex flex-wrap items-center gap-2">
+              <Badge tone="green" icon>Baseline v{baselineVersion}</Badge>
+              <Badge tone="green" icon>SRS v{srsVersion} approved</Badge>
+              <Badge tone="green" icon>7 instructions approved</Badge>
+              <Badge tone="slate">zero-dependency-node-fullstack</Badge>
             </div>
           </div>
           <div className="flex w-full flex-wrap gap-2 sm:w-auto">
@@ -583,7 +630,7 @@ export function Step7Build({
                 }}
                 disabled={!canBuild || busy === "plan"}
                 title={!canBuild ? "Your role cannot plan builds" : "Plan a new build from the latest approved baseline and SRS"}
-                className={SECONDARY_BTN}
+                className={cn(SECONDARY_BTN, "rounded-full px-4 shadow-sm hover:-translate-y-0.5")}
               >
                 <Plus size={15} aria-hidden="true" /> New build plan
               </button>
@@ -591,17 +638,16 @@ export function Step7Build({
           </div>
         </div>
 
-        <div className="mt-3 flex items-start gap-2 rounded-xl border border-violet-100 bg-violet-50/50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-600">
+        <div className="mt-4 flex items-start gap-2.5 rounded-2xl border border-violet-200/60 bg-violet-50/50 px-4 py-3 text-xs leading-relaxed text-slate-600">
           <ShieldCheck size={16} className="mt-0.5 shrink-0 text-violet-600" aria-hidden="true" />
           <p>
-            <strong className="text-slate-800">Nothing is generated until you approve the plan.</strong> BriefReady uses a constrained zero-dependency Node.js template prototype
-            (working record list/create/update/delete slice, project metadata, README and traceability files). Requirements marked “manual” need a developer; nothing is published or
-            deployed from here.
+            <strong className="font-semibold text-slate-800">Human-approved before generation.</strong> Files are written only after you approve the plan, with automatic syntax
+            validation, tests, and full version history. Manual requirements remain clearly tracked and are never falsely marked passed.
           </p>
         </div>
 
         {(canBuild === false || canApproveBuild === false) && (
-          <p className="mt-2 text-xs text-amber-700">
+          <p className="mt-2.5 text-xs font-medium text-amber-700">
             {canBuild === false
               ? "Your role cannot plan, approve or start builds. You can review plans and files, or ask a workspace owner/admin."
               : "Your role can plan and start builds, but approving a build plan needs approval permission. Ask a workspace owner/admin."}
@@ -611,17 +657,22 @@ export function Step7Build({
 
       {/* No builds yet */}
       {builds.length === 0 ? (
-        <section className="rounded-2xl border border-dashed border-violet-200 bg-white px-4 py-8 text-center sm:px-8">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-100 text-violet-700">
-            <Hammer size={22} aria-hidden="true" />
+        <section className="animate-in rounded-3xl border border-dashed border-violet-200 bg-gradient-to-b from-white to-violet-50/30 px-6 py-12 text-center shadow-[0_6px_24px_rgba(76,66,140,0.04)] sm:px-10">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 text-white shadow-[0_8px_24px_rgba(91,33,182,0.28)]">
+            <Hammer size={24} aria-hidden="true" />
           </span>
-          <h3 className="mt-3 text-lg font-bold text-slate-900">Plan your first build</h3>
-          <p className="mx-auto mt-1.5 max-w-2xl text-sm leading-relaxed text-slate-500">
-            BriefReady will combine approved baseline v{baseline.version}, SRS v{approvedSrs.version} and the seven developer instructions into an implementation plan. You review and
-            approve that plan before any files are written.
+          <h3 className="mt-4 text-xl font-bold tracking-[-0.02em] text-slate-900">Plan your first build</h3>
+          <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-slate-500">
+            BriefReady will turn approved baseline v{baseline.version}, SRS v{approvedSrs.version}, and your seven instructions into a clear, reviewable build plan. Nothing is written
+            until you approve it.
           </p>
           {error && <p role="alert" className="mt-3 text-sm font-semibold text-rose-700">{error}</p>}
-          <button type="button" onClick={() => void planBuild()} disabled={!canBuild || busy === "plan"} className={cn(PRIMARY_BTN, "mt-5")}>
+          <button
+            type="button"
+            onClick={() => void planBuild()}
+            disabled={!canBuild || busy === "plan"}
+            className={cn(PRIMARY_BTN, "mt-6 rounded-full px-6 shadow-[0_8px_24px_rgba(109,40,217,0.28)] transition hover:-translate-y-0.5")}
+          >
             {busy === "plan" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
             {busy === "plan" ? "Creating build plan…" : "Create build plan"}
           </button>
@@ -629,9 +680,9 @@ export function Step7Build({
       ) : (
         <>
           {/* Build selector */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+          <section className="rounded-2xl border border-slate-200/80 bg-white/95 p-3.5 shadow-[0_2px_12px_rgba(15,23,42,0.04)] sm:p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-bold text-slate-900">Build history ({builds.length})</h3>
+              <h3 className="text-sm font-bold tracking-[-0.01em] text-slate-900">Build history ({builds.length})</h3>
               <button
                 type="button"
                 onClick={() => void loadAll(selectedBuildId)}
@@ -641,7 +692,7 @@ export function Step7Build({
                 <RefreshCw size={13} aria-hidden="true" /> Refresh status
               </button>
             </div>
-            <div className="mt-2 flex flex-wrap gap-1.5" role="tablist" aria-label="Builds">
+            <div className="mt-2.5 flex flex-wrap gap-2" role="tablist" aria-label="Builds">
               {builds.map((build, index) => {
                 const meta = buildStatus(build.status);
                 const active = build.id === selectedBuildId;
@@ -653,8 +704,10 @@ export function Step7Build({
                     aria-selected={active}
                     onClick={() => selectBuild(build.id)}
                     className={cn(
-                      "inline-flex items-center gap-2 rounded-xl border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
-                      active ? "border-violet-300 bg-violet-50 text-violet-900" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50",
+                      "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
+                      active
+                        ? "border-violet-300 bg-violet-50 text-violet-900 shadow-sm"
+                        : "border-slate-200/80 bg-white text-slate-600 hover:-translate-y-0.5 hover:border-violet-200 hover:bg-slate-50",
                     )}
                   >
                     <span>Build {buildNumber(index)}</span>
@@ -664,9 +717,8 @@ export function Step7Build({
                 );
               })}
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-400">
-              Every build is kept. Creating a new build plan or improving the app never overwrites earlier builds; generated files are versioned and restoring a version never deletes
-              history.
+            <p className="mt-2.5 text-[11px] leading-relaxed text-slate-400">
+              Every build snapshot is preserved — new builds and file edits never overwrite earlier versions.
             </p>
           </section>
 
@@ -675,13 +727,13 @@ export function Step7Build({
           ) : selected ? (
             <>
               {/* Status card */}
-              <section className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+              <section className="animate-in rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_6px_24px_rgba(15,23,42,0.05)] sm:p-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                      Build {buildNumber(Math.max(0, builds.findIndex((b) => b.id === selected.id)))} · {String(selected.id).slice(0, 8)}…
+                    <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-slate-400">
+                      Build {buildNumber(Math.max(0, builds.findIndex((b) => b.id === selected.id)))} · <span className="font-mono">{String(selected.id).slice(0, 8)}</span>
                     </p>
-                    <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Badge tone={statusMeta.tone} icon={isReady}>
                         {statusMeta.label}
                       </Badge>
@@ -697,13 +749,13 @@ export function Step7Build({
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     {isActive && (
-                      <button type="button" onClick={() => void cancelBuild()} disabled={busy === "cancel" || !canBuild} className={SECONDARY_BTN}>
+                      <button type="button" onClick={() => void cancelBuild()} disabled={busy === "cancel" || !canBuild} className={cn(SECONDARY_BTN, "rounded-full")}>
                         {busy === "cancel" ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <Ban size={14} aria-hidden="true" />}
                         Cancel build
                       </button>
                     )}
                     {(status === "FAILED" || status === "CANCELLED") && (
-                      <button type="button" onClick={() => void retryBuild()} disabled={busy === "retry" || !canBuild} className={PRIMARY_BTN}>
+                      <button type="button" onClick={() => void retryBuild()} disabled={busy === "retry" || !canBuild} className={cn(PRIMARY_BTN, "rounded-full")}>
                         {busy === "retry" ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <RotateCcw size={15} aria-hidden="true" />}
                         {busy === "retry" ? "Retrying…" : "Retry build"}
                       </button>
@@ -716,13 +768,37 @@ export function Step7Build({
                           setNewPlanOpen(true);
                         }}
                         disabled={!canBuild}
-                        className={SECONDARY_BTN}
+                        className={cn(SECONDARY_BTN, "rounded-full shadow-sm hover:-translate-y-0.5")}
                       >
                         <Plus size={15} aria-hidden="true" /> Improve this application
                       </button>
                     )}
                   </div>
                 </div>
+
+                {/* Linear phase stepper */}
+                <ol className="mt-4 grid grid-cols-5 gap-1.5" aria-label="Build pipeline stages">
+                  {BUILD_PHASES.map((phaseName, idx) => {
+                    const currentIdx = buildPhaseIndex(status, selected.phase);
+                    const done = isReady ? true : idx < currentIdx;
+                    const current = !isReady && idx === currentIdx && (isActive || isWaiting);
+                    return (
+                      <li
+                        key={phaseName}
+                        className={cn(
+                          "rounded-xl border px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wide transition sm:text-[11px]",
+                          done
+                            ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+                            : current
+                              ? "border-violet-300 bg-violet-50 text-violet-800 shadow-sm"
+                              : "border-slate-100 bg-slate-50/70 text-slate-400",
+                        )}
+                      >
+                        {humanize(phaseName)}
+                      </li>
+                    );
+                  })}
+                </ol>
 
                 {/* Active progress */}
                 {isActive && (
@@ -825,18 +901,18 @@ export function Step7Build({
                       </button>
                     </div>
 
-                    <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+                    <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                       {[
-                        { label: "Screens", value: pages.length, icon: <Layers size={15} aria-hidden="true" /> },
-                        { label: "Workflows", value: workflows.length, icon: <Workflow size={15} aria-hidden="true" /> },
-                        { label: "Data entities", value: entities.length, icon: <Boxes size={15} aria-hidden="true" /> },
-                        { label: "API endpoints", value: apis.length, icon: <Code2 size={15} aria-hidden="true" /> },
+                        { label: "Screens", value: pages.length, icon: <Layers size={15} className="text-violet-600" aria-hidden="true" /> },
+                        { label: "Workflows", value: workflows.length, icon: <Workflow size={15} className="text-indigo-600" aria-hidden="true" /> },
+                        { label: "Data entities", value: entities.length, icon: <Boxes size={15} className="text-sky-600" aria-hidden="true" /> },
+                        { label: "API endpoints", value: apis.length, icon: <Code2 size={15} className="text-emerald-600" aria-hidden="true" /> },
                       ].map((item) => (
-                        <div key={item.label} className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5">
-                          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">
+                        <div key={item.label} className="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/70 to-white px-4 py-3 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition hover:-translate-y-0.5 hover:border-violet-200 hover:shadow-sm">
+                          <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-500">
                             {item.icon} {item.label}
                           </p>
-                          <p className="mt-0.5 text-2xl font-bold text-slate-900">{item.value}</p>
+                          <p className="mt-1 text-2xl font-bold tabular-nums tracking-[-0.02em] text-slate-900">{item.value}</p>
                         </div>
                       ))}
                     </div>

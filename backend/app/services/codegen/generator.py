@@ -62,8 +62,9 @@ FIDELITY RULES
 DESIGN & AESTHETICS (mandatory — Apple-grade clarity)
 - Use a calm, high-contrast light neutral canvas (#f5f5f7) with pure-white (#ffffff) rounded cards (border-radius: 20px–24px), hairline borders (rgba(0,0,0,0.08)), and soft layered shadows unless the user explicitly requested dark mode.
 - Add a sleek frosted-glass sticky top header (backdrop-filter: blur(18px)) with the app name and concise navigation/badge.
-- Use refined system typography (-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif), tight display headings, generous padding/whitespace, and crisp pill-shaped buttons (#0071e3 primary, soft gray secondary).
-- Ensure responsive desktop and mobile grids with zero overlapping elements, balanced alignment, and clean empty/loading/error states.
+- Use refined system typography (-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif), tight display headings, generous padding/whitespace, subtle hover/focus transitions (0.18s ease), and crisp pill-shaped buttons (#0071e3 primary, soft gray secondary).
+- Include tasteful, high-craft inline SVG icons or lightweight vector illustrations matching the website's purpose (never broken external image URLs or placeholder boxes).
+- Ensure responsive mobile, tablet, and desktop grids with zero overlapping elements, balanced alignment, and clean loading, empty, success, and error states.
 - `public/index.html`, `public/styles.css`, and `public/app.js` MUST be emitted together with 100% matching CSS class names and DOM IDs.
 """
 
@@ -148,20 +149,24 @@ def build_generation_context(
 
 
 FRONTEND_BUNDLE = ("public/index.html", "public/styles.css", "public/app.js")
+BACKEND_BUNDLE = ("server.js", "lib/app.js")
 
 
 def _base_template_files(fallback_files: dict[str, str], generated: dict[str, str]) -> dict[str, str]:
     """Merge generated files over the template so required files always exist.
 
-    Frontend assets (HTML, CSS, JS) share class names and DOM IDs, so they MUST
-    be updated atomically. If an LLM output was partial/truncated and only
-    included a subset of ``FRONTEND_BUNDLE``, drop those partial frontend files
-    so the UI stays 100% cohesive instead of mixing mismatched styles and HTML.
+    Frontend assets (HTML, CSS, JS) share class names, DOM IDs, and API routes
+    with ``server.js`` / ``lib/app.js``. If an LLM output was partial/truncated
+    and only included a subset of ``FRONTEND_BUNDLE``, drop those partial
+    frontend files AND keep the cohesive fallback backend bundle so every
+    button (Add / Complete / Delete) matches its API routes with zero 404s.
     """
     filtered = dict(generated)
     present_frontend = [p for p in FRONTEND_BUNDLE if p in filtered]
     if 0 < len(present_frontend) < len(FRONTEND_BUNDLE):
         for p in present_frontend:
+            filtered.pop(p, None)
+        for p in BACKEND_BUNDLE:
             filtered.pop(p, None)
     merged, _changes = merge_file_sets(fallback_files, filtered)
     return merged
