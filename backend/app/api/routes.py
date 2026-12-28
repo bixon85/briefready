@@ -1,4 +1,5 @@
 import json
+import re
 import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any
@@ -603,6 +604,124 @@ def get_questions(request_id: str, db: Session = Depends(get_db)) -> list[dict[s
     return _payload(_latest_analysis(db, request_id))["questions"]
 
 
+_GRAMMAR_FIXES = (
+    (re.compile(r"\bi\b"), "I"),
+    (re.compile(r"\bim\b", re.IGNORECASE), "I'm"),
+    (re.compile(r"\bi'm\b", re.IGNORECASE), "I'm"),
+    (re.compile(r"\bdont\b", re.IGNORECASE), "don't"),
+    (re.compile(r"\bcant\b", re.IGNORECASE), "can't"),
+    (re.compile(r"\bwont\b", re.IGNORECASE), "won't"),
+    (re.compile(r"\bdidnt\b", re.IGNORECASE), "didn't"),
+    (re.compile(r"\bdoesnt\b", re.IGNORECASE), "doesn't"),
+    (re.compile(r"\bisnt\b", re.IGNORECASE), "isn't"),
+    (re.compile(r"\barent\b", re.IGNORECASE), "aren't"),
+    (re.compile(r"\bshouldnt\b", re.IGNORECASE), "shouldn't"),
+    (re.compile(r"\bwouldnt\b", re.IGNORECASE), "wouldn't"),
+    (re.compile(r"\bcouldnt\b", re.IGNORECASE), "couldn't"),
+    (re.compile(r"\bu\b", re.IGNORECASE), "you"),
+    (re.compile(r"\bur\b", re.IGNORECASE), "your"),
+    (re.compile(r"\bpls\b|\bplz\b", re.IGNORECASE), "please"),
+    (re.compile(r"\bthru\b", re.IGNORECASE), "through"),
+    (re.compile(r"\balot\b", re.IGNORECASE), "a lot"),
+    (re.compile(r"\bteh\b", re.IGNORECASE), "the"),
+    (re.compile(r"\brecieve\b", re.IGNORECASE), "receive"),
+    (re.compile(r"\bseperate\b", re.IGNORECASE), "separate"),
+    (re.compile(r"\bcoustom\b", re.IGNORECASE), "custom"),
+    (re.compile(r"\bmsg\b", re.IGNORECASE), "message"),
+    (re.compile(r"\bauth\b", re.IGNORECASE), "authentication"),
+    (re.compile(r"\s+([,.;:!?])"), r"\1"),
+    (re.compile(r"([,;:])([^\s])"), r"\1 \2"),
+)
+
+
+def _clean_custom_answer(text: str) -> str:
+    """Fast deterministic grammar and formatting cleanup for free-text answers."""
+    raw = re.sub(r"\s+", " ", (text or "").strip())
+    if not raw or raw.lower() in {"decide later", "tbd", "not sure"}:
+        return raw
+    for pat, repl in _GRAMMAR_FIXES:
+        raw = pat.sub(repl, raw)
+    # Capitalize the first alphabetic character.
+    raw = raw[0].upper() + raw[1:] if len(raw) > 1 else raw.upper()
+    if raw[-1] not in ".!?":
+        raw = raw + "."
+    return raw
+
+
+@router.post("/requests/{request_id}/questions/polish-answers")
+def polish_custom_answers(
+    request_id: str,
+    payload: dict[str, Any],
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Polish a batch of custom user answers in ONE LLM call (with rule fallback)."""
+    _get_request(db, request_id)
+    items = payload.get("items") or []
+    if not isinstance(items, list) or not items:
+        return {"items": [], "method": "none"}
+
+    from pydantic import BaseModel as _BM, Field as _Field
+
+    class _PolishedItem(_BM):
+        question_id: str
+        polished: str = _Field(min_length=1, max_length=600)
+
+    class _PolishedBatch(_BM):
+        items: list[_PolishedItem]
+
+    normalized_input = [
+        {
+            "question_id": str(it.get("question_id") or ""),
+            "question": str(it.get("question_text") or "").strip(),
+            "answer": str(it.get("answer") or "").strip(),
+        }
+        for it in items
+        if str(it.get("question_id") or "").strip() and str(it.get("answer") or "").strip()
+    ]
+    if not normalized_input:
+        return {"items": [], "method": "none"}
+
+    by_id_llm: dict[str, str] = {}
+    try:
+        from app.services.llm_gateway import call_llm
+
+        system_msg = (
+            "You are a technical editor for software requirements. Rewrite each user answer "
+            "so it is clear, concise, professional, properly capitalized, punctuated, and "
+            "grammatically accurate. PRESERVE the exact meaning and facts—never invent new "
+            "features, technologies, deadlines, or numbers. Return JSON matching the schema."
+        )
+        user_msg = json.dumps({"answers": normalized_input}, ensure_ascii=False)
+        parsed = call_llm(
+            system=system_msg,
+            user=user_msg,
+            schema=_PolishedBatch,
+            db=db,
+            task="summaries_chat",
+            max_tokens=1500,
+            temperature=0.1,
+        )
+        if parsed is not None and getattr(parsed, "items", None):
+            for entry in parsed.items:
+                val = str(entry.polished or "").strip()
+                if val:
+                    by_id_llm[str(entry.question_id)] = val
+    except Exception:  # noqa: BLE001 - fall back to deterministic cleanup cleanly
+        pass
+
+    out: list[dict[str, str]] = []
+    used_llm = False
+    for it in normalized_input:
+        qid = it["question_id"]
+        orig = it["answer"]
+        if qid in by_id_llm:
+            out.append({"question_id": qid, "original": orig, "polished": by_id_llm[qid], "method": "llm"})
+            used_llm = True
+        else:
+            out.append({"question_id": qid, "original": orig, "polished": _clean_custom_answer(orig), "method": "rules"})
+    return {"items": out, "method": "llm" if used_llm else "rules"}
+
+
 @router.patch("/requests/{request_id}/questions/{question_id}", response_model=schemas.QuestionOut)
 def answer_question(
     request_id: str, question_id: str, payload: dict[str, Any], db: Session = Depends(get_db)
@@ -611,6 +730,8 @@ def answer_question(
     analysis = _latest_analysis(db, request_id)
     result = _payload(analysis)
     answer_text = payload.get("answer", "")
+    if payload.get("polish") and isinstance(answer_text, str) and answer_text.strip():
+        answer_text = _clean_custom_answer(answer_text)
     updated = None
     for question in result["questions"]:
         if question["id"] == question_id:

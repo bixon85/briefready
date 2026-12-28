@@ -729,10 +729,21 @@ export const api = {
       body: JSON.stringify({ content }),
     }),
   approve: (id: string) => request<Brief>(`/api/requests/${id}/approve`, { method: "POST" }),
-  answerQuestion: (id: string, questionId: string, answer: string) =>
+  answerQuestion: (id: string, questionId: string, answer: string, polish = false) =>
     request<Question>(`/api/requests/${id}/questions/${questionId}`, {
       method: "PATCH",
-      body: JSON.stringify({ answer }),
+      body: JSON.stringify({ answer, polish }),
+    }),
+  polishAnswers: (
+    id: string,
+    items: Array<{ question_id: string; question_text: string; answer: string }>,
+  ) =>
+    request<{
+      items: Array<{ question_id: string; original: string; polished: string; method: string }>;
+      method: string;
+    }>(`/api/requests/${id}/questions/polish-answers`, {
+      method: "POST",
+      body: JSON.stringify({ items }),
     }),
   updateRequirement: (id: string, payload: { statement?: string; status?: string; evidence_status?: string }) =>
     request<Requirement>(`/api/requirements/${id}`, {

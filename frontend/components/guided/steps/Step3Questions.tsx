@@ -565,6 +565,10 @@ export function Step3Questions({
   const [showHistory, setShowHistory] = useState(false);
   const [syncingNote, setSyncingNote] = useState("");
   const [copiedQuestions, setCopiedQuestions] = useState(false);
+  const [activeBatch, setActiveBatch] = useState<number>(1);
+  const [batchInitialized, setBatchInitialized] = useState(false);
+  const [batchDrafts, setBatchDrafts] = useState<Record<string, QuestionDraft>>({});
+  const [polishedMap, setPolishedMap] = useState<Record<string, { original: string; polished: string; method: string }>>({});
   const currentKeyRef = useRef<string>("");
   const creatingSessionRef = useRef(false);
   const flashTimer = useRef<number | null>(null);
@@ -625,6 +629,231 @@ export function Step3Questions({
   }, []);
 
   const queue = useMemo(() => buildQueue(analysis, session, domain), [analysis, session, domain]);
+
+  // All 15 loop entries sorted by Q1..Q15 for 5-at-a-time batch mode.
+  const allLoopEntries = useMemo(() => {
+    if (!queue.isQuestionLoop) return [];
+    return [...queue.active, ...queue.history].sort((a, b) => (a.position ?? 0) - (b.position ?? 0));
+  }, [queue]);
+
+  // Initialize batch drafts from persisted answers and open the first incomplete batch.
+  useEffect(() => {
+    if (!queue.isQuestionLoop || allLoopEntries.length === 0) return;
+    setBatchDrafts((prev) => {
+      const next = { ...prev };
+      for (const item of allLoopEntries) {
+        if (!next[item.key]) {
+          next[item.key] = draftFromAnswer(item);
+        }
+      }
+      return next;
+    });
+    if (!batchInitialized) {
+      const firstOpen = allLoopEntries.find((item) => !item.persistedAnswer);
+      setActiveBatch(firstOpen?.batch || 1);
+      setBatchInitialized(true);
+    }
+  }, [queue.isQuestionLoop, allLoopEntries, batchInitialized]);
+
+  const batchEntries = useMemo(() => {
+    if (!queue.isQuestionLoop) return [];
+    return allLoopEntries.filter((item) => (item.batch || 1) === activeBatch);
+  }, [queue.isQuestionLoop, allLoopEntries, activeBatch]);
+
+  const maxBatchNumber = useMemo(
+    () => (queue.batches.length > 0 ? Math.max(...queue.batches.map((b) => b.batch)) : 1),
+    [queue.batches],
+  );
+
+  const selectBatchOption = (entry: QueueEntry, value: string) => {
+    setSaveError("");
+    setBatchDrafts((prev) => {
+      const currentDraft = prev[entry.key] || { selected: [], otherText: "" };
+      if (value === NOT_SURE) {
+        return { ...prev, [entry.key]: { selected: [NOT_SURE], otherText: "" } };
+      }
+      if (!entry.multi) {
+        return {
+          ...prev,
+          [entry.key]: {
+            selected: [value],
+            otherText: value === OTHER ? currentDraft.otherText : "",
+          },
+        };
+      }
+      const base = currentDraft.selected.filter((v) => v !== NOT_SURE && v !== OTHER);
+      const exists = base.includes(value);
+      return {
+        ...prev,
+        [entry.key]: {
+          selected: exists ? base.filter((v) => v !== value) : [...base, value],
+          otherText: "",
+        },
+      };
+    });
+  };
+
+  const setBatchCustomText = (entry: QueueEntry, text: string) => {
+    setSaveError("");
+    setBatchDrafts((prev) => ({
+      ...prev,
+      [entry.key]: {
+        selected: text.trim() ? [OTHER] : [],
+        otherText: text,
+      },
+    }));
+  };
+
+  const effectiveBatchValue = (entry: QueueEntry): { value: string; isCustom: boolean; notSure: boolean } => {
+    const d = batchDrafts[entry.key] || draftFromAnswer(entry);
+    if (d.selected.includes(NOT_SURE)) return { value: "Decide later", isCustom: false, notSure: true };
+    if (d.otherText.trim()) return { value: d.otherText.trim(), isCustom: true, notSure: false };
+    const chosen = d.selected.filter((v) => v !== OTHER && v !== NOT_SURE);
+    if (chosen.length > 0) return { value: entry.multi ? chosen.join("; ") : chosen[0], isCustom: false, notSure: false };
+    return { value: "", isCustom: false, notSure: false };
+  };
+
+  const saveBatchAndAdvance = async (opts?: { goToScope?: boolean; targetBatch?: number }) => {
+    if (!canAnswer || saving) return;
+    setSaveError("");
+
+    const entries = batchEntries;
+    if (entries.length === 0) {
+      if (opts?.goToScope) onContinue();
+      return;
+    }
+
+    // Batch 1 (Q1–Q5) is required before advancing or continuing to scope.
+    if (activeBatch === 1) {
+      const missing = entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
+      if (missing.length > 0) {
+        const nums = missing.map((m) => `Q${m.position || "?"}`).join(", ");
+        setSaveError(`Please answer all 5 required questions in Batch 1 before continuing (missing: ${nums}).`);
+        return;
+      }
+    }
+
+    const toSave: Array<{ entry: QueueEntry; value: string; isCustom: boolean; notSure: boolean }> = [];
+    for (const item of entries) {
+      const eff = effectiveBatchValue(item);
+      if (!eff.value) continue;
+      if (norm(eff.value) === norm(item.persistedAnswer) && !polishedMap[item.key]) continue;
+      if (norm(eff.value) === norm(item.persistedAnswer)) continue;
+      toSave.push({ entry: item, ...eff });
+    }
+
+    if (toSave.length === 0) {
+      if (opts?.goToScope) {
+        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+        onContinue();
+      } else if (typeof opts?.targetBatch === "number") {
+        setActiveBatch(opts.targetBatch);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (activeBatch < maxBatchNumber) {
+        setActiveBatch(activeBatch + 1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+        onContinue();
+      }
+      return;
+    }
+
+    setSaving(true);
+    try {
+      // Polish ALL custom free-text answers in this batch with ONE call (LLM -> rule fallback).
+      const customItems = toSave.filter((item) => item.isCustom && item.value.trim());
+      const polishedByQid = new Map<string, { original: string; polished: string; method: string }>();
+      if (customItems.length > 0) {
+        setSyncingNote(`Formatting ${customItems.length} custom answer${customItems.length === 1 ? "" : "s"} for grammar & clarity…`);
+        try {
+          const polishedRes = await api.polishAnswers(
+            requestId,
+            customItems.map((c) => ({
+              question_id: c.entry.id,
+              question_text: c.entry.text,
+              answer: c.value,
+            })),
+          );
+          for (const row of polishedRes.items || []) {
+            polishedByQid.set(row.question_id, {
+              original: row.original,
+              polished: row.polished,
+              method: row.method,
+            });
+          }
+        } catch {
+          // Graceful fallback: backend PATCH also cleans when polish=true.
+        }
+      }
+
+      setSyncingNote(`Saving ${toSave.length} answer${toSave.length === 1 ? "" : "s"}…`);
+      const nextPolishedUpdates: Record<string, { original: string; polished: string; method: string }> = {};
+      const nextDraftUpdates: Record<string, QuestionDraft> = {};
+
+      for (const item of toSave) {
+        const polishedRow = polishedByQid.get(item.entry.id);
+        const finalValue = polishedRow?.polished || item.value;
+        await api.answerQuestion(requestId, item.entry.id, finalValue, item.isCustom && !polishedRow);
+        if (session?.id) {
+          await studioApi
+            .postPlanAnswer(projectId, session.id, {
+              question_id: item.entry.id,
+              question: item.entry.text,
+              answer: finalValue,
+            })
+            .catch(() => undefined);
+        }
+        if (polishedRow) {
+          nextPolishedUpdates[item.entry.key] = polishedRow;
+        }
+        if (item.isCustom) {
+          nextDraftUpdates[item.entry.key] = { selected: [OTHER], otherText: finalValue };
+        }
+      }
+
+      if (Object.keys(nextPolishedUpdates).length > 0) {
+        setPolishedMap((prev) => ({ ...prev, ...nextPolishedUpdates }));
+      }
+      if (Object.keys(nextDraftUpdates).length > 0) {
+        setBatchDrafts((prev) => ({ ...prev, ...nextDraftUpdates }));
+      }
+
+      const state = await fetchState();
+      setAnalysis(state.analysisData);
+      setProject(state.projectData);
+      setSession(state.sessionData);
+      setSessionWarning(state.warning);
+      setSyncingNote("");
+
+      const customCount = customItems.length;
+      const msg =
+        customCount > 0
+          ? `Saved ${toSave.length} answer${toSave.length === 1 ? "" : "s"} (${customCount} custom formatted).`
+          : `Saved ${toSave.length} answer${toSave.length === 1 ? "" : "s"}.`;
+      finishSaved(msg);
+      notify?.(msg);
+
+      if (opts?.goToScope) {
+        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+        onContinue();
+      } else if (typeof opts?.targetBatch === "number") {
+        setActiveBatch(opts.targetBatch);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (activeBatch < maxBatchNumber) {
+        setActiveBatch(activeBatch + 1);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+        onContinue();
+      }
+    } catch (err) {
+      setSaveError(`${err instanceof Error ? err.message : "Could not save your answers"}. Your selections are still here — retry when ready.`);
+    } finally {
+      setSaving(false);
+      setSyncingNote("");
+    }
+  };
 
   const copyQuestionList = async () => {
     if (!queue.active.length) return;
@@ -914,7 +1143,239 @@ export function Step3Questions({
 
   const answeredCount = queue.history.length;
   const skippedEntries = queue.active.filter((entry) => skipped.includes(entry.key));
-  const allDone = !current;
+  const allDone = !queue.isQuestionLoop && !current;
+
+  // -------------------------------------------------------------------------
+  // 5-at-a-time Batch Mode (3 loops: Q1–Q5, Q6–Q10, Q11–Q15) + Custom Answers
+  // -------------------------------------------------------------------------
+  if (queue.isQuestionLoop && allLoopEntries.length > 0) {
+    const activeBatchMeta = queue.batches.find((b) => b.batch === activeBatch);
+    const batch1Done = queue.requiredAnsweredCount >= queue.requiredCount;
+    const isLastBatch = activeBatch >= maxBatchNumber;
+    const missingInBatch1 =
+      activeBatch === 1
+        ? batchEntries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer).length
+        : 0;
+    const batchAnsweredCount = batchEntries.filter((item) => Boolean(item.persistedAnswer)).length;
+
+    return (
+      <StepScaffold
+        step={3}
+        title={`Batch ${activeBatch} of ${maxBatchNumber} · ${activeBatchMeta?.label || ""}`}
+        intro={
+          activeBatch === 1
+            ? "Answer these 5 required questions together below — pick an option or write your own custom answer (auto-formatted for grammar before saving). After Batch 1, you can continue to Batch 2 or go straight to scope."
+            : "Optional batch: answer any questions that help clarify your project, or skip straight to scope confirmation whenever you are ready."
+        }
+        onExit={onExit}
+        width="wide"
+        stickyFooter
+        headerAside={
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-semibold text-slate-500">
+              {queue.answeredCount}/{queue.totalCount} answered
+            </span>
+            {copyQuestionsButton}
+          </div>
+        }
+        footer={
+          <GuidedFooter
+            onBack={activeBatch > 1 ? () => setActiveBatch(activeBatch - 1) : onBack}
+            backLabel={activeBatch > 1 ? `Back to Batch ${activeBatch - 1}` : "Back"}
+            onNext={() => void saveBatchAndAdvance()}
+            nextLabel={
+              isLastBatch
+                ? `Save Batch ${activeBatch} & review scope`
+                : `Save Batch ${activeBatch} & next batch`
+            }
+            busy={saving}
+            nextDisabled={!canAnswer || saving || (activeBatch === 1 && missingInBatch1 > 0)}
+            nextReason={
+              !canAnswer
+                ? "Your role cannot save answers."
+                : activeBatch === 1 && missingInBatch1 > 0
+                  ? `Answer all 5 required questions in Batch 1 first (${5 - missingInBatch1}/5 ready).`
+                  : undefined
+            }
+            secondary={
+              batch1Done && !isLastBatch ? (
+                <button
+                  type="button"
+                  onClick={() => void saveBatchAndAdvance({ goToScope: true })}
+                  disabled={saving}
+                  className={cn(SECONDARY_BTN, "rounded-full")}
+                >
+                  Stop &amp; continue to scope
+                </button>
+              ) : undefined
+            }
+            status={
+              savedFlash ? (
+                <span role="status" aria-live="polite" className="inline-flex items-center gap-1 font-semibold text-emerald-700">
+                  <Check size={13} aria-hidden="true" /> {savedFlash}
+                </span>
+              ) : syncingNote ? (
+                <span role="status" aria-live="polite">{syncingNote}</span>
+              ) : (
+                <span>
+                  Custom answers are automatically formatted &amp; grammar-checked before use in your SRS and build. ({batchAnsweredCount}/{batchEntries.length} saved in this batch)
+                </span>
+              )
+            }
+          />
+        }
+      >
+        {sessionWarning && <Notice tone="amber">{sessionWarning}</Notice>}
+        {saveError && <Notice tone="red" title="Could not save batch">{saveError}</Notice>}
+        {!canAnswer && <Notice tone="amber">You can view the questions, but your role cannot save answers.</Notice>}
+
+        {/* Clickable 3-batch selector */}
+        <div className="grid gap-2.5 sm:grid-cols-3" role="tablist" aria-label="Question batches">
+          {queue.batches.map((b) => {
+            const isActive = b.batch === activeBatch;
+            const complete = b.answered >= b.total && b.total > 0;
+            return (
+              <button
+                key={b.batch}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => {
+                  setSaveError("");
+                  setActiveBatch(b.batch);
+                }}
+                className={cn(
+                  "flex items-center justify-between gap-2 rounded-2xl border px-4 py-3 text-left text-xs transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
+                  isActive
+                    ? "border-violet-400 bg-violet-50/90 text-violet-900 shadow-sm ring-1 ring-violet-200"
+                    : complete
+                      ? "border-emerald-200 bg-emerald-50/70 text-emerald-900 hover:border-emerald-300"
+                      : "border-slate-200 bg-white/90 text-slate-600 hover:border-violet-200 hover:bg-white",
+                )}
+              >
+                <span className="font-semibold">
+                  Batch {b.batch} · {b.label}
+                  <span className="ml-1.5 font-normal text-slate-500">({b.required ? "Required" : "Optional"})</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-white/80 px-2 py-0.5 font-bold tabular-nums shadow-sm">
+                  {b.answered}/{b.total}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* All 5 questions in the active batch */}
+        <div className="space-y-4">
+          {batchEntries.map((item) => {
+            const itemDraft = batchDrafts[item.key] || draftFromAnswer(item);
+            const presetOptions = item.options.filter((o) => o.value !== OTHER);
+            const isSaved = Boolean(item.persistedAnswer);
+            const polished = polishedMap[item.key];
+            const disabledItem = saving || !canAnswer;
+            return (
+              <article
+                key={item.key}
+                className="animate-in rounded-3xl border border-slate-200/80 bg-white p-5 shadow-[0_6px_24px_rgba(15,23,42,0.04)] transition hover:border-violet-200/80 sm:p-6"
+              >
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex h-6 min-w-[28px] items-center justify-center rounded-full bg-violet-600 px-2 text-xs font-bold text-white">
+                    Q{item.position}
+                  </span>
+                  <Badge tone={item.required ? "amber" : "slate"}>{item.required ? "Required" : "Optional"}</Badge>
+                  {item.originSource && (
+                    <Badge tone={isLlmOrigin(item.originSource) ? "green" : item.originSource === "stored_llm" ? "violet" : "slate"}>
+                      {isLlmOrigin(item.originSource) ? "Gemini AI" : item.originSource === "stored_llm" ? "Saved AI bank" : "Rule-based"}
+                    </Badge>
+                  )}
+                  {isSaved && <Badge tone="green" icon>Saved</Badge>}
+                </div>
+
+                <h2 className="mt-3 text-base font-bold leading-snug tracking-[-0.01em] text-slate-900 sm:text-lg">
+                  {item.text}
+                </h2>
+
+                <fieldset disabled={disabledItem} className="mt-4 grid gap-2 sm:grid-cols-2">
+                  <legend className="sr-only">{item.text}</legend>
+                  {presetOptions.map((option) => {
+                    const checked =
+                      !itemDraft.otherText.trim() && itemDraft.selected.includes(option.value);
+                    return (
+                      <label
+                        key={option.value}
+                        className={cn(
+                          "flex cursor-pointer items-start gap-2.5 rounded-2xl border px-3.5 py-3 text-sm transition focus-within:ring-2 focus-within:ring-violet-500",
+                          checked
+                            ? "border-violet-500 bg-violet-50/75 text-violet-950 shadow-sm"
+                            : "border-slate-200/90 bg-slate-50/40 text-slate-700 hover:border-violet-200 hover:bg-violet-50/30",
+                          disabledItem && "cursor-not-allowed opacity-70",
+                        )}
+                      >
+                        <input
+                          type={item.multi && option.value !== NOT_SURE ? "checkbox" : "radio"}
+                          name={`batch-q-${item.key}`}
+                          checked={checked}
+                          onChange={() => selectBatchOption(item, option.value)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-violet-600"
+                        />
+                        <span className="min-w-0 flex-1 font-medium leading-snug">
+                          {option.label}
+                          {option.hint && <span className="mt-0.5 block text-[11px] font-normal text-slate-500">{option.hint}</span>}
+                        </span>
+                      </label>
+                    );
+                  })}
+                </fieldset>
+
+                {/* Always-visible custom answer box */}
+                <div className="mt-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/60 p-3.5">
+                  <label htmlFor={`custom-${item.key}`} className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-700">
+                    <span>Custom answer (optional — overrides selection above)</span>
+                    <span className="font-normal text-slate-400">Auto-formatted for grammar &amp; clarity</span>
+                  </label>
+                  <textarea
+                    id={`custom-${item.key}`}
+                    value={itemDraft.otherText}
+                    onChange={(event) => setBatchCustomText(item, event.target.value)}
+                    disabled={disabledItem}
+                    rows={2}
+                    placeholder="Type your answer in your own words (rough notes are fine — we'll clean up grammar and formatting automatically)…"
+                    className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-violet-400 focus:ring-4 focus:ring-violet-100"
+                  />
+                  {polished && (
+                    <p className="mt-2 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs leading-relaxed text-emerald-900">
+                      <strong className="font-semibold">
+                        Formatted{polished.method === "llm" ? " with AI" : ""}:
+                      </strong>{" "}
+                      {polished.polished}
+                    </p>
+                  )}
+                </div>
+
+                {item.reason && (
+                  <details className="mt-3 rounded-xl bg-slate-50/70 px-3.5 py-2">
+                    <summary className="flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-slate-500">
+                      <CircleHelp size={13} aria-hidden="true" /> Why we ask
+                    </summary>
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{item.reason}</p>
+                  </details>
+                )}
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200/80 bg-white/75 px-4 py-2.5 text-xs text-slate-500">
+          <span>
+            Answering as <strong className="text-slate-700">{me.user.name}</strong> · all answers are polished and saved directly to your project scope.
+          </span>
+          <span className="tabular-nums text-slate-400">
+            Batch {activeBatch} of {maxBatchNumber} · {queue.answeredCount}/{queue.totalCount} total saved
+          </span>
+        </div>
+      </StepScaffold>
+    );
+  }
 
   if (allDone) {
     return (
