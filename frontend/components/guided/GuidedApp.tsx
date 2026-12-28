@@ -663,6 +663,7 @@ export function GuidedApp() {
             can={can}
             onBack={backTo(2)}
             onContinue={backTo(4)}
+            onGoToSrs={backTo(5)}
             onExit={exitToProjects}
             onDirtyChange={setStepDirty}
             notify={notify}

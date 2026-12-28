@@ -534,6 +534,7 @@ export function Step3Questions({
   can,
   onBack,
   onContinue,
+  onGoToSrs,
   onExit,
   onDirtyChange,
   notify,
@@ -544,6 +545,7 @@ export function Step3Questions({
   can: (action: string) => boolean;
   onBack: () => void;
   onContinue: () => void;
+  onGoToSrs?: () => void;
   onExit: () => void;
   onDirtyChange?: (dirty: boolean) => void;
   notify?: (message: string) => void;
@@ -660,6 +662,14 @@ export function Step3Questions({
     return allLoopEntries.filter((item) => (item.batch || 1) === activeBatch);
   }, [queue.isQuestionLoop, allLoopEntries, activeBatch]);
 
+  const batch1Entries = useMemo(() => {
+    if (!queue.isQuestionLoop) return [];
+    return allLoopEntries.filter((item) => (item.batch || 1) === 1);
+  }, [queue.isQuestionLoop, allLoopEntries]);
+
+  const hasApprovedBaseline = Boolean(project?.baseline?.id);
+  const stopToSrsLabel = hasApprovedBaseline ? "Stop & go to SRS" : "Stop & continue to SRS";
+
   const maxBatchNumber = useMemo(
     () => (queue.batches.length > 0 ? Math.max(...queue.batches.map((b) => b.batch)) : 1),
     [queue.batches],
@@ -713,22 +723,43 @@ export function Step3Questions({
     return { value: "", isCustom: false, notSure: false };
   };
 
-  const saveBatchAndAdvance = async (opts?: { goToScope?: boolean; targetBatch?: number }) => {
+  const finishAfterStop = async (wantSrs?: boolean) => {
+    if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
+    if (wantSrs && hasApprovedBaseline && onGoToSrs) {
+      notify?.("Questions stopped — opening your SRS document.");
+      onGoToSrs();
+    } else if (wantSrs) {
+      notify?.("First 5 answers saved! Approve scope once to unlock your SRS (Step 5).");
+      onContinue();
+    } else {
+      onContinue();
+    }
+  };
+
+  const saveBatchAndAdvance = async (opts?: { goToScope?: boolean; goToSrs?: boolean; targetBatch?: number }) => {
     if (!canAnswer || saving) return;
     setSaveError("");
 
     const entries = batchEntries;
     if (entries.length === 0) {
-      if (opts?.goToScope) onContinue();
+      if (opts?.goToScope || opts?.goToSrs) await finishAfterStop(opts?.goToSrs);
       return;
     }
 
-    // Batch 1 (Q1–Q5) is required before advancing or continuing to scope.
+    // Minimum 5 required questions (Batch 1, Q1–Q5) must be answered before advancing or stopping.
     if (activeBatch === 1) {
       const missing = entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
       if (missing.length > 0) {
         const nums = missing.map((m) => `Q${m.position || "?"}`).join(", ");
         setSaveError(`Please answer all 5 required questions in Batch 1 before continuing (missing: ${nums}).`);
+        return;
+      }
+    } else if (opts?.goToScope || opts?.goToSrs) {
+      const b1Missing = batch1Entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
+      if (b1Missing.length > 0) {
+        const nums = b1Missing.map((m) => `Q${m.position || "?"}`).join(", ");
+        setActiveBatch(1);
+        setSaveError(`Answer the minimum 5 required questions in Batch 1 before stopping (missing: ${nums}).`);
         return;
       }
     }
@@ -743,9 +774,8 @@ export function Step3Questions({
     }
 
     if (toSave.length === 0) {
-      if (opts?.goToScope) {
-        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
-        onContinue();
+      if (opts?.goToScope || opts?.goToSrs) {
+        await finishAfterStop(opts?.goToSrs);
       } else if (typeof opts?.targetBatch === "number") {
         setActiveBatch(opts.targetBatch);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -753,8 +783,7 @@ export function Step3Questions({
         setActiveBatch(activeBatch + 1);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
-        onContinue();
+        await finishAfterStop(false);
       }
       return;
     }
@@ -912,9 +941,8 @@ export function Step3Questions({
       finishSaved(msg);
       notify?.(msg);
 
-      if (opts?.goToScope) {
-        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
-        onContinue();
+      if (opts?.goToScope || opts?.goToSrs) {
+        await finishAfterStop(opts?.goToSrs);
       } else if (typeof opts?.targetBatch === "number") {
         setActiveBatch(opts.targetBatch);
         window.scrollTo({ top: 0, behavior: "smooth" });
@@ -922,8 +950,7 @@ export function Step3Questions({
         setActiveBatch(activeBatch + 1);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        if (session?.id) await studioApi.stopSession(projectId, session.id).catch(() => undefined);
-        onContinue();
+        await finishAfterStop(false);
       }
     } catch (err) {
       setSaveError(`${err instanceof Error ? err.message : "Could not save your answers"}. Your selections are still here — retry when ready.`);
@@ -1228,12 +1255,14 @@ export function Step3Questions({
   // -------------------------------------------------------------------------
   if (queue.isQuestionLoop && allLoopEntries.length > 0) {
     const activeBatchMeta = queue.batches.find((b) => b.batch === activeBatch);
-    const batch1Done = queue.requiredAnsweredCount >= queue.requiredCount;
     const isLastBatch = activeBatch >= maxBatchNumber;
-    const missingInBatch1 =
-      activeBatch === 1
-        ? batchEntries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer).length
-        : 0;
+    const batch1Target = batch1Entries.length || Math.min(5, queue.requiredCount || 5);
+    const batch1MissingEntries = batch1Entries.filter(
+      (item) => !effectiveBatchValue(item).value && !item.persistedAnswer,
+    );
+    const batch1ReadyCount = Math.max(0, batch1Target - batch1MissingEntries.length);
+    const batch1Ready = batch1MissingEntries.length === 0;
+    const missingInBatch1 = activeBatch === 1 ? batch1MissingEntries.length : 0;
     const batchAnsweredCount = batchEntries.filter((item) => Boolean(item.persistedAnswer)).length;
 
     return (
@@ -1242,16 +1271,19 @@ export function Step3Questions({
         title={`Batch ${activeBatch} of ${maxBatchNumber} · ${activeBatchMeta?.label || ""}`}
         intro={
           activeBatch === 1
-            ? "Answer these 5 required questions together below — pick an option or write your own custom answer (auto-formatted for grammar before saving). After Batch 1, you can continue to Batch 2 or go straight to scope."
-            : "Optional batch: answer any questions that help clarify your project, or skip straight to scope confirmation whenever you are ready."
+            ? "Answer these 5 required questions below — pick an option or write a custom note (auto-formatted for grammar). Once all 5 are answered, you can continue to Batch 2 or stop and move straight to your SRS."
+            : "Optional batch: answer as many extra questions as you want, or stop anytime and proceed directly to scope / SRS."
         }
         onExit={onExit}
         width="wide"
         stickyFooter
         headerAside={
           <div className="flex items-center gap-2">
+            <Badge tone={batch1Ready ? "green" : "amber"}>
+              Min 5 required: {batch1ReadyCount}/{batch1Target}
+            </Badge>
             <span className="text-xs font-semibold text-slate-500">
-              {queue.answeredCount}/{queue.totalCount} answered
+              {queue.answeredCount}/{queue.totalCount} saved
             </span>
             {copyQuestionsButton}
           </div>
@@ -1272,20 +1304,30 @@ export function Step3Questions({
               !canAnswer
                 ? "Your role cannot save answers."
                 : activeBatch === 1 && missingInBatch1 > 0
-                  ? `Answer all 5 required questions in Batch 1 first (${5 - missingInBatch1}/5 ready).`
+                  ? `Answer all ${batch1Target} required questions in Batch 1 first (${batch1ReadyCount}/${batch1Target} ready).`
                   : undefined
             }
             secondary={
-              batch1Done && !isLastBatch ? (
-                <button
-                  type="button"
-                  onClick={() => void saveBatchAndAdvance({ goToScope: true })}
-                  disabled={saving}
-                  className={cn(SECONDARY_BTN, "rounded-full")}
-                >
-                  Stop &amp; continue to scope
-                </button>
-              ) : undefined
+              <button
+                type="button"
+                onClick={() => void saveBatchAndAdvance({ goToSrs: true })}
+                disabled={!canAnswer || saving || !batch1Ready}
+                title={
+                  !batch1Ready
+                    ? `Complete the minimum ${batch1Target} required questions in Batch 1 first (${batch1ReadyCount}/${batch1Target} ready).`
+                    : hasApprovedBaseline
+                      ? "Save your answers, stop optional questions, and open your SRS document (Step 5)."
+                      : "Save your answers and stop optional questions. Approve scope (Step 4) once to generate your SRS (Step 5)."
+                }
+                className={cn(
+                  SECONDARY_BTN,
+                  "rounded-full",
+                  batch1Ready && "border-emerald-300 bg-emerald-50 text-emerald-800 hover:border-emerald-400 hover:bg-emerald-100",
+                )}
+              >
+                {batch1Ready && <CheckCircle2 size={15} className="text-emerald-600" aria-hidden="true" />}
+                {stopToSrsLabel}
+              </button>
             }
             status={
               savedFlash ? (
@@ -1294,10 +1336,10 @@ export function Step3Questions({
                 </span>
               ) : syncingNote ? (
                 <span role="status" aria-live="polite">{syncingNote}</span>
+              ) : batch1Ready ? (
+                <span>Min 5 complete — continue to optional questions or stop for SRS anytime. ({batchAnsweredCount}/{batchEntries.length} saved in batch)</span>
               ) : (
-                <span>
-                  Custom answers are automatically formatted &amp; grammar-checked before use in your SRS and build. ({batchAnsweredCount}/{batchEntries.length} saved in this batch)
-                </span>
+                <span>Answer Batch 1 ({batch1ReadyCount}/{batch1Target} ready) to unlock continuing or stopping for SRS.</span>
               )
             }
           />
@@ -1306,6 +1348,76 @@ export function Step3Questions({
         {sessionWarning && <Notice tone="amber">{sessionWarning}</Notice>}
         {saveError && <Notice tone="red" title="Could not save batch">{saveError}</Notice>}
         {!canAnswer && <Notice tone="amber">You can view the questions, but your role cannot save answers.</Notice>}
+
+        {/* Minimum-5 requirement & early-stop strip */}
+        <div
+          className={cn(
+            "flex flex-wrap items-center justify-between gap-3 rounded-2xl border px-4 py-3 text-xs transition",
+            batch1Ready
+              ? "border-emerald-200 bg-emerald-50/80 text-emerald-950"
+              : "border-violet-200/80 bg-violet-50/60 text-violet-950",
+          )}
+        >
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 font-bold">
+              {batch1Ready ? (
+                <>
+                  <CheckCircle2 size={15} className="shrink-0 text-emerald-600" aria-hidden="true" />
+                  Minimum {batch1Target} questions complete ({batch1ReadyCount}/{batch1Target}) — your choice now
+                </>
+              ) : (
+                <>
+                  Minimum {batch1Target} required questions ({batch1ReadyCount}/{batch1Target} answered)
+                </>
+              )}
+            </p>
+            <p className={cn("mt-0.5 leading-relaxed", batch1Ready ? "text-emerald-800" : "text-slate-600")}>
+              {batch1Ready
+                ? hasApprovedBaseline
+                  ? "Skip the remaining optional questions and jump straight to your SRS, or keep answering more details."
+                  : "Skip the remaining optional questions now — we’ll save your answers and take you to approve scope (Step 4) to unlock your SRS (Step 5)."
+                : activeBatch === 1
+                  ? `Finish Q1–Q${batch1Target} below. Batches 2 & 3 (Q6–Q${queue.totalCount}) are completely optional.`
+                  : `Batches 2 & 3 are optional, but finish Q1–Q${batch1Target} in Batch 1 first before stopping.`}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            {!batch1Ready && activeBatch !== 1 && (
+              <button
+                type="button"
+                onClick={() => setActiveBatch(1)}
+                className={cn(PRIMARY_BTN, "rounded-full px-3.5 py-1.5 text-xs")}
+              >
+                Go to Batch 1
+              </button>
+            )}
+            {batch1Ready && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => void saveBatchAndAdvance({ goToSrs: true })}
+                  disabled={!canAnswer || saving}
+                  className={cn(
+                    SECONDARY_BTN,
+                    "rounded-full border-emerald-300 bg-white px-3.5 py-1.5 text-xs text-emerald-800 hover:bg-emerald-50",
+                  )}
+                >
+                  {stopToSrsLabel}
+                </button>
+                {!isLastBatch && (
+                  <button
+                    type="button"
+                    onClick={() => void saveBatchAndAdvance()}
+                    disabled={!canAnswer || saving}
+                    className={cn(PRIMARY_BTN, "rounded-full px-3.5 py-1.5 text-xs")}
+                  >
+                    Save &amp; next batch
+                  </button>
+                )}
+              </>
+            )}
+          </div>
+        </div>
 
         {/* Clickable 3-batch selector */}
         <div className="grid gap-2.5 sm:grid-cols-3" role="tablist" aria-label="Question batches">
