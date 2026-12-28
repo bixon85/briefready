@@ -292,7 +292,9 @@ VERB_LED_STATEMENTS = (
 INTENSIFIER = re.compile(r"\b(very|extremely|completely|highly|really|truly|absolutely)\s+$", re.I)
 _OPEN_DECISION_LOCAL = re.compile(
     r"\b(?:not|haven't|have not|has not|never)\s+(?:yet\s+)?(?:decided|selected|chosen|picked|confirmed|"
-    r"agreed|settled|finali[sz]ed|final|determined)\b|\bundecided\b|\bto be (?:decided|confirmed|finali[sz]ed)\b",
+    r"agreed|settled|finali[sz]ed|final|determined)\b|\bundecided\b|\bto be (?:decided|confirmed|finali[sz]ed)\b"
+    r"|\b(?:decide\s+nahi|final\s+nahi|nahi\s+hua|nahi\s+hui|tay\s+nahi|nakki\s+nahi)\b"
+    r"|तय\s+नहीं|निश्चित\s+नाही|नक्की\s+नाही|ठरले\s+नाही",
     re.I,
 )
 _SPLIT_ITEMS = re.compile(r"\s*,\s*|\s+and\s+", re.I)
@@ -876,7 +878,7 @@ def extract_requirements(
 
         for pattern, category, label, req_type in FEATURE_RULES + CONSTRAINT_RULES:
             if open_decision and category in {"payments", "user_auth"} and re.search(
-                r"\b(?:payment\s+networks?|payment\s+provider|provider|login|authentication)\b", text, re.I
+                r"\b(?:payment\s+networks?|payment\s+provider|payment\s+gateway|provider|gateway|login|authentication)\b", text, re.I
             ):
                 # "We have not finalized the supported payment networks" is an
                 # open decision, not a confirmed online-payments capability.

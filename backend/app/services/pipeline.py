@@ -465,6 +465,9 @@ def analyze(raw_text: str, title: str = "Untitled request", client_name: str = "
             lambda: multilingual_rules.extract_capabilities(raw_text, segments, lang.get("code", "hi")),
             "hindi/marathi/hinglish rules",
         ) or []
+    ml_excl = multilingual_rules.extract_exclusions(raw_text, segments)
+    if ml_excl:
+        ml_reqs = list(ml_reqs) + ml_excl
     requirements = stage(
         "03d_source_grounding",
         lambda: extractor.ground_and_canonicalise(list(ml_reqs) + det_reqs + list(dom_reqs), raw_text, segments),

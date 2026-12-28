@@ -628,21 +628,47 @@ def build_plan(db: Session, project: models.Project) -> dict[str, Any]:
         a = str(answer.get("answer") or "").strip()
         if a:
             items["assumptions_dependencies"].append(
-                _item(f"DEC-{idx:03d}", f"{q} -> {a}", "CLIENT_CONFIRMED")
+                _item(f"DEC-{idx:03d}", f"{a} — (re: {q})", "CLIENT_CONFIRMED")
             )
     answered_ids = set(answers_by_q)
+    answered_texts = {
+        str(a.get("question") or "").strip().lower().rstrip("?")
+        for a in answers
+        if str(a.get("answer") or "").strip()
+    }
+    answered_finding_ids: set[str] = set()
+    for q in snapshot.get("questions") or []:
+        if q.get("resolved") or str(q.get("id")) in answered_ids or str(q.get("answer") or "").strip():
+            answered_ids.add(str(q.get("id")))
+            if q.get("finding_id"):
+                answered_finding_ids.add(str(q.get("finding_id")))
+            q_norm = str(q.get("text") or "").strip().lower().rstrip("?")
+            if q_norm:
+                answered_texts.add(q_norm)
+    seen_tbd: set[str] = {
+        str(it.get("text") or "").strip().lower().rstrip("?")
+        for it in items["unresolved_tbd"]
+    }
     for idx, q in enumerate(snapshot.get("questions") or [], 1):
-        if q.get("resolved") or str(q.get("id")) in answered_ids:
+        q_norm = str(q.get("text") or "").strip().lower().rstrip("?")
+        if q.get("resolved") or str(q.get("id")) in answered_ids or q_norm in answered_texts:
             continue
         text = str(q.get("text") or "").strip()
-        if text:
+        if text and q_norm not in seen_tbd:
+            seen_tbd.add(q_norm)
             items["unresolved_tbd"].append(_item(f"TBD-Q-{idx:03d}", text, "TBD"))
     for idx, f in enumerate(findings, 1):
         text = str(f.get("issue") or f.get("title") or "").strip()
         if text:
-            items["risks"].append(_item(f"RISK-{idx:03d}", text, "TBD" if f.get("type") == "ambiguity" else "TEAM_PROPOSED"))
-            if f.get("clarification_question"):
-                items["unresolved_tbd"].append(_item(f"TBD-F-{idx:03d}", str(f.get("clarification_question")), "TBD"))
+            fid = str(f.get("id") or "")
+            is_resolved_finding = fid in answered_finding_ids
+            if not is_resolved_finding:
+                items["risks"].append(_item(f"RISK-{idx:03d}", text, "TBD" if f.get("type") == "ambiguity" else "TEAM_PROPOSED"))
+            cq = str(f.get("clarification_question") or "").strip()
+            cq_norm = cq.lower().rstrip("?")
+            if cq and not is_resolved_finding and cq_norm not in answered_texts and cq_norm not in seen_tbd:
+                seen_tbd.add(cq_norm)
+                items["unresolved_tbd"].append(_item(f"TBD-F-{idx:03d}", cq, "TBD"))
     feature_texts = [f["text"] for f in items["features"]]
     for idx, text in enumerate(feature_texts[:10], 1):
         items["ui_pages"].append(_item(f"PAGE-{idx:03d}", f"Screen for: {text}", "TEAM_PROPOSED"))

@@ -740,28 +740,20 @@ export function Step3Questions({
     if (!canAnswer || saving) return;
     setSaveError("");
 
-    const entries = batchEntries;
+    // When stopping early, persist unsaved selections/custom inputs across ALL batches (not just the visible tab).
+    const entries = opts?.goToScope || opts?.goToSrs ? allLoopEntries : batchEntries;
     if (entries.length === 0) {
       if (opts?.goToScope || opts?.goToSrs) await finishAfterStop(opts?.goToSrs);
       return;
     }
 
     // Minimum 5 required questions (Batch 1, Q1–Q5) must be answered before advancing or stopping.
-    if (activeBatch === 1) {
-      const missing = entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
-      if (missing.length > 0) {
-        const nums = missing.map((m) => `Q${m.position || "?"}`).join(", ");
-        setSaveError(`Please answer all 5 required questions in Batch 1 before continuing (missing: ${nums}).`);
-        return;
-      }
-    } else if (opts?.goToScope || opts?.goToSrs) {
-      const b1Missing = batch1Entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
-      if (b1Missing.length > 0) {
-        const nums = b1Missing.map((m) => `Q${m.position || "?"}`).join(", ");
-        setActiveBatch(1);
-        setSaveError(`Answer the minimum 5 required questions in Batch 1 before stopping (missing: ${nums}).`);
-        return;
-      }
+    const b1Missing = batch1Entries.filter((item) => !effectiveBatchValue(item).value && !item.persistedAnswer);
+    if ((activeBatch === 1 || opts?.goToScope || opts?.goToSrs) && b1Missing.length > 0) {
+      const nums = b1Missing.map((m) => `Q${m.position || "?"}`).join(", ");
+      if (activeBatch !== 1) setActiveBatch(1);
+      setSaveError(`Please answer all 5 required questions in Batch 1 before continuing or stopping (missing: ${nums}).`);
+      return;
     }
 
     const toSave: Array<{ entry: QueueEntry; value: string; isCustom: boolean; notSure: boolean }> = [];

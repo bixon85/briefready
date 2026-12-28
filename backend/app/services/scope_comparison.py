@@ -142,8 +142,18 @@ def _extract_change_items(
 
 
 _REMOVAL_PATTERN = re.compile(
-    r"\b(?:remove|drop|delete|exclude|cancel|cut|omit|without|no longer need|don'?t need|do not need|replace|skip)\b",
+    r"\b(?:remove|drop|delete|exclude|cut|omit|without|no longer need|don'?t need|do not need|replace|skip)\b"
+    r"|(?<!and )(?<!or )\bcancel\b(?!\s+(?:appointments?|orders?|bookings?|subscriptions?|tickets?|reservations?|events?|requests?))",
     re.IGNORECASE,
+)
+_DATE_CHANGE_CUE = re.compile(
+    r"\b(?:launch|deadline|release|go[- ]?live|target\s+date|date|timeline|moved|changed|updated|postponed|pushed|shifted|now)\b",
+    re.IGNORECASE,
+)
+_BOILERPLATE_DECISIONS = (
+    "how many pages or screens should the application include at launch?",
+    "should this be a web application, mobile app, or desktop application?",
+    "who are the target users of this application?",
 )
 _STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "over", "also",
@@ -318,7 +328,49 @@ def compare_scope(
                     if rid:
                         already_removed_ids.add(rid)
 
+        # Pair launch/calendar-date updates (e.g. "Date: 15 March 2027" -> "Date: 1 May 2027")
+        # as a MODIFIED requirement instead of leaving the old date unchanged and adding the new one.
+        if _DATE_CHANGE_CUE.search(client_reply_text or ""):
+            added_dates = [
+                it for it in items["added"]
+                if str(it.get("new_statement") or "").lower().startswith("date:")
+            ]
+            old_dates = [
+                it for it in items["unchanged"]
+                if str(it.get("old_statement") or it.get("new_statement") or "").lower().startswith("date:")
+            ]
+            if len(added_dates) == 1 and len(old_dates) == 1:
+                a_item = added_dates[0]
+                o_item = old_dates[0]
+                items["added"].remove(a_item)
+                items["unchanged"].remove(o_item)
+                items["modified"].append(
+                    {
+                        "change_type": "modified",
+                        "requirement_id": a_item.get("requirement_id") or o_item.get("requirement_id") or "",
+                        "old_statement": o_item.get("old_statement") or o_item.get("new_statement") or "",
+                        "new_statement": a_item.get("new_statement") or "",
+                        "old_quote": o_item.get("old_quote"),
+                        "new_quote": a_item.get("new_quote"),
+                        "old_start_char": o_item.get("old_start_char", -1),
+                        "old_end_char": o_item.get("old_end_char", -1),
+                        "new_start_char": a_item.get("new_start_char", -1),
+                        "new_end_char": a_item.get("new_end_char", -1),
+                        "explanation": "Calendar / launch date updated in the client reply.",
+                        "impact": "Delivery schedule changed; confirm milestones and dependencies.",
+                    }
+                )
+
     decision_changes = _decision_changes(left_analysis, right_analysis)
+    if client_reply_text is not None and decision_changes.get("newly_raised"):
+        reply_low = client_reply_text.lower()
+        filtered_raised = []
+        for entry in decision_changes["newly_raised"]:
+            qlow = str(entry.get("question") or "").strip().lower()
+            if qlow in _BOILERPLATE_DECISIONS and not re.search(r"\b(?:platform|mobile|desktop|pages?|screens?|audience|target users?)\b", reply_low):
+                continue
+            filtered_raised.append(entry)
+        decision_changes["newly_raised"] = filtered_raised
     new_conflicts = _conflicts(right_analysis)
     old_conflicts = _conflicts(left_analysis)
 

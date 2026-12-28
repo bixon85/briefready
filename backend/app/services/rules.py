@@ -160,7 +160,16 @@ CHANGED_DEADLINE = re.compile(
     r"\b(?:changed|updated|moved|extended|revised|pushed|set)\b[^.!?\n]{0,60}?\bto\s+(\d+)\s*(days?|weeks?|months?)\b",
     re.I,
 )
-DATE_DEADLINE = re.compile(r"\b(?:by|on|before)\s+([A-Z][a-z]+\s+\d{1,2}(?:,\s*\d{4})?|\d{1,2}[/-]\d{1,2}[/-]\d{2,4})\b")
+DATE_DEADLINE = re.compile(
+    r"\b(?:by|on|before|is)\s+("
+    r"\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}"
+    r"|(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2}(?:,\s*\d{4})?"
+    r"|\d{1,2}[/-]\d{1,2}[/-]\d{2,4}"
+    r")\b",
+    re.I,
+)
+_LAUNCH_DATE_CONTEXT = re.compile(r"\b(?:launch|deadline|release|go[- ]?live|deliver|delivery|due)\b", re.I)
+_SCHEDULE_UPDATE_CUE = re.compile(r"\b(?:changed|updated|moved|postponed|extended|revised|instead of)\b[^.!?\n]{0,40}\b(?:to|from)\b", re.I)
 SUBJECTIVE_ACCEPTANCE = re.compile(
     r"\b(work|working|function|functions|fast|quick|quickly|soon|modern|attractive|beautiful|simple|easy|easily|good|nice|smooth|smoothly|seamless|user[- ]friendly|robust|premium|perfect|perfectly|instant|instantly|secure)\b",
     re.I,
@@ -575,6 +584,45 @@ def detect_conflicts(segments: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     source_kind="client_stated",
                 )
             )
+
+    # Calendar-date contradiction for launch/deadline dates (ignore explicit updates "changed from X to Y").
+    launch_dates: list[tuple[str, dict[str, Any]]] = []
+    for segment in segments:
+        seg_text = segment["text"]
+        if not _LAUNCH_DATE_CONTEXT.search(seg_text):
+            continue
+        if _SCHEDULE_UPDATE_CUE.search(seg_text):
+            continue
+        for match in DATE_DEADLINE.finditer(seg_text):
+            raw_date = re.sub(r"\s+", " ", match.group(1).strip())
+            launch_dates.append((raw_date, segment))
+    distinct_dates: list[tuple[str, dict[str, Any]]] = []
+    seen_date_keys: set[str] = set()
+    for raw_date, seg in launch_dates:
+        key = raw_date.lower().replace(",", "")
+        if key in seen_date_keys:
+            continue
+        seen_date_keys.add(key)
+        distinct_dates.append((raw_date, seg))
+    if len(distinct_dates) >= 2:
+        first_d, first_seg = distinct_dates[0]
+        second_d, second_seg = distinct_dates[1]
+        findings.append(
+            _finding(
+                "conflict",
+                f"Conflicting launch dates ({first_d} vs {second_d})",
+                "Two different calendar dates are stated for the same launch or deadline without clarifying which one applies.",
+                "The target delivery date is contradictory.",
+                f"One milestone targets {first_d} while another targets {second_d}.",
+                f"Which launch/deadline date should apply ({first_d} or {second_d})?",
+                [make_evidence("", first_seg, first_seg["text"]), make_evidence("", second_seg, second_seg["text"])],
+                "high",
+                f"{first_d} / {second_d}",
+                "conflicts",
+                0.9,
+                source_kind="client_stated",
+            )
+        )
 
     # General capability contradiction: one segment asks for a capability while
     # another negates or removes the same capability. Both quotes are preserved.
