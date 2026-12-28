@@ -66,6 +66,8 @@ DESIGN & AESTHETICS (mandatory — Apple-grade clarity)
 - Include tasteful, high-craft inline SVG icons or lightweight vector illustrations matching the website's purpose (never broken external image URLs or placeholder boxes).
 - Ensure responsive mobile, tablet, and desktop grids with zero overlapping elements, balanced alignment, and clean loading, empty, success, and error states.
 - `public/index.html`, `public/styles.css`, and `public/app.js` MUST be emitted together with 100% matching CSS class names and DOM IDs.
+- ALWAYS include `<link rel="stylesheet" href="styles.css">` inside `<head>` and `<script src="app.js"></script>` right before `</body>` in `public/index.html` (and in any extra `public/*.html` page) so navigation tabs, filters, cart drawers, forms, and API fetches always run.
+- Inside dark hero banners/backgrounds, NEVER use dark text on secondary buttons — use high-contrast light/translucent glass buttons (e.g., `color: #fff; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.3);`).
 """
 
 
@@ -152,6 +154,43 @@ FRONTEND_BUNDLE = ("public/index.html", "public/styles.css", "public/app.js")
 BACKEND_BUNDLE = ("server.js", "lib/app.js")
 
 
+def _ensure_frontend_links(files: dict[str, str]) -> dict[str, str]:
+    """Guarantee every generated HTML page links styles.css and app.js when present."""
+    import re as _re
+
+    out = dict(files)
+    has_css = "public/styles.css" in out
+    has_js = "public/app.js" in out
+    if not (has_css or has_js):
+        return out
+    for path, content in list(out.items()):
+        if not (path.startswith("public/") and path.endswith(".html")):
+            continue
+        html_text = content
+        if has_css and not _re.search(r"<link[^>]+styles\.css", html_text, _re.IGNORECASE):
+            if "</head>" in html_text.lower():
+                html_text = _re.sub(
+                    r"</head>",
+                    '  <link rel="stylesheet" href="styles.css">\n</head>',
+                    html_text,
+                    count=1,
+                    flags=_re.IGNORECASE,
+                )
+        if has_js and not _re.search(r"<script[^>]+src=['\"][^'\"]*app\.js", html_text, _re.IGNORECASE):
+            if "</body>" in html_text.lower():
+                html_text = _re.sub(
+                    r"</body>",
+                    '  <script src="app.js"></script>\n</body>',
+                    html_text,
+                    count=1,
+                    flags=_re.IGNORECASE,
+                )
+            else:
+                html_text = html_text + '\n<script src="app.js"></script>\n'
+        out[path] = html_text
+    return out
+
+
 def _base_template_files(fallback_files: dict[str, str], generated: dict[str, str]) -> dict[str, str]:
     """Merge generated files over the template so required files always exist.
 
@@ -169,7 +208,7 @@ def _base_template_files(fallback_files: dict[str, str], generated: dict[str, st
         for p in BACKEND_BUNDLE:
             filtered.pop(p, None)
     merged, _changes = merge_file_sets(fallback_files, filtered)
-    return merged
+    return _ensure_frontend_links(merged)
 
 
 def generate_project_files(

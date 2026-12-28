@@ -1872,7 +1872,23 @@ def proxy_preview_request(
         except Exception:
             pass
     if any(kind in resp_ctype.lower() for kind in ("text/html", "javascript", "text/css")):
-        rewritten = _rewrite_preview_paths(upstream.text, resp_ctype, prefix)
+        if "charset=" not in resp_ctype.lower():
+            out_headers["content-type"] = f"{resp_ctype}; charset=utf-8"
+        raw_text = upstream.content.decode("utf-8", errors="replace")
+        # Auto-inject missing app.js script tag (fixes LLM-generated HTML files
+        # that omitted <script src="app.js"> so tabs, filters, cart, and data stay dead).
+        if "text/html" in resp_ctype.lower() and not re.search(r"<script[^>]+src=['\"][^'\"]*app\.js", raw_text, re.IGNORECASE):
+            try:
+                js_probe = httpx.get(f"http://127.0.0.1:{row.port}/app.js", timeout=1.0)
+                if js_probe.status_code == 200 and js_probe.text.strip():
+                    tag = f'<script src="{prefix}app.js"></script>'
+                    if "</body>" in raw_text.lower():
+                        raw_text = re.sub(r"</body>", f"{tag}\n</body>", raw_text, count=1, flags=re.IGNORECASE)
+                    else:
+                        raw_text = raw_text + f"\n{tag}"
+            except Exception:
+                pass
+        rewritten = _rewrite_preview_paths(raw_text, resp_ctype, prefix)
         return rewritten.encode("utf-8"), upstream.status_code, out_headers
     return upstream.content, upstream.status_code, out_headers
 
