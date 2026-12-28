@@ -790,25 +790,63 @@ export function Step3Questions({
       setSyncingNote(`Saving ${toSave.length} answer${toSave.length === 1 ? "" : "s"}…`);
       const nextPolishedUpdates: Record<string, { original: string; polished: string; method: string }> = {};
       const nextDraftUpdates: Record<string, QuestionDraft> = {};
-
-      for (const item of toSave) {
+      const batchItems = toSave.map((item) => {
         const polishedRow = polishedByQid.get(item.entry.id);
         const finalValue = polishedRow?.polished || item.value;
-        await api.answerQuestion(requestId, item.entry.id, finalValue, item.isCustom && !polishedRow);
-        if (session?.id) {
-          await studioApi
-            .postPlanAnswer(projectId, session.id, {
-              question_id: item.entry.id,
-              question: item.entry.text,
-              answer: finalValue,
-            })
-            .catch(() => undefined);
-        }
         if (polishedRow) {
           nextPolishedUpdates[item.entry.key] = polishedRow;
         }
         if (item.isCustom) {
           nextDraftUpdates[item.entry.key] = { selected: [OTHER], otherText: finalValue };
+        }
+        return {
+          question_id: item.entry.id,
+          question_text: item.entry.text,
+          answer: finalValue,
+          polish: item.isCustom && !polishedRow,
+        };
+      });
+
+      // Fast path: save all answers + Plan Mode mirrors in ONE HTTP request and ONE DB commit.
+      let savedRows: Array<{ question_id: string; question: string; answer: string; status: string; resolved: boolean }> = [];
+      let followUpsAdded: Array<{
+        id: string;
+        question_id: string;
+        question: string;
+        answer: string;
+        source: string;
+        created_at: string;
+      }> = [];
+      try {
+        const batchRes = await api.batchAnswerQuestions(requestId, {
+          project_id: projectId,
+          session_id: session?.id,
+          items: batchItems,
+        });
+        savedRows = batchRes.saved || [];
+        followUpsAdded = batchRes.follow_ups_added || [];
+      } catch (batchErr: any) {
+        // Backwards-compatible fallback only if backend hasn't deployed batch-answer yet.
+        const status = batchErr?.status ?? batchErr?.response?.status;
+        if (status !== 404 && status !== 405) throw batchErr;
+        for (const item of batchItems) {
+          await api.answerQuestion(requestId, item.question_id, item.answer, Boolean(item.polish));
+          if (session?.id) {
+            await studioApi
+              .postPlanAnswer(projectId, session.id, {
+                question_id: item.question_id,
+                question: item.question_text || "",
+                answer: item.answer,
+              })
+              .catch(() => undefined);
+          }
+          savedRows.push({
+            question_id: item.question_id,
+            question: item.question_text || "",
+            answer: item.answer,
+            status: item.answer ? "answered" : "open",
+            resolved: Boolean(item.answer),
+          });
         }
       }
 
@@ -819,11 +857,51 @@ export function Step3Questions({
         setBatchDrafts((prev) => ({ ...prev, ...nextDraftUpdates }));
       }
 
-      const state = await fetchState();
-      setAnalysis(state.analysisData);
-      setProject(state.projectData);
-      setSession(state.sessionData);
-      setSessionWarning(state.warning);
+      // Apply the committed DB results to local state immediately (no blocking 4-GET fetchState waterfall).
+      const savedById = new Map(savedRows.map((row) => [row.question_id, row]));
+      setAnalysis((prev) => {
+        if (!prev) return prev;
+        const patchQuestion = (q: any) => {
+          const hit = savedById.get(String(q.id));
+          if (!hit) return q;
+          return { ...q, answer: hit.answer, status: hit.status, resolved: hit.resolved };
+        };
+        return {
+          ...prev,
+          questions: Array.isArray(prev.questions) ? prev.questions.map(patchQuestion) : prev.questions,
+          question_loop: prev.question_loop
+            ? {
+                ...prev.question_loop,
+                questions: Array.isArray(prev.question_loop.questions)
+                  ? prev.question_loop.questions.map(patchQuestion)
+                  : prev.question_loop.questions,
+              }
+            : prev.question_loop,
+        };
+      });
+      if (session?.id) {
+        const nowIso = new Date().toISOString();
+        setSession((prev: any) => {
+          if (!prev) return prev;
+          const prevAnswers: any[] = Array.isArray(prev.answers) ? prev.answers : [];
+          const nextAnswers = [...prevAnswers];
+          for (const row of savedRows) {
+            if (!row.answer.trim()) continue;
+            nextAnswers.push({
+              id: `local-${row.question_id}-${Date.now()}`,
+              question_id: row.question_id,
+              question: row.question,
+              answer: row.answer,
+              source: "user",
+              created_at: nowIso,
+            });
+          }
+          for (const fu of followUpsAdded) {
+            nextAnswers.push(fu);
+          }
+          return { ...prev, answers: nextAnswers };
+        });
+      }
       setSyncingNote("");
 
       const customCount = customItems.length;

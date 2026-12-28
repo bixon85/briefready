@@ -734,6 +734,29 @@ export const api = {
       method: "PATCH",
       body: JSON.stringify({ answer, polish }),
     }),
+  batchAnswerQuestions: (
+    id: string,
+    payload: {
+      project_id?: string;
+      session_id?: string;
+      items: Array<{ question_id: string; question_text?: string; answer: string; polish?: boolean }>;
+    },
+  ) =>
+    request<{
+      saved: Array<{ question_id: string; question: string; answer: string; status: string; resolved: boolean }>;
+      count: number;
+      follow_ups_added: Array<{
+        id: string;
+        question_id: string;
+        question: string;
+        answer: string;
+        source: string;
+        created_at: string;
+      }>;
+    }>(`/api/requests/${id}/questions/batch-answer`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   polishAnswers: (
     id: string,
     items: Array<{ question_id: string; question_text: string; answer: string }>,

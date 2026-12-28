@@ -698,7 +698,7 @@ def polish_custom_answers(
             schema=_PolishedBatch,
             db=db,
             task="summaries_chat",
-            max_tokens=1500,
+            max_tokens=800,
             temperature=0.1,
         )
         if parsed is not None and getattr(parsed, "items", None):
@@ -720,6 +720,181 @@ def polish_custom_answers(
         else:
             out.append({"question_id": qid, "original": orig, "polished": _clean_custom_answer(orig), "method": "rules"})
     return {"items": out, "method": "llm" if used_llm else "rules"}
+
+
+@router.post("/requests/{request_id}/questions/batch-answer")
+def batch_answer_questions(
+    request_id: str,
+    payload: dict[str, Any],
+    db: Session = Depends(get_db),
+) -> dict[str, Any]:
+    """Save multiple question answers (and optional Plan Mode mirrors) in ONE DB transaction."""
+    _get_request(db, request_id)
+    raw_items = payload.get("items") or []
+    if not isinstance(raw_items, list) or not raw_items:
+        return {"saved": [], "count": 0, "follow_ups_added": []}
+
+    analysis = _latest_analysis(db, request_id)
+    result = _payload(analysis)
+
+    normalized: list[dict[str, Any]] = []
+    for raw in raw_items:
+        if not isinstance(raw, dict):
+            continue
+        qid = str(raw.get("question_id") or "").strip()
+        if not qid:
+            continue
+        answer_text = str(raw.get("answer") or "")
+        if raw.get("polish") and answer_text.strip():
+            answer_text = _clean_custom_answer(answer_text)
+        normalized.append({
+            "question_id": qid,
+            "question_text": str(raw.get("question_text") or "").strip(),
+            "answer": answer_text,
+        })
+    if not normalized:
+        return {"saved": [], "count": 0, "follow_ups_added": []}
+
+    q_by_id: dict[str, dict[str, Any]] = {}
+    for q in result.get("questions") or []:
+        if isinstance(q, dict) and q.get("id") is not None:
+            q_by_id[str(q["id"])] = q
+
+    ql = result.get("question_loop") if isinstance(result.get("question_loop"), dict) else None
+    ql_by_id: dict[str, dict[str, Any]] = {}
+    if ql and isinstance(ql.get("questions"), list):
+        for q in ql["questions"]:
+            if isinstance(q, dict) and q.get("id") is not None:
+                ql_by_id[str(q["id"])] = q
+
+    qids = [item["question_id"] for item in normalized]
+    db_questions = {
+        str(row.id): row
+        for row in db.query(models.Question).filter(models.Question.id.in_(qids)).all()
+    }
+
+    saved: list[dict[str, Any]] = []
+    for item in normalized:
+        qid = item["question_id"]
+        answer_text = item["answer"]
+        is_answered = bool(answer_text)
+        found = False
+        if qid in q_by_id:
+            q_by_id[qid]["answer"] = answer_text
+            q_by_id[qid]["status"] = "answered" if is_answered else "open"
+            q_by_id[qid]["resolved"] = is_answered
+            found = True
+        if qid in ql_by_id:
+            ql_by_id[qid]["answer"] = answer_text
+            ql_by_id[qid]["status"] = "answered" if is_answered else "open"
+            ql_by_id[qid]["resolved"] = is_answered
+            found = True
+        db_q = db_questions.get(qid)
+        if db_q is not None:
+            db_q.answer = answer_text
+            db_q.resolved = is_answered
+            found = True
+        if found:
+            saved.append({
+                "question_id": qid,
+                "question": item["question_text"] or (ql_by_id.get(qid, {}).get("text") or q_by_id.get(qid, {}).get("text") or ""),
+                "answer": answer_text,
+                "status": "answered" if is_answered else "open",
+                "resolved": is_answered,
+            })
+
+    if not saved:
+        raise HTTPException(status_code=404, detail="No matching questions found")
+
+    analysis.result_json = json.dumps(result)
+
+    # Mirror all non-empty answers into the active PlanningSession in the SAME commit.
+    follow_ups_added: list[dict[str, Any]] = []
+    session_id = str(payload.get("session_id") or "").strip()
+    project_id = str(payload.get("project_id") or "").strip()
+    if session_id:
+        from app.services import plan_mode as _pm
+        from app.services import project_service as _ps
+
+        session = db.query(models.PlanningSession).filter(models.PlanningSession.id == session_id).first()
+        if session is not None and (not project_id or session.project_id == project_id):
+            now_ts = _ps.now()
+            non_empty = [row for row in saved if row["answer"].strip()]
+            for row in non_empty:
+                db.add(models.PlanAnswer(
+                    id=_ps.uid(),
+                    session_id=session.id,
+                    question_id=row["question_id"],
+                    question=row["question"],
+                    answer=row["answer"],
+                    source="user",
+                    created_at=now_ts,
+                ))
+                db.add(models.PlanMessage(
+                    id=_ps.uid(),
+                    session_id=session.id,
+                    role="user",
+                    kind="answer",
+                    content=row["answer"],
+                    question_id=row["question_id"],
+                    created_at=now_ts,
+                ))
+            session.updated_at = now_ts
+
+            # Run declined-topic follow-up rules ONCE across the whole batch (no 5x re-queries).
+            all_candidates = list((ql_by_id or q_by_id).values())
+            answered_ids = {row["question_id"] for row in non_empty}
+            retired_ids: set[str] = set()
+            for row in non_empty:
+                lower = row["answer"].lower()
+                for rule in _pm._FOLLOW_UP_RULES:
+                    topic = rule["topic"]
+                    positive = rule["positive"]
+                    negative = rule["negative"]
+                    if not isinstance(topic, tuple) or not isinstance(positive, tuple):
+                        continue
+                    if not any(word in lower for word in positive):
+                        continue
+                    if not (isinstance(negative, tuple) and any(phrase in lower for phrase in negative)):
+                        continue
+                    for cand in all_candidates:
+                        cid = str(cand.get("id") or "")
+                        ctext = str(cand.get("text") or "")
+                        if (
+                            not cid
+                            or cid in answered_ids
+                            or cid in retired_ids
+                            or cand.get("answer")
+                            or not any(word in ctext.lower() for word in topic)
+                        ):
+                            continue
+                        retired_ids.add(cid)
+                        fu_answer = f"Not applicable - the client answered: {row['answer'][:300]}"
+                        fu_id = _ps.uid()
+                        db.add(models.PlanAnswer(
+                            id=fu_id,
+                            session_id=session.id,
+                            question_id=cid,
+                            question=ctext,
+                            answer=fu_answer,
+                            source="follow_up_rule",
+                            created_at=now_ts,
+                        ))
+                        follow_ups_added.append({
+                            "id": fu_id,
+                            "question_id": cid,
+                            "question": ctext,
+                            "answer": fu_answer,
+                            "source": "follow_up_rule",
+                            "created_at": now_ts,
+                        })
+
+    _audit(db, request_id, "questions_batch_answered", {
+        "count": len(saved),
+        "question_ids": [row["question_id"] for row in saved],
+    })
+    db.commit()
+    return {"saved": saved, "count": len(saved), "follow_ups_added": follow_ups_added}
 
 
 @router.patch("/requests/{request_id}/questions/{question_id}", response_model=schemas.QuestionOut)

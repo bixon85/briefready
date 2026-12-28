@@ -198,7 +198,7 @@ export function BriefReadyToast({ toast }: { toast?: string }) {
     <div
       role="status"
       aria-live="polite"
-      className="animate-in pointer-events-none fixed left-1/2 top-16 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-200/90 bg-white/95 px-4 py-2 text-xs font-semibold text-slate-800 shadow-[0_10px_30px_rgba(16,185,129,0.18)] backdrop-blur-xl"
+      className="animate-in pointer-events-none fixed left-1/2 top-2.5 z-50 flex max-w-[calc(100vw-16rem)] -translate-x-1/2 items-center gap-2 rounded-full border border-emerald-200/90 bg-white/95 px-3.5 py-1.5 text-xs font-semibold text-slate-800 shadow-[0_8px_24px_rgba(16,185,129,0.16)] backdrop-blur-xl"
     >
       <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-500 text-white">
         <CheckCircle2 size={12} aria-hidden="true" />
