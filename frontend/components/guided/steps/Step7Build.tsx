@@ -830,6 +830,29 @@ export function Step7Build({
                 )}
 
                 {/* Provider truth */}
+                {isReady && String(selected.provider || "").toLowerCase() === "deterministic" && (
+                  <div className="mt-3">
+                    <Notice
+                      tone="amber"
+                      title="Generic starter template used (AI generation unavailable)"
+                      action={
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setNewPlanError("");
+                            setNewPlanOpen(true);
+                          }}
+                          disabled={!canBuild}
+                          className={SECONDARY_BTN}
+                        >
+                          <RotateCcw size={14} aria-hidden="true" /> Rebuild with AI
+                        </button>
+                      }
+                    >
+                      This build fell back to the generic CRUD template because AI providers returned a rate limit or error. Check the progress log below and click <strong>Rebuild with AI</strong> to generate your custom application features.
+                    </Notice>
+                  </div>
+                )}
                 {(selected.provider || selected.model || generation) && (
                   <p className="mt-3 text-xs text-slate-500">
                     {generation?.generator === "llm" || selected.provider ? (

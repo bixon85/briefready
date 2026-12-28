@@ -519,6 +519,67 @@ class GeminiProvider(LLMProvider):
     name = "gemini"
     local = False
 
+    def __init__(self, *args: Any, extra_api_keys: list[str] | tuple[str, ...] = (), **kwargs: Any) -> None:
+        super().__init__(*args, **kwargs)
+        seen: set[str] = set()
+        pool: list[str] = []
+        for candidate in (self.api_key, *extra_api_keys):
+            clean = str(candidate or "").strip()
+            if clean and clean not in seen:
+                seen.add(clean)
+                pool.append(clean)
+        self._key_pool = pool or ([self.api_key] if self.api_key else [""])
+
+    def _headers_for(self, key: str) -> dict[str, str]:
+        return {"x-goog-api-key": key, "content-type": "application/json"}
+
+    def _post_with_fallback(
+        self,
+        client: httpx.Client,
+        payload: dict[str, Any],
+        allow_model_fallback: bool = True,
+        structured: bool = False,
+        fallback_payload_fn: Any = None,
+    ) -> tuple[httpx.Response, str]:
+        """Try primary model across available keys, then 1-hop lighter model on 404/429/503."""
+        last_resp: httpx.Response | None = None
+        # 1. Try configured model across the key pool (bounded, stops on first 2xx).
+        for idx, key in enumerate(self._key_pool):
+            resp = client.post(
+                f"{self.base_url}/models/{self.model}:generateContent",
+                headers=self._headers_for(key),
+                json=payload,
+            )
+            last_resp = resp
+            if resp.is_success:
+                return resp, self.model
+            # Only rotate keys on quota/overload errors (429/503).
+            if resp.status_code not in {429, 503}:
+                break
+            if idx + 1 < len(self._key_pool):
+                continue
+        # 2. Single-hop model fallback when overloaded (503/429) or retired (404).
+        if last_resp is not None and last_resp.status_code in {404, 429, 503} and allow_model_fallback:
+            fb_candidates = [
+                m for m in ("gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-2.5-flash")
+                if m != self.model
+            ]
+            fb_payload = fallback_payload_fn() if callable(fallback_payload_fn) else payload
+            for fb_model in fb_candidates[:2]:
+                for key in self._key_pool[:2]:
+                    fb_resp = client.post(
+                        f"{self.base_url}/models/{fb_model}:generateContent",
+                        headers=self._headers_for(key),
+                        json=fb_payload,
+                    )
+                    if fb_resp.is_success:
+                        return fb_resp, fb_model
+                    last_resp = fb_resp
+                    if fb_resp.status_code not in {429, 503}:
+                        break
+        assert last_resp is not None
+        return last_resp, self.model
+
     def capabilities(self) -> dict[str, bool]:
         return {"structured": True, "streaming": True, "models": True}
 
@@ -554,11 +615,16 @@ class GeminiProvider(LLMProvider):
     def generate(self, task: str, system: str, prompt: str, **kwargs: Any) -> ProviderResult:
         started = time.monotonic()
         try:
+            payload = self._payload(system, prompt, False, **kwargs)
             with self._client() as client:
-                response = client.post(
-                    f"{self.base_url}/models/{self.model}:generateContent",
-                    headers=self._headers(),
-                    json=self._payload(system, prompt, False, **kwargs),
+                response, used_model = self._post_with_fallback(
+                    client,
+                    payload,
+                    allow_model_fallback=bool(kwargs.get("allow_model_fallback", True)),
+                    structured=False,
+                    fallback_payload_fn=lambda: self._payload(
+                        system, prompt, False, **{k: v for k, v in kwargs.items() if k != "thinking_budget"}
+                    ),
                 )
                 response.raise_for_status()
                 data = response.json()
@@ -566,7 +632,7 @@ class GeminiProvider(LLMProvider):
             candidate = (data.get("candidates") or [{}])[0]
             return ProviderResult(
                 provider=self.name,
-                model=str(data.get("modelVersion") or self.model),
+                model=str(data.get("modelVersion") or used_model),
                 task_type=task,
                 ok=True,
                 text=self._text_from(data),
@@ -585,29 +651,17 @@ class GeminiProvider(LLMProvider):
     ) -> ProviderResult:
         started = time.monotonic()
         try:
+            payload = self._payload(system, prompt, True, schema, **kwargs)
             with self._client() as client:
-                response = client.post(
-                    f"{self.base_url}/models/{self.model}:generateContent",
-                    headers=self._headers(),
-                    json=self._payload(system, prompt, True, schema, **kwargs),
+                response, _used_model = self._post_with_fallback(
+                    client,
+                    payload,
+                    allow_model_fallback=bool(kwargs.get("allow_model_fallback", True)),
+                    structured=True,
+                    fallback_payload_fn=lambda: self._payload(
+                        system, prompt, True, schema, **{k: v for k, v in kwargs.items() if k != "thinking_budget"}
+                    ),
                 )
-                # Single-hop fallback when the configured Gemini model is overloaded
-                # (503/429) or retired (404). Never loops repeatedly.
-                if response.status_code in {404, 429, 503} and kwargs.get("allow_model_fallback", True):
-                    fallback_candidates = [
-                        m for m in ("gemini-3.1-flash-lite", "gemini-2.5-flash", "gemini-flash-lite-latest")
-                        if m != self.model
-                    ]
-                    if fallback_candidates:
-                        fb_model = fallback_candidates[0]
-                        fb_kwargs = {k: v for k, v in kwargs.items() if k != "thinking_budget"}
-                        fb_response = client.post(
-                            f"{self.base_url}/models/{fb_model}:generateContent",
-                            headers=self._headers(),
-                            json=self._payload(system, prompt, True, schema, **fb_kwargs),
-                        )
-                        if fb_response.is_success:
-                            response = fb_response
                 response.raise_for_status()
                 data = response.json()
             text = self._text_from(data)

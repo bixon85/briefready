@@ -185,7 +185,24 @@ def build_provider(
     if provider == "xai":
         return XAIProvider(api_key=key, base_url=base or "https://api.x.ai/v1", model=selected_model, timeout=timeout)
     if provider == "gemini":
-        return GeminiProvider(api_key=key, base_url=base or "https://generativelanguage.googleapis.com/v1beta", model=selected_model, timeout=timeout)
+        extra_keys: list[str] = []
+        raw_multi = os.getenv("GEMINI_API_KEYS", "")
+        if raw_multi:
+            extra_keys.extend(k.strip() for k in raw_multi.split(",") if k.strip())
+        env_primary = _env_key("gemini")
+        if env_primary:
+            extra_keys.append(env_primary)
+        for idx in range(2, 11):
+            extra = os.getenv(f"GEMINI_API_KEY_{idx}", "").strip()
+            if extra:
+                extra_keys.append(extra)
+        return GeminiProvider(
+            api_key=key,
+            extra_api_keys=extra_keys,
+            base_url=base or "https://generativelanguage.googleapis.com/v1beta",
+            model=selected_model,
+            timeout=timeout,
+        )
     raise ValueError(f"Unknown provider: {provider}")
 
 
@@ -411,6 +428,8 @@ def generate_for_task(
             "routing_mode": meta.get("routing_mode"), "route_source": "fallback",
             "fallback_used": True, "primary_provider": provider_name, "primary_error": result.error,
         })
+        if not fb_result.ok and result.error:
+            fb_result.error = f"[{provider_name}: {result.error}] -> [{fallback}: {fb_result.error}]"
         usage_tracking.record_call(
             provider=fb_result.provider, model=fb_result.model, model_version="provider-adapter",
             input_tokens=fb_result.input_tokens, output_tokens=fb_result.output_tokens,

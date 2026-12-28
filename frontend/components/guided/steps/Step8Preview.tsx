@@ -557,6 +557,19 @@ export function Step8Preview({
             : "Plan and approve a build in Step 7 first. Preview, checks and exports need a READY build snapshot."}
         </Notice>
       )}
+      {readyBuild && String(readyBuild.provider || "").toLowerCase() === "deterministic" && (
+        <Notice
+          tone="amber"
+          title="Starter template preview (AI code generation hit a rate limit)"
+          action={
+            <button type="button" onClick={onImprove} className={SECONDARY_BTN}>
+              Rebuild with AI in Step 7
+            </button>
+          }
+        >
+          This READY build used the verified fallback CRUD template (<span className="font-mono">deterministic-v1</span>) because the AI providers were rate-limited or unavailable during generation. It does not yet include your app&apos;s custom features — click <strong>Rebuild with AI in Step 7</strong> to generate the real application.
+        </Notice>
+      )}
 
       {actionError && (
         <Notice

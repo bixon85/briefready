@@ -227,12 +227,15 @@ def generate_project_files(
     prompt = (
         f"{context}\n\n# Task\nGenerate the complete project now. Every confirmed functional requirement "
         "must map to real code. Use only the supported zero-dependency Node.js runtime. "
-        f"Always include these files: {', '.join(REQUIRED_FILES)}. "
+        "Keep every file concise, clean, and complete so no file block is ever truncated. "
+        "OUTPUT ORDER (critical): emit `public/index.html`, `public/styles.css`, `public/app.js`, "
+        "`lib/app.js`, and `server.js` FIRST, then `package.json`, `data/db.json`, `tests/app.test.js`, "
+        "`project.config.json`, `.env.example`, `README.md`, and `srs_traceability.json`. "
         "Generate `public/index.html`, `public/styles.css`, and `public/app.js` together as a cohesive, "
         "aesthetically aligned bundle whose CSS selectors and DOM IDs match exactly."
     )
     result = provider_service.generate_for_task(
-        db, "initial_scaffold", SCAFFOLD_SYSTEM_PROMPT, prompt, max_tokens=16000
+        db, "initial_scaffold", SCAFFOLD_SYSTEM_PROMPT, prompt, max_tokens=24000
     )
     if not result.ok:
         return {
@@ -245,6 +248,33 @@ def generate_project_files(
         }
     parsed = parse_file_blocks(result.text or "")
     generated = {item.path: item.content for item in parsed.files}
+
+    # If the model wrote part of FRONTEND_BUNDLE (e.g. HTML + CSS) but ran out of
+    # tokens before closing public/app.js, do ONE targeted completion call so the
+    # entire custom app is preserved instead of silently reverting to the CRUD template.
+    missing_frontend = [p for p in FRONTEND_BUNDLE if p not in generated]
+    if 0 < len(missing_frontend) < len(FRONTEND_BUNDLE):
+        existing_fe = "\n\n".join(
+            f'<file path="{p}">\n{compact_text(generated[p], 8000)}\n</file>'
+            for p in FRONTEND_BUNDLE
+            if p in generated
+        )
+        completion_prompt = (
+            f"Project: {project.name}\n{project.description or ''}\n\n"
+            f"You already generated these frontend file(s):\n{existing_fe}\n\n"
+            f"Now output ONLY the missing file(s): {', '.join(missing_frontend)}. "
+            "Wrap each in <file path=\"...\">...</file>. Every DOM ID, class name, event handler, "
+            "and interactive feature must match the HTML/CSS above exactly and work cleanly in the browser."
+        )
+        retry_res = provider_service.generate_for_task(
+            db, "initial_scaffold", SCAFFOLD_SYSTEM_PROMPT, completion_prompt, max_tokens=8000
+        )
+        if retry_res.ok:
+            retry_parsed = parse_file_blocks(retry_res.text or "")
+            for item in retry_parsed.files:
+                if item.path in missing_frontend and item.content.strip():
+                    generated[item.path] = item.content
+
     if not generated:
         return {
             "ok": False,
