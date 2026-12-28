@@ -413,6 +413,13 @@ export function Step7Build({
     setSelectedBuildId(buildId);
     setError("");
     setNotice("");
+    const target = builds.find((b) => b.id === buildId);
+    if (String(target?.status || "").toUpperCase() === "READY" && files.length === 0) {
+      void studioApi
+        .listFiles(projectId)
+        .then((list) => setFiles(list || []))
+        .catch(() => null);
+    }
     void loadBuildDetail(buildId);
   };
 
@@ -421,7 +428,7 @@ export function Step7Build({
   // -------------------------------------------------------------------------
   if (loading) {
     return (
-      <StepScaffold step={7} title="Build your application" intro="Loading builds and generated files…" onExit={onExit}>
+      <StepScaffold step={7} projectName={projectName} title="Build your application" intro="Loading builds and generated files…" onExit={onExit}>
         <LoadingCard label="Loading build stage…" />
       </StepScaffold>
     );
@@ -429,7 +436,7 @@ export function Step7Build({
 
   if (loadError) {
     return (
-      <StepScaffold step={7} title="Build your application" intro="We could not load the build stage." onExit={onExit}>
+      <StepScaffold step={7} projectName={projectName} title="Build your application" intro="We could not load the build stage." onExit={onExit}>
         <Notice
           tone="red"
           title="Build stage could not be loaded"
@@ -448,7 +455,7 @@ export function Step7Build({
 
   if (!baseline || !approvedSrs) {
     return (
-      <StepScaffold step={7} title="Build your application" intro="A build needs an approved baseline and an approved SRS." onExit={onExit}>
+      <StepScaffold step={7} projectName={projectName} title="Build your application" intro="A build needs an approved baseline and an approved SRS." onExit={onExit}>
         <Notice
           tone="amber"
           title={baseline ? "Approve your SRS document first" : "Approve your project scope first"}
@@ -462,14 +469,13 @@ export function Step7Build({
             ? "Step 7 plans and generates files from the approved SRS. Approve the SRS document to continue."
             : "Approve the project scope baseline, then the SRS, before planning a build."}
         </Notice>
-        <GuidedFooter onBack={onBack} />
       </StepScaffold>
     );
   }
 
   if (!promptsReady) {
     return (
-      <StepScaffold step={7} title="Build your application" intro="Approve the development plan before generating application files." onExit={onExit}>
+      <StepScaffold step={7} projectName={projectName} title="Build your application" intro="Approve the development plan before generating application files." onExit={onExit}>
         <Notice
           tone="amber"
           title="Approve the development plan first"
@@ -485,7 +491,6 @@ export function Step7Build({
               ? "The developer instructions were generated from a different SRS version. Regenerate them from the approved SRS first."
               : "All seven developer instruction groups must be approved before the build plan can be created."}
         </Notice>
-        <GuidedFooter onBack={onBack} />
       </StepScaffold>
     );
   }
@@ -497,6 +502,7 @@ export function Step7Build({
   return (
     <StepScaffold
       step={7}
+      projectName={projectName}
       title="Build your application"
       intro="Review your build plan, approve generation, and watch BriefReady craft clean, tested, responsive files you can inspect and preview."
       onExit={onExit}
@@ -777,7 +783,7 @@ export function Step7Build({
                 </div>
 
                 {/* Linear phase stepper */}
-                <ol className="mt-4 grid grid-cols-5 gap-1.5" aria-label="Build pipeline stages">
+                <ol className="mt-4 flex flex-wrap gap-1.5 sm:grid sm:grid-cols-5 sm:gap-2" aria-label="Build pipeline stages">
                   {BUILD_PHASES.map((phaseName, idx) => {
                     const currentIdx = buildPhaseIndex(status, selected.phase);
                     const done = isReady ? true : idx < currentIdx;
@@ -786,7 +792,7 @@ export function Step7Build({
                       <li
                         key={phaseName}
                         className={cn(
-                          "rounded-xl border px-2 py-1.5 text-center text-[10px] font-bold uppercase tracking-wide transition sm:text-[11px]",
+                          "min-w-fit flex-1 rounded-xl border px-2.5 py-1.5 text-center text-[10px] font-bold uppercase tracking-wide transition sm:min-w-0 sm:px-2 lg:text-[11px]",
                           done
                             ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                             : current
@@ -1027,7 +1033,7 @@ export function Step7Build({
                   </SectionCard>
 
                   {/* Plan details grid */}
-                  <div className="grid gap-4 lg:grid-cols-2">
+                  <div className="grid items-start gap-4 lg:grid-cols-2">
                     <SectionCard
                       title={
                         <span className="flex items-center gap-2">
@@ -1182,22 +1188,26 @@ export function Step7Build({
                   }
                   subtitle="Open any file to inspect or edit it. Saving creates a new version; approved builds and earlier file versions are never overwritten."
                   actions={
-                    <button type="button" onClick={() => void loadBuildDetail(selected.id)} className={QUIET_BTN}>
+                    <button type="button" onClick={() => void loadBuildDetail(selected.id)} className={cn(QUIET_BTN, "whitespace-nowrap")}>
                       <RefreshCw size={13} aria-hidden="true" /> Reload files
                     </button>
                   }
                 >
-                  <FileWorkbench
-                    projectId={projectId}
-                    files={files}
-                    canEdit={canEdit}
-                    notify={notify}
-                    onFilesChanged={async () => {
-                      const list = await studioApi.listFiles(projectId).catch(() => []);
-                      setFiles(list || []);
-                      await onProjectChanged?.();
-                    }}
-                  />
+                  {detailLoading && files.length === 0 ? (
+                    <LoadingCard label="Loading generated files…" />
+                  ) : (
+                    <FileWorkbench
+                      projectId={projectId}
+                      files={files}
+                      canEdit={canEdit}
+                      notify={notify}
+                      onFilesChanged={async () => {
+                        const list = await studioApi.listFiles(projectId).catch(() => []);
+                        setFiles(list || []);
+                        await onProjectChanged?.();
+                      }}
+                    />
+                  )}
                   <p className="mt-3 rounded-xl bg-slate-50 px-3 py-2 text-xs leading-relaxed text-slate-500">
                     Reminder: this is a constrained template prototype. Automated tests later cover the generic record slice, health and metadata endpoints — requirements marked “Manual
                     acceptance required” must be checked by a person.
@@ -1224,7 +1234,7 @@ export function Step7Build({
                     <div className="rounded-xl bg-slate-50 px-3 py-2.5 text-xs text-slate-600">
                       <p className="font-bold uppercase tracking-wide text-slate-400">Automated tests in this build</p>
                       <p className="mt-1">3 template checks (health, metadata, items CRUD lifecycle) run automatically in Step 8.</p>
-                      <p className="mt-1">{manualRows.length} requirement{manualRows.length === 1 ? "" : "s"} need manual acceptance and are never counted as passed.</p>
+                      <p className="mt-1">{manualRows.length} requirement{manualRows.length === 1 ? " needs" : "s need"} manual acceptance and {manualRows.length === 1 ? "is" : "are"} never counted as passed.</p>
                     </div>
                   </div>
                 </details>

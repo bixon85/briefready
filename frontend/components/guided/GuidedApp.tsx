@@ -492,7 +492,7 @@ export function GuidedApp() {
   const advancedHref = hasProjectContext ? `/advanced?project=${encodeURIComponent(activeProjectId)}` : "/advanced";
 
   const projectMenu = hasProjectContext ? (
-    <div className="relative" data-menu-root="project">
+    <div className="relative shrink-0" data-menu-root="project">
       <button
         type="button"
         data-testid="project-more"
@@ -502,7 +502,7 @@ export function GuidedApp() {
           setProjectMenuOpen((value) => !value);
           setAccountOpen(false);
         }}
-        className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+        className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
       >
         Project tools <ChevronDown size={13} aria-hidden="true" />
       </button>
@@ -510,7 +510,7 @@ export function GuidedApp() {
         <div
           role="menu"
           aria-label="Project tools"
-          className="absolute right-0 top-10 z-50 w-[292px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+          className="fixed inset-x-3 top-14 z-50 max-h-[calc(100vh-4.5rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-[292px]"
         >
           <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-bold uppercase tracking-wide text-slate-400">Advanced project tools</p>
           {PROJECT_TOOL_KEYS.map((key) => (
@@ -558,7 +558,7 @@ export function GuidedApp() {
       role="menu"
       aria-label="Account menu"
       data-menu-root="account"
-      className="absolute right-0 top-10 z-50 w-[280px] max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+      className="fixed inset-x-3 top-14 z-50 max-h-[calc(100vh-4.5rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-10 sm:w-[280px]"
     >
       <div className="rounded-xl bg-slate-50 px-3 py-2.5">
         <p className="truncate text-sm font-bold text-slate-900">{me.user.name || me.user.email}</p>

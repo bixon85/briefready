@@ -246,7 +246,12 @@ export function FileWorkbench({
       </div>
 
       {/* Editor / viewer */}
-      <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+      <div className="relative min-w-0 rounded-2xl border border-slate-200 bg-white p-3 sm:p-4">
+        {fileLoading && fileData && (
+          <div className="mb-2 flex items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 py-1.5 text-[11px] font-semibold text-violet-700" aria-live="polite">
+            <Loader2 size={13} className="animate-spin" aria-hidden="true" /> Loading selected file…
+          </div>
+        )}
         {fileLoading && !fileData ? (
           <div className="flex items-center gap-2 py-8 text-sm text-slate-500">
             <Loader2 size={16} className="animate-spin" aria-hidden="true" /> Loading file…
@@ -318,14 +323,16 @@ export function FileWorkbench({
               </div>
             ) : (
               <>
-                <CodeEditor
-                  path={fileData.path}
-                  value={content}
-                  onChange={setContent}
-                  height={420}
-                  readOnly={!canEdit}
-                  initialPlain
-                />
+                <div className={cn("transition-opacity duration-150", fileLoading && "pointer-events-none opacity-60")}>
+                  <CodeEditor
+                    path={fileData.path}
+                    value={content}
+                    onChange={setContent}
+                    height={420}
+                    readOnly={!canEdit}
+                    initialPlain
+                  />
+                </div>
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                   <button type="button" onClick={() => void save()} disabled={!dirty || busy === "save" || !canEdit} className={PRIMARY_BTN}>
                     {busy === "save" ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Save size={15} aria-hidden="true" />}

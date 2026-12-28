@@ -109,12 +109,12 @@ export function SectionCard({
   return (
     <section id={id} className={cn("rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_6px_24px_rgba(76,66,140,0.05)] sm:p-5", className)}>
       {(title || actions) && (
-        <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
-          <div className="min-w-0">
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+          <div className="min-w-0 flex-1">
             {title && <h2 className="text-base font-bold text-slate-900">{title}</h2>}
             {subtitle && <p className="mt-0.5 text-sm leading-relaxed text-slate-500">{subtitle}</p>}
           </div>
-          {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+          {actions && <div className="flex shrink-0 flex-wrap items-center gap-2">{actions}</div>}
         </div>
       )}
       {children}
@@ -282,10 +282,10 @@ export function StepScaffold({
       {footer && (
         <div
           className={cn(
-            "mt-6 rounded-2xl bg-white/95 px-4 py-3 sm:px-5",
+            "mt-6 bg-white/95 px-4 py-3 sm:px-5",
             stickyFooter
-              ? "sticky bottom-2 z-30 border border-violet-200/80 shadow-[0_10px_32px_rgba(76,66,140,0.14)] backdrop-blur"
-              : "border border-slate-200 shadow-sm",
+              ? "sticky bottom-[56px] z-30 -mx-4 border-t border-violet-200/80 shadow-[0_-8px_28px_rgba(76,66,140,0.08)] backdrop-blur-xl sm:-mx-6 md:bottom-0 md:-mx-8 md:mt-8 md:rounded-t-2xl md:border md:border-b-0"
+              : "rounded-2xl border border-slate-200 shadow-sm",
           )}
         >
           {footer}
@@ -326,12 +326,13 @@ export function GuidedFooter({
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+              className="inline-flex min-h-[42px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-semibold text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
             >
               <ArrowLeft size={15} aria-hidden="true" /> {backLabel}
             </button>
           )}
           {secondary}
+          {status && <span className="hidden text-xs text-slate-500 lg:inline">· {status}</span>}
         </div>
         <div className="flex flex-col items-stretch gap-1 sm:items-end">
           {onNext && (
@@ -340,7 +341,7 @@ export function GuidedFooter({
               onClick={onNext}
               disabled={nextDisabled || busy}
               aria-describedby={nextDisabled && nextReason ? "next-reason" : undefined}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-violet-300 disabled:shadow-none sm:w-auto"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-violet-300 disabled:shadow-none sm:w-auto"
             >
               {busy && <Loader2 size={16} className="animate-spin" aria-hidden="true" />}
               {nextLabel}
@@ -353,7 +354,7 @@ export function GuidedFooter({
           {nextReason}
         </p>
       )}
-      {status && <div className="text-xs text-slate-500">{status}</div>}
+      {status && <div className="text-xs text-slate-500 lg:hidden">{status}</div>}
     </div>
   );
 }
@@ -427,11 +428,12 @@ export function AppShell({
             <span className="text-[15px] font-bold tracking-tight text-slate-900">BriefReady</span>
           </button>
           <span className="hidden h-5 w-px bg-slate-200 sm:block" aria-hidden="true" />
-          <p className="min-w-0 flex-1 truncate text-sm font-medium text-slate-600" title={projectName || undefined}>
+          <p className="hidden min-w-0 flex-1 truncate text-sm font-medium text-slate-600 min-[430px]:block" title={projectName || undefined}>
             {projectName || (destination === "step" ? "New project" : "Workspace")}
           </p>
+          <span className="flex-1 min-[430px]:hidden" aria-hidden="true" />
           {savedLabel && (
-            <span className="hidden items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
+            <span className="hidden shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 sm:inline-flex">
               <CheckCircle2 size={12} aria-hidden="true" /> {savedLabel}
             </span>
           )}
@@ -439,11 +441,11 @@ export function AppShell({
           <button
             type="button"
             onClick={onOpenHelp}
-            className="rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            className="shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
           >
             Help
           </button>
-          <div className="relative">
+          <div className="relative shrink-0">
             <button
               type="button"
               onClick={onOpenAccount}
@@ -488,7 +490,7 @@ export function AppShell({
           )}
         </nav>
 
-        <main id="guided-main" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-24 pt-5 outline-none sm:px-6 md:px-8 md:pb-10 md:pt-7">
+        <main id="guided-main" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-20 pt-5 outline-none sm:px-6 md:px-8 md:pb-0 md:pt-7">
           {children}
         </main>
       </div>
