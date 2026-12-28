@@ -1061,17 +1061,6 @@ export function Step5Srs({
                 Validate SRS
               </button>
             )}
-            {selected.status !== "approved" && (
-              <button
-                type="button"
-                onClick={() => { setConfirmError(""); setConfirmAction("approve"); }}
-                disabled={!validation?.passed || !canApprove || busy === "approve"}
-                title={disabledApproveReason || "Approve and freeze this SRS version"}
-                className={PRIMARY_BTN}
-              >
-                <ShieldCheck size={16} aria-hidden="true" /> Approve SRS
-              </button>
-            )}
           </div>
         </div>
 

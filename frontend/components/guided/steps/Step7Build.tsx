@@ -673,15 +673,9 @@ export function Step7Build({
             until you approve it.
           </p>
           {error && <p role="alert" className="mt-3 text-sm font-semibold text-rose-700">{error}</p>}
-          <button
-            type="button"
-            onClick={() => void planBuild()}
-            disabled={!canBuild || busy === "plan"}
-            className={cn(PRIMARY_BTN, "mt-6 rounded-full px-6 shadow-[0_8px_24px_rgba(109,40,217,0.28)] transition hover:-translate-y-0.5")}
-          >
-            {busy === "plan" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
-            {busy === "plan" ? "Creating build plan…" : "Create build plan"}
-          </button>
+          <p className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-white px-4 py-1.5 text-xs font-semibold text-violet-700 shadow-sm">
+            Click <strong>Create build plan</strong> in the bar below to start.
+          </p>
         </section>
       ) : (
         <>
@@ -886,25 +880,9 @@ export function Step7Build({
                           {plan.generated_at ? ` on ${formatDateTime(plan.generated_at)}` : ""}. Review the scope, requirement coverage and open decisions before approving.
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setConfirmError("");
-                          setConfirmApprove(true);
-                        }}
-                        disabled={!isWaiting || !canBuild || !canApproveBuild || busy === "approve"}
-                        title={
-                          !isWaiting
-                            ? "This plan has already been approved"
-                            : !canBuild || !canApproveBuild
-                              ? "Your role cannot approve build plans"
-                              : "Approve the plan and start generating files"
-                        }
-                        className={PRIMARY_BTN}
-                      >
-                        {busy === "approve" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <ShieldCheck size={16} aria-hidden="true" />}
-                        {isWaiting ? "Approve build and generate files" : "Plan approved"}
-                      </button>
+                      <Badge tone={isWaiting ? "amber" : "green"} icon={!isWaiting}>
+                        {isWaiting ? "Ready — approve in bar below" : "Plan approved"}
+                      </Badge>
                     </div>
 
                     <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">

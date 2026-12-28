@@ -1366,49 +1366,22 @@ export function Step3Questions({
             <p className={cn("mt-0.5 leading-relaxed", batch1Ready ? "text-emerald-800" : "text-slate-600")}>
               {batch1Ready
                 ? hasApprovedBaseline
-                  ? "Skip the remaining optional questions and jump straight to your SRS, or keep answering more details."
-                  : "Skip the remaining optional questions now — we’ll save your answers and take you to approve scope (Step 4) to unlock your SRS (Step 5)."
+                  ? `Use ${stopToSrsLabel} in the bar below to jump straight to your SRS, or continue with optional questions.`
+                  : `Use ${stopToSrsLabel} in the bar below to save and move toward your SRS, or continue with optional questions.`
                 : activeBatch === 1
                   ? `Finish Q1–Q${batch1Target} below. Batches 2 & 3 (Q6–Q${queue.totalCount}) are completely optional.`
                   : `Batches 2 & 3 are optional, but finish Q1–Q${batch1Target} in Batch 1 first before stopping.`}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {!batch1Ready && activeBatch !== 1 && (
-              <button
-                type="button"
-                onClick={() => setActiveBatch(1)}
-                className={cn(PRIMARY_BTN, "rounded-full px-3.5 py-1.5 text-xs")}
-              >
-                Go to Batch 1
-              </button>
-            )}
-            {batch1Ready && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => void saveBatchAndAdvance({ goToSrs: true })}
-                  disabled={!canAnswer || saving}
-                  className={cn(
-                    SECONDARY_BTN,
-                    "rounded-full border-emerald-300 bg-white px-3.5 py-1.5 text-xs text-emerald-800 hover:bg-emerald-50",
-                  )}
-                >
-                  {stopToSrsLabel}
-                </button>
-                {!isLastBatch && (
-                  <button
-                    type="button"
-                    onClick={() => void saveBatchAndAdvance()}
-                    disabled={!canAnswer || saving}
-                    className={cn(PRIMARY_BTN, "rounded-full px-3.5 py-1.5 text-xs")}
-                  >
-                    Save &amp; next batch
-                  </button>
-                )}
-              </>
-            )}
-          </div>
+          {!batch1Ready && activeBatch !== 1 && (
+            <button
+              type="button"
+              onClick={() => setActiveBatch(1)}
+              className={cn(PRIMARY_BTN, "shrink-0 rounded-full px-3.5 py-1.5 text-xs")}
+            >
+              Go to Batch 1
+            </button>
+          )}
         </div>
 
         {/* Clickable 3-batch selector */}

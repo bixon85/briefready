@@ -934,23 +934,7 @@ export function Step6Plan({
               {busy === "pdf" ? <Loader2 size={15} className="animate-spin" aria-hidden="true" /> : <Download size={15} aria-hidden="true" />}
               Export instructions PDF
             </button>
-            {!allGroupsApproved ? (
-              <button
-                type="button"
-                onClick={() => { setConfirmError(""); setConfirmOpen(true); }}
-                disabled={!promptsFromCurrentSrs || !planApproved}
-                title={
-                  !promptsFromCurrentSrs
-                    ? "Generate the seven developer instructions from the approved SRS first"
-                    : !planApproved
-                      ? "Approve the updated project scope in Step 4 first"
-                      : "Approve the development plan and every remaining draft group"
-                }
-                className={PRIMARY_BTN}
-              >
-                <ShieldCheck size={16} aria-hidden="true" /> Approve development plan
-              </button>
-            ) : (
+            {allGroupsApproved && (
               <span className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800">
                 <CheckCircle2 size={16} aria-hidden="true" /> Development plan approved
               </span>
@@ -1133,10 +1117,9 @@ export function Step6Plan({
               frontend instruction references real functional requirement IDs and their source evidence.
             </p>
             {error && <p role="alert" className="mt-2 text-sm font-semibold text-rose-700">{error}</p>}
-            <button type="button" onClick={() => void generatePrompts()} disabled={!canEdit || busy === "generate"} className={cn(PRIMARY_BTN, "mt-4")}>
-              {busy === "generate" ? <Loader2 size={16} className="animate-spin" aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
-              {busy === "generate" ? "Generating instructions…" : "Generate seven developer instructions"}
-            </button>
+            <p className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-violet-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-violet-700">
+              Click <strong>Generate 7 instructions</strong> in the bar below to continue.
+            </p>
             {!canEdit && <p className="mt-2 text-xs text-amber-700">Your role cannot generate developer instructions. Ask a workspace owner or admin for edit access.</p>}
           </div>
         ) : (
